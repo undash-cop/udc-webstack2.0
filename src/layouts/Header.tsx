@@ -46,6 +46,7 @@ const Header = () => {
   const navigation = [
     { name: 'Home', href: '/' },
     { name: 'Products', href: '/products' },
+    { name: 'AI at Undash-cop', href: '/ai' },
     { name: 'About', href: '/about' },
     { name: 'Careers', href: '/careers' },
     { 

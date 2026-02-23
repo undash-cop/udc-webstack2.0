@@ -25,6 +25,7 @@ const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
 const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy'));
 const ResourceCenter = lazy(() => import('./pages/ResourceCenter'));
+const AIAtUndashCop = lazy(() => import('./pages/AIAtUndashCop'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Optimized loading component
@@ -62,6 +63,7 @@ function App() {
                 <Route path="/refund-policy" element={<RefundPolicy />} />
                 <Route path="/cookies" element={<CookiePolicy />} />
                 <Route path="/resources" element={<ResourceCenter />} />
+                <Route path="/ai" element={<AIAtUndashCop />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
           </Suspense>

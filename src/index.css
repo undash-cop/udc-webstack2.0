@@ -253,6 +253,108 @@
     @apply text-body-lg text-neutral-600 max-w-3xl;
   }
 
+  /* AI-specific typography classes - 2026 enterprise-grade */
+  .ai-hero-title {
+    @apply text-ai-hero md:text-ai-hero-lg font-semibold text-neutral-900 tracking-tight;
+    line-height: 1.05;
+  }
+
+  .ai-headline {
+    @apply text-ai-headline md:text-ai-headline-lg font-semibold text-neutral-900 tracking-tight;
+    line-height: 1.15;
+  }
+
+  .ai-body {
+    @apply text-ai-body text-neutral-600 leading-relaxed;
+  }
+
+  .ai-body-lg {
+    @apply text-ai-body-lg text-neutral-600 leading-relaxed;
+  }
+
+  .ai-caption {
+    @apply text-ai-caption text-neutral-500;
+  }
+
+  /* AI-specific spacing classes */
+  .ai-section-padding {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+
+  .ai-section-padding-lg {
+    padding-top: 9rem;
+    padding-bottom: 9rem;
+  }
+
+  .ai-content-spacing {
+    @apply space-y-12;
+  }
+
+  .ai-content-spacing-lg {
+    @apply space-y-16;
+  }
+
+  /* AI spacing utilities */
+  .mb-ai-content {
+    margin-bottom: 3rem;
+  }
+
+  .mb-ai-content-lg {
+    margin-bottom: 4rem;
+  }
+
+  .mt-ai-content {
+    margin-top: 3rem;
+  }
+
+  .mt-ai-content-lg {
+    margin-top: 4rem;
+  }
+
+  .gap-ai-gap {
+    gap: 2rem;
+  }
+
+  .gap-ai-gap-lg {
+    gap: 3rem;
+  }
+
+  /* AI max-width utilities */
+  .max-w-ai-content {
+    max-width: 70ch;
+  }
+
+  .max-w-ai-wide {
+    max-width: 85ch;
+  }
+
+  .max-w-ai-narrow {
+    max-width: 60ch;
+  }
+
+  /* AI gap utilities for flex/grid */
+  .gap-ai-content {
+    gap: 3rem;
+  }
+
+  /* AI-specific accent utilities - used sparingly */
+  .ai-accent {
+    @apply text-ai-accent-500;
+  }
+
+  .ai-accent-bg {
+    @apply bg-ai-accent-50;
+  }
+
+  .ai-highlight {
+    @apply text-ai-highlight-500;
+  }
+
+  .ai-highlight-bg {
+    @apply bg-ai-highlight-50;
+  }
+
   /* Button size variant – use with btn-primary, btn-secondary, btn-outline */
   .btn-lg {
     @apply py-4 px-8 text-body;
