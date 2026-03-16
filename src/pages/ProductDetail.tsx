@@ -112,7 +112,7 @@ const ProductDetail = () => {
       'EUP Dashboard': `EUP Dashboard represents the pinnacle of integrated business management solutions, specifically engineered for modern enterprises seeking comprehensive control over their human resources and financial operations. This powerful platform combines intuitive design with robust functionality, enabling organizations to streamline their workforce management, track employee performance, manage payroll systems, and maintain detailed financial records all from a single, unified interface. Built with scalability in mind, EUP Dashboard adapts to businesses of all sizes, from growing startups to established enterprises, providing the tools necessary to make informed decisions and drive organizational success.`,
       'Undash-cop Studio': `Undash-cop Studio is a web development platform for building high-performance websites and web applications. Our tools and templates combine modern technologies with clear design to deliver sites that meet current web standards. Responsive design, mobile optimization, and straightforward functionality help you get a professional site live.`,
       'Serviso': `Serviso is a business management platform that streamlines operations and productivity. It integrates with your existing workflows, providing real-time insights, automated processes, and analytics for decision-making. Whether you're managing customer relationships, inventory, or team projects, Serviso gives you the tools and visibility you need.`,
-      'Futuro Expenses': `Futuro Expenses is a sophisticated personal finance management application that brings clarity and control to your financial life. Designed with the modern user in mind, this intuitive platform helps you track spending, set budgets, monitor investments, and plan for the future with confidence. Advanced categorization, smart notifications, and comprehensive reporting features provide the insights you need to make informed financial decisions and achieve your monetary goals.`,
+      'Futuro Expenses': `Futuro Expenses is an AI-powered expense tracker and personal finance app designed for individuals and small businesses in India. Track spending in INR, get GST-ready reports, and stay compliant with RBI guidelines, DPDPA 2023, and the IT Act 2000. Your data is stored securely in India with bank-grade 256-bit encryption. Whether you need expense management, budget planning, tax-ready exports, or multi-device sync, Futuro Expenses helps you take control of your finances. Join 50K+ users—start free, no credit card required. Built for the Indian market with INR-first design, UPI support, and transparent pricing in ₹.`,
       'YRB Services': `YRB Services provides IT service management solutions that keep your technology infrastructure running smoothly. Our team delivers support, monitoring, and guidance so your systems stay secure, optimized, and aligned with your objectives. We cover network management, cybersecurity, and cloud solutions.`,
       'Fotralife': `Fotralife is a travel and community platform that connects travelers with local experiences and fellow adventurers. It combines social networking with travel planning—discover places, share experiences, and build connections. Matching algorithms, social features, and destination guides help you plan trips and connect with other travelers. Mobile-first design so you have access wherever you go.`,
       'Aurum Signal': `Aurum Signal uses AI in production for business communication in the Indian market. Communicate in 20+ Indian languages via WhatsApp, email, and social media. AI generates and adapts content to improve response quality and consistency. Automated workflows and analytics support reliability and scale.`,
@@ -152,11 +152,11 @@ const ProductDetail = () => {
       },
       'Futuro Expenses': {
         platform: 'iOS, Android, Web application',
-        deployment: 'Cloud-based with offline sync',
-        users: 'Personal and family accounts',
-        support: 'Email support, In-app help center',
-        security: 'Bank-level encryption, Biometric authentication',
-        integration: 'Bank accounts, Credit cards, Investment platforms'
+        deployment: 'Cloud-based, data stored in India',
+        users: 'Individuals and small businesses, 50K+ active users',
+        support: 'In-app help, FAQ, support portal',
+        security: '256-bit encryption, RBI/DPDPA/IT Act compliant, no third-party sharing',
+        integration: 'UPI, local payments, GST exports, bank sync'
       },
       'YRB Services': {
         platform: 'Multi-platform support',
@@ -272,10 +272,17 @@ const ProductDetail = () => {
       ],
       'Futuro Expenses': [
         {
-          name: 'James Wilson',
+          name: 'Priya M.',
+          company: 'Small Business Owner',
+          role: 'India',
+          content: 'Finally an expense tracker built for India. INR, GST reports, and UPI—everything in one place. Data in India gives me peace of mind.',
+          rating: 5
+        },
+        {
+          name: 'Rahul K.',
           company: 'Freelance Consultant',
           role: 'Independent Professional',
-          content: 'Futuro Expenses has made managing my finances so much easier. The categorization and budgeting features are exactly what I needed.',
+          content: 'Futuro Expenses has made managing my finances so much easier. Smart categorization and GST-ready exports save me hours every month.',
           rating: 5
         }
       ],
@@ -430,7 +437,15 @@ const ProductDetail = () => {
       'Futuro Expenses': [
         {
           question: 'Is my financial data secure?',
-          answer: 'Yes, we use bank-level encryption and security measures to protect your financial information.'
+          answer: 'Yes. Futuro Expenses uses 256-bit encryption and stores your data in India. We are compliant with RBI guidelines, DPDPA 2023, and the IT Act. We do not share your data with third parties for advertising.'
+        },
+        {
+          question: 'Does Futuro Expenses support GST and Indian tax reports?',
+          answer: 'Yes. Futuro Expenses is built for India with INR-first tracking, GST-ready exports, Indian tax reports, and UPI and local payment support. Reports are designed for local compliance.'
+        },
+        {
+          question: 'Is there a free plan?',
+          answer: 'Yes. You can start free with no credit card required. Transparent pricing in ₹ with no hidden fees. Cancel anytime.'
         }
       ],
       'YRB Services': [

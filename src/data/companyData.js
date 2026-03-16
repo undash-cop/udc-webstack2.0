@@ -382,28 +382,28 @@ const settings = {
     },
     {
       name: "Futuro Expenses",
-      tagline: "Take Control. Track Smart. Achieve Goals.",
+      tagline: "Expense Tracker & Personal Finance App for India",
       description:
-        "Futuro Expenses is a feature-rich personal finance management application designed to give users complete control over their financial well-being. The platform offers real-time expense tracking, customizable budget planning, and advanced investment portfolio monitoring, all within an intuitive and user-friendly interface. Users can set and track financial goals, receive intelligent bill reminders, and categorize expenses for deeper insights. Futuro Expenses also provides powerful data visualization tools, comprehensive financial reports, and seamless bank account integration for automatic transaction syncing. With robust security, multi-device access, and personalized financial planning tools, Futuro Expenses equips users with everything they need to make informed decisions, optimize spending, and achieve their monetary goals.",
+        "Futuro Expenses is a feature-rich personal finance and expense tracking app for India. Real-time tracking in INR, smart budgets, GST-ready exports, and powerful analytics. Built for the Indian market with INR-first design, GST invoices, Indian tax reports, UPI and local payment support. Compliant with RBI, DPDPA 2023 and the IT Act. Bank-grade 256-bit encryption with data stored in India. Join 50K+ users—start free, no credit card required.",
       photo: "/logos/future-expenses.png",
-      link: "//future.undash-cop.com",
+      link: "https://futuro.undash-cop.com",
       features: [
-        "Real-time Expense Tracking",
-        "Investment Portfolio Monitoring",
-        "Budget Planning & Management",
-        "Financial Goal Setting",
-        "Bill Reminder System",
-        "Expense Categorization",
-        "Data Visualization & Reports",
-        "Bank Account Integration"
+        "Real-time Expense Tracking in INR",
+        "GST-Ready Reports & Tax Exports",
+        "Smart Budgets & AI Categorization",
+        "UPI & Local Payment Support",
+        "Indian Tax Reports & Compliance",
+        "Data Stored in India (RBI, DPDPA, IT Act)",
+        "Bank-Grade 256-bit Encryption",
+        "Multi-Device Sync & Analytics"
       ],
       benefits: [
-        "Complete Financial Overview",
-        "Improved Spending Habits",
-        "Better Investment Decisions",
-        "Achievable Financial Goals",
-        "Reduced Financial Stress",
-        "Data-Driven Insights"
+        "Built for India—INR-first, No Hidden Fees",
+        "50K+ Active Users, 4.9★ Rating",
+        "GST-Ready & Tax-Compliant Exports",
+        "Transparent Pricing in ₹, Cancel Anytime",
+        "Secure—No Sharing with Third Parties",
+        "Expense Management & Financial Insights"
       ]
     },
     {
