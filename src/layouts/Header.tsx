@@ -46,7 +46,7 @@ const Header = () => {
   const navigation = [
     { name: 'Home', href: '/' },
     { name: 'Products', href: '/products' },
-    { name: 'AI at Undash-cop', href: '/ai' },
+    { name: 'AI at Undash-cop', href: '/#ai-capabilities' },
     { name: 'About', href: '/about' },
     { name: 'Careers', href: '/careers' },
     { 
@@ -70,7 +70,7 @@ const Header = () => {
           <Logo variant="dark" size="md" showText={true} />
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden lg:flex items-center space-x-5">
             {navigation.map((item) => (
               <div key={item.name} className="relative">
                 {item.dropdown ? (
@@ -174,7 +174,7 @@ const Header = () => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="text-neutral-700 hover:text-primary-600 focus:outline-none transition-colors duration-250"
@@ -190,7 +190,7 @@ const Header = () => {
         </div>
 
         {/* Mobile Navigation */}
-        <div className={`md:hidden mobile-menu ${isMenuOpen ? 'mobile-menu-open' : 'mobile-menu-closed'}`}>
+        <div className={`lg:hidden mobile-menu ${isMenuOpen ? 'mobile-menu-open' : 'mobile-menu-closed'}`}>
           <div className="flex items-center justify-between p-4 border-b">
             <div onClick={() => setIsMenuOpen(false)} style={{ cursor: 'pointer' }}>
               <Logo variant="dark" size="sm" showText={true} className="text-neutral-900" />

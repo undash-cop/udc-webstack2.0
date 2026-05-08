@@ -184,6 +184,7 @@ const fallbackImages = [
   'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=400&fit=crop&auto=format'
 ];
 const blogHeroPins = {
+  'Fastly Global CDN Outage (2021)': 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=400&fit=crop&auto=format',
   'CrowdStrike Falcon Update Incident (2024)': 'https://images.unsplash.com/photo-1518773553398-650c184e0bb3?w=800&h=400&fit=crop&auto=format',
   'Change Healthcare Ransomware Incident (2024)': 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&h=400&fit=crop&auto=format',
   'Cloudflare 2024 Service Incident': 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop&auto=format'

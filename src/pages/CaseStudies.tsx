@@ -25,7 +25,15 @@ const CaseStudies = () => {
   const caseStudies = caseStudiesData;
 
 
-  const categories = ['All', 'E-Commerce', 'Healthcare', 'FinTech', 'Manufacturing', 'Education', 'Real Estate', 'Government', 'Agriculture', 'Logistics', 'Retail'];
+  const categories = [
+    'All',
+    'Cybersecurity',
+    'SaaS',
+    'Travel & Hospitality',
+    'FinTech',
+    'ERP & Operations',
+    'E-Commerce'
+  ];
   
   // Enhanced filtering and sorting
   const filteredStudies = getCaseStudiesByIndustry(selectedCategory).filter((study: any) => {

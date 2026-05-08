@@ -25,12 +25,6 @@ export const generateSitemap = (): SitemapUrl[] => {
       priority: 0.9
     },
     {
-      loc: `${baseUrl}/ai`,
-      lastmod: currentDate,
-      changefreq: 'monthly',
-      priority: 0.9
-    },
-    {
       loc: `${baseUrl}/about`,
       lastmod: currentDate,
       changefreq: 'monthly',

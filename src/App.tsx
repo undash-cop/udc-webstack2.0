@@ -1,6 +1,7 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { lazy, Suspense, memo, useEffect } from 'react';
 import { Schema } from 'react-meta-seo';
+import fulllogoSrc from './assets/fulllogo.png';
 import { ToastProvider } from './contexts/ToastContext';
 import LazyToaster from './components/LazyToaster';
 import Layout from './layouts/Layout';
@@ -27,14 +28,13 @@ const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
 const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy'));
 const ResourceCenter = lazy(() => import('./pages/ResourceCenter'));
-const AIAtUndashCop = lazy(() => import('./pages/AIAtUndashCop'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Optimized loading component
 const LoadingSpinner = memo(() => (
   <div className="min-h-screen flex items-center justify-center bg-neutral-50">
     <img
-      src="/fulllogo.png"
+      src={fulllogoSrc}
       alt="Undash-Cop loading"
       className="w-32 h-auto animate-pulse-slow"
       loading="eager"
@@ -98,7 +98,7 @@ function App() {
                 <Route path="/refund-policy" element={<RefundPolicy />} />
                 <Route path="/cookies" element={<CookiePolicy />} />
                 <Route path="/resources" element={<ResourceCenter />} />
-                <Route path="/ai" element={<AIAtUndashCop />} />
+                <Route path="/ai" element={<Navigate to="/" replace />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
           </Suspense>

@@ -36,7 +36,6 @@ const staticPages = [
   makeUrl(`${baseUrl}/blog`, currentDate, 'weekly', 0.9),
   makeUrl(`${baseUrl}/case-studies`, currentDate, 'weekly', 0.85),
   makeUrl(`${baseUrl}/resources`, latestResourceDate, 'weekly', 0.85),
-  makeUrl(`${baseUrl}/ai`, currentDate, 'monthly', 0.8),
   makeUrl(`${baseUrl}/about`, currentDate, 'monthly', 0.7),
   makeUrl(`${baseUrl}/contact`, currentDate, 'monthly', 0.7),
   makeUrl(`${baseUrl}/careers`, currentDate, 'weekly', 0.7),

@@ -1,6 +1,3 @@
-# SPA Fallback - Handle all routes for React Router
-/*    /index.html   200
-
 # Legacy redirects (if migrating from old site)
 /old-page    /new-page    301
 
@@ -17,3 +14,6 @@ https://www.undash-cop.com/*    https://undash-cop.com/:splat    301!
 # Error pages
 /404    /404.html    404
 /500    /500.html    500
+
+# SPA fallback — must be last so real files (e.g. /fulllogo.png, /assets/*) are served first
+/*    /index.html    200

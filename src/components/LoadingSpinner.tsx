@@ -1,3 +1,5 @@
+import fulllogoSrc from '../assets/fulllogo.png';
+
 interface LoadingSpinnerProps {
   size?: 'sm' | 'md' | 'lg';
   color?: 'primary' | 'white' | 'gray';
@@ -23,7 +25,7 @@ const LoadingSpinner = ({
 
   return (
     <img
-      src="/fulllogo.png"
+      src={fulllogoSrc}
       alt="Loading"
       className={`${sizeClasses[size]} h-auto animate-pulse-slow ${colorClasses[color]} ${className}`}
       loading="eager"

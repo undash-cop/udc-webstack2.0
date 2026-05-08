@@ -19,12 +19,36 @@ const caseThemes = [
     technologies: ['React', 'TypeScript', 'Kafka', 'Redis', 'Prometheus']
   },
   {
-    title: 'Healthcare Claims Continuity Platform',
-    client: 'Health Operations Network',
-    industry: 'Healthcare',
-    challenge: 'Sector-wide disruptions emphasized the need for resilient claims and pharmacy transaction workflows.',
-    solution: 'Delivered fallback pathways, queue-based processing, and operational dashboards for continuity under degraded conditions.',
-    technologies: ['React', 'Python', 'PostgreSQL', 'Docker', 'Nginx']
+    title: 'Travel Marketplace & Booking Platform',
+    client: 'Regional Travel Network',
+    industry: 'Travel & Hospitality',
+    challenge: 'Fragmented partner APIs, seasonal demand spikes, and multilingual content made it hard to scale search and booking without errors.',
+    solution: 'Unified catalog and itinerary flows, resilient integrations with suppliers, and observability for peak-traffic weekends.',
+    technologies: ['React', 'Node.js', 'PostgreSQL', 'Redis', 'CDN']
+  },
+  {
+    title: 'Finance Ops & Billing Automation',
+    client: 'Growth Finance Corp.',
+    industry: 'FinTech',
+    challenge: 'Manual reconciliation, multi-entity invoicing, and GST-ready reporting slowed month-end close and cash visibility.',
+    solution: 'Automated invoice lifecycles, rule-based reconciliation, and dashboards for finance and leadership.',
+    technologies: ['React', 'TypeScript', 'PostgreSQL', 'Razorpay', 'Cloudflare Workers']
+  },
+  {
+    title: 'ERP-Style HR & Operations Hub',
+    client: 'Multi-Entity Services Group',
+    industry: 'ERP & Operations',
+    challenge: 'Spreadsheets and disconnected tools for payroll, ATS, and approvals could not scale across locations.',
+    solution: 'Delivered a unified HR, finance, and workflow layer with role-based access and audit-friendly exports.',
+    technologies: ['React', 'Python', 'PostgreSQL', 'Docker', 'REST APIs']
+  },
+  {
+    title: 'E-Commerce Catalog & Checkout Modernization',
+    client: 'Omni-Channel Retail Partner',
+    industry: 'E-Commerce',
+    challenge: 'Legacy storefront, inventory drift, and payment edge cases hurt conversion and support load.',
+    solution: 'Rebuilt product catalog, checkout, and admin workflows with inventory sync and payment hardening.',
+    technologies: ['React', 'Node.js', 'PostgreSQL', 'Payment APIs', 'Caching']
   }
 ];
 
@@ -47,10 +71,25 @@ const caseImagePools = {
     'https://images.unsplash.com/photo-1580894908361-967195033215?w=800&h=400&fit=crop&auto=format',
     'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=400&fit=crop&auto=format'
   ],
-  Healthcare: [
-    'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&h=400&fit=crop&auto=format',
-    'https://images.unsplash.com/photo-1584515933487-779824d29309?w=800&h=400&fit=crop&auto=format',
-    'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=800&h=400&fit=crop&auto=format'
+  'Travel & Hospitality': [
+    'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&h=400&fit=crop&auto=format'
+  ],
+  FinTech: [
+    'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop&auto=format'
+  ],
+  'ERP & Operations': [
+    'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=400&fit=crop&auto=format'
+  ],
+  'E-Commerce': [
+    'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1556740757-90e3a5a9a29a?w=800&h=400&fit=crop&auto=format'
   ]
 };
 const caseFallbackImages = [
@@ -58,7 +97,7 @@ const caseFallbackImages = [
   'https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800&h=400&fit=crop&auto=format'
 ];
 const caseHeroPins = {
-  '2026-03': 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&h=400&fit=crop&auto=format',
+  '2026-03': 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&h=400&fit=crop&auto=format',
   '2026-04': 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop&auto=format',
   '2026-05': 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=400&fit=crop&auto=format'
 };

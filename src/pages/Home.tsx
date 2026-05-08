@@ -12,6 +12,7 @@ import {
   ChartBarIcon, 
   CogIcon, 
   ShieldCheckIcon,
+  CpuChipIcon,
   RocketLaunchIcon,
   CheckCircleIcon,
   ArrowRightIcon,
@@ -241,6 +242,29 @@ const Home = () => {
     },
   ];
 
+  const aiCapabilityPillars = [
+    {
+      title: 'Automation and Orchestration',
+      description: 'Reduce repetitive workflow load with AI-assisted automation and routing logic.',
+      icon: CogIcon,
+    },
+    {
+      title: 'Decision Intelligence',
+      description: 'Move from passive reporting to guided operational actions and faster decisions.',
+      icon: ChartBarIcon,
+    },
+    {
+      title: 'AI-Native Product UX',
+      description: 'Embed AI directly into product journeys to improve speed, clarity, and outcomes.',
+      icon: CpuChipIcon,
+    },
+    {
+      title: 'Reliability and Guardrails',
+      description: 'Ship production AI with security controls, observability, and governance defaults.',
+      icon: ShieldCheckIcon,
+    },
+  ];
+
   const benefits = companyData.benefits.map((benefit: any) => benefit.description);
 
   const filterOptions = [
@@ -309,23 +333,67 @@ const Home = () => {
           href: '/products'
         }}
       />
+      <section className="bg-white border-b border-neutral-200">
+        <div className="container-custom py-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 text-center">
+              <p className="text-body-sm text-neutral-500">Delivery Model</p>
+              <p className="text-lg font-semibold text-neutral-900 mt-1">Engineering-led execution</p>
+            </div>
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 text-center">
+              <p className="text-body-sm text-neutral-500">Product Strategy</p>
+              <p className="text-lg font-semibold text-neutral-900 mt-1">AI embedded where it matters</p>
+            </div>
+            <div className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 text-center">
+              <p className="text-body-sm text-neutral-500">Engagement Style</p>
+              <p className="text-lg font-semibold text-neutral-900 mt-1">Long-term partner, not vendor</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Capabilities Section */}
+      <section id="ai-capabilities" className="section-padding bg-neutral-50 border-b border-neutral-200">
+        <div className="container-custom">
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <AIBadge variant="subtle" size="sm" />
+            </div>
+            <h2 className="text-display font-semibold text-neutral-900 mb-4">AI at Undash-cop</h2>
+            <p className="text-body-lg text-neutral-600 max-w-3xl mx-auto">
+              AI is merged into our core delivery model, from product workflows to production operations.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {aiCapabilityPillars.map((pillar) => (
+              <div key={pillar.title} className="card p-7">
+                <div className="w-11 h-11 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center mb-4">
+                  <pillar.icon className="w-6 h-6" />
+                </div>
+                <h3 className="heading-card mb-2">{pillar.title}</h3>
+                <p className="text-body-sm text-neutral-600">{pillar.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Stats Section */}
       <section ref={statsRef} className="section-padding bg-white border-y border-neutral-200">
         <div className="container-custom">
-          <div className={`text-center mb-10 ${statsVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
+          <div className={`text-center mb-8 md:mb-10 ${statsVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
             <h2 className="text-display font-semibold text-neutral-900 mb-3">Business Snapshot</h2>
             <p className="text-body text-neutral-600 max-w-wide mx-auto">
               High-level operating metrics for transparency and planning conversations.
             </p>
-            <p className="text-body-sm text-neutral-500 mt-2">Reporting period: FY 2025-26</p>
+            <p className="text-body-sm text-neutral-500 mt-1.5">Reporting period: FY 2025-26</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
             {snapshotMetrics.map((stat, index) => (
-              <div 
+              <div
                 key={stat.label}
-                className={`p-6 rounded-xl border border-neutral-200 bg-neutral-50/60 shadow-subtle transition-shadow duration-250 hover:shadow-soft ${
+                className={`p-5 md:p-6 rounded-xl border border-neutral-200 bg-neutral-50/60 shadow-subtle transition-shadow duration-250 hover:shadow-soft ${
                   statsVisible ? 'animate-fade-in-up' : 'opacity-0'
                 }`}
                 style={{ animationDelay: `${index * 0.1}s` }}
@@ -333,7 +401,7 @@ const Home = () => {
                 <div className="text-3xl lg:text-4xl font-semibold text-neutral-900 mb-2 tabular-nums">
                   {stat.value}
                 </div>
-                <div className="text-neutral-700 font-medium text-sm lg:text-base">
+                <div className="text-neutral-700 font-medium text-sm lg:text-base leading-snug">
                   {stat.label}
                 </div>
                 <div className="text-body-sm text-neutral-500 mt-2">{stat.context}</div>
@@ -343,7 +411,7 @@ const Home = () => {
               </div>
             ))}
           </div>
-          <p className="text-body-sm text-neutral-500 mt-6 text-center">
+          <p className="text-body-sm text-neutral-500 mt-5 md:mt-6 text-center">
             As reported from internal business records; figures are presented as high-level indicators.
           </p>
         </div>
@@ -401,7 +469,7 @@ const Home = () => {
                       <AIBadge variant="subtle" size="sm" />
                     )}
                   </div>
-                  <h3 className="text-lg font-semibold text-neutral-900 mb-3">
+                  <h3 className="text-base lg:text-lg font-semibold text-neutral-900 mb-3 leading-snug break-words">
                     {feature.title}
                   </h3>
                   <p className="text-body-sm text-neutral-600 leading-relaxed">
@@ -463,30 +531,30 @@ const Home = () => {
             </div>
             <div className={`relative ${benefitsVisible ? 'animate-fade-in-right' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
               <div className="rounded-xl border border-neutral-200 bg-neutral-50/50 p-8 shadow-soft transition-shadow duration-250 hover:shadow-soft-lg">
-                <div className="space-y-6">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-semibold text-neutral-900">Dashboard Overview</h3>
-                    <span className="flex items-center gap-2 text-body-sm text-neutral-500">
-                      <span className="w-2 h-2 bg-emerald-500 rounded-full" /> Live
-                    </span>
+                <div className="space-y-5">
+                  <div>
+                    <h3 className="text-lg font-semibold text-neutral-900">Delivery Outcomes</h3>
+                    <p className="text-body-sm text-neutral-600 mt-1">
+                      A practical operating model focused on speed, reliability, and measurable improvements.
+                    </p>
                   </div>
-                  <div className="space-y-4">
-                    <ProgressBar percentage={75} label="Performance" color="primary" />
-                    <ProgressBar percentage={50} label="Efficiency" color="success" />
-                    <ProgressBar percentage={85} label="Satisfaction" color="warning" />
+                  <div className="space-y-3">
+                    <ProgressBar percentage={82} label="Execution velocity" color="primary" />
+                    <ProgressBar percentage={78} label="Delivery reliability" color="success" />
+                    <ProgressBar percentage={86} label="Outcome confidence" color="warning" />
                   </div>
                   <div className="grid grid-cols-3 gap-4 pt-4">
                     <div className="text-center p-4 rounded-lg bg-white border border-neutral-200">
-                      <div className="text-xl font-semibold text-neutral-900 tabular-nums">98%</div>
-                      <div className="text-body-sm text-neutral-600">Uptime</div>
+                      <div className="text-xl font-semibold text-neutral-900 tabular-nums">Faster</div>
+                      <div className="text-body-sm text-neutral-600">Ship cycles</div>
                     </div>
                     <div className="text-center p-4 rounded-lg bg-white border border-neutral-200">
-                      <div className="text-xl font-semibold text-neutral-900 tabular-nums">2.5s</div>
-                      <div className="text-body-sm text-neutral-600">Response</div>
+                      <div className="text-xl font-semibold text-neutral-900 tabular-nums">Lower</div>
+                      <div className="text-body-sm text-neutral-600">Ops overhead</div>
                     </div>
                     <div className="text-center p-4 rounded-lg bg-white border border-neutral-200">
-                      <div className="text-xl font-semibold text-neutral-900 tabular-nums">99.9%</div>
-                      <div className="text-body-sm text-neutral-600">Accuracy</div>
+                      <div className="text-xl font-semibold text-neutral-900 tabular-nums">Higher</div>
+                      <div className="text-body-sm text-neutral-600">Team focus</div>
                     </div>
                   </div>
                 </div>
