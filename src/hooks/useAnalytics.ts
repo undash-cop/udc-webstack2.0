@@ -3,13 +3,14 @@ import { useLocation } from 'react-router-dom';
 
 // Google Analytics configuration
 const GA_TRACKING_ID = import.meta.env.VITE_GA_TRACKING_ID || 'G-XXXXXXXXXX';
+const IS_GA_ENABLED = Boolean(GA_TRACKING_ID) && GA_TRACKING_ID !== 'G-XXXXXXXXXX';
 
 // Lazy load Google Analytics only when needed
 let analyticsLoaded = false;
 let analyticsLoading = false;
 
 const loadAnalytics = () => {
-  if (analyticsLoaded || analyticsLoading || typeof window === 'undefined' || !GA_TRACKING_ID) {
+  if (analyticsLoaded || analyticsLoading || typeof window === 'undefined' || !IS_GA_ENABLED) {
     return;
   }
   
@@ -39,7 +40,7 @@ const loadAnalytics = () => {
 // Initialize Google Analytics (lazy)
 export const initializeAnalytics = () => {
   // Only load analytics after user interaction or after 3 seconds
-  if (typeof window !== 'undefined') {
+  if (typeof window !== 'undefined' && IS_GA_ENABLED) {
     const loadAfterInteraction = () => {
       loadAnalytics();
       document.removeEventListener('click', loadAfterInteraction);
@@ -63,7 +64,7 @@ export const trackPageView = (url: string, title?: string) => {
       loadAnalytics();
     }
     
-    if (window.gtag) {
+    if (window.gtag && IS_GA_ENABLED) {
       window.gtag('config', GA_TRACKING_ID, {
         page_path: url,
         page_title: title || document.title,
@@ -71,6 +72,29 @@ export const trackPageView = (url: string, title?: string) => {
     }
   }
 };
+
+type AnalyticsEventPayload = {
+  event_category: string;
+  event_label?: string;
+  value?: number;
+  page_path?: string;
+  content_type?: string;
+  content_id?: string;
+  experiment_id?: string;
+  model_name?: string;
+};
+
+const allowedEventCategories = new Set([
+  'engagement',
+  'form',
+  'button',
+  'site_search',
+  'download',
+  'outbound_link',
+  'performance',
+  'content',
+  'ai_insight'
+]);
 
 // Track custom events
 export const trackEvent = (action: string, category: string, label?: string, value?: number) => {
@@ -80,19 +104,25 @@ export const trackEvent = (action: string, category: string, label?: string, val
       loadAnalytics();
     }
     
-    if (window.gtag) {
-      window.gtag('event', action, {
+    if (!allowedEventCategories.has(category)) {
+      console.warn(`Analytics category "${category}" is not in the event dictionary`);
+    }
+
+    if (window.gtag && IS_GA_ENABLED) {
+      const payload: AnalyticsEventPayload = {
         event_category: category,
         event_label: label,
         value: value,
-      });
+        page_path: window.location.pathname
+      };
+      window.gtag('event', action, payload);
     }
   }
 };
 
 // Track conversions
 export const trackConversion = (conversionId: string, value?: number, currency = 'USD') => {
-  if (typeof window !== 'undefined' && window.gtag) {
+  if (typeof window !== 'undefined' && window.gtag && IS_GA_ENABLED) {
     window.gtag('event', 'conversion', {
       send_to: conversionId,
       value: value,
@@ -131,6 +161,28 @@ export const trackOutboundLink = (_url: string, linkText: string) => {
   trackEvent('click', 'outbound_link', linkText);
 };
 
+export const trackContentView = (contentType: 'blog' | 'case_study' | 'resource' | 'product', contentId: string) => {
+  if (typeof window === 'undefined' || !window.gtag || !IS_GA_ENABLED) return;
+  const payload: AnalyticsEventPayload = {
+    event_category: 'content',
+    content_type: contentType,
+    content_id: contentId,
+    page_path: window.location.pathname
+  };
+  window.gtag('event', 'content_view', payload);
+};
+
+export const trackAIInsightEvent = (action: string, modelName: string, experimentId?: string) => {
+  if (typeof window === 'undefined' || !window.gtag || !IS_GA_ENABLED) return;
+  const payload: AnalyticsEventPayload = {
+    event_category: 'ai_insight',
+    model_name: modelName,
+    experiment_id: experimentId,
+    page_path: window.location.pathname
+  };
+  window.gtag('event', action, payload);
+};
+
 // Custom hook for automatic page view tracking
 export const useAnalytics = () => {
   const location = useLocation();
@@ -149,6 +201,8 @@ export const useAnalytics = () => {
     trackSearch,
     trackDownload,
     trackOutboundLink,
+    trackContentView,
+    trackAIInsightEvent,
   };
 };
 

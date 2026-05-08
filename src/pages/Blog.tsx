@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Card from '../components/Card';
+import SEOHead from '../components/SEOHead';
 import { blogData, getBlogPostsByCategory, getFeaturedBlogPosts } from '../data/blogData';
 import { 
   ArrowRightIcon,
@@ -22,12 +23,17 @@ const Blog = () => {
   // Use centralized data
   const blogPosts = blogData;
 
+  const categoryCountMap = blogPosts.reduce((acc: Record<string, number>, post: any) => {
+    const category = post.category || 'Uncategorized';
+    acc[category] = (acc[category] || 0) + 1;
+    return acc;
+  }, {});
+
   const categories = [
     { name: 'All', count: blogPosts.length },
-    { name: 'Technology', count: blogPosts.filter((post: any) => post.category === 'Technology').length },
-    { name: 'Architecture', count: blogPosts.filter((post: any) => post.category === 'Architecture').length },
-    { name: 'Automation', count: blogPosts.filter((post: any) => post.category === 'Automation').length },
-    { name: 'Security', count: blogPosts.filter((post: any) => post.category === 'Security').length }
+    ...Object.entries(categoryCountMap)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, count]) => ({ name, count }))
   ];
 
   const formatDate = (dateString: string) => {
@@ -58,9 +64,29 @@ const Blog = () => {
   });
 
   const featuredPosts = getFeaturedBlogPosts();
+  const blogListingSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Undash-cop Blog Articles",
+    "itemListOrder": "https://schema.org/ItemListOrderDescending",
+    "numberOfItems": blogPosts.length,
+    "itemListElement": blogPosts.slice(0, 50).map((post: any, index: number) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "url": `https://undash-cop.com/blog/${post.id}`,
+      "name": post.title
+    }))
+  };
 
   return (
     <div>
+      <SEOHead
+        title="Blog - Engineering, Security & Reliability Insights"
+        description="Bi-weekly editorial coverage of real-world incidents, reliability lessons, and practical engineering playbooks."
+        canonicalUrl="https://undash-cop.com/blog"
+        keywords="engineering blog, reliability, security incidents, postmortems, devops"
+        structuredData={blogListingSchema}
+      />
       {/* Hero Section */}
       <section className="section-padding bg-neutral-50">
         <div className="container-custom text-center">

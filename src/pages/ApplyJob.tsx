@@ -74,6 +74,7 @@ const ApplyJob = () => {
     skills: string[];
     responsibilities: string[];
   } | null>(null);
+  const compensationLabel = 'Compensation: Competitive (shared during process)';
 
   useEffect(() => {
     if (jobId) {
@@ -211,7 +212,7 @@ const ApplyJob = () => {
               </div>
             </div>
             <div className="text-right">
-              <div className="text-2xl font-bold text-primary-600 mb-1">{job.salary}</div>
+              <div className="text-sm font-semibold text-primary-600 mb-1">{compensationLabel}</div>
               <div className="text-sm text-neutral-500">Posted {job.posted}</div>
             </div>
           </div>

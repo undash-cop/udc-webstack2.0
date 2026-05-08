@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowLeftIcon, DocumentTextIcon, UserGroupIcon, ShieldExclamationIcon, ScaleIcon, HandRaisedIcon, XCircleIcon, CalendarDaysIcon, EnvelopeIcon, ExclamationTriangleIcon } from '@heroicons/react/24/outline';
 import companyData from '../data/companyData';
 
+const LAST_UPDATED = 'April 19, 2026';
+
 const TermsAndConditions = () => {
   return (
     <div className="bg-neutral-50 section-padding">
@@ -36,7 +38,7 @@ const TermsAndConditions = () => {
               Please read these terms carefully before using our services. These terms govern your use of our website and services.
             </p>
             <div className="mt-6 text-sm text-neutral-500">
-              Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              Last updated: {LAST_UPDATED}
             </div>
           </div>
 

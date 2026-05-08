@@ -44,7 +44,7 @@ export default {
 
       // Job application endpoint
       if (url.pathname === '/api/applications' && request.method === 'POST') {
-        return await handleApplicationSubmission(request, env, corsHeaders);
+        return await handleApplicationSubmission(request, env, corsHeaders, ctx);
       }
 
       // JSON-only endpoint for testing
@@ -103,7 +103,7 @@ async function handleJsonApplication(request, env, corsHeaders) {
 }
 
 // Handle full application with file upload
-async function handleApplicationSubmission(request, env, corsHeaders) {
+async function handleApplicationSubmission(request, env, corsHeaders, ctx) {
   try {
     const formData = await request.formData();
     
@@ -171,8 +171,12 @@ async function handleApplicationSubmission(request, env, corsHeaders) {
       created_at: new Date().toISOString()
     };
 
-    // Send emails (fire and forget)
-    ctx.waitUntil(sendEmails(applicationRecord, env));
+    // Send emails in background without blocking the successful submit response
+    if (ctx && typeof ctx.waitUntil === 'function') {
+      ctx.waitUntil(sendEmails(applicationRecord, env));
+    } else {
+      sendEmails(applicationRecord, env);
+    }
 
     return new Response(JSON.stringify({
       success: true,
@@ -325,49 +329,64 @@ async function sendHRNotification(applicationData, env) {
 
 // Generic email sending function using Cloudflare Email Workers or SendGrid
 async function sendEmail(emailData, env) {
-  // Option 1: Using SendGrid (if you want to keep using SendGrid)
+  const errors = [];
+
+  // Option 1: SendGrid (primary)
   if (env.SENDGRID_API_KEY) {
-    const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${env.SENDGRID_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        personalizations: [{
-          to: [{ email: emailData.to }],
-        }],
-        from: { email: emailData.from },
-        subject: emailData.subject,
-        content: [{
-          type: 'text/html',
-          value: emailData.html
-        }]
-      })
-    });
+    try {
+      const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${env.SENDGRID_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          personalizations: [{
+            to: [{ email: emailData.to }],
+          }],
+          from: { email: emailData.from },
+          subject: emailData.subject,
+          content: [{
+            type: 'text/html',
+            value: emailData.html
+          }]
+        })
+      });
 
-    if (!response.ok) {
-      throw new Error(`SendGrid error: ${response.status}`);
-    }
-  } 
-  // Option 2: Using Cloudflare Email Workers (recommended for simplicity)
-  else if (env.EMAIL_WORKER_URL) {
-    const response = await fetch(env.EMAIL_WORKER_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(emailData)
-    });
+      if (response.ok) {
+        return { sent: true, provider: 'sendgrid' };
+      }
 
-    if (!response.ok) {
-      throw new Error(`Email Worker error: ${response.status}`);
+      const failureBody = await response.text();
+      errors.push(`SendGrid ${response.status}: ${failureBody}`);
+    } catch (error) {
+      errors.push(`SendGrid request failed: ${error.message}`);
     }
   }
-  // Option 3: Using Cloudflare Email Routing (if configured)
-  else {
-    console.log('Email would be sent:', emailData);
-    // In a real implementation, you might use Cloudflare Email Routing
-    // or another email service here
+
+  // Option 2: External email worker webhook fallback
+  if (env.EMAIL_WORKER_URL) {
+    try {
+      const response = await fetch(env.EMAIL_WORKER_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(emailData)
+      });
+
+      if (response.ok) {
+        return { sent: true, provider: 'email-worker' };
+      }
+
+      const failureBody = await response.text();
+      errors.push(`Email Worker ${response.status}: ${failureBody}`);
+    } catch (error) {
+      errors.push(`Email Worker request failed: ${error.message}`);
+    }
   }
+
+  // Option 3: Graceful no-op fallback (do not break application flow)
+  console.error('All email providers failed. Application was still accepted.', errors);
+  return { sent: false, provider: 'none', errors };
 }

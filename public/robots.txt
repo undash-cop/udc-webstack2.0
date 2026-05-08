@@ -1,18 +1,5 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://undash-cop.com/sitemap.xml
-
-# Crawl-delay for bots
-Crawl-delay: 1
-
-# Disallow admin areas (if any)
 Disallow: /admin/
 Disallow: /api/
-Disallow: /_next/
-Disallow: /static/
-
-# Allow important pages
-Allow: /products/
-Allow: /blog/
-Allow: /case-studies/

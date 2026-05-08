@@ -32,6 +32,7 @@ const JobDetails = () => {
     responsibilities: string[];
   } | null>(null);
   const [isSaved, setIsSaved] = useState(false);
+  const compensationLabel = 'Competitive (discussed during hiring)';
 
   useEffect(() => {
     if (jobId) {
@@ -117,7 +118,7 @@ const JobDetails = () => {
             </div>
             
             <div className="text-right">
-              <div className="text-3xl font-bold text-primary-600 mb-2">{job.salary}</div>
+              <div className="text-base font-semibold text-primary-600 mb-2">Compensation: {compensationLabel}</div>
               <div className="text-sm text-neutral-500 mb-4">Posted {job.posted}</div>
               <div className="flex gap-3">
                 <button
@@ -254,8 +255,8 @@ const JobDetails = () => {
                     <span className="font-medium text-neutral-900">{job.experience}</span>
                   </div>
                   <div className="flex justify-between items-center py-2">
-                    <span className="text-neutral-600">Salary</span>
-                    <span className="font-bold text-primary-600">{job.salary}</span>
+                    <span className="text-neutral-600">Compensation</span>
+                    <span className="font-bold text-primary-600">{compensationLabel}</span>
                   </div>
                 </div>
               </div>

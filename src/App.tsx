@@ -1,9 +1,11 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { lazy, Suspense, memo } from 'react';
+import { lazy, Suspense, memo, useEffect } from 'react';
+import { Schema } from 'react-meta-seo';
 import { ToastProvider } from './contexts/ToastContext';
 import LazyToaster from './components/LazyToaster';
 import Layout from './layouts/Layout';
 import ScrollToTop from './components/ScrollToTop';
+import { initializeAnalytics, useAnalytics } from './hooks/useAnalytics';
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'));
 const Products = lazy(() => import('./pages/Products'));
@@ -31,14 +33,47 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 // Optimized loading component
 const LoadingSpinner = memo(() => (
   <div className="min-h-screen flex items-center justify-center bg-neutral-50">
-    <div className="loading-spinner"></div>
+    <img
+      src="/fulllogo.png"
+      alt="Undash-Cop loading"
+      className="w-32 h-auto animate-pulse-slow"
+      loading="eager"
+      decoding="async"
+    />
   </div>
 ));
 
+const AnalyticsTracker = () => {
+  useAnalytics();
+  return null;
+};
+
+const GlobalStructuredData = () => (
+  <Schema
+    data={{
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Undash-cop",
+      "url": "https://undash-cop.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://undash-cop.com/blog?search={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    } as never}
+  />
+);
+
 function App() {
+  useEffect(() => {
+    initializeAnalytics();
+  }, []);
+
   return (
     <ToastProvider>
       <Router>
+        <GlobalStructuredData />
+        <AnalyticsTracker />
         <ScrollToTop />
         <Layout>
           <Suspense fallback={<LoadingSpinner />}>

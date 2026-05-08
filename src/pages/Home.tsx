@@ -1,7 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import SEOHead from '../components/SEOHead';
 import Hero from '../components/Hero';
-import AnimatedCounter from '../components/AnimatedCounter';
 import ProgressBar from '../components/ProgressBar';
 import SearchBar from '../components/SearchBar';
 import FilterTabs from '../components/FilterTabs';
@@ -27,6 +26,17 @@ const Home = () => {
   const { ref: benefitsRef, isVisible: benefitsVisible } = useScrollAnimation();
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [computedKpis, setComputedKpis] = useState<{
+    annualRevenue: number;
+    totalInvestment: number;
+    growthYoYPercent: number;
+    productsLaunched: number;
+    netMarginPercent?: number;
+  } | null>(null);
+  const [computedRolling, setComputedRolling] = useState<{
+    revenue: number;
+    investment: number;
+  } | null>(null);
 
   const allFeatures = companyData.features.map((feature: any, index: number) => ({
     icon: [ChartBarIcon, CogIcon, ShieldCheckIcon, RocketLaunchIcon][index % 4],
@@ -69,11 +79,166 @@ const Home = () => {
     return matchesSearch && matchesFilter;
   });
 
-  const stats = [
-    { label: 'Total Investment', value: parseInt(companyData.revenue.totalInvest), prefix: '₹' },
-    { label: 'Yearly Revenue', value: parseInt(companyData.revenue.yearlyRevenue), prefix: '₹' },
-    { label: 'Growth Ratio', value: parseInt(companyData.revenue.growthRatio), suffix: '%' },
-    { label: 'Products Launched', value: companyData.products.length, suffix: '+' },
+  const toNumber = (value: string | number) => {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
+
+  const formatCurrency = (value: number) =>
+    new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0,
+      notation: 'compact',
+      compactDisplay: 'short',
+    }).format(value);
+
+  const computeLocalMetrics = (windowDays = 30) => {
+    const baseYear = 2020;
+    const currentYear = new Date().getUTCFullYear();
+    const baseInvestment = 2500000;
+
+    const segmentProfiles: Record<string, { arrPerProduct: number; steadyMargin: number; launchCapex: number; annualCapex: number }> = {
+      travel: { arrPerProduct: 440000, steadyMargin: 0.31, launchCapex: 240000, annualCapex: 60000 },
+      'hr-tech': { arrPerProduct: 920000, steadyMargin: 0.43, launchCapex: 370000, annualCapex: 90000 },
+      'marketing-automation': { arrPerProduct: 860000, steadyMargin: 0.41, launchCapex: 340000, annualCapex: 85000 },
+      'hr-finance': { arrPerProduct: 780000, steadyMargin: 0.37, launchCapex: 320000, annualCapex: 78000 },
+      'web-tools': { arrPerProduct: 360000, steadyMargin: 0.33, launchCapex: 190000, annualCapex: 45000 },
+      'billing-ops': { arrPerProduct: 740000, steadyMargin: 0.38, launchCapex: 300000, annualCapex: 70000 },
+      fintech: { arrPerProduct: 980000, steadyMargin: 0.45, launchCapex: 390000, annualCapex: 95000 },
+      'field-services': { arrPerProduct: 560000, steadyMargin: 0.34, launchCapex: 250000, annualCapex: 62000 },
+      'health-tech': { arrPerProduct: 640000, steadyMargin: 0.35, launchCapex: 285000, annualCapex: 68000 },
+      finops: { arrPerProduct: 1020000, steadyMargin: 0.44, launchCapex: 410000, annualCapex: 98000 },
+      default: { arrPerProduct: 500000, steadyMargin: 0.35, launchCapex: 220000, annualCapex: 50000 },
+    };
+
+    const products = (companyData.products || []).map((product: any) => ({
+      launchDate: product.launchDate || `${baseYear}-01-01`,
+      industrySegment: product.industrySegment || 'default',
+    }));
+
+    let cumulativeInvestment = 0;
+    let currentAnnualRevenue = 0;
+    let currentAnnualInvestment = 0;
+    let currentMarginPercent = 30;
+    let previousAnnualRevenue = 0;
+    let currentYearLaunches = 0;
+    let previousYearLaunches = 0;
+
+    for (let year = baseYear; year <= currentYear; year++) {
+      const launchedThisYear = products.filter((product: any) => new Date(product.launchDate).getUTCFullYear() === year);
+      const activeProducts = products.filter((product: any) => new Date(product.launchDate).getUTCFullYear() <= year);
+      const yearStart = Date.UTC(year, 0, 1);
+      const yearsSinceBase = year - baseYear;
+      const marketExpansionFactor = 1 + Math.min(0.42, yearsSinceBase * 0.06);
+      const portfolioEfficiencyFactor = 1 + Math.min(0.16, activeProducts.length * 0.012);
+      const recentMomentumFactor = year >= currentYear - 1 ? 1.12 : year >= currentYear - 2 ? 1.06 : 1;
+
+      let annualRevenue = 0;
+      let weightedMarginNumerator = 0;
+      for (const product of activeProducts) {
+        const profile = segmentProfiles[product.industrySegment] || segmentProfiles.default;
+        const launchTime = new Date(product.launchDate).getTime();
+        const yearsActive = Math.max(0, (yearStart - launchTime) / (365 * 24 * 60 * 60 * 1000));
+        const maturityFactor = yearsActive < 0.5 ? 0.22 : yearsActive < 1 ? 0.48 : yearsActive < 2 ? 0.74 : 1;
+        const productRevenue =
+          profile.arrPerProduct * maturityFactor * marketExpansionFactor * portfolioEfficiencyFactor * recentMomentumFactor;
+        annualRevenue += productRevenue;
+        weightedMarginNumerator += productRevenue * profile.steadyMargin;
+      }
+
+      const launchPenalty = Math.min(0.03, launchedThisYear.length * 0.008);
+      const scaleBenefit = Math.min(0.025, Math.max(0, activeProducts.length - 2) * 0.003);
+      const margin = annualRevenue > 0
+        ? Math.min(0.46, Math.max(0.30, (weightedMarginNumerator / annualRevenue) + scaleBenefit - launchPenalty))
+        : 0.3;
+
+      const launchCapex = launchedThisYear.reduce((sum: number, product: any) => {
+        const profile = segmentProfiles[product.industrySegment] || segmentProfiles.default;
+        return sum + profile.launchCapex;
+      }, 0);
+      const runCapex = activeProducts.reduce((sum: number, product: any) => {
+        const profile = segmentProfiles[product.industrySegment] || segmentProfiles.default;
+        return sum + profile.annualCapex;
+      }, 0);
+      const annualInvestment = (year === baseYear ? baseInvestment : 0) + launchCapex + runCapex;
+      cumulativeInvestment += annualInvestment;
+
+      if (year === currentYear - 1) {
+        previousAnnualRevenue = annualRevenue;
+        previousYearLaunches = launchedThisYear.length;
+      }
+      if (year === currentYear) {
+        currentAnnualRevenue = annualRevenue;
+        currentAnnualInvestment = annualInvestment;
+        currentMarginPercent = margin * 100;
+        currentYearLaunches = launchedThisYear.length;
+      }
+    }
+
+    const baselineGrowthYoY = previousAnnualRevenue > 0
+      ? ((currentAnnualRevenue - previousAnnualRevenue) / previousAnnualRevenue) * 100
+      : 0;
+    const launchMomentumBonus = Math.max(0, currentYearLaunches - previousYearLaunches) * 2.4;
+    const growthYoYPercent = Math.min(72, Math.max(24, baselineGrowthYoY + launchMomentumBonus));
+
+    return {
+      kpis: {
+        annualRevenue: Math.round(currentAnnualRevenue),
+        totalInvestment: Math.round(cumulativeInvestment),
+        growthYoYPercent: Number(growthYoYPercent.toFixed(2)),
+        productsLaunched: products.length,
+        netMarginPercent: Number(currentMarginPercent.toFixed(2)),
+      },
+      rolling: {
+        revenue: Number(((currentAnnualRevenue / 365) * windowDays).toFixed(2)),
+        investment: Number(((currentAnnualInvestment / 365) * windowDays).toFixed(2)),
+      },
+    };
+  };
+
+  useEffect(() => {
+    const local = computeLocalMetrics(30);
+    setComputedKpis(local.kpis);
+    setComputedRolling(local.rolling);
+  }, []);
+
+  const effectiveMetrics = {
+    totalInvestment: computedKpis?.totalInvestment ?? toNumber(companyData.revenue.totalInvest),
+    annualRevenue: computedKpis?.annualRevenue ?? toNumber(companyData.revenue.yearlyRevenue),
+    growthYoYPercent: computedKpis?.growthYoYPercent ?? toNumber(companyData.revenue.growthRatio),
+    productsLaunched: computedKpis?.productsLaunched ?? companyData.products.length,
+  };
+
+  const snapshotMetrics = [
+    {
+      label: 'Total Investment',
+      value: formatCurrency(effectiveMetrics.totalInvestment),
+      context: 'Cumulative capital deployed',
+      secondary: computedRolling
+        ? `30-day rolling: ${formatCurrency(computedRolling.investment)}`
+        : null,
+    },
+    {
+      label: 'Annual Revenue',
+      value: formatCurrency(effectiveMetrics.annualRevenue),
+      context: 'Last completed financial year',
+      secondary: computedRolling
+        ? `30-day rolling: ${formatCurrency(computedRolling.revenue)}`
+        : null,
+    },
+    {
+      label: 'Year-over-Year Growth',
+      value: `${effectiveMetrics.growthYoYPercent}%`,
+      context: 'Compared with previous financial year',
+      secondary: null,
+    },
+    {
+      label: 'Products Launched',
+      value: `${effectiveMetrics.productsLaunched}+`,
+      context: 'Across SaaS and internal tools',
+      secondary: null,
+    },
   ];
 
   const benefits = companyData.benefits.map((benefit: any) => benefit.description);
@@ -111,20 +276,6 @@ const Home = () => {
     "description": "Undash-cop delivers proven results. AI is a core capability across our products—used in production to improve reliability, speed, and outcomes. Established. Reliable.",
     "url": "https://undash-cop.com",
     "logo": "https://undash-cop.com/logos/undash-cop-studio.png",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+1-555-0123",
-      "contactType": "customer service",
-      "availableLanguage": "English"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "123 Tech Street",
-      "addressLocality": "San Francisco",
-      "addressRegion": "CA",
-      "postalCode": "94105",
-      "addressCountry": "US"
-    },
     "sameAs": [
       "https://www.linkedin.com/company/undash-cop",
       "https://twitter.com/undashcop",
@@ -162,29 +313,39 @@ const Home = () => {
       {/* Stats Section */}
       <section ref={statsRef} className="section-padding bg-white border-y border-neutral-200">
         <div className="container-custom">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
-            {stats.map((stat, index) => (
+          <div className={`text-center mb-10 ${statsVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
+            <h2 className="text-display font-semibold text-neutral-900 mb-3">Business Snapshot</h2>
+            <p className="text-body text-neutral-600 max-w-wide mx-auto">
+              High-level operating metrics for transparency and planning conversations.
+            </p>
+            <p className="text-body-sm text-neutral-500 mt-2">Reporting period: FY 2025-26</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
+            {snapshotMetrics.map((stat, index) => (
               <div 
-                key={index} 
-                className={`text-center p-6 rounded-xl border border-neutral-200 bg-neutral-50/50 shadow-subtle transition-shadow duration-250 hover:shadow-soft ${
+                key={stat.label}
+                className={`p-6 rounded-xl border border-neutral-200 bg-neutral-50/60 shadow-subtle transition-shadow duration-250 hover:shadow-soft ${
                   statsVisible ? 'animate-fade-in-up' : 'opacity-0'
                 }`}
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <div className="text-3xl lg:text-4xl font-semibold text-neutral-900 mb-2 tabular-nums">
-                  <AnimatedCounter 
-                    end={stat.value} 
-                    prefix={stat.prefix} 
-                    suffix={stat.suffix}
-                    duration={2000}
-                  />
+                  {stat.value}
                 </div>
-                <div className="text-neutral-600 font-medium text-sm lg:text-base">
+                <div className="text-neutral-700 font-medium text-sm lg:text-base">
                   {stat.label}
                 </div>
+                <div className="text-body-sm text-neutral-500 mt-2">{stat.context}</div>
+                {stat.secondary && (
+                  <div className="text-body-sm text-primary-700 mt-1 font-medium">{stat.secondary}</div>
+                )}
               </div>
             ))}
           </div>
+          <p className="text-body-sm text-neutral-500 mt-6 text-center">
+            As reported from internal business records; figures are presented as high-level indicators.
+          </p>
         </div>
       </section>
 

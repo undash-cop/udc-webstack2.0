@@ -39,34 +39,13 @@ const ProductSEO: React.FC<ProductSEOProps> = ({ product }) => {
       "availability": "https://schema.org/InStock",
       "priceValidUntil": new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "150",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
     "featureList": product.features,
     "screenshot": productImage,
     "provider": {
       "@type": "Organization",
       "name": "Undash-cop Private Limited",
       "url": "https://undash-cop.com",
-      "logo": "https://undash-cop.com/logo.png",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+1-555-0123",
-        "contactType": "customer service",
-        "availableLanguage": "English"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "123 Tech Street",
-        "addressLocality": "San Francisco",
-        "addressRegion": "CA",
-        "postalCode": "94105",
-        "addressCountry": "US"
-      }
+      "logo": "https://undash-cop.com/logo.png"
     },
     "author": {
       "@type": "Organization",
@@ -119,20 +98,6 @@ const ProductSEO: React.FC<ProductSEOProps> = ({ product }) => {
     "logo": "https://undash-cop.com/logo.png",
     "description": "Software, cloud, and automation for startups and growing businesses. Engineering-first. AI-driven products.",
     "foundingDate": "2020",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+1-555-0123",
-      "contactType": "customer service",
-      "availableLanguage": "English"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "123 Tech Street",
-      "addressLocality": "San Francisco",
-      "addressRegion": "CA",
-      "postalCode": "94105",
-      "addressCountry": "US"
-    },
     "sameAs": [
       "https://www.linkedin.com/company/undash-cop",
       "https://twitter.com/undashcop",

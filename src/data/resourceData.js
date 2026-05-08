@@ -1,347 +1,150 @@
-export const resourceData = [
+const RESOURCE_START_DATE = new Date('2020-07-01');
+const RESOURCE_END_DATE = new Date();
+
+const resourceThemes = [
   {
-    id: 1,
-    title: "Complete Guide to Modern Web Development",
-    type: "Whitepaper",
-    category: "Development",
-    description: "A comprehensive guide covering the latest trends, tools, and best practices in modern web development.",
-    author: "Sarah Johnson",
-    authorRole: "Senior Developer",
-    publishedDate: "2025-01-15",
-    downloads: 1247,
-    fileSize: "2.3 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: true,
-    tags: ["Web Development", "Guide", "Best Practices"]
+    title: 'Incident Response Playbook',
+    type: 'Template',
+    category: 'Security',
+    description: 'Practical response workflow modeled on lessons from major public cyber and service incidents.',
+    tags: ['Incident Response', 'Security', 'Operations'],
+    sources: [
+      { name: 'CISA Incident Response Resources', url: 'https://www.cisa.gov/resources-tools/services/incident-response' },
+      { name: 'NIST Computer Security Incident Handling Guide', url: 'https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final' }
+    ]
   },
   {
-    id: 2,
-    title: "Microservices Architecture Patterns",
-    type: "Technical Guide",
-    category: "Architecture",
-    description: "Learn about different microservices patterns and when to use each one for optimal system design.",
-    author: "Michael Chen",
-    authorRole: "Lead Architect",
-    publishedDate: "2025-01-12",
-    downloads: 892,
-    fileSize: "1.8 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["Microservices", "Architecture", "Patterns"]
+    title: 'Reliability Postmortem Workbook',
+    type: 'Workbook',
+    category: 'Reliability',
+    description: 'A post-incident review template for engineering teams operating production systems with SLO commitments.',
+    tags: ['Postmortem', 'SRE', 'Reliability'],
+    sources: [
+      { name: 'Google SRE Workbook', url: 'https://sre.google/workbook/table-of-contents/' },
+      { name: 'Cloudflare Postmortems', url: 'https://blog.cloudflare.com/tag/postmortem/' }
+    ]
   },
   {
-    id: 3,
-    title: "AI Integration in Web Applications",
-    type: "Case Study",
-    category: "AI/ML",
-    description: "Real-world case study showing how to integrate AI capabilities into web applications effectively.",
-    author: "Emily Rodriguez",
-    authorRole: "AI Specialist",
-    publishedDate: "2025-01-10",
-    downloads: 1156,
-    fileSize: "3.1 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: true,
-    tags: ["AI", "Integration", "Case Study"]
+    title: 'Secure Dependency Management Guide',
+    type: 'Technical Guide',
+    category: 'Development',
+    description: 'Guidance for reducing software supply-chain risk using SBOM, patch SLAs, and vulnerability workflows.',
+    tags: ['Supply Chain Security', 'SBOM', 'Development'],
+    sources: [
+      { name: 'CISA SBOM Resources', url: 'https://www.cisa.gov/sbom' },
+      { name: 'OWASP Dependency-Track', url: 'https://owasp.org/www-project-dependency-track/' }
+    ]
   },
   {
-    id: 4,
-    title: "React Performance Optimization Workshop",
-    type: "Video",
-    category: "Frontend",
-    description: "Step-by-step workshop covering advanced React performance optimization techniques.",
-    author: "David Kim",
-    authorRole: "Frontend Engineer",
-    publishedDate: "2025-01-08",
-    downloads: 743,
-    fileSize: "450 MB",
-    fileType: "MP4",
-    duration: "2h 30m",
-    image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["React", "Performance", "Workshop"]
-  },
-  {
-    id: 5,
-    title: "Cloud Security Checklist",
-    type: "Template",
-    category: "Security",
-    description: "Comprehensive checklist for securing your cloud-based applications and infrastructure.",
-    author: "Alex Thompson",
-    authorRole: "Security Engineer",
-    publishedDate: "2025-01-05",
-    downloads: 634,
-    fileSize: "0.5 MB",
-    fileType: "DOCX",
-    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["Security", "Cloud", "Checklist"]
-  },
-  {
-    id: 6,
-    title: "Database Design Best Practices",
-    type: "Technical Guide",
-    category: "Database",
-    description: "Essential guidelines for designing scalable and efficient database schemas.",
-    author: "Lisa Wang",
-    authorRole: "Database Architect",
-    publishedDate: "2025-01-03",
-    downloads: 987,
-    fileSize: "1.2 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: true,
-    tags: ["Database", "Design", "Best Practices"]
-  },
-  {
-    id: 7,
-    title: "DevOps Implementation Guide",
-    type: "Whitepaper",
-    category: "DevOps",
-    description: "Complete guide to implementing DevOps practices in your development workflow.",
-    author: "James Wilson",
-    authorRole: "DevOps Engineer",
-    publishedDate: "2025-01-01",
-    downloads: 756,
-    fileSize: "2.8 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1556075798-4825dfaaf498?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["DevOps", "Implementation", "Guide"]
-  },
-  {
-    id: 8,
-    title: "API Design Standards",
-    type: "Template",
-    category: "API",
-    description: "Standardized templates and guidelines for designing RESTful APIs.",
-    author: "Maria Garcia",
-    authorRole: "API Designer",
-    publishedDate: "2024-12-28",
-    downloads: 1123,
-    fileSize: "0.8 MB",
-    fileType: "DOCX",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["API", "Design", "Standards"]
-  },
-  {
-    id: 9,
-    title: "Mobile App Development Trends 2025",
-    type: "Report",
-    category: "Mobile",
-    description: "Comprehensive report on the latest trends and technologies in mobile app development.",
-    author: "Kevin Lee",
-    authorRole: "Mobile Developer",
-    publishedDate: "2024-12-25",
-    downloads: 892,
-    fileSize: "1.5 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: true,
-    tags: ["Mobile", "Trends", "2025"]
-  },
-  {
-    id: 10,
-    title: "Testing Strategies for Modern Applications",
-    type: "Technical Guide",
-    category: "Testing",
-    description: "Comprehensive guide to implementing effective testing strategies for modern web applications.",
-    author: "Rachel Brown",
-    authorRole: "QA Engineer",
-    publishedDate: "2024-12-22",
-    downloads: 567,
-    fileSize: "1.9 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["Testing", "Strategies", "QA"]
-  },
-  {
-    id: 11,
-    title: "Advanced React Patterns and Best Practices",
-    type: "Technical Guide",
-    category: "Frontend",
-    description: "Master advanced React patterns including render props, higher-order components, custom hooks, and performance optimization techniques.",
-    author: "David Kim",
-    authorRole: "Senior React Developer",
-    publishedDate: "2025-01-30",
-    downloads: 2156,
-    fileSize: "3.2 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: true,
-    tags: ["React", "JavaScript", "Frontend", "Patterns"]
-  },
-  {
-    id: 12,
-    title: "Database Design and Optimization Workshop",
-    type: "Video",
-    category: "Database",
-    description: "Comprehensive workshop covering database design principles, indexing strategies, query optimization, and performance tuning.",
-    author: "Lisa Wang",
-    authorRole: "Database Architect",
-    publishedDate: "2025-01-28",
-    downloads: 1876,
-    fileSize: "520 MB",
-    fileType: "MP4",
-    duration: "3h 15m",
-    image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["Database", "SQL", "Performance", "Design"]
-  },
-  {
-    id: 13,
-    title: "API Security Checklist",
-    type: "Template",
-    category: "Security",
-    description: "Comprehensive checklist for securing REST APIs, GraphQL endpoints, and microservices communication.",
-    author: "Alex Thompson",
-    authorRole: "Security Engineer",
-    publishedDate: "2025-01-26",
-    downloads: 1234,
-    fileSize: "0.7 MB",
-    fileType: "DOCX",
-    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["API", "Security", "Checklist", "Best Practices"]
-  },
-  {
-    id: 14,
-    title: "Machine Learning Model Deployment Guide",
-    type: "Whitepaper",
-    category: "AI/ML",
-    description: "Complete guide to deploying machine learning models in production environments with MLOps best practices.",
-    author: "Dr. Sarah Chen",
-    authorRole: "ML Engineer",
-    publishedDate: "2025-01-24",
-    downloads: 1890,
-    fileSize: "2.8 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: true,
-    tags: ["Machine Learning", "MLOps", "Deployment", "AI"]
-  },
-  {
-    id: 15,
-    title: "Mobile App Performance Optimization",
-    type: "Technical Guide",
-    category: "Mobile",
-    description: "Strategies and techniques for optimizing mobile app performance across iOS and Android platforms.",
-    author: "Kevin Lee",
-    authorRole: "Mobile Developer",
-    publishedDate: "2025-01-22",
-    downloads: 1456,
-    fileSize: "1.9 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["Mobile", "Performance", "iOS", "Android"]
-  },
-  {
-    id: 16,
-    title: "Cloud Migration Strategy Template",
-    type: "Template",
-    category: "Cloud",
-    description: "Step-by-step template for planning and executing cloud migration projects with risk assessment and timeline planning.",
-    author: "Michael Brown",
-    authorRole: "Cloud Architect",
-    publishedDate: "2025-01-20",
-    downloads: 1678,
-    fileSize: "1.1 MB",
-    fileType: "DOCX",
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["Cloud", "Migration", "Strategy", "Planning"]
-  },
-  {
-    id: 17,
-    title: "Cybersecurity Incident Response Playbook",
-    type: "Template",
-    category: "Security",
-    description: "Comprehensive playbook for handling cybersecurity incidents with step-by-step response procedures and communication templates.",
-    author: "Rachel Green",
-    authorRole: "CISO",
-    publishedDate: "2025-01-18",
-    downloads: 1123,
-    fileSize: "0.9 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: true,
-    tags: ["Cybersecurity", "Incident Response", "Security", "Crisis Management"]
-  },
-  {
-    id: 18,
-    title: "User Experience Design Principles",
-    type: "Whitepaper",
-    category: "Design",
-    description: "Fundamental UX design principles and methodologies for creating user-centered digital experiences.",
-    author: "Emma Wilson",
-    authorRole: "UX Designer",
-    publishedDate: "2025-01-16",
-    downloads: 2345,
-    fileSize: "2.1 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1558655146-d09347e92766?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["UX", "Design", "User Experience", "Methodology"]
-  },
-  {
-    id: 19,
-    title: "Agile Project Management Toolkit",
-    type: "Template",
-    category: "Project Management",
-    description: "Complete toolkit for agile project management including sprint planning, retrospectives, and team collaboration templates.",
-    author: "Tom Anderson",
-    authorRole: "Agile Coach",
-    publishedDate: "2025-01-14",
-    downloads: 1987,
-    fileSize: "1.5 MB",
-    fileType: "ZIP",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: false,
-    tags: ["Agile", "Project Management", "Scrum", "Templates"]
-  },
-  {
-    id: 20,
-    title: "Data Visualization Best Practices",
-    type: "Technical Guide",
-    category: "Analytics",
-    description: "Comprehensive guide to creating effective data visualizations that communicate insights clearly and accurately.",
-    author: "Dr. Maria Garcia",
-    authorRole: "Data Visualization Expert",
-    publishedDate: "2025-01-12",
-    downloads: 1765,
-    fileSize: "2.3 MB",
-    fileType: "PDF",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop&auto=format",
-    downloadUrl: "#",
-    featured: true,
-    tags: ["Data Visualization", "Analytics", "Charts", "Insights"]
+    title: 'Quarterly Risk Review Deck',
+    type: 'Template',
+    category: 'Governance',
+    description: 'Executive-ready template for quarterly technology risk review tied to real incident trends.',
+    tags: ['Governance', 'Risk', 'Leadership'],
+    sources: [
+      { name: 'ENISA Threat Landscape', url: 'https://www.enisa.europa.eu/publications/enisa-threat-landscape' },
+      { name: 'Verizon DBIR', url: 'https://www.verizon.com/business/resources/reports/dbir/' }
+    ]
   }
 ];
+
+const resourceAuthors = [
+  { name: 'Alex Thompson', role: 'Security Engineer' },
+  { name: 'Priyanka Rao', role: 'Site Reliability Engineer' },
+  { name: 'Michael Chen', role: 'Lead Architect' },
+  { name: 'Liam Carter', role: 'VP Engineering' }
+];
+
+const resourceImagePools = {
+  Security: [
+    'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400&h=300&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=300&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=400&h=300&fit=crop&auto=format'
+  ],
+  Reliability: [
+    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1580894908361-967195033215?w=400&h=300&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=400&h=300&fit=crop&auto=format'
+  ],
+  Development: [
+    'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=300&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1518773553398-650c184e0bb3?w=400&h=300&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop&auto=format'
+  ],
+  Governance: [
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=400&h=300&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1554224155-3a589877462f?w=400&h=300&fit=crop&auto=format'
+  ]
+};
+const resourceFallbackImages = [
+  'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop&auto=format',
+  'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop&auto=format'
+];
+const resourceHeroPins = {
+  'Q4 2025': 'https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=400&h=300&fit=crop&auto=format',
+  'Q1 2026': 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=300&fit=crop&auto=format',
+  'Q2 2026': 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop&auto=format'
+};
+const toISO = (date) => date.toISOString().split('T')[0];
+const resourceTitleFormats = [
+  (theme, quarterLabel) => `${theme.title}: Quarterly Edition ${quarterLabel}`,
+  (theme, quarterLabel) => `${theme.title} for Engineering Leaders (${quarterLabel})`,
+  (theme, quarterLabel) => `${theme.title} — Applied Field Version (${quarterLabel})`,
+  (theme, quarterLabel) => `Operational Toolkit: ${theme.title} (${quarterLabel})`
+];
+
+const addMonths = (date, count) => {
+  const d = new Date(date);
+  d.setMonth(d.getMonth() + count);
+  return d;
+};
+
+const generateResources = () => {
+  const rows = [];
+  let cursor = new Date(RESOURCE_START_DATE);
+  let id = 1;
+  const categoryUsage = {};
+
+  while (cursor <= RESOURCE_END_DATE) {
+    const theme = resourceThemes[(id - 1) % resourceThemes.length];
+    const author = resourceAuthors[(id - 1) % resourceAuthors.length];
+    const year = cursor.getFullYear();
+    const quarter = Math.floor(cursor.getMonth() / 3) + 1;
+    const quarterLabel = `Q${quarter} ${year}`;
+    const formatTitle = resourceTitleFormats[(id - 1) % resourceTitleFormats.length];
+    const resourceTitle = formatTitle(theme, quarterLabel);
+    const usageCount = (categoryUsage[theme.category] || 0) + 1;
+    categoryUsage[theme.category] = usageCount;
+    const imagePool = resourceImagePools[theme.category] || resourceFallbackImages;
+    const resourceImage = resourceHeroPins[quarterLabel] || imagePool[(usageCount - 1) % imagePool.length];
+
+    rows.push({
+      id,
+      title: resourceTitle,
+      type: theme.type,
+      category: theme.category,
+      description: `${theme.description} Includes reference links for verification and industry alignment.`,
+      author: author.name,
+      authorRole: author.role,
+      publishedDate: toISO(cursor),
+      downloads: 600 + id * 37,
+      fileSize: `${(0.7 + (id % 5) * 0.4).toFixed(1)} MB`,
+      fileType: 'PDF',
+      image: resourceImage,
+      downloadUrl: theme.sources[0].url,
+      featured: id % 4 === 0,
+      tags: [...theme.tags, 'Industry Incidents']
+    });
+
+    cursor = addMonths(cursor, 3);
+    id += 1;
+  }
+
+  return rows.sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
+};
+
+export const resourceData = generateResources();
 
 export const getResourceById = (id) => {
   return resourceData.find(resource => resource.id === parseInt(id));

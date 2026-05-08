@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import SEOHead from '../components/SEOHead';
 import { resourceData, getResourceCategories, getResourceTypes } from '../data/resourceData';
+import { trackContentView, trackDownload } from '../hooks/useAnalytics';
 
 // Simple interface for resource type
 interface Resource {
@@ -52,6 +53,8 @@ const ResourceCenter = () => {
 
   // Handle download functionality
   const handleDownload = (resource: Resource) => {
+    trackContentView('resource', String(resource.id));
+    trackDownload(resource.title, resource.fileType);
     console.log(`Downloading: ${resource.title}`);
     
     // Create content based on resource type
@@ -114,6 +117,19 @@ const ResourceCenter = () => {
       resource.tags.some((tag: string) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesCategory && matchesType && matchesSearch;
   });
+  const resourcesListingSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Undash-cop Resource Center",
+    "itemListOrder": "https://schema.org/ItemListOrderDescending",
+    "numberOfItems": resources.length,
+    "itemListElement": resources.slice(0, 50).map((resource: Resource, index: number) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "url": `https://undash-cop.com/resources#resource-${resource.id}`,
+      "name": resource.title
+    }))
+  };
 
   const getTypeIcon = (type: string) => {
     switch (type.toLowerCase()) {
@@ -144,6 +160,8 @@ const ResourceCenter = () => {
         title="Resource Center - Guides, Templates & Tools"
         description="Whitepapers, guides, templates, and tools for startups and growing businesses."
         keywords="resources, guides, templates, whitepapers, tools, software, automation"
+        canonicalUrl="https://undash-cop.com/resources"
+        structuredData={resourcesListingSchema}
       />
 
       {/* Hero Section */}

@@ -23,28 +23,47 @@ const SEOHead = ({
   structuredData,
   noIndex = false
 }: SEOHeadProps) => {
+  const clampText = (value: string, maxLength: number) =>
+    value.length > maxLength ? `${value.slice(0, maxLength - 1).trimEnd()}…` : value;
+
   const fullTitle = title.includes("Undash-cop") ? title : `${title} | Undash-cop`;
+  const optimizedTitle = clampText(fullTitle, 60);
+  const optimizedDescription = clampText(description, 155);
   const currentUrl = canonicalUrl || (typeof window !== 'undefined' ? window.location.href : 'https://undash-cop.com');
+  const normalizeCanonical = (url: string) => {
+    try {
+      const parsed = new URL(url);
+      parsed.search = '';
+      parsed.hash = '';
+      if (parsed.pathname.length > 1 && parsed.pathname.endsWith('/')) {
+        parsed.pathname = parsed.pathname.slice(0, -1);
+      }
+      return parsed.toString();
+    } catch {
+      return url;
+    }
+  };
+  const canonical = normalizeCanonical(currentUrl);
   const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `https://undash-cop.com${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
 
   return (
     <>
       <Title>{fullTitle}</Title>
 
-      <Meta name="description" content={description} />
+      <Meta name="description" content={optimizedDescription} />
       <Meta name="keywords" content={keywords} />
       <Meta name="author" content="Undash-cop" />
       <Meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <Meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
-      {noIndex && <Meta name="robots" content="noindex, nofollow" />}
+      <Meta name="robots" content={noIndex ? "noindex, nofollow" : "index, follow"} />
 
-      <Link rel="canonical" href={currentUrl} />
+      <Link rel="canonical" href={canonical} />
 
       <OpenGraph
-        title={fullTitle}
-        description={description}
+        title={optimizedTitle}
+        description={optimizedDescription}
         type={ogType}
-        url={currentUrl}
+        url={canonical}
         image={absoluteOgImage}
         siteName="Undash-cop"
         locale="en_US"
@@ -52,8 +71,8 @@ const SEOHead = ({
 
       <TwitterCard
         card={twitterCard}
-        title={fullTitle}
-        description={description}
+        title={optimizedTitle}
+        description={optimizedDescription}
         image={absoluteOgImage}
       />
 

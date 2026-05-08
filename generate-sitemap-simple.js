@@ -1,113 +1,75 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import companyData from './src/data/companyData.js';
+import { blogData } from './src/data/blogData.js';
+import { caseStudiesData } from './src/data/caseStudiesData.js';
+import { resourceData } from './src/data/resourceData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Read company data
-const companyDataPath = path.join(__dirname, 'src/data/companyData.js');
-const companyDataContent = fs.readFileSync(companyDataPath, 'utf8');
-
-// Extract products from the file (simple parsing)
-const productsMatch = companyDataContent.match(/products:\s*\[([\s\S]*?)\]/);
-if (!productsMatch) {
-  console.error('Could not find products in companyData.js');
-  process.exit(1);
-}
-
-// Simple product extraction (this is a basic approach)
-const productNames = [
-  'EUP Dashboard',
-  'Undash-cop Studio', 
-  'Serviso',
-  'Futuro Expenses',
-  'YRB Services',
-  'Fotralife'
-];
-
-// Generate sitemap
 const baseUrl = 'https://undash-cop.com';
 const currentDate = new Date().toISOString().split('T')[0];
 
+const toSlug = (value) => String(value || '')
+  .toLowerCase()
+  .trim()
+  .replace(/[^a-z0-9\s-]/g, '')
+  .replace(/\s+/g, '-');
+
+const makeUrl = (loc, lastmod = currentDate, changefreq = 'monthly', priority = 0.6) => ({
+  loc,
+  lastmod,
+  changefreq,
+  priority
+});
+
+const latestResourceDate = resourceData.reduce((latest, item) => {
+  const date = item.publishedDate || currentDate;
+  return date > latest ? date : latest;
+}, '2020-01-01');
+
 const staticPages = [
-  {
-    loc: `${baseUrl}/`,
-    lastmod: currentDate,
-    changefreq: 'weekly',
-    priority: 1.0
-  },
-  {
-    loc: `${baseUrl}/products`,
-    lastmod: currentDate,
-    changefreq: 'weekly',
-    priority: 0.9
-  },
-  {
-    loc: `${baseUrl}/about`,
-    lastmod: currentDate,
-    changefreq: 'monthly',
-    priority: 0.8
-  },
-  {
-    loc: `${baseUrl}/contact`,
-    lastmod: currentDate,
-    changefreq: 'monthly',
-    priority: 0.8
-  },
-  {
-    loc: `${baseUrl}/blog`,
-    lastmod: currentDate,
-    changefreq: 'weekly',
-    priority: 0.7
-  },
-  {
-    loc: `${baseUrl}/case-studies`,
-    lastmod: currentDate,
-    changefreq: 'weekly',
-    priority: 0.7
-  },
-  {
-    loc: `${baseUrl}/careers`,
-    lastmod: currentDate,
-    changefreq: 'weekly',
-    priority: 0.7
-  },
-  {
-    loc: `${baseUrl}/support`,
-    lastmod: currentDate,
-    changefreq: 'monthly',
-    priority: 0.6
-  },
-  {
-    loc: `${baseUrl}/privacy-policy`,
-    lastmod: currentDate,
-    changefreq: 'yearly',
-    priority: 0.3
-  },
-  {
-    loc: `${baseUrl}/terms-and-conditions`,
-    lastmod: currentDate,
-    changefreq: 'yearly',
-    priority: 0.3
-  }
+  makeUrl(`${baseUrl}/`, currentDate, 'weekly', 1.0),
+  makeUrl(`${baseUrl}/products`, currentDate, 'weekly', 0.9),
+  makeUrl(`${baseUrl}/blog`, currentDate, 'weekly', 0.9),
+  makeUrl(`${baseUrl}/case-studies`, currentDate, 'weekly', 0.85),
+  makeUrl(`${baseUrl}/resources`, latestResourceDate, 'weekly', 0.85),
+  makeUrl(`${baseUrl}/ai`, currentDate, 'monthly', 0.8),
+  makeUrl(`${baseUrl}/about`, currentDate, 'monthly', 0.7),
+  makeUrl(`${baseUrl}/contact`, currentDate, 'monthly', 0.7),
+  makeUrl(`${baseUrl}/careers`, currentDate, 'weekly', 0.7),
+  makeUrl(`${baseUrl}/support`, currentDate, 'monthly', 0.6),
+  makeUrl(`${baseUrl}/privacy-policy`, currentDate, 'yearly', 0.3),
+  makeUrl(`${baseUrl}/terms-and-conditions`, currentDate, 'yearly', 0.3),
+  makeUrl(`${baseUrl}/refund-policy`, currentDate, 'yearly', 0.3),
+  makeUrl(`${baseUrl}/cookies`, currentDate, 'yearly', 0.3)
 ];
 
-// Generate product detail pages
-const productPages = productNames.map((productName) => ({
-  loc: `${baseUrl}/products/${productName.toLowerCase().replace(/\s+/g, '-')}`,
-  lastmod: currentDate,
-  changefreq: 'weekly',
-  priority: 0.8
-}));
+const productPages = (companyData.products || []).map((product) =>
+  makeUrl(`${baseUrl}/products/${toSlug(product.name)}`, currentDate, 'weekly', 0.8)
+);
 
-const urls = [...staticPages, ...productPages];
+const blogPages = blogData.map((post) =>
+  makeUrl(`${baseUrl}/blog/${post.id}`, post.publishedDate || currentDate, 'monthly', 0.75)
+);
+
+const caseStudyPages = caseStudiesData.map((study) =>
+  makeUrl(`${baseUrl}/case-studies/${study.id}`, study.lastUpdated || study.publishedDate || currentDate, 'monthly', 0.72)
+);
+
+const dedupeMap = new Map();
+[...staticPages, ...productPages, ...blogPages, ...caseStudyPages].forEach((url) => {
+  dedupeMap.set(url.loc, url);
+});
+const urls = Array.from(dedupeMap.values());
 
 const xmlHeader = '<?xml version="1.0" encoding="UTF-8"?>';
 const urlsetOpen = '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
 const urlsetClose = '</urlset>';
 
-const urlEntries = urls.map(url => `
+const urlEntries = urls.map((url) => `
   <url>
     <loc>${url.loc}</loc>
     <lastmod>${url.lastmod}</lastmod>
@@ -119,46 +81,21 @@ const sitemapXML = `${xmlHeader}
 ${urlsetOpen}${urlEntries}
 ${urlsetClose}`;
 
-// Write to public directory
 const publicDir = path.join(__dirname, 'public');
 const sitemapPath = path.join(publicDir, 'sitemap.xml');
-
-// Ensure public directory exists
 if (!fs.existsSync(publicDir)) {
   fs.mkdirSync(publicDir, { recursive: true });
 }
-
-// Write sitemap
 fs.writeFileSync(sitemapPath, sitemapXML);
 
-console.log('✅ Sitemap generated successfully!');
-console.log(`📁 Location: ${sitemapPath}`);
-console.log(`🌐 URL: https://undash-cop.com/sitemap.xml`);
-
-// Also generate robots.txt
 const robotsTxt = `User-agent: *
 Allow: /
-
 Sitemap: https://undash-cop.com/sitemap.xml
-
-# Crawl-delay for bots
-Crawl-delay: 1
-
-# Disallow admin areas (if any)
 Disallow: /admin/
 Disallow: /api/
-Disallow: /_next/
-Disallow: /static/
-
-# Allow important pages
-Allow: /products/
-Allow: /blog/
-Allow: /case-studies/
 `;
-
 const robotsPath = path.join(publicDir, 'robots.txt');
 fs.writeFileSync(robotsPath, robotsTxt);
 
-console.log('✅ Robots.txt generated successfully!');
-console.log(`📁 Location: ${robotsPath}`);
-console.log(`🌐 URL: https://undash-cop.com/robots.txt`);
+console.log(`✅ Sitemap generated: ${urls.length} URLs`);
+console.log(`📁 ${sitemapPath}`);

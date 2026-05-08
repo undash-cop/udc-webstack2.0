@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowLeftIcon, ShieldCheckIcon, DocumentTextIcon, GlobeAltIcon, UserGroupIcon, CalendarDaysIcon, EnvelopeIcon, ExclamationTriangleIcon, EyeIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import companyData from '../data/companyData';
 
+const LAST_UPDATED = 'May 2, 2026';
+
 const PrivacyPolicy = () => {
   return (
     <div className="bg-neutral-50 section-padding">
@@ -36,7 +38,7 @@ const PrivacyPolicy = () => {
               Your privacy is important to us. This policy explains how we collect, use, and protect your information in compliance with GDPR, CCPA, and other applicable privacy laws.
             </p>
             <div className="mt-6 text-sm text-neutral-500">
-              Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              Last updated: {LAST_UPDATED}
             </div>
           </div>
 

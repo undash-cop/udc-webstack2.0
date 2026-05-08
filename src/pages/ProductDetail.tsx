@@ -20,6 +20,7 @@ import {
 } from '@heroicons/react/24/outline';
 import AIBadge from '../components/AIBadge';
 import ProductionStatus from '../components/ProductionStatus';
+import { trackContentView } from '../hooks/useAnalytics';
 
 interface Product {
   id: string;
@@ -86,6 +87,7 @@ const ProductDetail = () => {
         faq: getFAQ(foundProduct.name)
       };
       setProduct(enhancedProduct);
+      trackContentView('product', enhancedProduct.id);
     }
     setLoading(false);
   }, [productId]);

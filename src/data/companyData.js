@@ -231,6 +231,8 @@ const settings = {
         "Fotralife is a travel community platform for enthusiasts to connect, share, and discover. Users upload travel photos, write experience stories, and create trip itineraries. Members explore destination guides, join community forums, and exchange tips. Fotralife offers travel planning tools, destination suggestions, and social media integration. Real-time messaging and event features help users connect and document their travels.",
       photo: "/logos/fotralife.png",
       link: "//fotralife.com",
+      launchDate: "2025-03-15",
+      industrySegment: "travel",
       features: [
         "Travel Photo Sharing",
         "Experience Storytelling",
@@ -257,6 +259,8 @@ const settings = {
         "Game Of Coders uses AI in production to assist during technical interviews. Screenshot analysis, real-time transcription, and automatic question detection improve speed and consistency. Dual audio capture and a stealth overlay work during screen sharing. Available for Mac, Windows, and Linux.",
       photo: "/logos/game-of-coders.svg",
       link: "https://gameofcoders.app/",
+      launchDate: "2025-10-20",
+      industrySegment: "hr-tech",
       features: [
         "Screenshot + AI Analysis",
         "Real-Time Audio Interview Assistant",
@@ -283,6 +287,8 @@ const settings = {
         "Aurum Signal uses AI in production for content and engagement. Customer communication in 20+ Indian languages via WhatsApp, email, and social media—AI generates and adapts content to improve response quality and consistency. Automated workflows and analytics support reliability and scale.",
       photo: "/logos/aurum-signal.png",
       link: "//aurumsignal.undash-cop.com",
+      launchDate: "2025-12-05",
+      industrySegment: "marketing-automation",
       features: [
         "AI Content Generation",
         "WhatsApp Automation",
@@ -309,6 +315,8 @@ const settings = {
         "EUP Dashboard is an integrated HR and Financial Operations platform for startups and small businesses. It centralizes employee data, automates payroll, manages recruitment via a built-in ATS, and provides financial tracking in a unified interface. Organizations use it to handle HR processes, monitor financial health, and get actionable insights with real-time analytics and customizable dashboards.",
       photo: "/logos/eup-dashboard.svg",
       link: "//eup.undash-cop.com",
+      launchDate: "2019-09-18",
+      industrySegment: "hr-finance",
       features: [
         "Complete Employee Lifecycle Management",
         "Automated Payroll Processing",
@@ -335,6 +343,8 @@ const settings = {
         "Undash-cop Studio delivers 100+ professional HTML templates with responsive design and SEO in mind. Launch in 72 hours with drag-and-drop customization, no code required. Templates include documentation, updates, and support. Modern designs, contact forms, and integrations with analytics and marketing tools help you get a professional site live quickly.",
       photo: "/logos/undash-cop-studio.png",
       link: "//demos.undash-cop.com",
+      launchDate: "2020-01-12",
+      industrySegment: "web-tools",
       features: [
         "100+ Professional Templates",
         "72-Hour Deployment Guarantee",
@@ -361,6 +371,8 @@ const settings = {
         "Serviso is a feature-rich invoicing and acknowledgment generation software tailored for service centers and micro-sales companies. It streamlines billing operations with automated invoice creation, real-time payment tracking, and instant digital receipt generation. Serviso offers robust customer management tools, multi-currency and tax support, and customizable invoice templates to match your brand. Its comprehensive reporting suite delivers actionable insights on sales, payments, and outstanding balances, while built-in payment reminders help ensure timely collections. The intuitive, user-friendly interface enables even non-technical users to efficiently manage billing, track customer histories, and maintain professional documentation—all securely stored in the cloud for easy access anytime, anywhere.",
       photo: "/logos/serviso.svg",
       link: "//serviso.undash-cop.com",
+      launchDate: "2021-02-03",
+      industrySegment: "billing-ops",
       features: [
         "Automated Invoice Generation",
         "Customer Database Management",
@@ -387,6 +399,8 @@ const settings = {
         "Futuro Expenses is a feature-rich personal finance and expense tracking app for India. Real-time tracking in INR, smart budgets, GST-ready exports, and powerful analytics. Built for the Indian market with INR-first design, GST invoices, Indian tax reports, UPI and local payment support. Compliant with RBI, DPDPA 2023 and the IT Act. Bank-grade 256-bit encryption with data stored in India. Join 50K+ users—start free, no credit card required.",
       photo: "/logos/future-expenses.png",
       link: "https://futuro.undash-cop.com",
+      launchDate: "2022-07-11",
+      industrySegment: "fintech",
       features: [
         "Real-time Expense Tracking in INR",
         "GST-Ready Reports & Tax Exports",
@@ -413,6 +427,8 @@ const settings = {
         "YRB Services is an IT hardware service management platform for service centers and hardware repair businesses. It offers end-to-end service management: customer intake, job and work order tracking, and automated billing. Features include technician scheduling and dispatch, parts and inventory management, and a customer portal for status and feedback. Warranty and service history, analytics dashboards, mobile technician app, and notifications help service centers run efficiently and serve customers well.",
       photo: "/logos/yrb-services.png",
       link: "//yrb-services.undash-cop.com",
+      launchDate: "2019-05-18",
+      industrySegment: "field-services",
       features: [
         "Work Order Management System",
         "Technician Scheduling & Dispatch",
@@ -439,6 +455,8 @@ const settings = {
         "RecruitAI uses AI in production for recruitment. It automates sourcing, matching, screening, and scheduling—reducing time-to-hire and improving candidate fit. ML-based matching and ranking run on real hiring data. Built for consultancies that need reliable, scalable hiring without sacrificing quality.",
       photo: "/logos/recruitai.png",
       link: "//recruitai.undash-cop.com",
+      launchDate: "2024-02-15",
+      industrySegment: "hr-tech",
       features: [
         "87% Automated Recruitment Process",
         "Candidate sourcing with AI",
@@ -465,6 +483,8 @@ const settings = {
         "My Macros uses AI for nutrition and fitness guidance. Nutrition tracking, personalized goals, and meal suggestions are driven by models trained on health data—improving consistency and outcomes. Macro and micronutrient tracking, real-time sync, offline support, and privacy-first design. Currently in beta.",
       photo: "/logos/my-macros.svg",
       link: "https://noobstoday.netlify.app/",
+      launchDate: "2025-09-02",
+      industrySegment: "health-tech",
       features: [
         "Health guidance with AI",
         "Smart Diet & Macro Tracking",
@@ -491,6 +511,8 @@ const settings = {
         "Metrics Billing Platform is an open-source, production-ready multi-tenant usage-based billing platform with enterprise-grade security and reliability. Designed for India-first payments using Razorpay, it uses Cloudflare Workers for ingestion and APIs, Cloudflare D1 for hot event storage, and Amazon RDS (Postgres) as the financial source of truth. Features include usage-based billing, monthly invoice generation, Razorpay integration with webhook reconciliation, high-throughput idempotent event ingestion, invoice PDF generation, email notifications, refund handling, usage dashboards, multi-currency support, and usage alerts. Fully open source on GitHub—clone, deploy, and customize for your business.",
       photo: "/logos/metrics-billing-platform.svg",
       link: "https://github.com/undash-cop/metrics-billable-platform",
+      launchDate: "2026-01-10",
+      industrySegment: "finops",
       features: [
         "Multi-Tenant Architecture",
         "Usage-Based Billing",

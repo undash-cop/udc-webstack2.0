@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { getBlogPostById, getRelatedPosts } from '../data/blogData';
+import SEOHead from '../components/SEOHead';
+import { trackContentView } from '../hooks/useAnalytics';
 import { 
   ArrowLeftIcon, 
   CalendarIcon, 
@@ -45,6 +47,7 @@ const BlogPost = () => {
     if (foundPost) {
       setPost(foundPost);
       setLikes(foundPost.likes);
+      trackContentView('blog', String(foundPost.id));
       // Get related posts from centralized data
       const related = getRelatedPosts(parseInt(id || '0'), 3);
       setRelatedPosts(related);
@@ -103,6 +106,40 @@ const BlogPost = () => {
 
   return (
     <div className="min-h-screen bg-neutral-50">
+      <SEOHead
+        title={post.title}
+        description={post.excerpt}
+        canonicalUrl={`https://undash-cop.com/blog/${post.id}`}
+        ogImage={post.image}
+        ogType="article"
+        keywords={[post.category, ...post.tags].join(', ')}
+        structuredData={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": post.title,
+          "description": post.excerpt,
+          "datePublished": post.publishedDate,
+          "dateModified": post.publishedDate,
+          "author": {
+            "@type": "Person",
+            "name": post.author
+          },
+          "image": post.image,
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://undash-cop.com/blog/${post.id}`
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Undash-cop",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://undash-cop.com/logo.png"
+            }
+          },
+          "keywords": post.tags.join(', ')
+        }}
+      />
       {/* Header */}
       <div className="bg-white border-b">
         <div className="container-custom py-4">

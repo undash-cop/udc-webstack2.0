@@ -1,4 +1,5 @@
 import Card from '../components/Card';
+import SEOHead from '../components/SEOHead';
 import useScrollAnimation from '../hooks/useScrollAnimation';
 import companyData from '../data/companyData.js';
 import { useState } from 'react';
@@ -104,6 +105,12 @@ const Products = () => {
 
   return (
     <div>
+      <SEOHead
+        title="Products - Software, AI and Automation Solutions"
+        description="Explore Undash-cop products across finance, HR, IT services, communication, and open-source platforms."
+        canonicalUrl="https://undash-cop.com/products"
+        keywords="products, software solutions, automation, ai products, undash-cop"
+      />
       {/* Hero Section */}
       <section className="section-padding bg-neutral-50">
         <div className="container-custom text-center">

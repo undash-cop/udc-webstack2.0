@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
 import { getCaseStudyById } from '../data/caseStudiesData';
+import { trackContentView } from '../hooks/useAnalytics';
 import { 
   ArrowLeftIcon,
   HeartIcon,
@@ -23,6 +24,9 @@ const CaseStudyDetail = () => {
   useEffect(() => {
     const study = getCaseStudyById(id || '0');
     setCaseStudy(study || null);
+    if (study) {
+      trackContentView('case_study', String(study.id));
+    }
   }, [id]);
 
   if (!caseStudy) {
@@ -62,6 +66,8 @@ const CaseStudyDetail = () => {
         title={`${caseStudy.title} - Case Study`}
         description={caseStudy.challenge}
         keywords={`${caseStudy.industry}, case study, ${caseStudy.technologies.join(', ')}, project showcase`}
+        canonicalUrl={`https://undash-cop.com/case-studies/${caseStudy.id}`}
+        ogImage={caseStudy.image}
       />
 
       {/* Back Button */}

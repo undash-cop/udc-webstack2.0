@@ -44,12 +44,14 @@ const About = () => {
   ];
 
   const milestones = [
-    { year: '2019', title: 'Company founded', description: 'Undash-cop started with a focus on software and automation for startups.' },
-    { year: '2020', title: 'First major client', description: 'Delivered a comprehensive analytics platform for an enterprise client.' },
-    { year: '2021', title: 'Team expansion', description: 'Grew the team and opened our Bangalore development office.' },
-    { year: '2022', title: 'AI in production', description: 'Launched products with AI built in for reliability and speed; scaled to 100+ active clients.' },
-    { year: '2023', title: 'Broader reach', description: 'Expanded operations and achieved ISO 27001 certification.' },
-    { year: '2024', title: 'Steady growth', description: 'Continuing to build software, cloud, and products with AI as a core capability for startups and founders.' }
+    { year: '2019', title: 'Starting point', description: 'Undash-cop began with a small engineering team focused on practical software and automation for startups.' },
+    { year: '2020', title: 'Early delivery foundation', description: 'Delivered core analytics and operations systems for initial clients, shaping our delivery standards and execution model.' },
+    { year: '2021', title: 'From projects to products', description: 'Turned recurring client needs into reusable products, with EUP Dashboard and Serviso becoming core offerings.' },
+    { year: '2022', title: 'Domain depth and scale', description: 'Expanded into finance and IT operations with products like Futuro Expenses and YRB Services, while growing support and implementation capacity.' },
+    { year: '2023', title: 'AI added to real workflows', description: 'Brought AI into production use-cases where it improved outcomes, including hiring workflows through RecruitAI.' },
+    { year: '2024', title: 'Broader portfolio, stronger operations', description: 'Continued expanding the product mix, including community-focused platforms like Fotralife, while improving reliability and delivery operations.' },
+    { year: '2025', title: 'Specialized product phase', description: 'Introduced focused products such as Aurum Signal, Game Of Coders, and My Macros, and advanced open-source work with Metrics Billing Platform.' },
+    { year: '2026', title: 'Mature platform era', description: 'Evolved into a more integrated portfolio across software, AI, analytics, and reliability—with stronger production systems and long-term client partnerships.' }
   ];
 
   return (

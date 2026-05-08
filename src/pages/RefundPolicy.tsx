@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowLeftIcon, ReceiptRefundIcon, ClockIcon, XCircleIcon, CurrencyDollarIcon, DocumentMagnifyingGlassIcon, CreditCardIcon, CalendarDaysIcon, EnvelopeIcon, ExclamationTriangleIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
 import companyData from '../data/companyData';
 
+const LAST_UPDATED = 'March 28, 2026';
+
 const RefundPolicy = () => {
   return (
     <div className="bg-neutral-50 section-padding">
@@ -36,7 +38,7 @@ const RefundPolicy = () => {
               Our refund policy outlines the terms and conditions for refunds, cancellations, and returns of our services and products.
             </p>
             <div className="mt-6 text-sm text-neutral-500">
-              Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              Last updated: {LAST_UPDATED}
             </div>
           </div>
 

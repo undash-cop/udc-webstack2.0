@@ -49,6 +49,19 @@ const CaseStudies = () => {
   });
 
   const featuredStudies = caseStudies.filter(study => study.featured);
+  const caseStudiesListingSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Undash-cop Case Studies",
+    "itemListOrder": "https://schema.org/ItemListOrderDescending",
+    "numberOfItems": caseStudies.length,
+    "itemListElement": caseStudies.slice(0, 50).map((study: any, index: number) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "url": `https://undash-cop.com/case-studies/${study.id}`,
+      "name": study.title
+    }))
+  };
 
   return (
     <div>
@@ -56,6 +69,8 @@ const CaseStudies = () => {
         title="Case Studies - Project Showcases"
         description="Portfolio of projects across industries. See how we've helped startups and businesses with software, cloud, and automation."
         keywords="case studies, project portfolio, software, cloud, automation, startups"
+        canonicalUrl="https://undash-cop.com/case-studies"
+        structuredData={caseStudiesListingSchema}
       />
 
       {/* Hero Section */}
