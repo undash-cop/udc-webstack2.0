@@ -1,4 +1,4 @@
-import { CheckCircleIcon, ArrowTrendingUpIcon } from '@heroicons/react/24/outline';
+import { CheckCircle, TrendingUp } from 'lucide-react';
 
 interface ProductionStatusProps {
   status?: 'production' | 'stable' | 'evolving';
@@ -6,44 +6,18 @@ interface ProductionStatusProps {
   className?: string;
 }
 
-const ProductionStatus = ({ 
-  status = 'production', 
-  showIcon = true,
-  className = '' 
-}: ProductionStatusProps) => {
-  const statusConfig = {
-    production: {
-      label: 'In Production',
-      icon: CheckCircleIcon,
-      color: 'text-emerald-600',
-      bgColor: 'bg-emerald-50',
-      borderColor: 'border-emerald-200'
-    },
-    stable: {
-      label: 'Stable',
-      icon: CheckCircleIcon,
-      color: 'text-emerald-600',
-      bgColor: 'bg-emerald-50',
-      borderColor: 'border-emerald-200'
-    },
-    evolving: {
-      label: 'Continuously Evolving',
-      icon: ArrowTrendingUpIcon,
-      color: 'text-primary-600',
-      bgColor: 'bg-primary-50',
-      borderColor: 'border-primary-200'
-    }
-  };
+const ProductionStatus = ({ status = 'production', showIcon = true, className = '' }: ProductionStatusProps) => {
+  const config = {
+    production: { label: 'In Production', Icon: CheckCircle, style: { background: '#F0FDF4', color: '#16A34A', border: '1px solid #BBF7D0' } },
+    stable:     { label: 'Stable',         Icon: CheckCircle, style: { background: '#F0FDF4', color: '#16A34A', border: '1px solid #BBF7D0' } },
+    evolving:   { label: 'Beta',           Icon: TrendingUp,  style: { background: 'var(--c-blue-light)', color: 'var(--c-blue)', border: '1px solid rgba(26,111,232,0.2)' } },
+  }[status];
 
-  const config = statusConfig[status];
-  const Icon = config.icon;
-
+  const { Icon } = config;
   return (
-    <span 
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap ${config.color} ${config.bgColor} border ${config.borderColor} ${className}`}
-    >
+    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-body text-xs font-medium whitespace-nowrap ${className}`} style={config.style}>
       {showIcon && <Icon className="w-3 h-3 flex-shrink-0" />}
-      <span className="whitespace-nowrap">{config.label}</span>
+      <span>{config.label}</span>
     </span>
   );
 };

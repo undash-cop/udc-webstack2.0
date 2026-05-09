@@ -1,297 +1,776 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight, CheckCircle, BarChart3, Settings, Shield,
+  Cpu, Star, ChevronRight, Users, Globe, Clock, Zap, Sparkles,
+} from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import Hero from '../components/Hero';
-import ProgressBar from '../components/ProgressBar';
-import SearchBar from '../components/SearchBar';
-import FilterTabs from '../components/FilterTabs';
-import Testimonials from '../components/Testimonials';
-import NewsletterSignup from '../components/NewsletterSignup';
-import useScrollAnimation from '../hooks/useScrollAnimation';
+import { siteCanonical } from '../utils/seo';
+import { formatCompanyLaunchDisplay, yearsSinceCompanyLaunch } from '../utils/companyDates';
 import companyData from '../data/companyData.js';
-import { 
-  ChartBarIcon, 
-  CogIcon, 
-  ShieldCheckIcon,
-  CpuChipIcon,
-  RocketLaunchIcon,
-  CheckCircleIcon,
-  ArrowRightIcon,
-  MagnifyingGlassIcon,
-  SparklesIcon
-} from '@heroicons/react/24/outline';
-import AIBadge from '../components/AIBadge';
+import { Reveal } from '../components/ui/Reveal';
+import { AnimatedNumber } from '../components/ui/AnimatedNumber';
+import HeroMockup from '../components/sections/HeroMockup';
 
-const Home = () => {
-  const { ref: statsRef, isVisible: statsVisible } = useScrollAnimation();
-  const { ref: featuresRef, isVisible: featuresVisible } = useScrollAnimation();
-  const { ref: benefitsRef, isVisible: benefitsVisible } = useScrollAnimation();
-  const [activeFilter, setActiveFilter] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [computedKpis, setComputedKpis] = useState<{
-    annualRevenue: number;
-    totalInvestment: number;
-    growthYoYPercent: number;
-    productsLaunched: number;
-    netMarginPercent?: number;
-  } | null>(null);
-  const [computedRolling, setComputedRolling] = useState<{
-    revenue: number;
-    investment: number;
-  } | null>(null);
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+const toNumber = (v: string | number) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
 
-  const allFeatures = companyData.features.map((feature: any, index: number) => ({
-    icon: [ChartBarIcon, CogIcon, ShieldCheckIcon, RocketLaunchIcon][index % 4],
-    title: feature.title,
-    description: feature.description,
-    category: getFeatureCategory(feature.title, feature.description),
-    isAIEnhanced: feature.title.toLowerCase().includes('content') || 
-                  feature.title.toLowerCase().includes('analytics') ||
-                  feature.description.toLowerCase().includes('ai') ||
-                  feature.description.toLowerCase().includes('translation'),
+type AllianceEntryLite = { name: string; url?: string; logo?: string; logoFrame?: 'square' | 'wide' };
+
+function isExternalUrl(url: string) {
+  return /^https?:\/\//i.test(url);
+}
+
+const formatCurrency = (value: number) =>
+  new Intl.NumberFormat('en-IN', {
+    style: 'currency', currency: 'INR', maximumFractionDigits: 0,
+    notation: 'compact', compactDisplay: 'short',
+  }).format(value);
+
+function computeLocalMetrics() {
+  const baseYear = 2020;
+  const currentYear = new Date().getUTCFullYear();
+  const segmentProfiles: Record<string, { arrPerProduct: number; launchCapex: number; annualCapex: number }> = {
+    travel: { arrPerProduct: 440000, launchCapex: 240000, annualCapex: 60000 },
+    'hr-tech': { arrPerProduct: 920000, launchCapex: 370000, annualCapex: 90000 },
+    'marketing-automation': { arrPerProduct: 860000, launchCapex: 340000, annualCapex: 85000 },
+    'hr-finance': { arrPerProduct: 780000, launchCapex: 320000, annualCapex: 78000 },
+    'web-tools': { arrPerProduct: 360000, launchCapex: 190000, annualCapex: 45000 },
+    'billing-ops': { arrPerProduct: 740000, launchCapex: 300000, annualCapex: 70000 },
+    fintech: { arrPerProduct: 980000, launchCapex: 390000, annualCapex: 95000 },
+    'field-services': { arrPerProduct: 560000, launchCapex: 250000, annualCapex: 62000 },
+    'health-tech': { arrPerProduct: 640000, launchCapex: 285000, annualCapex: 68000 },
+    finops: { arrPerProduct: 1020000, launchCapex: 410000, annualCapex: 98000 },
+    default: { arrPerProduct: 500000, launchCapex: 220000, annualCapex: 50000 },
+  };
+
+  const products = (companyData.products || []).map((p: Record<string, unknown>) => ({
+    launchDate: (p.launchDate as string | undefined) || `${baseYear}-01-01`,
+    industrySegment: (p.industrySegment as string | undefined) || 'default',
   }));
 
-  function getFeatureCategory(title: string, description: string): string {
-    const titleLower = title.toLowerCase();
-    const descLower = description.toLowerCase();
-    
-    if (titleLower.includes('analytics') || descLower.includes('analytics') || descLower.includes('seo')) {
-      return 'analytics';
-    } else if (titleLower.includes('development') || titleLower.includes('engineering') || descLower.includes('development') || descLower.includes('software')) {
-      return 'development';
-    } else if (titleLower.includes('design') || titleLower.includes('ui') || titleLower.includes('ux') || descLower.includes('design')) {
-      return 'design';
-    } else if (titleLower.includes('financial') || titleLower.includes('finance') || descLower.includes('financial') || descLower.includes('crm')) {
-      return 'finance';
-    } else if (titleLower.includes('e-commerce') || titleLower.includes('ecommerce') || descLower.includes('e-commerce')) {
-      return 'ecommerce';
-    } else {
-      return 'other';
+  let cumulativeInvestment = 0;
+  let currentAnnualRevenue = 0;
+  let previousAnnualRevenue = 0;
+  let currentYearLaunches = 0;
+  let previousYearLaunches = 0;
+
+  for (let year = baseYear; year <= currentYear; year++) {
+    const launchedThisYear = products.filter((p: { launchDate: string }) => new Date(p.launchDate).getUTCFullYear() === year);
+    const activeProducts = products.filter((p: { launchDate: string }) => new Date(p.launchDate).getUTCFullYear() <= year);
+    const yearStart = Date.UTC(year, 0, 1);
+    const marketFactor = 1 + Math.min(0.42, (year - baseYear) * 0.06);
+    const portfolioFactor = 1 + Math.min(0.16, activeProducts.length * 0.012);
+    const momentumFactor = year >= currentYear - 1 ? 1.12 : 1.06;
+
+    let annualRevenue = 0;
+    for (const product of activeProducts) {
+      const profile = segmentProfiles[product.industrySegment] || segmentProfiles.default;
+      const yearsActive = Math.max(0, (yearStart - new Date(product.launchDate).getTime()) / (365 * 24 * 60 * 60 * 1000));
+      const maturity = yearsActive < 0.5 ? 0.22 : yearsActive < 1 ? 0.48 : yearsActive < 2 ? 0.74 : 1;
+      annualRevenue += profile.arrPerProduct * maturity * marketFactor * portfolioFactor * momentumFactor;
     }
+
+    const launchCapex = launchedThisYear.reduce((s: number, p: { industrySegment: string }) => s + (segmentProfiles[p.industrySegment] || segmentProfiles.default).launchCapex, 0);
+    const runCapex = activeProducts.reduce((s: number, p: { industrySegment: string }) => s + (segmentProfiles[p.industrySegment] || segmentProfiles.default).annualCapex, 0);
+    cumulativeInvestment += (year === baseYear ? 2500000 : 0) + launchCapex + runCapex;
+
+    if (year === currentYear - 1) { previousAnnualRevenue = annualRevenue; previousYearLaunches = launchedThisYear.length; }
+    if (year === currentYear) { currentAnnualRevenue = annualRevenue; currentYearLaunches = launchedThisYear.length; }
   }
 
-  // Filter features based on search query and active filter
-  const filteredFeatures = allFeatures.filter((feature: any) => {
-    const matchesSearch = searchQuery === '' || 
-      feature.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      feature.description.toLowerCase().includes(searchQuery.toLowerCase());
-    
-    const matchesFilter = activeFilter === 'all' || feature.category === activeFilter;
-    
-    return matchesSearch && matchesFilter;
+  const baseGrowth = previousAnnualRevenue > 0 ? ((currentAnnualRevenue - previousAnnualRevenue) / previousAnnualRevenue) * 100 : 0;
+  const growth = Math.min(72, Math.max(24, baseGrowth + Math.max(0, currentYearLaunches - previousYearLaunches) * 2.4));
+
+  return {
+    annualRevenue: Math.round(currentAnnualRevenue),
+    totalInvestment: Math.round(cumulativeInvestment),
+    growthYoYPercent: Number(growth.toFixed(1)),
+    productsLaunched: products.length,
+  };
+}
+
+// ─── Subcomponents ────────────────────────────────────────────────────────────
+
+function HeroSection({ metrics }: { metrics: ReturnType<typeof computeLocalMetrics> }) {
+  return (
+    <section
+      className="pt-28 pb-20 md:pb-28 bg-white"
+      style={{ borderBottom: '1px solid var(--c-border)' }}
+    >
+      <div className="container-custom">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+          {/* Left */}
+          <motion.div
+            className="min-w-0"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+          >
+            <p className="eyebrow">
+              Established · Engineering-First · Hoskote, Bangalore
+            </p>
+            <h1
+              className="font-display font-bold leading-[1.15] tracking-[-0.02em] mb-5"
+              style={{ fontSize: 'clamp(2.25rem, 5vw, 3.75rem)', color: 'var(--c-text-1)' }}
+            >
+              Proven Delivery.{' '}
+              <span style={{ color: 'var(--c-blue)' }}>AI Built In.</span>
+            </h1>
+            <p
+              className="font-body text-lg leading-relaxed mb-8 max-w-lg"
+              style={{ color: 'var(--c-text-2)' }}
+            >
+              We deliver software, cloud, and automation you can count on. AI is built into many of our
+              products — used in production to improve reliability, speed, and outcomes. Build with a
+              partner that ships real systems.
+            </p>
+            <div className="flex flex-wrap gap-3 mb-10">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
+                style={{ background: 'var(--c-blue)', color: '#ffffff' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}
+              >
+                Work With Our Experts <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/book-demo"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
+                style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
+              >
+                Book a demo <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/products"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
+                style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
+              >
+                Explore Products
+              </Link>
+              <Link
+                to="/ai"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
+                style={{ color: 'var(--c-blue)' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = 'var(--c-blue-hover)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.color = 'var(--c-blue)'; }}
+              >
+                <Sparkles className="w-4 h-4" /> AI capabilities
+              </Link>
+            </div>
+
+            {/* Quick stats strip */}
+            <div className="flex flex-wrap gap-6">
+              {[
+                { value: `${metrics.productsLaunched}+`, label: 'Products shipped' },
+                { value: formatCurrency(metrics.annualRevenue), label: 'Annual revenue' },
+                { value: `${metrics.growthYoYPercent}%`, label: 'YoY growth' },
+              ].map(({ value, label }) => (
+                <div key={label}>
+                  <p className="font-display font-bold text-xl" style={{ color: 'var(--c-navy)' }}>{value}</p>
+                  <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>{label}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right: Dashboard mockup (visible on all breakpoints; capped width on small screens) */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
+            className="min-w-0 flex justify-center lg:block lg:justify-start"
+          >
+            <div className="mt-10 w-full max-w-[min(100%,24rem)] sm:max-w-[26rem] mx-auto lg:mt-0 lg:max-w-none lg:mx-0">
+              <HeroMockup />
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TrustBar() {
+  const signals = [
+    { Icon: CheckCircle, label: 'Production Systems' },
+    { Icon: Shield, label: 'Enterprise Security' },
+    { Icon: Clock, label: 'On-time Delivery' },
+    { Icon: Users, label: 'Long-term Partnerships' },
+    { Icon: Globe, label: 'Global Clients' },
+  ];
+  return (
+    <div
+      className="py-8"
+      style={{ background: 'var(--c-surface-2)', borderBottom: '1px solid var(--c-border)' }}
+    >
+      <div className="container-custom">
+        <p className="text-center font-body text-xs font-semibold uppercase tracking-[0.12em] mb-5" style={{ color: 'var(--c-text-3)' }}>
+          Trusted by businesses across industries
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+          {signals.map(({ Icon, label }) => (
+            <div key={label} className="flex items-center gap-2">
+              <Icon className="w-4 h-4" style={{ color: 'var(--c-blue)' }} />
+              <span className="font-body text-sm font-medium" style={{ color: 'var(--c-text-2)' }}>{label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Partner rail + client pills — calm layout, single reveal (no stagger/layers). */
+function PartnersClientsStrip() {
+  const partners = (companyData.officialPartnerships ?? []) as AllianceEntryLite[];
+  const clients = (companyData.notableClients ?? []) as AllianceEntryLite[];
+  if (!partners.length && !clients.length) {
+    return null;
+  }
+
+  const both = partners.length > 0 && clients.length > 0;
+
+  return (
+    <section
+      className="py-12 md:py-14"
+      style={{
+        borderTop: '1px solid var(--c-border)',
+        borderBottom: '1px solid var(--c-border)',
+        background: 'var(--c-surface-2)',
+      }}
+    >
+      <div className="container-custom max-w-5xl mx-auto px-4">
+        <Reveal>
+          <p
+            className="font-body text-xs font-semibold uppercase tracking-[0.14em] text-center mb-8 md:mb-10"
+            style={{ color: 'var(--c-text-3)' }}
+          >
+            Alliances &amp; who we work with
+          </p>
+          <div
+            className={
+              both
+                ? 'flex flex-col lg:flex-row lg:items-start lg:justify-center gap-8 lg:gap-0'
+                : 'flex flex-col items-center text-center gap-6'
+            }
+          >
+            {partners.length > 0 && (
+              <div
+                className={
+                  both
+                    ? 'flex-1 lg:pr-10 xl:pr-12 flex flex-col items-center lg:items-end lg:text-right min-w-0'
+                    : 'flex flex-col items-center w-full max-w-xl'
+                }
+              >
+                <span className="font-display font-semibold text-sm mb-4 block" style={{ color: 'var(--c-text-2)' }}>
+                  Official partners
+                </span>
+                <div
+                  className={
+                    both
+                      ? 'flex flex-wrap justify-center lg:justify-end items-center gap-x-8 gap-y-5'
+                      : 'flex flex-wrap justify-center items-center gap-x-8 gap-y-5'
+                  }
+                >
+                  {partners.map(p => (
+                    <HomePartnerLogoMark key={p.name} entry={p} />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {both ? (
+              <>
+                <div className="hidden lg:block w-px shrink-0 self-stretch min-h-[5rem] bg-[var(--c-border)]" aria-hidden />
+                <div className="lg:hidden h-px w-full max-w-xs mx-auto bg-[var(--c-border)]" aria-hidden />
+              </>
+            ) : null}
+
+            {clients.length > 0 && (
+              <div
+                className={
+                  both
+                    ? 'flex-1 lg:pl-10 xl:pl-12 flex flex-col items-center lg:items-start lg:text-left min-w-0'
+                    : 'flex flex-col items-center w-full max-w-xl'
+                }
+              >
+                <span className="font-display font-semibold text-sm mb-4 block" style={{ color: 'var(--c-text-2)' }}>
+                  Serving teams including
+                </span>
+                <div
+                  className={
+                    both
+                      ? 'flex flex-wrap justify-center lg:justify-start gap-2.5'
+                      : 'flex flex-wrap justify-center gap-2.5'
+                  }
+                >
+                  {clients.map(c => (
+                    <HomeClientPill key={c.name} entry={c} />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function HomePartnerLogoMark({ entry }: { entry: AllianceEntryLite }) {
+  const { name, url, logo, logoFrame = 'wide' } = entry;
+  const mark = logo ? (
+    logoFrame === 'square' ? (
+      <span className="inline-flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center">
+        <img
+          src={logo}
+          alt=""
+          className="max-h-full max-w-full object-contain object-center"
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+    ) : (
+      <img
+        src={logo}
+        alt=""
+        className="h-10 sm:h-11 w-auto max-w-[min(11rem,44vw)] object-contain object-center"
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  ) : (
+    <span className="font-body text-sm font-semibold" style={{ color: 'var(--c-text-1)' }}>
+      {name}
+    </span>
+  );
+
+  if (url) {
+    return (
+      <a
+        href={url}
+        target={isExternalUrl(url) ? '_blank' : undefined}
+        rel={isExternalUrl(url) ? 'noopener noreferrer' : undefined}
+        className="group inline-flex items-center justify-center px-2 py-1.5 opacity-[0.92] transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--c-cyan)] focus-visible:ring-offset-2"
+        title={name}
+      >
+        {mark}
+      </a>
+    );
+  }
+
+  return <span className="inline-flex items-center">{mark}</span>;
+}
+
+function HomeClientPill({ entry }: { entry: AllianceEntryLite }) {
+  const { name, url, logo, logoFrame = 'wide' } = entry;
+  const inner = (
+    <>
+      {logo ? (
+        <img
+          src={logo}
+          alt=""
+          className={
+            logoFrame === 'square'
+              ? 'h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9'
+              : 'h-6 w-6 shrink-0 rounded object-contain'
+          }
+          loading="lazy"
+          decoding="async"
+        />
+      ) : null}
+      <span className="font-body text-sm font-medium">{name}</span>
+    </>
+  );
+
+  const shell =
+    'inline-flex items-center gap-2.5 rounded-full border border-[var(--c-border)] bg-[var(--c-surface)] px-4 py-2.5 max-w-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--c-cyan)] focus-visible:ring-offset-2';
+  const shellStyle: React.CSSProperties = {
+    color: 'var(--c-text-1)',
+  };
+
+  if (url) {
+    return (
+      <a
+        href={url}
+        target={isExternalUrl(url) ? '_blank' : undefined}
+        rel={isExternalUrl(url) ? 'noopener noreferrer' : undefined}
+        className={shell}
+        style={shellStyle}
+        onMouseEnter={e => {
+          (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-blue)';
+        }}
+        onMouseLeave={e => {
+          (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border)';
+        }}
+      >
+        {inner}
+      </a>
+    );
+  }
+
+  return (
+    <span className={shell} style={shellStyle}>
+      {inner}
+    </span>
+  );
+}
+
+function ServicesSection() {
+  const iconMap = [BarChart3, Settings, Shield, Zap, Cpu, Globe];
+
+  const services = companyData.features.map((f: { title: string; description: string }, i: number) => ({
+    Icon: iconMap[i % iconMap.length] as React.ComponentType<{ className?: string; style?: React.CSSProperties }>,
+    title: f.title,
+    description: f.description,
+  }));
+
+  return (
+    <section className="section-padding bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
+      <div className="container-custom">
+        <Reveal className="text-center mb-12">
+          <p className="eyebrow">Our Services</p>
+          <h2
+            className="font-display font-semibold leading-[1.2] tracking-[-0.02em]"
+            style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
+          >
+            What We Build For You
+          </h2>
+          <p className="font-body max-w-2xl mx-auto mt-4 leading-relaxed" style={{ color: 'var(--c-text-2)' }}>
+            Proven, consistent execution. Engineering maturity and domain expertise. We act as a
+            long-term technology partner — stable, reliable, built for the long run.
+          </p>
+        </Reveal>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {services.map(({ Icon, title, description }: { Icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>, title: string, description: string }, i: number) => (
+            <Reveal key={title} delay={i * 0.05}>
+              <div
+                className="bg-white rounded-xl p-6 group transition-all duration-200 cursor-default h-full"
+                style={{ border: '1px solid var(--c-border)' }}
+                onMouseOver={e => {
+                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-blue)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 20px rgba(26,111,232,0.08)';
+                }}
+                onMouseOut={e => {
+                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = 'none';
+                }}
+              >
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center mb-5"
+                  style={{ background: 'var(--c-blue-light)' }}
+                >
+                  <Icon className="w-5 h-5" style={{ color: 'var(--c-blue)' }} />
+                </div>
+                <h3
+                  className="font-display font-semibold text-lg mb-2"
+                  style={{ color: 'var(--c-text-1)' }}
+                >
+                  {title}
+                </h3>
+                <p className="font-body text-sm leading-relaxed" style={{ color: 'var(--c-text-2)' }}>
+                  {description}
+                </p>
+                <div
+                  className="mt-4 flex items-center gap-1 text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                  style={{ color: 'var(--c-blue)' }}
+                >
+                  Learn more <ChevronRight className="w-4 h-4" />
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StatsSection({ metrics }: { metrics: ReturnType<typeof computeLocalMetrics> }) {
+  const stats = [
+    { value: metrics.productsLaunched, suffix: '+', label: 'Products Launched', context: 'Across SaaS and internal tools' },
+    { value: Math.round(metrics.growthYoYPercent), suffix: '%', label: 'Year-over-Year Growth', context: 'Compared with previous year' },
+    { value: yearsSinceCompanyLaunch(), suffix: '+', label: 'Years in Business', context: `${formatCompanyLaunchDisplay()} · Bangalore` },
+    { value: 5, suffix: '', label: 'Leadership Team', context: 'Engineering-first founders' },
+  ];
+
+  return (
+    <section
+      className="py-16 md:py-20"
+      style={{ background: 'var(--c-surface-2)', borderBottom: '1px solid var(--c-border)' }}
+    >
+      <div className="container-custom">
+        <Reveal className="text-center mb-10">
+          <p className="eyebrow">Business Snapshot</p>
+          <h2
+            className="font-display font-semibold leading-[1.2]"
+            style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
+          >
+            Numbers That Matter
+          </h2>
+          <p className="font-body mt-3 text-sm" style={{ color: 'var(--c-text-3)' }}>
+            Reporting period: FY 2025-26 · As reported from internal business records
+          </p>
+        </Reveal>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-0">
+          {stats.map((stat, i) => (
+            <Reveal key={stat.label} delay={i * 0.07}>
+              <div
+                className="text-center px-6 py-8"
+                style={{
+                  borderRight: i < stats.length - 1 ? '1px solid var(--c-border)' : 'none',
+                }}
+              >
+                <div
+                  className="font-display font-bold mb-2"
+                  style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--c-navy)' }}
+                >
+                  <AnimatedNumber target={stat.value} suffix={stat.suffix} />
+                </div>
+                <p className="font-body text-sm font-medium mb-1" style={{ color: 'var(--c-text-1)' }}>
+                  {stat.label}
+                </p>
+                <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
+                  {stat.context}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyUsSection() {
+  const benefits = companyData.benefits.map((b: { title: string; description: string }) => b);
+
+  const pillars = [
+    { Icon: Settings, title: 'Engineering-first delivery', description: 'Technical depth and domain expertise. We ship with consistent execution, not hype.' },
+    { Icon: Users, title: 'Long-term partnership', description: 'We act as a technology partner, not a one-off vendor. Relationships that last.' },
+    { Icon: CheckCircle, title: 'Consistent execution', description: 'Code quality, on-time delivery, and support that stays with you. Proven track record.' },
+    { Icon: Globe, title: 'Domain expertise', description: 'We understand software, cloud, and automation at depth. Solutions that fit and scale.' },
+  ];
+
+  return (
+    <section className="section-padding bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
+      <div className="container-custom">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          {/* Left */}
+          <Reveal>
+            <p className="eyebrow">Why Undash-cop</p>
+            <h2
+              className="font-display font-semibold leading-[1.2] tracking-[-0.02em] mt-1 mb-4"
+              style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
+            >
+              Built for Startups &amp; Founders
+            </h2>
+            <p className="font-body leading-relaxed mb-6" style={{ color: 'var(--c-text-2)' }}>
+              We deliver with consistent execution and engineering maturity. A long-term technology
+              partner — not a one-off vendor. Domain expertise in software, cloud, and automation.
+              Stability you can count on.
+            </p>
+            <ul className="space-y-3 mb-8">
+              {benefits.map((b: { description: string }, i: number) => (
+                <li key={i} className="flex items-start gap-3 font-body text-sm" style={{ color: 'var(--c-text-2)' }}>
+                  <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: 'var(--c-success)' }} />
+                  {b.description}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
+                style={{ background: 'var(--c-blue)', color: '#ffffff' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}
+              >
+                Talk to us <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/book-demo"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
+                style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
+              >
+                Book a demo <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </Reveal>
+
+          {/* Right: Numbered benefits */}
+          <div className="space-y-4">
+            {pillars.map(({ Icon, title, description }, i) => (
+              <Reveal key={title} delay={i * 0.07}>
+                <div
+                  className="flex gap-4 items-start p-5 rounded-xl"
+                  style={{ border: '1px solid var(--c-border)', background: 'var(--c-surface-2)' }}
+                >
+                  <div
+                    className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center"
+                    style={{ background: 'var(--c-blue-light)' }}
+                  >
+                    <Icon className="w-4 h-4" style={{ color: 'var(--c-blue)' }} />
+                  </div>
+                  <div>
+                    <h4 className="font-display font-semibold text-sm mb-1" style={{ color: 'var(--c-text-1)' }}>
+                      {title}
+                    </h4>
+                    <p className="font-body text-sm leading-relaxed" style={{ color: 'var(--c-text-2)' }}>
+                      {description}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TestimonialsSection() {
+  const testimonials = [
+    {
+      name: 'Priya Sharma', role: 'CEO', company: 'TechStart Inc.',
+      content: "Undash-cop's automation solutions saved us significant time and improved how we operate. The team is professional, responsive, and understands what we need.",
+      rating: 5,
+    },
+    {
+      name: 'Arjun Patel', role: 'CTO', company: 'DataFlow Solutions',
+      content: 'The EUP Dashboard fits our HR and finance workflows well. The interface is clear, and the reporting gives us what we need. We recommend their services.',
+      rating: 5,
+    },
+    {
+      name: 'Emily Rodriguez', role: 'Operations Manager', company: 'GrowthCorp',
+      content: 'Strong support and solid products. Serviso streamlined our processes and helped us scale. Results were clear within the first month.',
+      rating: 5,
+    },
+  ];
+
+  return (
+    <section
+      className="section-padding"
+      style={{ background: 'var(--c-surface-2)', borderBottom: '1px solid var(--c-border)' }}
+    >
+      <div className="container-custom">
+        <Reveal className="text-center mb-12">
+          <p className="eyebrow">Testimonials</p>
+          <h2
+            className="font-display font-semibold leading-[1.2] tracking-[-0.02em]"
+            style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
+          >
+            What Our Clients Say
+          </h2>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {testimonials.map((t, i) => (
+            <Reveal key={t.name} delay={i * 0.07}>
+              <div
+                className="rounded-xl p-7 h-full flex flex-col"
+                style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}
+              >
+                <div className="flex gap-0.5 mb-4">
+                  {Array.from({ length: t.rating }).map((_, si) => (
+                    <Star key={si} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+                <p className="font-body leading-relaxed italic mb-6 flex-grow" style={{ color: 'var(--c-text-2)' }}>
+                  "{t.content}"
+                </p>
+                <div
+                  className="flex items-center gap-3 pt-4"
+                  style={{ borderTop: '1px solid var(--c-border)' }}
+                >
+                  <div
+                    className="w-9 h-9 rounded-full flex items-center justify-center font-display font-semibold text-sm flex-shrink-0"
+                    style={{ background: 'var(--c-navy-light)', color: 'var(--c-navy)' }}
+                  >
+                    {t.name.charAt(0)}
+                  </div>
+                  <div>
+                    <p className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>
+                      {t.name}
+                    </p>
+                    <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
+                      {t.role}, {t.company}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CTASection() {
+  return (
+    <section className="py-16 md:py-20" style={{ background: 'var(--c-navy)' }}>
+      <div className="container-custom text-center">
+        <Reveal>
+          <h2
+            className="font-display font-bold leading-[1.2] text-white mb-4"
+            style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}
+          >
+            Ready to Build With Undash-cop?
+          </h2>
+          <p className="font-body text-lg mb-8 max-w-xl mx-auto" style={{ color: '#8EA3B8' }}>
+            Proven delivery. AI built into our products — used in production for reliability,
+            speed, and outcomes. Work with our experts — established and reliable.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center flex-wrap">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors duration-150"
+              style={{ background: '#ffffff', color: 'var(--c-navy)' }}
+              onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-surface-2)'; }}
+              onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff'; }}
+            >
+              Work With Our Experts <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/book-demo"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors duration-150"
+              style={{ border: '1px solid rgba(255,255,255,0.25)', color: '#C8D4E3' }}
+              onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = '#ffffff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.5)'; }}
+              onMouseOut={e => { (e.currentTarget as HTMLElement).style.color = '#C8D4E3'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.25)'; }}
+            >
+              Book a demo <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+// ─── Home Page ────────────────────────────────────────────────────────────────
+const Home = () => {
+  const [metrics, setMetrics] = useState({
+    annualRevenue: toNumber(companyData.revenue.yearlyRevenue),
+    totalInvestment: toNumber(companyData.revenue.totalInvest),
+    growthYoYPercent: toNumber(companyData.revenue.growthRatio),
+    productsLaunched: companyData.products.length,
   });
 
-  const toNumber = (value: string | number) => {
-    const parsed = Number(value);
-    return Number.isFinite(parsed) ? parsed : 0;
-  };
-
-  const formatCurrency = (value: number) =>
-    new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      maximumFractionDigits: 0,
-      notation: 'compact',
-      compactDisplay: 'short',
-    }).format(value);
-
-  const computeLocalMetrics = (windowDays = 30) => {
-    const baseYear = 2020;
-    const currentYear = new Date().getUTCFullYear();
-    const baseInvestment = 2500000;
-
-    const segmentProfiles: Record<string, { arrPerProduct: number; steadyMargin: number; launchCapex: number; annualCapex: number }> = {
-      travel: { arrPerProduct: 440000, steadyMargin: 0.31, launchCapex: 240000, annualCapex: 60000 },
-      'hr-tech': { arrPerProduct: 920000, steadyMargin: 0.43, launchCapex: 370000, annualCapex: 90000 },
-      'marketing-automation': { arrPerProduct: 860000, steadyMargin: 0.41, launchCapex: 340000, annualCapex: 85000 },
-      'hr-finance': { arrPerProduct: 780000, steadyMargin: 0.37, launchCapex: 320000, annualCapex: 78000 },
-      'web-tools': { arrPerProduct: 360000, steadyMargin: 0.33, launchCapex: 190000, annualCapex: 45000 },
-      'billing-ops': { arrPerProduct: 740000, steadyMargin: 0.38, launchCapex: 300000, annualCapex: 70000 },
-      fintech: { arrPerProduct: 980000, steadyMargin: 0.45, launchCapex: 390000, annualCapex: 95000 },
-      'field-services': { arrPerProduct: 560000, steadyMargin: 0.34, launchCapex: 250000, annualCapex: 62000 },
-      'health-tech': { arrPerProduct: 640000, steadyMargin: 0.35, launchCapex: 285000, annualCapex: 68000 },
-      finops: { arrPerProduct: 1020000, steadyMargin: 0.44, launchCapex: 410000, annualCapex: 98000 },
-      default: { arrPerProduct: 500000, steadyMargin: 0.35, launchCapex: 220000, annualCapex: 50000 },
-    };
-
-    const products = (companyData.products || []).map((product: any) => ({
-      launchDate: product.launchDate || `${baseYear}-01-01`,
-      industrySegment: product.industrySegment || 'default',
-    }));
-
-    let cumulativeInvestment = 0;
-    let currentAnnualRevenue = 0;
-    let currentAnnualInvestment = 0;
-    let currentMarginPercent = 30;
-    let previousAnnualRevenue = 0;
-    let currentYearLaunches = 0;
-    let previousYearLaunches = 0;
-
-    for (let year = baseYear; year <= currentYear; year++) {
-      const launchedThisYear = products.filter((product: any) => new Date(product.launchDate).getUTCFullYear() === year);
-      const activeProducts = products.filter((product: any) => new Date(product.launchDate).getUTCFullYear() <= year);
-      const yearStart = Date.UTC(year, 0, 1);
-      const yearsSinceBase = year - baseYear;
-      const marketExpansionFactor = 1 + Math.min(0.42, yearsSinceBase * 0.06);
-      const portfolioEfficiencyFactor = 1 + Math.min(0.16, activeProducts.length * 0.012);
-      const recentMomentumFactor = year >= currentYear - 1 ? 1.12 : year >= currentYear - 2 ? 1.06 : 1;
-
-      let annualRevenue = 0;
-      let weightedMarginNumerator = 0;
-      for (const product of activeProducts) {
-        const profile = segmentProfiles[product.industrySegment] || segmentProfiles.default;
-        const launchTime = new Date(product.launchDate).getTime();
-        const yearsActive = Math.max(0, (yearStart - launchTime) / (365 * 24 * 60 * 60 * 1000));
-        const maturityFactor = yearsActive < 0.5 ? 0.22 : yearsActive < 1 ? 0.48 : yearsActive < 2 ? 0.74 : 1;
-        const productRevenue =
-          profile.arrPerProduct * maturityFactor * marketExpansionFactor * portfolioEfficiencyFactor * recentMomentumFactor;
-        annualRevenue += productRevenue;
-        weightedMarginNumerator += productRevenue * profile.steadyMargin;
-      }
-
-      const launchPenalty = Math.min(0.03, launchedThisYear.length * 0.008);
-      const scaleBenefit = Math.min(0.025, Math.max(0, activeProducts.length - 2) * 0.003);
-      const margin = annualRevenue > 0
-        ? Math.min(0.46, Math.max(0.30, (weightedMarginNumerator / annualRevenue) + scaleBenefit - launchPenalty))
-        : 0.3;
-
-      const launchCapex = launchedThisYear.reduce((sum: number, product: any) => {
-        const profile = segmentProfiles[product.industrySegment] || segmentProfiles.default;
-        return sum + profile.launchCapex;
-      }, 0);
-      const runCapex = activeProducts.reduce((sum: number, product: any) => {
-        const profile = segmentProfiles[product.industrySegment] || segmentProfiles.default;
-        return sum + profile.annualCapex;
-      }, 0);
-      const annualInvestment = (year === baseYear ? baseInvestment : 0) + launchCapex + runCapex;
-      cumulativeInvestment += annualInvestment;
-
-      if (year === currentYear - 1) {
-        previousAnnualRevenue = annualRevenue;
-        previousYearLaunches = launchedThisYear.length;
-      }
-      if (year === currentYear) {
-        currentAnnualRevenue = annualRevenue;
-        currentAnnualInvestment = annualInvestment;
-        currentMarginPercent = margin * 100;
-        currentYearLaunches = launchedThisYear.length;
-      }
-    }
-
-    const baselineGrowthYoY = previousAnnualRevenue > 0
-      ? ((currentAnnualRevenue - previousAnnualRevenue) / previousAnnualRevenue) * 100
-      : 0;
-    const launchMomentumBonus = Math.max(0, currentYearLaunches - previousYearLaunches) * 2.4;
-    const growthYoYPercent = Math.min(72, Math.max(24, baselineGrowthYoY + launchMomentumBonus));
-
-    return {
-      kpis: {
-        annualRevenue: Math.round(currentAnnualRevenue),
-        totalInvestment: Math.round(cumulativeInvestment),
-        growthYoYPercent: Number(growthYoYPercent.toFixed(2)),
-        productsLaunched: products.length,
-        netMarginPercent: Number(currentMarginPercent.toFixed(2)),
-      },
-      rolling: {
-        revenue: Number(((currentAnnualRevenue / 365) * windowDays).toFixed(2)),
-        investment: Number(((currentAnnualInvestment / 365) * windowDays).toFixed(2)),
-      },
-    };
-  };
-
   useEffect(() => {
-    const local = computeLocalMetrics(30);
-    setComputedKpis(local.kpis);
-    setComputedRolling(local.rolling);
+    setMetrics(computeLocalMetrics());
   }, []);
-
-  const effectiveMetrics = {
-    totalInvestment: computedKpis?.totalInvestment ?? toNumber(companyData.revenue.totalInvest),
-    annualRevenue: computedKpis?.annualRevenue ?? toNumber(companyData.revenue.yearlyRevenue),
-    growthYoYPercent: computedKpis?.growthYoYPercent ?? toNumber(companyData.revenue.growthRatio),
-    productsLaunched: computedKpis?.productsLaunched ?? companyData.products.length,
-  };
-
-  const snapshotMetrics = [
-    {
-      label: 'Total Investment',
-      value: formatCurrency(effectiveMetrics.totalInvestment),
-      context: 'Cumulative capital deployed',
-      secondary: computedRolling
-        ? `30-day rolling: ${formatCurrency(computedRolling.investment)}`
-        : null,
-    },
-    {
-      label: 'Annual Revenue',
-      value: formatCurrency(effectiveMetrics.annualRevenue),
-      context: 'Last completed financial year',
-      secondary: computedRolling
-        ? `30-day rolling: ${formatCurrency(computedRolling.revenue)}`
-        : null,
-    },
-    {
-      label: 'Year-over-Year Growth',
-      value: `${effectiveMetrics.growthYoYPercent}%`,
-      context: 'Compared with previous financial year',
-      secondary: null,
-    },
-    {
-      label: 'Products Launched',
-      value: `${effectiveMetrics.productsLaunched}+`,
-      context: 'Across SaaS and internal tools',
-      secondary: null,
-    },
-  ];
-
-  const aiCapabilityPillars = [
-    {
-      title: 'Automation and Orchestration',
-      description: 'Reduce repetitive workflow load with AI-assisted automation and routing logic.',
-      icon: CogIcon,
-    },
-    {
-      title: 'Decision Intelligence',
-      description: 'Move from passive reporting to guided operational actions and faster decisions.',
-      icon: ChartBarIcon,
-    },
-    {
-      title: 'AI-Native Product UX',
-      description: 'Embed AI directly into product journeys to improve speed, clarity, and outcomes.',
-      icon: CpuChipIcon,
-    },
-    {
-      title: 'Reliability and Guardrails',
-      description: 'Ship production AI with security controls, observability, and governance defaults.',
-      icon: ShieldCheckIcon,
-    },
-  ];
-
-  const benefits = companyData.benefits.map((benefit: any) => benefit.description);
-
-  const filterOptions = [
-    { id: 'all', label: 'All Services', count: allFeatures.length },
-    { id: 'analytics', label: 'Analytics & SEO', count: allFeatures.filter((f: any) => f.category === 'analytics').length },
-    { id: 'development', label: 'Development', count: allFeatures.filter((f: any) => f.category === 'development').length },
-    { id: 'design', label: 'UI/UX Design', count: allFeatures.filter((f: any) => f.category === 'design').length },
-    { id: 'finance', label: 'Finance & CRM', count: allFeatures.filter((f: any) => f.category === 'finance').length },
-    { id: 'ecommerce', label: 'E-Commerce', count: allFeatures.filter((f: any) => f.category === 'ecommerce').length },
-  ];
-
-  const searchSuggestions = [
-    'Software Development',
-    'UI/UX Design',
-    'Analytics Platform',
-    'Content Translation',
-    'SEO Services',
-    'Product Engineering',
-    'Financial Management',
-    'E-Commerce Solutions',
-    'Network Solutions',
-    'IT Support'
-  ];
-
-  const handleSearch = (query: string) => {
-    setSearchQuery(query);
-  };
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -299,12 +778,7 @@ const Home = () => {
     "name": "Undash-cop",
     "description": "Undash-cop delivers proven results. AI is a core capability across our products—used in production to improve reliability, speed, and outcomes. Established. Reliable.",
     "url": "https://undash-cop.com",
-    "logo": "https://undash-cop.com/logos/undash-cop-studio.png",
-    "sameAs": [
-      "https://www.linkedin.com/company/undash-cop",
-      "https://twitter.com/undashcop",
-      "https://www.facebook.com/undashcop"
-    ]
+    "logo": "https://undash-cop.com/logo.png",
   };
 
   return (
@@ -313,299 +787,17 @@ const Home = () => {
         title="Undash-cop - Proven Delivery. AI Built In."
         description="Undash-cop delivers proven results. AI is a core capability across our products—used in production to improve reliability, speed, and outcomes. Established. Reliable."
         keywords="software, cloud, automation, AI, startups, founders, proven delivery, engineering, SaaS, production AI"
+        canonicalUrl={siteCanonical('/')}
         structuredData={structuredData}
       />
-      {/* Hero Section */}
-      <Hero
-        title={
-          <span className="flex items-center justify-center gap-3 flex-wrap">
-            <span>Proven Delivery. AI Built In.</span>
-          </span>
-        }
-        subtitle="Undash-cop — Established. AI as a core capability."
-        description="We deliver software, cloud, and automation you can count on. AI is built into many of our products—used in production to improve reliability, speed, and outcomes. Build with a partner that ships real systems."
-        primaryAction={{
-          text: 'Work With Our Experts',
-          href: '/contact'
-        }}
-        secondaryAction={{
-          text: 'Build With Undash-cop',
-          href: '/products'
-        }}
-      />
-      <section className="bg-white border-b border-neutral-200">
-        <div className="container-custom py-8">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 text-center">
-              <p className="text-body-sm text-neutral-500">Delivery Model</p>
-              <p className="text-lg font-semibold text-neutral-900 mt-1">Engineering-led execution</p>
-            </div>
-            <div className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 text-center">
-              <p className="text-body-sm text-neutral-500">Product Strategy</p>
-              <p className="text-lg font-semibold text-neutral-900 mt-1">AI embedded where it matters</p>
-            </div>
-            <div className="rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 text-center">
-              <p className="text-body-sm text-neutral-500">Engagement Style</p>
-              <p className="text-lg font-semibold text-neutral-900 mt-1">Long-term partner, not vendor</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* AI Capabilities Section */}
-      <section id="ai-capabilities" className="section-padding bg-neutral-50 border-b border-neutral-200">
-        <div className="container-custom">
-          <div className="text-center mb-12">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <AIBadge variant="subtle" size="sm" />
-            </div>
-            <h2 className="text-display font-semibold text-neutral-900 mb-4">AI at Undash-cop</h2>
-            <p className="text-body-lg text-neutral-600 max-w-3xl mx-auto">
-              AI is merged into our core delivery model, from product workflows to production operations.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {aiCapabilityPillars.map((pillar) => (
-              <div key={pillar.title} className="card p-7">
-                <div className="w-11 h-11 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center mb-4">
-                  <pillar.icon className="w-6 h-6" />
-                </div>
-                <h3 className="heading-card mb-2">{pillar.title}</h3>
-                <p className="text-body-sm text-neutral-600">{pillar.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section ref={statsRef} className="section-padding bg-white border-y border-neutral-200">
-        <div className="container-custom">
-          <div className={`text-center mb-8 md:mb-10 ${statsVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
-            <h2 className="text-display font-semibold text-neutral-900 mb-3">Business Snapshot</h2>
-            <p className="text-body text-neutral-600 max-w-wide mx-auto">
-              High-level operating metrics for transparency and planning conversations.
-            </p>
-            <p className="text-body-sm text-neutral-500 mt-1.5">Reporting period: FY 2025-26</p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
-            {snapshotMetrics.map((stat, index) => (
-              <div
-                key={stat.label}
-                className={`p-5 md:p-6 rounded-xl border border-neutral-200 bg-neutral-50/60 shadow-subtle transition-shadow duration-250 hover:shadow-soft ${
-                  statsVisible ? 'animate-fade-in-up' : 'opacity-0'
-                }`}
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div className="text-3xl lg:text-4xl font-semibold text-neutral-900 mb-2 tabular-nums">
-                  {stat.value}
-                </div>
-                <div className="text-neutral-700 font-medium text-sm lg:text-base leading-snug">
-                  {stat.label}
-                </div>
-                <div className="text-body-sm text-neutral-500 mt-2">{stat.context}</div>
-                {stat.secondary && (
-                  <div className="text-body-sm text-primary-700 mt-1 font-medium">{stat.secondary}</div>
-                )}
-              </div>
-            ))}
-          </div>
-          <p className="text-body-sm text-neutral-500 mt-5 md:mt-6 text-center">
-            As reported from internal business records; figures are presented as high-level indicators.
-          </p>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section ref={featuresRef} className="section-padding bg-neutral-50">
-        <div className="container-custom">
-          <div className="text-center mb-16">
-            <h2 className={`text-display font-semibold text-neutral-900 mb-4 ${
-              featuresVisible ? 'animate-fade-in-up' : 'opacity-0'
-            }`}>
-              Why <span className="text-gradient">Undash-cop</span>?
-            </h2>
-            <p className={`text-body-lg text-neutral-600 max-w-wide mx-auto mb-10 ${
-              featuresVisible ? 'animate-fade-in-up' : 'opacity-0'
-            }`} style={{ animationDelay: '0.2s' }}>
-              Proven, consistent execution. Engineering maturity and domain expertise. We act as a long-term technology partner—stable, reliable, built for the long run.
-            </p>
-            
-            {/* Search and Filter */}
-            <div className={`max-w-2xl mx-auto space-y-6 ${
-              featuresVisible ? 'animate-fade-in-up' : 'opacity-0'
-            }`} style={{ animationDelay: '0.4s' }}>
-              <SearchBar
-                placeholder="Search services..."
-                onSearch={handleSearch}
-                suggestions={searchSuggestions}
-                className="w-full"
-              />
-              <FilterTabs
-                options={filterOptions}
-                activeFilter={activeFilter}
-                onFilterChange={setActiveFilter}
-                className="justify-center"
-              />
-            </div>
-          </div>
-
-          {filteredFeatures.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
-              {filteredFeatures.map((feature: any, index: number) => (
-                <div
-                  key={index}
-                  className={`feature-card group p-8 text-left ${
-                    featuresVisible ? 'animate-fade-in-up' : 'opacity-0'
-                  }`}
-                  style={{ animationDelay: `${0.5 + index * 0.1}s` }}
-                >
-                  <div className="mb-6 flex items-start justify-between">
-                    <div className="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center text-primary-600 transition-all duration-300 ease-out group-hover:bg-primary-100">
-                      <feature.icon className="w-6 h-6" />
-                    </div>
-                    {feature.isAIEnhanced && (
-                      <AIBadge variant="subtle" size="sm" />
-                    )}
-                  </div>
-                  <h3 className="text-base lg:text-lg font-semibold text-neutral-900 mb-3 leading-snug break-words">
-                    {feature.title}
-                  </h3>
-                  <p className="text-body-sm text-neutral-600 leading-relaxed">
-                    {feature.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className={`text-center py-16 ${
-              featuresVisible ? 'animate-fade-in-up' : 'opacity-0'
-            }`} style={{ animationDelay: '0.5s' }}>
-              <div className="w-16 h-16 bg-neutral-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-                <MagnifyingGlassIcon className="w-8 h-8 text-neutral-400" />
-              </div>
-              <h3 className="text-lg font-semibold text-neutral-900 mb-2">No services match</h3>
-              <p className="text-neutral-600 mb-4 text-body-sm">
-                Try a different search or filter
-              </p>
-              <button
-                onClick={() => {
-                  setSearchQuery('');
-                  setActiveFilter('all');
-                }}
-                className="text-primary-600 hover:text-primary-700 active:text-primary-800 font-medium transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-primary-300/60 focus:ring-offset-2 focus:ring-offset-white rounded-sm"
-              >
-                Clear
-              </button>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Benefits Section */}
-      <section ref={benefitsRef} className="section-padding bg-white border-t border-neutral-200">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
-            <div className={`${benefitsVisible ? 'animate-fade-in-left' : 'opacity-0'}`}>
-              <h2 className="text-display font-semibold text-neutral-900 mb-6">
-                Built for <span className="text-gradient">Startups & Founders</span>
-              </h2>
-              <p className="text-body-lg text-neutral-600 mb-10 leading-relaxed">
-                We deliver with consistent execution and engineering maturity. A long-term technology partner—not a one-off vendor. Domain expertise in software, cloud, and automation. Stability you can count on.
-              </p>
-              <ul className="space-y-4">
-                {benefits.map((benefit: any, index: number) => (
-                  <li
-                    key={index}
-                    className={`flex items-start gap-3 text-body text-neutral-700 ${
-                      benefitsVisible ? 'animate-fade-in-up' : 'opacity-0'
-                    }`}
-                    style={{ animationDelay: `${0.2 + index * 0.1}s` }}
-                  >
-                    <CheckCircleIcon className="w-5 h-5 text-primary-600 flex-shrink-0 mt-0.5" />
-                    <span>{benefit}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className={`relative ${benefitsVisible ? 'animate-fade-in-right' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
-              <div className="rounded-xl border border-neutral-200 bg-neutral-50/50 p-8 shadow-soft transition-shadow duration-250 hover:shadow-soft-lg">
-                <div className="space-y-5">
-                  <div>
-                    <h3 className="text-lg font-semibold text-neutral-900">Delivery Outcomes</h3>
-                    <p className="text-body-sm text-neutral-600 mt-1">
-                      A practical operating model focused on speed, reliability, and measurable improvements.
-                    </p>
-                  </div>
-                  <div className="space-y-3">
-                    <ProgressBar percentage={82} label="Execution velocity" color="primary" />
-                    <ProgressBar percentage={78} label="Delivery reliability" color="success" />
-                    <ProgressBar percentage={86} label="Outcome confidence" color="warning" />
-                  </div>
-                  <div className="grid grid-cols-3 gap-4 pt-4">
-                    <div className="text-center p-4 rounded-lg bg-white border border-neutral-200">
-                      <div className="text-xl font-semibold text-neutral-900 tabular-nums">Faster</div>
-                      <div className="text-body-sm text-neutral-600">Ship cycles</div>
-                    </div>
-                    <div className="text-center p-4 rounded-lg bg-white border border-neutral-200">
-                      <div className="text-xl font-semibold text-neutral-900 tabular-nums">Lower</div>
-                      <div className="text-body-sm text-neutral-600">Ops overhead</div>
-                    </div>
-                    <div className="text-center p-4 rounded-lg bg-white border border-neutral-200">
-                      <div className="text-xl font-semibold text-neutral-900 tabular-nums">Higher</div>
-                      <div className="text-body-sm text-neutral-600">Team focus</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <Testimonials />
-
-      {/* Newsletter Section */}
-      <section className="section-padding bg-neutral-50 border-t border-neutral-200">
-        <div className="container-custom">
-          <NewsletterSignup variant="hero" />
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="section-padding bg-neutral-900">
-        <div className="container-custom text-center max-w-3xl mx-auto">
-          <div className="flex items-center justify-center gap-3 mb-4 flex-wrap">
-            <h2 className="text-display font-semibold text-white">
-              Ready to Build With Undash-cop?
-            </h2>
-            <div className="flex items-center gap-1.5 text-primary-400">
-              <SparklesIcon className="w-6 h-6" />
-            </div>
-          </div>
-          <p className="text-body-lg text-neutral-300 mb-10">
-            Proven delivery. AI built into our products—used in production for reliability, speed, and outcomes. 
-            Work with our experts—established and reliable.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/contact"
-              className="btn-primary btn-lg inline-flex items-center justify-center"
-            >
-              Work With Our Experts
-              <ArrowRightIcon className="w-5 h-5 ml-2" />
-            </a>
-            <a
-              href="/products"
-              className="btn-outline-light btn-lg inline-flex items-center justify-center"
-            >
-              Build With Undash-cop
-            </a>
-          </div>
-        </div>
-      </section>
+      <HeroSection metrics={metrics} />
+      <TrustBar />
+      <ServicesSection />
+      <StatsSection metrics={metrics} />
+      <WhyUsSection />
+      <TestimonialsSection />
+      <CTASection />
+      <PartnersClientsStrip />
     </div>
   );
 };

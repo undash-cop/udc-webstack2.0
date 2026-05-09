@@ -1,74 +1,44 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { ArrowRight, Clock, Eye, Users, BarChart3, Search } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import Card from '../components/Card';
-import { caseStudiesData, getCaseStudiesByIndustry } from '../data/caseStudiesData';
-import { 
-  ArrowRightIcon,
-  ChartBarIcon,
-  ClockIcon,
-  CheckCircleIcon,
-  EyeIcon,
-  HeartIcon,
-  DocumentTextIcon,
-  UserGroupIcon,
-  CurrencyDollarIcon
-} from '@heroicons/react/24/outline';
+import { caseStudiesData, getCaseStudiesByIndustry, type CaseStudy } from '../data/caseStudiesData';
+import { Reveal } from '../components/ui/Reveal';
 
 const CaseStudies = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [viewMode, setViewMode] = useState('grid'); // grid, list, detailed
-  const [sortBy, setSortBy] = useState('recent'); // recent, popular, featured
+  const [sortBy, setSortBy] = useState('recent');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Use centralized data
   const caseStudies = caseStudiesData;
+  const categories = ['All', 'Cybersecurity', 'SaaS', 'Travel & Hospitality', 'FinTech', 'ERP & Operations', 'E-Commerce'];
 
-
-  const categories = [
-    'All',
-    'Cybersecurity',
-    'SaaS',
-    'Travel & Hospitality',
-    'FinTech',
-    'ERP & Operations',
-    'E-Commerce'
-  ];
-  
-  // Enhanced filtering and sorting
-  const filteredStudies = getCaseStudiesByIndustry(selectedCategory).filter((study: any) => {
-    const matchesSearch = searchQuery === '' || 
+  const filteredStudies = getCaseStudiesByIndustry(selectedCategory).filter((study: CaseStudy) => {
+    const matchesSearch = searchQuery === '' ||
       study.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       study.client.toLowerCase().includes(searchQuery.toLowerCase()) ||
       study.industry.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesSearch;
-  }).sort((a: any, b: any) => {
-    switch (sortBy) {
-      case 'popular':
-        return (b.views || 0) - (a.views || 0);
-      case 'featured':
-        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-      case 'recent':
-      default:
-        const dateA = new Date(a.publishedDate || a.lastUpdated || 0).getTime();
-        const dateB = new Date(b.publishedDate || b.lastUpdated || 0).getTime();
-        return dateB - dateA;
-    }
+  }).sort((a: CaseStudy, b: CaseStudy) => {
+    if (sortBy === 'popular') return (b.views || 0) - (a.views || 0);
+    if (sortBy === 'featured') return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+    return new Date(b.publishedDate || b.lastUpdated || 0).getTime() - new Date(a.publishedDate || a.lastUpdated || 0).getTime();
   });
 
-  const featuredStudies = caseStudies.filter(study => study.featured);
+  const featuredStudies = caseStudies.filter((s: CaseStudy) => s.featured);
+
   const caseStudiesListingSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": "Undash-cop Case Studies",
-    "itemListOrder": "https://schema.org/ItemListOrderDescending",
     "numberOfItems": caseStudies.length,
-    "itemListElement": caseStudies.slice(0, 50).map((study: any, index: number) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "url": `https://undash-cop.com/case-studies/${study.id}`,
-      "name": study.title
-    }))
+  };
+
+  const selectStyle: React.CSSProperties = {
+    background: 'var(--c-surface)', border: '1px solid var(--c-border)', borderRadius: '0.75rem',
+    color: 'var(--c-text-2)', padding: '0.625rem 1rem', fontSize: '0.875rem',
+    fontFamily: '"DM Sans", sans-serif', outline: 'none', appearance: 'none',
   };
 
   return (
@@ -81,293 +51,228 @@ const CaseStudies = () => {
         structuredData={caseStudiesListingSchema}
       />
 
-      {/* Hero Section */}
-      <section className="section-padding bg-neutral-50">
-        <div className="container-custom text-center">
-          <h1 className="text-display md:text-display-lg font-semibold text-neutral-900 mb-6">
-            Case Studies
-          </h1>
-          <p className="text-body-lg text-neutral-600 max-w-3xl mx-auto mb-8">
-            How we've helped startups and businesses across industries with software, cloud, 
-            and automation. Each case study shows real results and measurable impact.
-          </p>
-          
-
-          {/* Search and Filters */}
-          <div className="flex flex-col md:flex-row gap-4 mb-8 max-w-4xl mx-auto">
-            <div className="flex-1">
-              <input
-                type="text"
-                placeholder="Search case studies..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              />
-            </div>
-            <div className="flex gap-2">
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+      {/* Hero */}
+      <section
+        className="relative overflow-hidden"
+        style={{
+          background: `radial-gradient(ellipse 60% 50% at 20% 50%, rgba(0,194,255,0.07) 0%, transparent 60%), var(--c-bg)`,
+          paddingTop: '5rem',
+          paddingBottom: '4rem',
+        }}
+      >
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center max-w-3xl mx-auto"
+          >
+            <span className="badge-cyan mb-5 inline-flex">Case Studies</span>
+            <h1
+              className="font-display font-extrabold tracking-tight mb-5 mt-4"
+              style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: '1.0', color: 'var(--c-text-1)' }}
+            >
+              Real Results,{' '}
+              <span
+                style={{
+                  background: 'linear-gradient(135deg, var(--c-cyan) 0%, #60a5fa 100%)',
+                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+                }}
               >
+                Measurable Impact
+              </span>
+            </h1>
+            <p className="font-body font-light leading-relaxed mb-8" style={{ color: 'var(--c-text-2)', fontSize: '1.0625rem' }}>
+              How we've helped startups and businesses across industries with software, cloud, and automation.
+            </p>
+
+            {/* Controls */}
+            <div className="flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto">
+              <div className="flex-1 relative">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--c-text-3)' }} />
+                <input
+                  type="text"
+                  placeholder="Search case studies..."
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  className="w-full pl-10 pr-4 py-3 rounded-xl font-body text-sm outline-none"
+                  style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)', color: 'var(--c-text-1)' }}
+                  onFocusCapture={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-cyan)'; }}
+                  onBlurCapture={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border)'; }}
+                />
+              </div>
+              <select value={sortBy} onChange={e => setSortBy(e.target.value)} style={selectStyle}>
                 <option value="recent">Most Recent</option>
                 <option value="popular">Most Popular</option>
                 <option value="featured">Featured</option>
               </select>
-              <div className="flex border border-neutral-300 rounded-lg overflow-hidden">
+            </div>
+
+            {/* Category filters */}
+            <div className="flex flex-wrap justify-center gap-2 mt-5">
+              {categories.map(cat => (
                 <button
-                  onClick={() => setViewMode('grid')}
-                  className={`px-3 py-3 ${viewMode === 'grid' ? 'bg-primary-600 text-white' : 'bg-white text-neutral-700'}`}
-                  aria-label="Switch to grid view"
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className="px-3 py-1.5 rounded-lg font-body text-xs font-medium transition-all duration-200"
+                  style={{
+                    background: selectedCategory === cat ? 'var(--c-cyan)' : 'var(--c-surface)',
+                    color: selectedCategory === cat ? 'var(--c-bg)' : 'var(--c-text-2)',
+                    border: `1px solid ${selectedCategory === cat ? 'var(--c-cyan)' : 'var(--c-border)'}`,
+                  }}
                 >
-                  <ChartBarIcon className="h-5 w-5" />
+                  {cat}
                 </button>
-                <button
-                  onClick={() => setViewMode('list')}
-                  className={`px-3 py-3 ${viewMode === 'list' ? 'bg-primary-600 text-white' : 'bg-white text-neutral-700'}`}
-                  aria-label="Switch to list view"
-                >
-                  <DocumentTextIcon className="h-5 w-5" />
-                </button>
-              </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Featured */}
+      {featuredStudies.length > 0 && selectedCategory === 'All' && searchQuery === '' && (
+        <section className="py-12" style={{ borderTop: '1px solid var(--c-border)' }}>
+          <div className="container-custom">
+            <Reveal>
+              <h2 className="font-display font-bold mb-8" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', color: 'var(--c-text-1)' }}>
+                Featured Projects
+              </h2>
+            </Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              {featuredStudies.slice(0, 2).map((study: CaseStudy, i: number) => (
+                <Reveal key={study.id} delay={i * 0.07}>
+                  <Link to={`/case-studies/${study.id}`} className="block group">
+                    <motion.div
+                      whileHover={{ y: -4, borderColor: 'rgba(0,194,255,0.35)' }}
+                      transition={{ duration: 0.2 }}
+                      className="rounded-2xl overflow-hidden"
+                      style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}
+                    >
+                      <div className="relative h-52 overflow-hidden">
+                        <img src={study.image} alt={study.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                        <div className="absolute top-3 left-3">
+                          <span className="font-mono text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--c-cyan)', color: 'var(--c-bg)' }}>Featured</span>
+                        </div>
+                      </div>
+                      <div className="p-6">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="font-mono text-xs px-2 py-0.5 rounded" style={{ background: 'var(--c-elevated)', color: 'var(--c-text-3)' }}>{study.industry}</span>
+                          <span className="flex items-center gap-1 font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
+                            <Clock className="w-3 h-3" />{study.duration}
+                          </span>
+                        </div>
+                        <h3 className="font-display font-bold text-lg mb-2" style={{ color: 'var(--c-text-1)' }}>{study.title}</h3>
+                        <p className="font-body text-sm leading-relaxed mb-4 line-clamp-2" style={{ color: 'var(--c-text-2)' }}>{study.challenge}</p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3 font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
+                            {study.views && <span className="flex items-center gap-1"><Eye className="w-3 h-3" />{study.views}</span>}
+                            {study.client && <span className="flex items-center gap-1"><Users className="w-3 h-3" />{study.client}</span>}
+                          </div>
+                          <span className="flex items-center gap-1 font-body text-xs font-medium" style={{ color: 'var(--c-cyan)' }}>
+                            Read More <ArrowRight className="w-3 h-3" />
+                          </span>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </Link>
+                </Reveal>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Featured Case Studies */}
-      <section className="section-padding">
+      {/* All studies */}
+      <section className="section-padding" style={{ background: 'var(--c-surface)', borderTop: '1px solid var(--c-border)' }}>
         <div className="container-custom">
-          <div className="text-center mb-16">
-            <h2 className="heading-section">Featured Projects</h2>
-            <p className="text-lg text-neutral-600">Our most impactful and successful project implementations</p>
-          </div>
+          <Reveal className="mb-8">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display font-bold" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', color: 'var(--c-text-1)' }}>
+                {selectedCategory === 'All' && searchQuery === '' ? 'All Case Studies' : 'Results'}
+              </h2>
+              <p className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
+                {filteredStudies.length} case stud{filteredStudies.length !== 1 ? 'ies' : 'y'}
+              </p>
+            </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {featuredStudies.map((study: any) => (
-              <Link key={study.id} to={`/case-studies/${study.id}`} className="block group">
-                <Card className="overflow-hidden hover:shadow-soft-lg transition-shadow duration-250">
-                <div className="relative">
-                  <img
-                    src={study.image}
-                    alt={study.title}
-                    className="w-full h-64 object-cover"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-primary-600 text-white px-3 py-1 rounded-full text-sm font-medium">
-                      Featured
-                    </span>
-                  </div>
-                </div>
-                
-                <div className="p-8">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="bg-neutral-100 text-neutral-700 px-3 py-1 rounded-full text-sm font-medium">
-                      {study.industry}
-                    </span>
-                    <div className="flex items-center text-sm text-neutral-500">
-                      <ClockIcon className="w-4 h-4 mr-1" />
-                      {study.duration}
-                    </div>
-                  </div>
-
-                  <h3 className="heading-section mb-4">{study.title}</h3>
-                  <p className="text-neutral-600 mb-6">{study.challenge}</p>
-
-                  <div className="grid grid-cols-2 gap-4 mb-6 text-sm">
-                    <div className="flex items-center">
-                      <UserGroupIcon className="w-4 h-4 text-neutral-400 mr-2" />
-                      <span>{study.teamSize}</span>
-                    </div>
-                    <div className="flex items-center">
-                      <CurrencyDollarIcon className="w-4 h-4 text-neutral-400 mr-2" />
-                      <span>{study.budget}</span>
-                    </div>
-                  </div>
-
-                  <div className="mb-6">
-                    <h4 className="font-semibold text-neutral-900 mb-2">Key Results:</h4>
-                    <ul className="space-y-1">
-                      {study.results.slice(0, 2).map((result: any, index: number) => (
-                        <li key={index} className="flex items-center text-sm text-neutral-600">
-                          <CheckCircleIcon className="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
-                          {result}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <div className="flex flex-wrap gap-1">
-                      {study.technologies.slice(0, 3).map((tech: any, index: number) => (
-                        <span key={index} className="bg-neutral-100 text-neutral-700 px-2 py-1 rounded text-xs">
-                          {tech}
-                        </span>
-                      ))}
-                      {study.technologies.length > 3 && (
-                        <span className="text-neutral-500 text-xs">+{study.technologies.length - 3} more</span>
+          {filteredStudies.length === 0 ? (
+            <div className="text-center py-16">
+              <BarChart3 className="w-10 h-10 mx-auto mb-3" style={{ color: 'var(--c-text-3)' }} />
+              <p className="font-body" style={{ color: 'var(--c-text-2)' }}>No case studies found matching your criteria.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredStudies.map((study: CaseStudy, i: number) => (
+                <Reveal key={study.id} delay={i * 0.04}>
+                  <Link to={`/case-studies/${study.id}`} className="block group h-full">
+                    <motion.div
+                      whileHover={{ y: -3, borderColor: 'rgba(0,194,255,0.3)' }}
+                      transition={{ duration: 0.2 }}
+                      className="rounded-2xl overflow-hidden h-full flex flex-col"
+                      style={{ background: 'var(--c-elevated)', border: '1px solid var(--c-border)' }}
+                    >
+                      {study.image && (
+                        <div className="relative h-36 overflow-hidden flex-shrink-0">
+                          <img src={study.image} alt={study.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                        </div>
                       )}
-                    </div>
-                    <button className="text-primary-600 hover:text-primary-700 font-medium flex items-center">
-                      Read Full Case Study
-                      <ArrowRightIcon className="w-4 h-4 ml-1" />
-                    </button>
-                  </div>
-                </div>
-              </Card>
-              </Link>
-            ))}
-          </div>
+                      <div className="p-5 flex flex-col flex-grow">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="font-mono text-xs px-2 py-0.5 rounded" style={{ background: 'var(--c-muted)', color: 'var(--c-text-3)' }}>{study.industry}</span>
+                          {study.duration && <span className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>{study.duration}</span>}
+                        </div>
+                        <h3 className="font-display font-semibold mb-2" style={{ color: 'var(--c-text-1)', fontSize: '1rem' }}>{study.title}</h3>
+                        <p className="font-body text-xs leading-relaxed mb-3 line-clamp-2 flex-grow" style={{ color: 'var(--c-text-2)' }}>{study.challenge}</p>
+                        <div className="flex items-center justify-between mt-auto pt-3" style={{ borderTop: '1px solid var(--c-border)' }}>
+                          <span className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>{study.client}</span>
+                          <span className="flex items-center gap-1 font-body text-xs font-medium" style={{ color: 'var(--c-cyan)' }}>View <ArrowRight className="w-3 h-3" /></span>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Category Filter */}
-      <section className="section-padding bg-neutral-50">
-        <div className="container-custom">
-          <div className="text-center mb-8">
-            <h2 className="heading-section">Browse by Industry</h2>
-            <p className="text-neutral-600">Filter case studies by industry to find relevant examples</p>
-          </div>
-          
-          <div className="flex flex-wrap justify-center gap-4">
-            {categories.map((category: any) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-6 py-3 rounded-full border transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-primary-400/60 focus:ring-offset-2 focus:ring-offset-white active:scale-[0.98] ${
-                  selectedCategory === category
-                    ? 'bg-primary-600 hover:bg-primary-650 active:bg-primary-700 text-white border-primary-600 shadow-soft'
-                    : 'border-primary-200 text-primary-700 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:bg-primary-650'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* All Case Studies */}
-      <section className="section-padding">
-        <div className="container-custom">
-          <div className="text-center mb-16">
-            <h2 className="heading-section">
-              {selectedCategory === 'All' ? 'All Case Studies' : `${selectedCategory} Projects`}
-            </h2>
-            <p className="text-lg text-neutral-600">
-              {filteredStudies.length} case study{filteredStudies.length !== 1 ? 'ies' : ''} found
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredStudies.map((study: any) => (
-              <Link 
-                key={study.id} 
-                to={`/case-studies/${study.id}`} 
-                className="block group"
-              >
-                <div className="card overflow-hidden group-hover:border-primary-300">
-                  <div className="relative">
-                    <img
-                      src={study.image}
-                      alt={study.title}
-                      className="w-full h-48 object-cover"
-                    />
-                    {study.featured && (
-                      <div className="absolute top-4 left-4 bg-primary-600 text-white px-2 py-1 rounded text-xs font-medium">
-                        Featured
-                      </div>
-                    )}
-                    <div className="absolute top-4 right-4 flex gap-2">
-                      <div className="bg-black bg-opacity-50 text-white px-2 py-1 rounded text-xs flex items-center gap-1">
-                        <EyeIcon className="h-3 w-3" />
-                        {study.views || 0}
-                      </div>
-                      <div className="bg-black bg-opacity-50 text-white px-2 py-1 rounded text-xs flex items-center gap-1">
-                        <HeartIcon className="h-3 w-3" />
-                        {study.likes || 0}
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="p-6">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="bg-neutral-100 text-neutral-700 px-2 py-1 rounded text-sm font-medium">
-                        {study.industry}
-                      </span>
-                      <div className="flex items-center text-sm text-neutral-500">
-                        <ClockIcon className="w-4 h-4 mr-1" />
-                        {study.duration}
-                      </div>
-                    </div>
-
-                    <h3 className="text-xl font-bold text-neutral-900 mb-3">{study.title}</h3>
-                    <p className="text-neutral-600 text-sm mb-4 line-clamp-3">{study.challenge}</p>
-
-                    <div className="mb-4">
-                      <h4 className="font-semibold text-neutral-900 mb-2 text-sm">Key Results:</h4>
-                      <ul className="space-y-1">
-                        {study.results.slice(0, 2).map((result: any, index: number) => (
-                          <li key={index} className="flex items-center text-xs text-neutral-600">
-                            <CheckCircleIcon className="w-3 h-3 text-green-500 mr-2 flex-shrink-0" />
-                            {result}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div className="flex flex-wrap gap-1">
-                        {study.technologies.slice(0, 2).map((tech: any, index: number) => (
-                          <span key={index} className="bg-neutral-100 text-neutral-700 px-2 py-1 rounded text-xs">
-                            {tech}
-                          </span>
-                        ))}
-                        {study.technologies.length > 2 && (
-                          <span className="text-neutral-500 text-xs">+{study.technologies.length - 2}</span>
-                        )}
-                      </div>
-                      <div className="text-primary-600 group-hover:text-primary-700 font-medium text-sm flex items-center transition-colors">
-                        View Details
-                        <ArrowRightIcon className="w-3 h-3 ml-1 group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="section-padding bg-primary-600">
+      <section className="py-16 md:py-20" style={{ background: 'var(--c-navy)' }}>
         <div className="container-custom text-center">
-          <h2 className="heading-section text-white mb-0">
-            Ready to Start Your Success Story?
-          </h2>
-          <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
-            Discuss how we can help with software, cloud, or automation for your business. 
-            Join the ranks of our successful clients.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/contact"
-              className="btn-secondary btn-lg inline-flex items-center justify-center"
+          <Reveal>
+            <h2
+              className="font-display font-bold text-white mb-4"
+              style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}
             >
-              Start Your Project
-              <ArrowRightIcon className="w-5 h-5 ml-2" />
-            </a>
-            <a
-              href="/pricing"
-              className="btn-outline-light btn-lg inline-flex items-center justify-center"
-            >
-              View Pricing
-            </a>
-          </div>
+              Ready for results like these?
+            </h2>
+            <p className="font-body text-lg mb-8 max-w-xl mx-auto" style={{ color: '#8EA3B8' }}>
+              Tell us about your product or platform — we&apos;ll scope delivery and show you how we work.
+            </p>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ background: '#ffffff', color: 'var(--c-navy)' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-surface-2)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff'; }}
+              >
+                Talk to our team <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/book-demo"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ border: '1px solid rgba(255,255,255,0.2)', color: '#C8D4E3' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = '#ffffff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.4)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.color = '#C8D4E3'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.2)'; }}
+              >
+                Book a demo <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
-
     </div>
   );
 };

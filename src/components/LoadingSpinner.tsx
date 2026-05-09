@@ -1,4 +1,4 @@
-import fulllogoSrc from '../assets/fulllogo.png';
+import { FulllogoPicture } from './ui/FulllogoPicture';
 
 interface LoadingSpinnerProps {
   size?: 'sm' | 'md' | 'lg';
@@ -24,12 +24,10 @@ const LoadingSpinner = ({
   };
 
   return (
-    <img
-      src={fulllogoSrc}
+    <FulllogoPicture
       alt="Loading"
       className={`${sizeClasses[size]} h-auto animate-pulse-slow ${colorClasses[color]} ${className}`}
       loading="eager"
-      decoding="async"
     />
   );
 };

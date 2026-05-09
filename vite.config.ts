@@ -17,10 +17,12 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ['react', 'react-dom', 'react-router-dom'],
-          ui: ['@headlessui/react', '@heroicons/react'],
-          forms: ['react-hook-form'],
-          utils: ['react-hot-toast', 'react-meta-seo']
+          vendor:  ['react', 'react-dom', 'react-router-dom'],
+          motion:  ['framer-motion'],
+          icons:   ['lucide-react'],
+          forms:   ['react-hook-form', 'zod', '@hookform/resolvers'],
+          utils:   ['react-hot-toast', 'react-meta-seo', 'clsx', 'tailwind-merge'],
+          fonts:   ['@fontsource/plus-jakarta-sans', '@fontsource/inter'],
         }
       }
     },
@@ -32,11 +34,13 @@ export default defineConfig({
       'react',
       'react-dom',
       'react-router-dom',
-      '@headlessui/react',
-      '@heroicons/react',
+      'framer-motion',
+      'lucide-react',
       'react-hook-form',
       'react-hot-toast',
-      'react-meta-seo'
+      'react-meta-seo',
+      'clsx',
+      'tailwind-merge',
     ]
   },
   server: {

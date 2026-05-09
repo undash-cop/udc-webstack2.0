@@ -1,4 +1,5 @@
 import { Title, Meta, Link, OpenGraph, TwitterCard, Schema } from 'react-meta-seo';
+import { absolutizeOgImage, siteCanonical } from '../utils/seo';
 
 interface SEOHeadProps {
   title?: string;
@@ -29,7 +30,8 @@ const SEOHead = ({
   const fullTitle = title.includes("Undash-cop") ? title : `${title} | Undash-cop`;
   const optimizedTitle = clampText(fullTitle, 60);
   const optimizedDescription = clampText(description, 155);
-  const currentUrl = canonicalUrl || (typeof window !== 'undefined' ? window.location.href : 'https://undash-cop.com');
+  const currentUrl =
+    canonicalUrl || (typeof window !== 'undefined' ? window.location.href : 'https://undash-cop.com/');
   const normalizeCanonical = (url: string) => {
     try {
       const parsed = new URL(url);
@@ -40,11 +42,14 @@ const SEOHead = ({
       }
       return parsed.toString();
     } catch {
+      try {
+        if (url.startsWith('/')) return siteCanonical(url);
+      } catch { /* noop */ }
       return url;
     }
   };
   const canonical = normalizeCanonical(currentUrl);
-  const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `https://undash-cop.com${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+  const absoluteOgImage = absolutizeOgImage(ogImage);
 
   return (
     <>
@@ -53,7 +58,7 @@ const SEOHead = ({
       <Meta name="description" content={optimizedDescription} />
       <Meta name="keywords" content={keywords} />
       <Meta name="author" content="Undash-cop" />
-      <Meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <Meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
       <Meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
       <Meta name="robots" content={noIndex ? "noindex, nofollow" : "index, follow"} />
 

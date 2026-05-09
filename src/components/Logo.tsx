@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { LocalPicture } from './ui/LocalPicture';
 
 interface LogoProps {
   variant?: 'light' | 'dark';
@@ -19,11 +20,11 @@ const Logo = ({
     lg: 'h-16 w-16'
   };
 
-  const pixelSizes = {
-    sm: 32,
-    md: 48,
-    lg: 64
-  };
+  const logoAsset = {
+    sm: '32',
+    md: '48',
+    lg: '64',
+  } as const;
 
   const textSizeClasses = {
     sm: 'text-sm',
@@ -31,19 +32,20 @@ const Logo = ({
     lg: 'text-2xl'
   };
 
-  const getLogoSrc = () => '/logo.png';
+  const px = logoAsset[size];
 
   return (
     <Link to="/" className={`flex items-center space-x-3 ${className}`}>
       <div className={`${sizeClasses[size]} flex items-center justify-center`}>
-        <img
-          src={getLogoSrc()}
+        <LocalPicture
+          webpSrc={`/logo-${px}.webp`}
+          fallbackSrc={`/logo-${px}.png`}
           alt="Undash-cop Logo"
-          width={pixelSizes[size]}
-          height={pixelSizes[size]}
+          width={Number(px)}
+          height={Number(px)}
           className="h-full w-full object-contain"
           loading="eager"
-          decoding="async"
+          fetchPriority="high"
         />
       </div>
       {showText && (

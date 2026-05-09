@@ -1,51 +1,17 @@
+import { LegalPage } from '../components/ui/LegalPage';
 import { Link } from 'react-router-dom';
-import { ArrowLeftIcon, ShieldCheckIcon, DocumentTextIcon, GlobeAltIcon, UserGroupIcon, CalendarDaysIcon, EnvelopeIcon, ExclamationTriangleIcon, EyeIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
+import { ShieldCheckIcon, DocumentTextIcon, GlobeAltIcon, UserGroupIcon, CalendarDaysIcon, EnvelopeIcon, ExclamationTriangleIcon, EyeIcon, Cog6ToothIcon } from '@heroicons/react/24/outline';
 import companyData from '../data/companyData';
-
-const LAST_UPDATED = 'May 2, 2026';
 
 const PrivacyPolicy = () => {
   return (
-    <div className="bg-neutral-50 section-padding">
-      <div className="container-custom">
-        {/* Breadcrumbs */}
-        <nav className="flex items-center space-x-2 text-sm text-neutral-600 mb-8">
-          <Link to="/" className="hover:text-primary-600 active:text-primary-700 transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-primary-300/60 focus:ring-offset-2 focus:ring-offset-white rounded-sm">Home</Link>
-          <span>/</span>
-          <span className="text-neutral-900 font-medium">Privacy Policy</span>
-        </nav>
-
-        {/* Back Button */}
-        <div className="mb-8">
-          <Link 
-            to="/" 
-            className="inline-flex items-center text-primary-600 hover:text-primary-700 active:text-primary-800 transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-primary-300/60 focus:ring-offset-2 focus:ring-offset-white rounded-sm"
-          >
-            <ArrowLeftIcon className="h-4 w-4 mr-2" />
-            Back to Home
-          </Link>
-        </div>
-
-        {/* Main Content */}
-        <div className="card p-8 lg:p-12">
-          {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-6">
-              <ShieldCheckIcon className="h-8 w-8 text-primary-600" />
-            </div>
-            <h1 className="heading-page">Privacy Policy</h1>
-            <p className="heading-page-muted mx-auto text-center">
-              Your privacy is important to us. This policy explains how we collect, use, and protect your information in compliance with GDPR, CCPA, and other applicable privacy laws.
-            </p>
-            <div className="mt-6 text-sm text-neutral-500">
-              Last updated: {LAST_UPDATED}
-            </div>
-          </div>
-
-          {/* Content Sections */}
-          <div className="prose prose-lg max-w-none">
-            <div className="grid gap-8">
-              {/* Introduction */}
+    <LegalPage
+      title="Privacy Policy"
+      lastUpdated="May 2, 2026"
+      canonicalPath="/privacy-policy"
+      seoDescription="How Undash-cop collects, uses, stores, and protects personal data across our website and services (GDPR, CCPA, and DPDPA-aligned)."
+    >
+                    {/* Introduction */}
               <section className="bg-neutral-50 rounded-lg p-6">
                 <h2 className="heading-section flex items-center">
                   <DocumentTextIcon className="h-6 w-6 text-primary-600 mr-3" />
@@ -367,11 +333,7 @@ const PrivacyPolicy = () => {
                   </p>
                 </div>
               </section>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </LegalPage>
   );
 };
 

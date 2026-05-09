@@ -37,6 +37,12 @@ export const generateSitemap = (): SitemapUrl[] => {
       priority: 0.8
     },
     {
+      loc: `${baseUrl}/book-demo`,
+      lastmod: currentDate,
+      changefreq: 'monthly',
+      priority: 0.72
+    },
+    {
       loc: `${baseUrl}/blog`,
       lastmod: currentDate,
       changefreq: 'weekly',
@@ -75,20 +81,20 @@ export const generateSitemap = (): SitemapUrl[] => {
   ];
 
   // Generate product detail pages
-  const productPages: SitemapUrl[] = companyData.products.map((product: any) => ({
+  const productPages: SitemapUrl[] = (companyData.products as Array<{ name: string }>).map((product) => ({
     loc: `${baseUrl}/products/${product.name.toLowerCase().replace(/\s+/g, '-')}`,
     lastmod: currentDate,
-    changefreq: 'weekly',
+    changefreq: 'weekly' as const,
     priority: 0.8
   }));
 
-  // Generate blog post pages (if you have blog data)
-  const blogPages: SitemapUrl[] = companyData.blogs?.map((blog: any) => ({
-    loc: `${baseUrl}/blog/${blog.id}`,
-    lastmod: blog.date || currentDate,
-    changefreq: 'monthly',
+  // Generate blog post pages
+  const blogPages: SitemapUrl[] = (companyData.blogs as Array<{ id?: string; date?: string }> | undefined)?.map((blog) => ({
+    loc: `${baseUrl}/blog/${blog.id ?? ''}`,
+    lastmod: blog.date ?? currentDate,
+    changefreq: 'monthly' as const,
     priority: 0.6
-  })) || [];
+  })) ?? [];
 
   // Generate case study pages (if you have case study data)
   const caseStudyPages: SitemapUrl[] = [

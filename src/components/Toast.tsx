@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { CheckCircleIcon, ExclamationTriangleIcon, InformationCircleIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { useEffect, useCallback, useState } from 'react';
+import { CheckCircle, AlertTriangle, Info, X } from 'lucide-react';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
 
@@ -12,81 +12,60 @@ interface ToastProps {
   onClose: (id: string) => void;
 }
 
+const ICON_MAP = {
+  success: <CheckCircle className="h-5 w-5 text-green-600" />,
+  error:   <AlertTriangle className="h-5 w-5 text-red-600" />,
+  warning: <AlertTriangle className="h-5 w-5 text-amber-600" />,
+  info:    <Info className="h-5 w-5 text-blue-600" />,
+};
+
+const BG_MAP = {
+  success: { background: '#F0FDF4', border: '1px solid #BBF7D0' },
+  error:   { background: '#FEF2F2', border: '1px solid #FECACA' },
+  warning: { background: '#FFFBEB', border: '1px solid #FDE68A' },
+  info:    { background: 'var(--c-blue-light)', border: '1px solid rgba(26,111,232,0.2)' },
+};
+
 const Toast = ({ id, type, title, message, duration = 5000, onClose }: ToastProps) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isLeaving, setIsLeaving] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  const handleClose = useCallback(() => {
+    setVisible(false);
+    setTimeout(() => onClose(id), 300);
+  }, [id, onClose]);
 
   useEffect(() => {
-    // Trigger entrance animation
-    const timer = setTimeout(() => setIsVisible(true), 100);
-    
-    // Auto close timer
-    const closeTimer = setTimeout(() => {
-      handleClose();
-    }, duration);
-
-    return () => {
-      clearTimeout(timer);
-      clearTimeout(closeTimer);
-    };
-  }, [duration]);
-
-  const handleClose = () => {
-    setIsLeaving(true);
-    setTimeout(() => {
-      onClose(id);
-    }, 300);
-  };
-
-  const getIcon = () => {
-    switch (type) {
-      case 'success':
-        return <CheckCircleIcon className="h-6 w-6 text-green-500" />;
-      case 'error':
-        return <ExclamationTriangleIcon className="h-6 w-6 text-red-500" />;
-      case 'warning':
-        return <ExclamationTriangleIcon className="h-6 w-6 text-yellow-500" />;
-      case 'info':
-        return <InformationCircleIcon className="h-6 w-6 text-blue-500" />;
-    }
-  };
-
-  const getColors = () => {
-    switch (type) {
-      case 'success':
-        return 'bg-green-50 border-green-200';
-      case 'error':
-        return 'bg-red-50 border-red-200';
-      case 'warning':
-        return 'bg-yellow-50 border-yellow-200';
-      case 'info':
-        return 'bg-blue-50 border-blue-200';
-    }
-  };
+    const show = setTimeout(() => setVisible(true), 50);
+    const hide = setTimeout(handleClose, duration);
+    return () => { clearTimeout(show); clearTimeout(hide); };
+  }, [duration, handleClose]);
 
   return (
     <div
-      className={`
-        relative w-full max-w-sm bg-white backdrop-blur-sm rounded-xl shadow-soft-lg border border-neutral-200 p-4 transition-all duration-300
-        ${isVisible && !isLeaving ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'}
-        ${getColors()}
-      `}
+      className="relative w-full max-w-sm rounded-xl p-4 transition-all duration-300 shadow-nav"
+      style={{
+        ...BG_MAP[type],
+        transform: visible ? 'translateX(0)' : 'translateX(100%)',
+        opacity: visible ? 1 : 0,
+      }}
+      role="alert"
+      aria-live="polite"
     >
-      <div className="flex items-start space-x-3">
-        <div className="flex-shrink-0">
-          {getIcon()}
-        </div>
+      <div className="flex items-start gap-3">
+        <div className="flex-shrink-0 mt-0.5">{ICON_MAP[type]}</div>
         <div className="flex-1 min-w-0">
-          <h4 className="text-sm font-semibold text-neutral-900">{title}</h4>
-          {message && (
-            <p className="mt-1 text-sm text-neutral-600">{message}</p>
-          )}
+          <p className="font-body font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>{title}</p>
+          {message && <p className="mt-0.5 font-body text-xs" style={{ color: 'var(--c-text-2)' }}>{message}</p>}
         </div>
         <button
           onClick={handleClose}
-          className="flex-shrink-0 p-1 text-neutral-400 hover:text-neutral-600 active:text-neutral-700 rounded-lg hover:bg-neutral-100 active:bg-neutral-150 transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-neutral-300/60 focus:ring-offset-2 focus:ring-offset-white active:scale-[0.98]"
+          className="flex-shrink-0 p-1 rounded transition-colors"
+          style={{ color: 'var(--c-text-3)' }}
+          onMouseOver={e => (e.currentTarget.style.color = 'var(--c-text-1)')}
+          onMouseOut={e => (e.currentTarget.style.color = 'var(--c-text-3)')}
+          aria-label="Close notification"
         >
-          <XMarkIcon className="h-4 w-4" />
+          <X className="h-4 w-4" />
         </button>
       </div>
     </div>

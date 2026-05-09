@@ -1,506 +1,412 @@
-import Card from '../components/Card';
-import SEOHead from '../components/SEOHead';
-import useScrollAnimation from '../hooks/useScrollAnimation';
-import companyData from '../data/companyData.js';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  CheckCircleIcon,
-  ArrowRightIcon,
-  ShieldCheckIcon,
-  CogIcon,
-  CloudIcon,
-  XMarkIcon,
-  EyeIcon,
-  ArrowTrendingUpIcon
-} from '@heroicons/react/24/outline';
-import AIBadge from '../components/AIBadge';
+import { motion } from 'framer-motion';
+import {
+  CheckCircle, ArrowRight, Settings, Cloud,
+  Sparkles, ExternalLink, TrendingUp, Package,
+} from 'lucide-react';
+import SEOHead from '../components/SEOHead';
+import companyData from '../data/companyData.js';
+import { Reveal } from '../components/ui/Reveal';
 import ProductionStatus from '../components/ProductionStatus';
 
 interface Product {
-  id: string;
-  name: string;
-  tagline?: string;
-  description: string;
-  logo: string;
-  features: string[];
-  benefits: string[];
-  pricing: string;
-  category: string;
-  link: string;
-  isAIPowered?: boolean;
-  productionStatus?: 'production' | 'stable' | 'evolving';
+  id: string; name: string; tagline?: string; description: string;
+  logo: string; features: string[]; benefits: string[];
+  category: string; link: string; isAIPowered?: boolean;
+  isOpenSource?: boolean; productionStatus?: 'production' | 'stable' | 'evolving';
+  launchYear?: number;
 }
 
 interface CompanyProduct {
-  name: string;
-  description: string;
-  photo: string;
-  link: string;
-  features?: string[];
-  benefits?: string[];
+  name: string; tagline?: string; description: string; photo: string;
+  link: string; features?: string[]; benefits?: string[];
+  launchDate?: string; industrySegment?: string;
 }
 
+const AI_PRODUCTS = ['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal'];
+const BETA_PRODUCTS = ['My Macros'];
+
+const SEGMENT_LABELS: Record<string, string> = {
+  'EUP Dashboard': 'HR & Finance',
+  'Undash-cop Studio': 'Web Development',
+  'Serviso': 'Business Operations',
+  'Futuro Expenses': 'Personal Finance',
+  'YRB Services': 'Field Service Management',
+  'Fotralife': 'Travel & Community',
+  'Aurum Signal': 'Marketing Automation',
+  'RecruitAI': 'Recruitment & ATS',
+  'Game Of Coders': 'Interview Tooling',
+  'My Macros': 'Health & Fitness',
+  'Metrics Billing Platform': 'Open Source · FinOps',
+};
+
+const FILTER_CATEGORIES = [
+  { id: 'All', label: 'All Products' },
+  { id: 'Business', label: 'Business Tools' },
+  { id: 'Finance', label: 'Finance' },
+  { id: 'AI', label: 'AI-Powered' },
+  { id: 'Open Source', label: 'Open Source' },
+];
+
+function getFilterTag(name: string): string {
+  if (name === 'Metrics Billing Platform') return 'Open Source';
+  if (AI_PRODUCTS.includes(name)) return 'AI';
+  if (['EUP Dashboard', 'Serviso', 'YRB Services', 'Undash-cop Studio', 'Fotralife'].includes(name)) return 'Business';
+  if (['Futuro Expenses'].includes(name)) return 'Finance';
+  return 'Business';
+}
+
+// Map each product to 3 concise capability bullets shown on the card
+const CAPABILITY_HIGHLIGHTS: Record<string, string[]> = {
+  'Fotralife': ['Travel photo sharing & storytelling', 'Community forums & discovery', 'Trip itinerary planning'],
+  'Game Of Coders': ['Real-time AI interview assistant', 'Stealth overlay — undetectable', 'Mac, Windows & Linux support'],
+  'Aurum Signal': ['20+ Indian language support', 'WhatsApp, email & social media', 'AI content generation & automation'],
+  'EUP Dashboard': ['Payroll & HR in one platform', 'Built-in ATS for hiring', 'Real-time financial analytics'],
+  'Undash-cop Studio': ['100+ professional templates', '72-hour deployment guarantee', 'SEO-optimized, fully responsive'],
+  'Serviso': ['Automated invoice generation', 'Multi-currency & tax support', 'Payment tracking & reminders'],
+  'Futuro Expenses': ['INR-first, GST-ready exports', 'RBI & DPDPA 2023 compliant', '50K+ active users, data in India'],
+  'YRB Services': ['Work order & job management', 'Technician scheduling & dispatch', 'Customer portal & mobile app'],
+  'RecruitAI': ['87% recruitment automated', 'ML-based candidate matching', 'Sourcing, screening & scheduling'],
+  'My Macros': ['AI-driven nutrition tracking', 'Macro & micronutrient goals', 'Offline support & privacy-first'],
+  'Metrics Billing Platform': ['Multi-tenant usage-based billing', 'Razorpay + Cloudflare + RDS', 'Open source — clone & deploy'],
+};
 
 const Products = () => {
-  const { ref: productsRef, isVisible: productsVisible } = useScrollAnimation();
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  
-  const products: Product[] = companyData.products.map((product: CompanyProduct) => {
-    const isAIPowered = ['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal'].includes(product.name);
-    const isBeta = product.name === 'My Macros';
-    const isOpenSource = product.name === 'Metrics Billing Platform';
-    
-    return {
-      id: product.name.toLowerCase().replace(/\s+/g, '-'),
-      name: product.name,
-      tagline: (product as any).tagline,
-      description: product.description,
-      logo: product.photo,
-      features: product.features || [
-        'Complete solution',
-        'User-friendly interface',
-        '24/7 support',
-        'Regular updates',
-        'Mobile responsive',
-        'Secure & reliable'
-      ],
-      benefits: product.benefits || [
-        'High Performance',
-        'Cost Effective',
-        'Easy to Use',
-        'Scalable Solution'
-      ],
-      pricing: isOpenSource ? 'Free / Open Source' : 'Contact for pricing',
-      category: getProductCategory(product.name),
-      link: product.link,
-      isAIPowered,
-      productionStatus: isBeta ? 'evolving' : 'production' as 'production' | 'stable' | 'evolving'
-    };
-  });
+  const [activeFilter, setActiveFilter] = useState('All');
 
-  function getProductCategory(productName: string): string {
-    const categoryMap: { [key: string]: string } = {
-      'EUP Dashboard': 'HR & Finance',
-      'Undash-cop Studio': 'Web Development',
-      'Serviso': 'Business Tools',
-      'Futuro Expenses': 'Personal Finance',
-      'YRB Services': 'IT Services',
-      'Fotralife': 'Travel & Community',
-      'Aurum Signal': 'AI & Communication',
-      'RecruitAI': 'AI + ATS',
-      'Game Of Coders': 'AI & Interview Tools',
-      'My Macros': 'Health & Fitness (Beta)',
-      'Metrics Billing Platform': 'Open Source'
-    };
-    return categoryMap[productName] || 'Software Solutions';
-  }
+  const products: Product[] = companyData.products.map((p: CompanyProduct) => ({
+    id: p.name.toLowerCase().replace(/\s+/g, '-'),
+    name: p.name,
+    tagline: p.tagline,
+    description: p.description,
+    logo: p.photo,
+    features: p.features || [],
+    benefits: p.benefits || [],
+    category: SEGMENT_LABELS[p.name] || 'Software',
+    link: p.link,
+    isAIPowered: AI_PRODUCTS.includes(p.name),
+    isOpenSource: p.name === 'Metrics Billing Platform',
+    productionStatus: BETA_PRODUCTS.includes(p.name) ? 'evolving' : 'production',
+    launchYear: p.launchDate ? new Date(p.launchDate).getFullYear() : undefined,
+  }));
 
-  const categories = ['All', 'HR & Finance', 'Web Development', 'Business Tools', 'Personal Finance', 'IT Services', 'Travel & Community', 'AI & Communication', 'AI + ATS', 'AI & Interview Tools', 'Health & Fitness (Beta)', 'Open Source'];
-  
-  const filteredProducts = selectedCategory === 'All' 
-    ? products 
-    : products.filter(product => product.category === selectedCategory);
+  const filtered = activeFilter === 'All'
+    ? products
+    : products.filter(p => getFilterTag(p.name) === activeFilter);
 
   return (
-    <div>
+    <div style={{ background: 'var(--c-bg)' }}>
       <SEOHead
-        title="Products - Software, AI and Automation Solutions"
-        description="Explore Undash-cop products across finance, HR, IT services, communication, and open-source platforms."
+        title="Products — Software, AI & Automation Solutions | Undash-cop"
+        description="11 production-ready products across HR, finance, recruitment, marketing automation, field services, and open-source billing. Built by Undash-cop."
         canonicalUrl="https://undash-cop.com/products"
-        keywords="products, software solutions, automation, ai products, undash-cop"
+        keywords="products, software solutions, automation, AI products, billing platform, undash-cop"
       />
-      {/* Hero Section */}
-      <section className="section-padding bg-neutral-50">
-        <div className="container-custom text-center">
-          <div className="flex items-center justify-center gap-3 mb-6 flex-wrap">
-            <h1 className="text-display md:text-display-lg font-semibold text-neutral-900">
-              Our Products & Solutions
-            </h1>
-            <AIBadge variant="subtle" size="md" />
-          </div>
-          <p className="text-body-lg text-neutral-600 max-w-3xl mx-auto mb-6">
-            Production-ready systems trusted by organizations worldwide. Our products are built for reliability, scale, and continuous evolution—with AI capabilities integrated where they deliver measurable value. Established systems, proven adoption, stable operations.
-          </p>
-          <div className="flex items-center justify-center gap-4 flex-wrap text-sm text-neutral-500">
-            <span className="flex items-center gap-1.5">
-              <CheckCircleIcon className="w-4 h-4 text-emerald-600" />
-              Production Systems
-            </span>
-            <span className="flex items-center gap-1.5">
-              <ShieldCheckIcon className="w-4 h-4 text-emerald-600" />
-              Stable & Reliable
-            </span>
-            <span className="flex items-center gap-1.5">
-              <ArrowTrendingUpIcon className="w-4 h-4 text-primary-600" />
-              Continuously Evolving
-            </span>
-          </div>
-          <div className="flex flex-wrap justify-center gap-4">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-6 py-3 rounded-full border transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-primary-400/60 focus:ring-offset-2 focus:ring-offset-white active:scale-[0.98] ${
-                  selectedCategory === category
-                    ? 'bg-primary-600 hover:bg-primary-650 active:bg-primary-700 text-white border-primary-600 shadow-soft'
-                    : 'border-primary-200 text-primary-700 hover:bg-primary-600 hover:text-white hover:border-primary-600 active:bg-primary-650'
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+
+      {/* ── Hero ─────────────────────────────────────────────── */}
+      <section className="pt-28 pb-16 bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <p className="eyebrow">Product Suite</p>
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mt-2">
+              <div className="max-w-2xl">
+                <h1
+                  className="font-display font-bold tracking-[-0.02em] leading-[1.15] mb-4"
+                  style={{ fontSize: 'clamp(2.25rem, 5vw, 3.5rem)', color: 'var(--c-text-1)' }}
+                >
+                  Our Products &amp; Solutions
+                </h1>
+                <p className="font-body text-lg leading-relaxed" style={{ color: 'var(--c-text-2)' }}>
+                  {products.length} production-ready systems across HR, finance, recruitment, field services,
+                  marketing automation, and open-source infrastructure. Each built with engineering maturity
+                  and deployed in production.
+                </p>
+              </div>
+
+              {/* Product stats strip */}
+              <div className="flex gap-8 flex-shrink-0">
+                {[
+                  { value: `${products.length}`, label: 'Products' },
+                  { value: `${AI_PRODUCTS.length}`, label: 'AI-powered' },
+                  { value: '7+', label: 'Years shipping' },
+                ].map(({ value, label }) => (
+                  <div key={label} className="text-center">
+                    <p className="font-display font-bold text-2xl" style={{ color: 'var(--c-navy)' }}>{value}</p>
+                    <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>{label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Filter tabs */}
+            <div className="flex flex-wrap gap-2 mt-8">
+              {FILTER_CATEGORIES.map(({ id, label }) => (
+                <button
+                  key={id}
+                  onClick={() => setActiveFilter(id)}
+                  className="px-4 py-2 rounded-lg font-body text-sm font-medium transition-all duration-150"
+                  style={{
+                    background: activeFilter === id ? 'var(--c-navy)' : 'var(--c-surface-2)',
+                    color: activeFilter === id ? '#ffffff' : 'var(--c-text-2)',
+                    border: `1px solid ${activeFilter === id ? 'var(--c-navy)' : 'var(--c-border)'}`,
+                  }}
+                >
+                  {label}
+                  <span
+                    className="ml-1.5 font-semibold"
+                    style={{ opacity: 0.65, fontSize: '0.7rem' }}
+                  >
+                    ({id === 'All' ? products.length : products.filter(p => getFilterTag(p.name) === id).length})
+                  </span>
+                </button>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Products Showcase */}
-      <section ref={productsRef} className="section-padding bg-white">
+      {/* ── Product Grid ──────────────────────────────────────── */}
+      <section className="section-padding" style={{ borderBottom: '1px solid var(--c-border)' }}>
         <div className="container-custom">
-          <div className="space-y-8">
-            {filteredProducts.map((product: Product, index: number) => (
-              <div
-                key={product.id}
-                className={`card overflow-hidden ${
-                  productsVisible ? 'animate-fade-in-up' : 'opacity-0'
-                }`}
-                style={{ animationDelay: `${index * 0.2}s` }}
-              >
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-                  {/* Product Image/Logo Section */}
-                  <div className="bg-neutral-50 p-6 lg:p-8 flex items-center justify-center border-b border-neutral-200">
-                    <div className="text-center">
-                      <div className="w-32 h-32 bg-white rounded-xl flex items-center justify-center mx-auto mb-4 border border-neutral-200 shadow-soft">
-                        <img 
-                          src={product.logo} 
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            {filtered.map((product, index) => (
+              <Reveal key={product.id} delay={index * 0.04}>
+                <motion.div
+                  className="bg-white rounded-xl overflow-hidden flex flex-col h-full group transition-all duration-200"
+                  style={{ border: '1px solid var(--c-border)' }}
+                  whileHover={{ boxShadow: '0 4px 20px rgba(15,42,74,0.08)' }}
+                >
+                  {/* Card header */}
+                  <div className="p-5" style={{ borderBottom: '1px solid var(--c-border)' }}>
+                    <div className="flex items-start gap-4">
+                      {/* Product logo */}
+                      <div
+                        className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-white"
+                        style={{ border: '1px solid var(--c-border)', padding: '10px' }}
+                      >
+                        <img
+                          src={product.logo}
                           alt={`${product.name} logo`}
-                          className="w-24 h-24 object-contain"
+                          className="w-full h-full object-contain"
+                          loading="lazy"
+                          decoding="async"
                         />
                       </div>
-                      <h3 className="text-xl font-bold text-neutral-900 mb-2">{product.name}</h3>
-                      {product.tagline && (
-                        <p className="text-sm text-primary-600 font-medium mb-3 italic">
-                          {product.tagline}
-                        </p>
-                      )}
-                      <div className="flex items-center justify-center gap-2 flex-wrap">
-                        <span className="inline-block px-3 py-1 bg-primary-600 text-white text-xs font-medium rounded-full">
-                          {product.category}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-center gap-2 flex-wrap mt-3">
-                        {product.productionStatus && (
-                          <ProductionStatus status={product.productionStatus} />
-                        )}
-                        {product.isAIPowered && (
-                          <AIBadge variant="default" size="sm" />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="font-display font-bold" style={{ color: 'var(--c-text-1)', fontSize: '1rem', lineHeight: 1.3 }}>
+                            {product.name}
+                          </h3>
+                          {/* Status badge */}
+                          <ProductionStatus status={product.productionStatus} showIcon={false} />
+                        </div>
+                        {product.tagline && (
+                          <p className="font-body text-xs mt-0.5 leading-snug" style={{ color: 'var(--c-text-3)' }}>
+                            {product.tagline}
+                          </p>
                         )}
                       </div>
                     </div>
-                  </div>
 
-                  {/* Product Details Section */}
-                  <div className="p-6 lg:p-8">
-                    <div className="mb-4">
-                      <p className="text-neutral-600 text-sm leading-relaxed mb-4 line-clamp-3">
-                        {product.description.length > 150 
-                          ? `${product.description.substring(0, 150)}...` 
-                          : product.description
-                        }
-                      </p>
+                    {/* Category tags row */}
+                    <div className="flex flex-wrap gap-1.5 mt-3">
+                      <span className="tag">{product.category}</span>
                       {product.isAIPowered && (
-                        <p className="text-xs text-neutral-500 italic mb-2">
-                          AI capabilities integrated and continuously improved based on production usage.
-                        </p>
+                        <span className="tag flex items-center gap-1" style={{ background: 'var(--c-blue-light)', color: 'var(--c-blue)' }}>
+                          <Sparkles className="w-2.5 h-2.5" /> AI
+                        </span>
+                      )}
+                      {product.isOpenSource && (
+                        <span className="tag" style={{ background: '#F0FDF4', color: '#16A34A', border: '1px solid #BBF7D0' }}>
+                          Open Source
+                        </span>
+                      )}
+                      {product.launchYear && (
+                        <span className="tag" style={{ background: 'var(--c-surface-2)', color: 'var(--c-text-3)' }}>
+                          Since {product.launchYear}
+                        </span>
                       )}
                     </div>
-
-                    {/* Features & Benefits Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                      {/* Features */}
-                      <div>
-                        <h4 className="text-sm font-semibold text-neutral-900 mb-3 flex items-center">
-                          <CogIcon className="w-4 h-4 mr-2 text-primary-600" />
-                          Key Features
-                        </h4>
-                        <div className="space-y-2">
-                          {product.features.slice(0, 3).map((feature: string, featureIndex: number) => (
-                            <div key={featureIndex} className="flex items-start space-x-2">
-                              <CheckCircleIcon className="w-3 h-3 text-green-500 flex-shrink-0 mt-1" />
-                              <span className="text-xs text-neutral-600">{feature}</span>
-                            </div>
-                          ))}
-                          {product.features.length > 3 && (
-                            <div className="text-xs text-primary-600 font-medium">
-                              +{product.features.length - 3} more
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Benefits */}
-                      <div>
-                        <h4 className="text-sm font-semibold text-neutral-900 mb-3 flex items-center">
-                          <ShieldCheckIcon className="w-4 h-4 mr-2 text-primary-600" />
-                          Benefits
-                        </h4>
-                        <div className="space-y-2">
-                          {product.benefits.slice(0, 3).map((benefit: string, benefitIndex: number) => (
-                            <div key={benefitIndex} className="flex items-start space-x-2">
-                              <div className="w-1.5 h-1.5 bg-primary-500 rounded-full flex-shrink-0 mt-1.5"></div>
-                              <span className="text-xs text-neutral-600">{benefit}</span>
-                            </div>
-                          ))}
-                          {product.benefits.length > 3 && (
-                            <div className="text-xs text-primary-600 font-medium">
-                              +{product.benefits.length - 3} more
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex flex-col sm:flex-row gap-3">
-                      <Link
-                        to={`/products/${product.id}`}
-                        className="btn-primary flex-1 flex items-center justify-center text-sm"
-                      >
-                        <EyeIcon className="w-4 h-4 mr-2" />
-                        View Details
-                      </Link>
-                      <a
-                        href={product.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-outline flex-1 flex items-center justify-center text-sm"
-                      >
-                        Try Now
-                        <ArrowRightIcon className="w-4 h-4 ml-2" />
-                      </a>
-                    </div>
-
-                    {/* Pricing & Status */}
-                    <div className="mt-4 pt-4 border-t border-neutral-100">
-                      <div className="flex items-center justify-between flex-wrap gap-2">
-                        <span className="text-sm font-semibold text-primary-600">
-                          {product.pricing}
-                        </span>
-                        <div className="flex items-center gap-3 text-xs text-neutral-500">
-                          <div className="flex items-center">
-                            <CheckCircleIcon className="w-3 h-3 mr-1 text-emerald-600" />
-                            <span>Production Ready</span>
-                          </div>
-                          {product.isAIPowered && (
-                            <div className="flex items-center">
-                              <ArrowTrendingUpIcon className="w-3 h-3 mr-1 text-primary-600" />
-                              <span>AI Enhanced</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    </div>
                   </div>
+
+                  {/* Card body — capabilities */}
+                  <div className="p-5 flex-1">
+                    <p className="font-body text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: 'var(--c-text-3)' }}>
+                      Key capabilities
+                    </p>
+                    <ul className="space-y-2">
+                      {(CAPABILITY_HIGHLIGHTS[product.name] || product.features.slice(0, 3)).map((cap, i) => (
+                        <li key={i} className="flex items-start gap-2.5">
+                          <CheckCircle
+                            className="w-3.5 h-3.5 flex-shrink-0 mt-0.5"
+                            style={{ color: 'var(--c-blue)' }}
+                          />
+                          <span className="font-body text-sm" style={{ color: 'var(--c-text-2)' }}>
+                            {cap}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Card footer — CTAs */}
+                  <div
+                    className="p-5 flex flex-col sm:flex-row gap-3"
+                    style={{ borderTop: '1px solid var(--c-border)', background: 'var(--c-surface-2)' }}
+                  >
+                    <Link
+                      to={`/products/${product.id}`}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
+                      style={{ background: 'var(--c-navy)', color: '#ffffff' }}
+                      onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-navy-mid)'; }}
+                      onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-navy)'; }}
+                    >
+                      Learn more
+                    </Link>
+                    <a
+                      href={product.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
+                      style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)', background: 'white' }}
+                      onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
+                      onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
+                    >
+                      {product.isOpenSource ? 'View on GitHub' : 'Try it free'}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </motion.div>
+              </Reveal>
+            ))}
+          </div>
+
+          {filtered.length === 0 && (
+            <div className="text-center py-16">
+              <Package className="w-10 h-10 mx-auto mb-3" style={{ color: 'var(--c-text-3)' }} />
+              <p className="font-body" style={{ color: 'var(--c-text-2)' }}>No products match this filter.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── Enterprise Solutions ──────────────────────────────── */}
+      <section className="section-padding" style={{ background: 'var(--c-surface-2)', borderBottom: '1px solid var(--c-border)' }}>
+        <div className="container-custom">
+          <Reveal className="text-center mb-12">
+            <p className="eyebrow">Custom Work</p>
+            <h2
+              className="font-display font-semibold tracking-[-0.02em] leading-[1.2] mt-1 mb-4"
+              style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
+            >
+              Don't see what you need?
+            </h2>
+            <p className="font-body max-w-2xl mx-auto" style={{ color: 'var(--c-text-2)' }}>
+              Beyond our product suite, we deliver custom software development, legacy system integration,
+              and cloud migration. Tell us your requirements — we'll scope it and ship it.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {[
+              {
+                Icon: Settings,
+                title: 'Custom Development',
+                description: 'Production-grade software built precisely to your specification. Engineering-first approach — clean architecture, tested, documented, and maintainable.',
+                items: ['Web & mobile applications', 'API design & backend systems', 'Admin dashboards & internal tools', 'Ongoing maintenance & support'],
+              },
+              {
+                Icon: TrendingUp,
+                title: 'System Integration',
+                description: 'Connect your existing systems without disruption. We bridge legacy platforms with modern APIs, ERP integrations, and third-party services.',
+                items: ['ERP & CRM integrations', 'REST & webhook APIs', 'Data migration with zero downtime', 'Third-party service connectors'],
+              },
+              {
+                Icon: Cloud,
+                title: 'Cloud Migration & DevOps',
+                description: 'Move to cloud with confidence. We plan, migrate, and operate your infrastructure on AWS, Azure, or Cloudflare — securely and cost-effectively.',
+                items: ['AWS, Azure, Cloudflare deployment', 'CI/CD pipeline setup', 'Monitoring & observability', 'Cost optimization'],
+              },
+            ].map(({ Icon, title, description, items }, i) => (
+              <Reveal key={title} delay={i * 0.07}>
+                <div
+                  className="p-7 rounded-xl bg-white h-full flex flex-col"
+                  style={{ border: '1px solid var(--c-border)' }}
+                >
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center mb-5 flex-shrink-0"
+                    style={{ background: 'var(--c-blue-light)' }}
+                  >
+                    <Icon className="w-5 h-5" style={{ color: 'var(--c-blue)' }} />
+                  </div>
+                  <h3 className="font-display font-bold text-lg mb-2" style={{ color: 'var(--c-text-1)' }}>{title}</h3>
+                  <p className="font-body text-sm leading-relaxed mb-5" style={{ color: 'var(--c-text-2)' }}>{description}</p>
+                  <ul className="space-y-2 mt-auto">
+                    {items.map(item => (
+                      <li key={item} className="flex items-center gap-2 font-body text-sm" style={{ color: 'var(--c-text-2)' }}>
+                        <CheckCircle className="w-3.5 h-3.5 flex-shrink-0" style={{ color: 'var(--c-success)' }} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Enterprise Solutions */}
-      <section className="section-padding bg-neutral-50">
-        <div className="container-custom">
-          <div className="text-center mb-12">
-            <h2 className="heading-section">
-              Enterprise Solutions
-            </h2>
-            <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
-              Production-ready custom development, system integration, and cloud migration. Built for stability, scale, and long-term reliability.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <Card className="text-center">
-              <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <ShieldCheckIcon className="w-8 h-8 text-primary-600" />
-              </div>
-              <h3 className="text-xl font-semibold text-neutral-900 mb-3">
-                Custom Development
-              </h3>
-              <p className="text-neutral-600 mb-4">
-                Production-ready custom software built for your requirements. Engineering-first approach ensures stable delivery and long-term maintainability.
-              </p>
-              <ul className="text-sm text-neutral-600 space-y-1">
-                <li>• Production-grade architecture</li>
-                <li>• Stable, tested delivery</li>
-                <li>• Ongoing maintenance & evolution</li>
-                <li>• Enterprise support</li>
-              </ul>
-            </Card>
-
-            <Card className="text-center">
-              <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CogIcon className="w-8 h-8 text-primary-600" />
-              </div>
-              <h3 className="text-xl font-semibold text-neutral-900 mb-3">
-                System Integration
-              </h3>
-              <p className="text-neutral-600 mb-4">
-                Reliable integration of production systems with your existing infrastructure. Proven approaches ensure stability and minimal disruption.
-              </p>
-              <ul className="text-sm text-neutral-600 space-y-1">
-                <li>• Stable legacy integrations</li>
-                <li>• Production-ready APIs</li>
-                <li>• Zero-downtime migrations</li>
-                <li>• Comprehensive documentation</li>
-              </ul>
-            </Card>
-
-            <Card className="text-center">
-              <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CloudIcon className="w-8 h-8 text-primary-600" />
-              </div>
-              <h3 className="text-xl font-semibold text-neutral-900 mb-3">
-                Cloud Migration
-              </h3>
-              <p className="text-neutral-600 mb-4">
-                Production-grade cloud migration with proven reliability. Minimize downtime, maintain stability, ensure security.
-              </p>
-              <ul className="text-sm text-neutral-600 space-y-1">
-                <li>• Production-ready architecture</li>
-                <li>• Stable migration processes</li>
-                <li>• Enterprise security standards</li>
-                <li>• Continuous optimization</li>
-              </ul>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="section-padding bg-primary-600">
+      {/* ── CTA ──────────────────────────────────────────────── */}
+      <section className="py-16 md:py-20" style={{ background: 'var(--c-navy)' }}>
         <div className="container-custom text-center">
-          <h2 className="heading-section text-white mb-0">
-            Ready to Deploy Production Systems?
-          </h2>
-          <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
-            Discuss your requirements with our team. We deliver stable, production-ready systems built for reliability and scale.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="/contact"
-              className="btn-secondary btn-lg inline-flex items-center justify-center"
+          <Reveal>
+            <h2
+              className="font-display font-bold text-white mb-4"
+              style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}
             >
-              Contact Sales
-              <ArrowRightIcon className="w-5 h-5 ml-2" />
-            </a>
-            <a
-              href="/contact"
-              className="btn-outline-light btn-lg inline-flex items-center justify-center"
-            >
-              Schedule Demo
-            </a>
-          </div>
+              Ready to ship production-grade software?
+            </h2>
+            <p className="font-body text-lg mb-8 max-w-xl mx-auto" style={{ color: '#8EA3B8' }}>
+              Whether you need one of our existing products or a custom-built system, our team is ready
+              to scope and deliver.
+            </p>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ background: '#ffffff', color: 'var(--c-navy)' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-surface-2)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff'; }}
+              >
+                Talk to our team <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/book-demo"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ border: '1px solid rgba(255,255,255,0.2)', color: '#C8D4E3' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = '#ffffff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.4)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.color = '#C8D4E3'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.2)'; }}
+              >
+                Book a demo <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/case-studies"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ border: '1px solid rgba(255,255,255,0.2)', color: '#C8D4E3' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = '#ffffff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.4)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.color = '#C8D4E3'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.2)'; }}
+              >
+                See our work
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
-
-      {/* Product Detail Modal */}
-      {selectedProduct && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="card max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="sticky top-0 bg-white border-b border-neutral-200 px-6 py-4 flex items-center justify-between">
-              <h2 className="heading-section mb-0">{selectedProduct.name}</h2>
-              <button
-                onClick={() => setSelectedProduct(null)}
-                className="p-2 hover:bg-neutral-100 active:bg-neutral-150 rounded-full transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-neutral-300/60 focus:ring-offset-2 focus:ring-offset-white active:scale-[0.98]"
-              >
-                <XMarkIcon className="w-6 h-6 text-neutral-500" />
-              </button>
-            </div>
-            
-            <div className="p-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Product Info */}
-                <div>
-                  <div className="flex items-center mb-6">
-                    <div className="w-20 h-20 bg-primary-50 rounded-xl flex items-center justify-center mr-4">
-                      <img 
-                        src={selectedProduct.logo} 
-                        alt={`${selectedProduct.name} logo`}
-                        className="w-16 h-16 object-contain"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-neutral-900">{selectedProduct.name}</h3>
-                      <span className="inline-block px-3 py-1 bg-primary-100 text-primary-600 text-sm font-medium rounded-full">
-                        {selectedProduct.category}
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <p className="text-neutral-600 leading-relaxed mb-6">
-                    {selectedProduct.description}
-                  </p>
-                  
-                  <div className="flex flex-col sm:flex-row gap-4">
-                    <a
-                      href={selectedProduct.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary flex-1 flex items-center justify-center"
-                    >
-                      Try Now
-                      <ArrowRightIcon className="w-5 h-5 ml-2" />
-                    </a>
-                    <div className="flex-1 text-center py-3 px-6 border border-neutral-300 rounded-lg">
-                      <span className="text-lg font-semibold text-primary-600">
-                        {selectedProduct.pricing}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Features & Benefits */}
-                <div className="space-y-8">
-                  {/* All Features */}
-                  <div>
-                    <h4 className="text-lg font-semibold text-neutral-900 mb-4 flex items-center">
-                      <CogIcon className="w-5 h-5 mr-2 text-primary-600" />
-                      All Features
-                    </h4>
-                    <div className="space-y-3">
-                      {selectedProduct.features.map((feature: string, featureIndex: number) => (
-                        <div key={featureIndex} className="flex items-start space-x-3">
-                          <CheckCircleIcon className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-neutral-600">{feature}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* All Benefits */}
-                  <div>
-                    <h4 className="text-lg font-semibold text-neutral-900 mb-4 flex items-center">
-                      <ShieldCheckIcon className="w-5 h-5 mr-2 text-primary-600" />
-                      All Benefits
-                    </h4>
-                    <div className="space-y-3">
-                      {selectedProduct.benefits.map((benefit: string, benefitIndex: number) => (
-                        <div key={benefitIndex} className="flex items-start space-x-3">
-                          <div className="w-2 h-2 bg-primary-500 rounded-full flex-shrink-0 mt-2"></div>
-                          <span className="text-neutral-600">{benefit}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

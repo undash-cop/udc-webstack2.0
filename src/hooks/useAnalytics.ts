@@ -37,23 +37,36 @@ const loadAnalytics = () => {
   document.head.appendChild(script);
 };
 
-// Initialize Google Analytics (lazy)
-export const initializeAnalytics = () => {
-  // Only load analytics after user interaction or after 3 seconds
-  if (typeof window !== 'undefined' && IS_GA_ENABLED) {
-    const loadAfterInteraction = () => {
-      loadAnalytics();
-      document.removeEventListener('click', loadAfterInteraction);
-      document.removeEventListener('scroll', loadAfterInteraction);
-    };
-    
-    // Load on first user interaction
-    document.addEventListener('click', loadAfterInteraction, { once: true });
-    document.addEventListener('scroll', loadAfterInteraction, { once: true });
-    
-    // Fallback: load after 3 seconds
-    setTimeout(loadAnalytics, 3000);
+// Check if user has consented to analytics cookies
+const hasAnalyticsConsent = (): boolean => {
+  try {
+    const consent = localStorage.getItem('cookieConsent');
+    if (!consent) return false;
+    const prefs = JSON.parse(consent) as { analytics?: boolean };
+    return prefs.analytics === true;
+  } catch {
+    return false;
   }
+};
+
+// Initialize Google Analytics — only after explicit cookie consent (GDPR/DPDPA compliance)
+export const initializeAnalytics = () => {
+  if (typeof window === 'undefined' || !IS_GA_ENABLED) return;
+
+  // Only load if user has already consented
+  if (hasAnalyticsConsent()) {
+    loadAnalytics();
+    return;
+  }
+
+  // Listen for future consent approval (set by CookieConsent component)
+  const onConsentChanged = () => {
+    if (hasAnalyticsConsent()) {
+      loadAnalytics();
+      window.removeEventListener('cookieConsentUpdated', onConsentChanged);
+    }
+  };
+  window.addEventListener('cookieConsentUpdated', onConsentChanged);
 };
 
 // Track page views

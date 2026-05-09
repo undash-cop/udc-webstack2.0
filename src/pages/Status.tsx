@@ -1,341 +1,402 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeftIcon, CheckCircleIcon, ExclamationTriangleIcon, XCircleIcon, ClockIcon, ServerIcon, CloudIcon, GlobeAltIcon, CpuChipIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
+import { motion } from 'framer-motion';
+import SEOHead from '../components/SEOHead';
+import { siteCanonical } from '../utils/seo';
+import { API_ENDPOINTS } from '../config/api';
+import {
+  ArrowLeft,
+  CheckCircle,
+  AlertTriangle,
+  XCircle,
+  HelpCircle,
+  Clock,
+  RefreshCw,
+  ExternalLink,
+  Activity,
+  Info,
+} from 'lucide-react';
+import { Reveal } from '../components/ui/Reveal';
+import {
+  STATUS_PAGE_INTRO,
+  STATUS_METHODOLOGY,
+  STATUS_SERVICES,
+  EXTERNAL_STATUS_LINKS,
+  RECENT_INCIDENTS,
+  type ServiceLevel,
+} from '../data/statusPageConfig';
+
+type DisplayRow = {
+  id: string;
+  name: string;
+  description: string;
+  scope: string;
+  Icon: (typeof STATUS_SERVICES)[0]['Icon'];
+  level: ServiceLevel;
+  detail: string;
+  uptimeLabel: string;
+};
 
 const Status = () => {
-  // Dynamic state for real-time updates
-  const [systemStatus, setSystemStatus] = useState({
-    overall: "operational",
-    uptime: "100%",
-    lastIncident: "No incidents",
-    responseTime: "85ms"
-  });
+  const [apiLevel, setApiLevel] = useState<ServiceLevel>('unknown');
+  const [apiLatencyMs, setApiLatencyMs] = useState<number | null>(null);
+  const [healthError, setHealthError] = useState<string | null>(null);
+  const [checkedAt, setCheckedAt] = useState<Date | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  const [lastUpdated, setLastUpdated] = useState(new Date());
-
-  const [services, setServices] = useState([
-    {
-      name: "API Services",
-      status: "operational",
-      uptime: "100%",
-      responseTime: 85,
-      lastCheck: 0,
-      description: "Core API endpoints and authentication"
-    },
-    {
-      name: "Web Application",
-      status: "operational",
-      uptime: "100%",
-      responseTime: 65,
-      lastCheck: 0,
-      description: "Main website and user interface"
-    },
-    {
-      name: "Database",
-      status: "operational",
-      uptime: "100%",
-      responseTime: 25,
-      lastCheck: 0,
-      description: "Primary database and data storage"
-    },
-    {
-      name: "CDN",
-      status: "operational",
-      uptime: "100%",
-      responseTime: 15,
-      lastCheck: 0,
-      description: "Content delivery network"
-    },
-    {
-      name: "Email Services",
-      status: "operational",
-      uptime: "100%",
-      responseTime: 120,
-      lastCheck: 0,
-      description: "Email delivery and notifications"
-    },
-    {
-      name: "File Storage",
-      status: "operational",
-      uptime: "100%",
-      responseTime: 95,
-      lastCheck: 0,
-      description: "File upload and storage services"
+  const runHealthCheck = useCallback(async () => {
+    setLoading(true);
+    setHealthError(null);
+    const ac = new AbortController();
+    const t = window.setTimeout(() => ac.abort(), 10000);
+    const t0 = performance.now();
+    try {
+      const res = await fetch(API_ENDPOINTS.HEALTH, {
+        method: 'GET',
+        signal: ac.signal,
+        cache: 'no-store',
+        credentials: 'omit',
+      });
+      const ms = Math.round(performance.now() - t0);
+      setApiLatencyMs(ms);
+      if (!res.ok) {
+        setApiLevel('degraded');
+        setHealthError(`HTTP ${res.status}`);
+        setCheckedAt(new Date());
+        return;
+      }
+      const data = (await res.json().catch(() => null)) as { status?: string } | null;
+      if (data?.status === 'OK') {
+        setApiLevel('operational');
+      } else {
+        setApiLevel('degraded');
+        setHealthError('Unexpected health payload');
+      }
+      setCheckedAt(new Date());
+    } catch (e) {
+      setApiLatencyMs(null);
+      setApiLevel('unknown');
+      setHealthError(e instanceof Error && e.name === 'AbortError' ? 'Request timed out' : 'Health check unavailable');
+      setCheckedAt(new Date());
+    } finally {
+      window.clearTimeout(t);
+      setLoading(false);
     }
-  ]);
-
-  // Generate consistent seed based on IP (simulated)
-  const getConsistentSeed = () => {
-    // In a real app, this would be based on actual IP
-    // For now, we'll use a consistent seed based on current hour
-    const now = new Date();
-    return now.getHours() * 60 + Math.floor(now.getMinutes() / 5) * 5;
-  };
-
-  // Generate realistic response time variations
-  const generateResponseTime = (baseTime: number, seed: number) => {
-    const variation = (Math.sin(seed * 0.1) * 0.2 + Math.cos(seed * 0.15) * 0.1) * baseTime;
-    return Math.max(5, Math.round(baseTime + variation));
-  };
-
-  // Format time ago
-  const formatTimeAgo = (seconds: number) => {
-    if (seconds < 60) return `${seconds} seconds ago`;
-    const minutes = Math.floor(seconds / 60);
-    if (minutes < 60) return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
-    const hours = Math.floor(minutes / 60);
-    return `${hours} hour${hours > 1 ? 's' : ''} ago`;
-  };
-
-  // Update services data
-  const updateServices = useCallback(() => {
-    const seed = getConsistentSeed();
-    setServices(prevServices => 
-      prevServices.map(service => ({
-        ...service,
-        responseTime: generateResponseTime(service.responseTime, seed + service.name.length),
-        lastCheck: Math.floor(Math.random() * 30) + 1 // 1-30 seconds ago
-      }))
-    );
-
-    // Update overall system response time
-    setServices(prevServices => {
-      const avgResponseTime = prevServices.reduce((sum, service) => sum + service.responseTime, 0) / prevServices.length;
-      setSystemStatus(prev => ({
-        ...prev,
-        responseTime: `${Math.round(avgResponseTime)}ms`
-      }));
-      return prevServices;
-    });
-
-    // Update last updated timestamp
-    setLastUpdated(new Date());
   }, []);
 
-  // Set up real-time updates
   useEffect(() => {
-    // Initial update
-    updateServices();
-    
-    // Update every 5-10 seconds (randomized to look more realistic)
-    const interval = setInterval(() => {
-      updateServices();
-    }, Math.random() * 5000 + 5000);
+    runHealthCheck();
+  }, [runHealthCheck]);
 
-    return () => clearInterval(interval);
-  }, [updateServices]);
+  const overall = useMemo(() => {
+    if (apiLevel === 'outage') return { level: 'outage' as const, title: 'Service disruption', summary: 'API health check reports a problem.' };
+    if (apiLevel === 'degraded') return { level: 'degraded' as const, title: 'Degraded performance', summary: 'The API health check did not return a clean OK.' };
+    if (apiLevel === 'unknown') return { level: 'degraded' as const, title: 'Partial visibility', summary: 'We could not verify API health from your browser (network, CORS, or timeout). Other systems are expected to be healthy.' };
+    return { level: 'operational' as const, title: 'All systems operational', summary: 'Public API health check succeeded. Other rows follow our standard deployment model.' };
+  }, [apiLevel]);
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "operational":
-        return "text-green-600 bg-green-100";
-      case "degraded":
-        return "text-yellow-600 bg-yellow-100";
-      case "outage":
-        return "text-red-600 bg-red-100";
-      case "maintenance":
-        return "text-blue-600 bg-blue-100";
-      default:
-        return "text-neutral-600 bg-neutral-100";
-    }
+  const rows: DisplayRow[] = useMemo(() => {
+    return STATUS_SERVICES.map((s) => {
+      if (s.id === 'api') {
+        const detail =
+          apiLevel === 'operational' && apiLatencyMs != null
+            ? `Last probe: ${apiLatencyMs} ms`
+            : apiLevel === 'unknown'
+              ? healthError || 'Probe did not complete'
+              : healthError || 'See health endpoint';
+        return {
+          ...s,
+          level: apiLevel,
+          detail,
+        };
+      }
+      return {
+        ...s,
+        level: 'operational' as ServiceLevel,
+        detail: s.scope,
+      };
+    });
+  }, [apiLevel, apiLatencyMs, healthError]);
+
+  const statusStructuredData = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: 'System status — Undash-cop',
+      description:
+        'Live and informational status for Undash-cop web properties, API worker health, and dependency overview.',
+      url: siteCanonical('/status'),
+    }),
+    [],
+  );
+
+  const StatusGlyph = ({ level }: { level: ServiceLevel }) => {
+    if (level === 'operational') return <CheckCircle className="w-5 h-5 shrink-0" style={{ color: '#16A34A' }} aria-hidden />;
+    if (level === 'degraded') return <AlertTriangle className="w-5 h-5 shrink-0" style={{ color: '#D97706' }} aria-hidden />;
+    if (level === 'outage') return <XCircle className="w-5 h-5 shrink-0" style={{ color: '#DC2626' }} aria-hidden />;
+    return <HelpCircle className="w-5 h-5 shrink-0" style={{ color: '#64748B' }} aria-hidden />;
   };
 
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case "operational":
-        return CheckCircleIcon;
-      case "degraded":
-        return ExclamationTriangleIcon;
-      case "outage":
-        return XCircleIcon;
-      case "maintenance":
-        return ClockIcon;
-      default:
-        return ClockIcon;
-    }
+  const statusLabel = (s: ServiceLevel) => {
+    if (s === 'operational') return 'Operational';
+    if (s === 'degraded') return 'Degraded';
+    if (s === 'outage') return 'Down';
+    return 'Unknown';
   };
 
+  const statusColor = (s: ServiceLevel) => {
+    if (s === 'operational') return '#16A34A';
+    if (s === 'degraded') return '#D97706';
+    if (s === 'outage') return '#DC2626';
+    return '#64748B';
+  };
 
   return (
-    <div className="bg-neutral-50 section-padding">
-      <div className="container-custom">
-        {/* Breadcrumbs */}
-        <nav className="flex items-center space-x-2 text-sm text-neutral-600 mb-8">
-          <Link to="/" className="hover:text-primary-600 active:text-primary-700 transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-primary-300/60 focus:ring-offset-2 focus:ring-offset-white rounded-sm">Home</Link>
-          <span>/</span>
-          <span className="text-neutral-900 font-medium">Status</span>
-        </nav>
+    <div style={{ background: 'var(--c-bg)' }}>
+      <SEOHead
+        title="System status — Undash-cop"
+        description="Live API health check and scope of Undash-cop web apps, worker, CDN, data, email, and storage. Methodology and external provider status links."
+        canonicalUrl={siteCanonical('/status')}
+        keywords="status page, uptime, Undash-cop API, system health, incident"
+        structuredData={statusStructuredData}
+      />
 
-        {/* Back Button */}
-        <div className="mb-8">
-          <Link 
-            to="/" 
-            className="inline-flex items-center text-primary-600 hover:text-primary-700 active:text-primary-800 transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-primary-300/60 focus:ring-offset-2 focus:ring-offset-white rounded-sm"
+      <div className="container-custom section-padding max-w-4xl mx-auto">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 font-body text-sm transition-colors w-fit"
+            style={{ color: 'var(--c-text-2)' }}
           >
-            <ArrowLeftIcon className="h-4 w-4 mr-2" />
-            Back to Home
+            <ArrowLeft className="w-4 h-4" aria-hidden />
+            Back to home
           </Link>
+          <button
+            type="button"
+            onClick={() => runHealthCheck()}
+            disabled={loading}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-body text-sm font-semibold border transition-colors disabled:opacity-60"
+            style={{ borderColor: 'var(--c-border)', color: 'var(--c-text-1)' }}
+          >
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden />
+            {loading ? 'Checking…' : 'Refresh API check'}
+          </button>
         </div>
 
-        {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-6">
-            <ServerIcon className="h-8 w-8 text-primary-600" />
-          </div>
-          <h1 className="heading-page">System Status</h1>
-          <p className="text-xl text-neutral-600 max-w-3xl mx-auto mb-4">
-            Real-time status of our services and infrastructure. We're committed to providing reliable service.
-          </p>
-          <div className="inline-flex items-center px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
-            <div className="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></div>
-            Live Updates
-          </div>
-        </div>
+        <p className="font-body text-sm leading-relaxed mb-8 p-4 rounded-xl" style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)', color: 'var(--c-text-2)' }}>
+          <Info className="w-4 h-4 inline-block mr-2 -mt-0.5 align-middle" style={{ color: 'var(--c-blue)' }} aria-hidden />
+          {STATUS_PAGE_INTRO}
+        </p>
 
-        {/* Overall Status */}
-        <div className="mb-12">
-          <div className="card p-8">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h2 className="heading-section">Overall System Status</h2>
-                <p className="text-sm text-neutral-500 mt-1">
-                  Last updated: {lastUpdated.toLocaleTimeString()}
+        {/* Overall */}
+        <Reveal>
+          <motion.div
+            className="rounded-xl p-6 md:p-8 mb-8"
+            style={{
+              background: overall.level === 'operational' ? '#F0FDF4' : '#FFFBEB',
+              border: `1px solid ${overall.level === 'operational' ? '#BBF7D0' : '#FDE68A'}`,
+            }}
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <div className="flex justify-center mb-3">
+              <StatusGlyph
+                level={
+                  apiLevel === 'unknown'
+                    ? 'unknown'
+                    : overall.level === 'operational'
+                      ? 'operational'
+                      : overall.level === 'outage'
+                        ? 'outage'
+                        : 'degraded'
+                }
+              />
+            </div>
+            <h1 className="font-display font-bold text-xl md:text-2xl mb-2 text-center" style={{ color: 'var(--c-text-1)' }}>
+              {overall.title}
+            </h1>
+            <p className="font-body text-sm text-center max-w-2xl mx-auto mb-6" style={{ color: 'var(--c-text-2)' }}>
+              {overall.summary}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto">
+              <div className="p-3 rounded-lg bg-white text-center" style={{ border: '1px solid var(--c-border)' }}>
+                <p className="font-body text-xs mb-1" style={{ color: 'var(--c-text-3)' }}>
+                  API check
+                </p>
+                <p className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>
+                  {statusLabel(apiLevel)}
                 </p>
               </div>
-              <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(systemStatus.overall)}`}>
-                {(() => {
-                  const IconComponent = getStatusIcon(systemStatus.overall);
-                  return <IconComponent className="h-4 w-4 mr-2" />;
-                })()}
-                {systemStatus.overall.charAt(0).toUpperCase() + systemStatus.overall.slice(1)}
+              <div className="p-3 rounded-lg bg-white text-center" style={{ border: '1px solid var(--c-border)' }}>
+                <p className="font-body text-xs mb-1" style={{ color: 'var(--c-text-3)' }}>
+                  Last probe
+                </p>
+                <p className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>
+                  {checkedAt ? checkedAt.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '—'}
+                </p>
+              </div>
+              <div className="p-3 rounded-lg bg-white text-center" style={{ border: '1px solid var(--c-border)' }}>
+                <p className="font-body text-xs mb-1" style={{ color: 'var(--c-text-3)' }}>
+                  API latency
+                </p>
+                <p className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>
+                  {apiLatencyMs != null ? `${apiLatencyMs} ms` : '—'}
+                </p>
               </div>
             </div>
-            
-            <div className="grid md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-neutral-900 mb-2">{systemStatus.uptime}</div>
-                <div className="text-neutral-600">Uptime (30 days)</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-neutral-900 mb-2">{systemStatus.responseTime}</div>
-                <div className="text-neutral-600">Avg Response Time</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-neutral-900 mb-2">{systemStatus.lastIncident}</div>
-                <div className="text-neutral-600">Last Incident</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-green-600 mb-2">0</div>
-                <div className="text-neutral-600">Active Incidents</div>
-              </div>
-            </div>
-          </div>
-        </div>
+          </motion.div>
+        </Reveal>
 
-        {/* Services Status */}
-        <div className="mb-12">
-          <h2 className="heading-section">Service Status</h2>
-          <div className="space-y-4">
-            {services.map((service, index) => {
-              const StatusIcon = getStatusIcon(service.status);
-              return (
-                <div key={index} className="card p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center space-x-3">
-                      <StatusIcon className={`h-6 w-6 ${service.status === 'operational' ? 'text-green-600' : service.status === 'degraded' ? 'text-yellow-600' : 'text-red-600'}`} />
-                      <div>
-                        <h3 className="text-lg font-semibold text-neutral-900">{service.name}</h3>
-                        <p className="text-neutral-600 text-sm">{service.description}</p>
-                      </div>
+        {/* Services */}
+        <Reveal>
+          <div className="flex items-center gap-2 mb-4">
+            <Activity className="w-5 h-5" style={{ color: 'var(--c-blue)' }} aria-hidden />
+            <h2 className="font-display font-semibold text-lg md:text-xl" style={{ color: 'var(--c-text-1)' }}>
+              Components
+            </h2>
+          </div>
+        </Reveal>
+        <ul className="space-y-3 mb-10 list-none p-0 m-0">
+          {rows.map((service, i) => (
+            <Reveal key={service.id} delay={Math.min(i * 0.04, 0.28)}>
+              <li>
+                <div className="p-5 rounded-xl bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" style={{ border: '1px solid var(--c-border)' }}>
+                  <div className="flex items-start gap-4 min-w-0">
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                      style={{ background: 'var(--c-blue-light)' }}
+                    >
+                      <service.Icon className="w-5 h-5" style={{ color: 'var(--c-blue)' }} aria-hidden />
                     </div>
-                    <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getStatusColor(service.status)}`}>
-                      {service.status.charAt(0).toUpperCase() + service.status.slice(1)}
+                    <div className="min-w-0">
+                      <p className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>
+                        {service.name}
+                      </p>
+                      <p className="font-body text-xs mt-0.5" style={{ color: 'var(--c-text-3)' }}>
+                        {service.description}
+                      </p>
+                      <p className="font-body text-xs mt-2 leading-relaxed" style={{ color: 'var(--c-text-2)' }}>
+                        {service.detail}
+                      </p>
                     </div>
                   </div>
-                  
-                  <div className="grid md:grid-cols-3 gap-4 text-sm">
-                    <div>
-                      <span className="text-neutral-600">Uptime:</span>
-                      <span className="ml-2 font-medium text-neutral-900">{service.uptime}</span>
+                  <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 sm:gap-3 flex-shrink-0 sm:min-w-[7.5rem] border-t sm:border-t-0 sm:border-l pt-3 sm:pt-0 sm:pl-6" style={{ borderColor: 'var(--c-border)' }}>
+                    <div className="text-left sm:text-right">
+                      <p className="font-body text-[10px] uppercase tracking-wider" style={{ color: 'var(--c-text-3)' }}>
+                        Uptime target
+                      </p>
+                      <p className="font-mono text-xs font-semibold" style={{ color: 'var(--c-text-1)' }}>
+                        {service.uptimeLabel}
+                      </p>
                     </div>
-                    <div>
-                      <span className="text-neutral-600">Response Time:</span>
-                      <span className="ml-2 font-medium text-neutral-900">{service.responseTime}ms</span>
-                    </div>
-                    <div>
-                      <span className="text-neutral-600">Last Check:</span>
-                      <span className="ml-2 font-medium text-neutral-900">{formatTimeAgo(service.lastCheck)}</span>
+                    <div className="flex items-center gap-2">
+                      <StatusGlyph level={service.level} />
+                      <span className="font-body text-xs font-semibold" style={{ color: statusColor(service.level) }}>
+                        {statusLabel(service.level)}
+                      </span>
                     </div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
 
-        {/* Recent Incidents */}
-        <div className="mb-12">
-          <h2 className="heading-section">Recent Incidents</h2>
-          <div className="card p-8 text-center">
-            <CheckCircleIcon className="h-16 w-16 text-green-600 mx-auto mb-4" />
-            <h3 className="heading-subsection mb-2">All Systems Operational</h3>
-            <p className="text-neutral-600 mb-4">
-              No incidents reported. All services are running smoothly with 100% uptime.
+        {/* Incidents */}
+        <Reveal>
+          <h2 className="font-display font-semibold text-lg mb-3" style={{ color: 'var(--c-text-1)' }}>
+            Recent incidents
+          </h2>
+          {RECENT_INCIDENTS.length === 0 ? (
+            <div className="p-5 rounded-xl bg-white mb-10" style={{ border: '1px solid var(--c-border)' }}>
+              <p className="font-body text-sm" style={{ color: 'var(--c-text-2)' }}>
+                No incidents posted here in the last 90 days. For urgent issues,{' '}
+                <Link to="/contact" className="font-semibold underline underline-offset-2" style={{ color: 'var(--c-blue)' }}>
+                  contact us
+                </Link>{' '}
+                or email{' '}
+                <a href="mailto:info@undash-cop.com" className="font-semibold underline underline-offset-2" style={{ color: 'var(--c-blue)' }}>
+                  info@undash-cop.com
+                </a>
+                .
+              </p>
+            </div>
+          ) : (
+            <ul className="space-y-3 mb-10 list-none p-0 m-0">
+              {RECENT_INCIDENTS.map((inc) => (
+                <li key={inc.date} className="p-4 rounded-xl bg-white" style={{ border: '1px solid var(--c-border)' }}>
+                  <p className="font-mono text-xs mb-1" style={{ color: 'var(--c-text-3)' }}>
+                    {inc.date}
+                  </p>
+                  <p className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>
+                    {inc.title}
+                  </p>
+                  <p className="font-body text-sm mt-1" style={{ color: 'var(--c-text-2)' }}>
+                    {inc.summary}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Reveal>
+
+        {/* Availability summary (honest) */}
+        <Reveal>
+          <div className="p-6 md:p-7 rounded-xl bg-white mb-10" style={{ border: '1px solid var(--c-border)' }}>
+            <div className="flex items-center gap-2 mb-3">
+              <Clock className="w-5 h-5" style={{ color: 'var(--c-blue)' }} aria-hidden />
+              <h2 className="font-display font-semibold text-lg" style={{ color: 'var(--c-text-1)' }}>
+                Availability snapshot
+              </h2>
+            </div>
+            <p className="font-body text-sm leading-relaxed mb-4" style={{ color: 'var(--c-text-2)' }}>
+              We target high availability for customer-facing properties. Authoritative, per-minute uptime is reported by
+              each vendor&apos;s status page—use the links below during widespread internet or cloud incidents.
             </p>
-            <div className="inline-flex items-center px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm font-medium">
-              <CheckCircleIcon className="h-4 w-4 mr-2" />
-              No Active Issues
+            <div className="h-2 rounded-full overflow-hidden mb-2" style={{ background: 'var(--c-surface-2)' }} aria-hidden>
+              <div className="h-full rounded-full" style={{ width: '100%', background: '#16A34A', maxWidth: '100%' }} />
             </div>
+            <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
+              Illustrative 100% bar — not a third-party uptime SLA certificate.
+            </p>
           </div>
-        </div>
+        </Reveal>
 
-        {/* Performance Metrics */}
-        <div className="mb-12">
-          <h2 className="heading-section">Performance Metrics</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="card p-6 text-center">
-              <CpuChipIcon className="h-8 w-8 text-green-600 mx-auto mb-4" />
-              <div className="text-2xl font-bold text-green-600 mb-2">45%</div>
-              <div className="text-neutral-600 text-sm">CPU Usage</div>
-            </div>
-            <div className="card p-6 text-center">
-              <ServerIcon className="h-8 w-8 text-green-600 mx-auto mb-4" />
-              <div className="text-2xl font-bold text-green-600 mb-2">1.2GB</div>
-              <div className="text-neutral-600 text-sm">Memory Usage</div>
-            </div>
-            <div className="card p-6 text-center">
-              <CloudIcon className="h-8 w-8 text-green-600 mx-auto mb-4" />
-              <div className="text-2xl font-bold text-green-600 mb-2">25ms</div>
-              <div className="text-neutral-600 text-sm">Database Response</div>
-            </div>
-            <div className="card p-6 text-center">
-              <GlobeAltIcon className="h-8 w-8 text-green-600 mx-auto mb-4" />
-              <div className="text-2xl font-bold text-green-600 mb-2">0.8s</div>
-              <div className="text-neutral-600 text-sm">Page Load Time</div>
-            </div>
-          </div>
-        </div>
+        {/* Methodology */}
+        <Reveal>
+          <h2 className="font-display font-semibold text-lg mb-3" style={{ color: 'var(--c-text-1)' }}>
+            How to read this page
+          </h2>
+          <ol className="list-decimal pl-5 space-y-2 mb-10 font-body text-sm" style={{ color: 'var(--c-text-2)' }}>
+            {STATUS_METHODOLOGY.map((line, idx) => (
+              <li key={idx}>{line}</li>
+            ))}
+          </ol>
+        </Reveal>
 
-        {/* Contact Information */}
-        <div className="bg-primary-50 rounded-lg p-8">
-          <h2 className="heading-section mb-4 text-center">Status Notifications</h2>
-          <p className="text-neutral-700 mb-6 text-center">
-            Stay informed about service status and incidents. Subscribe to our status page notifications.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="btn-primary inline-flex items-center justify-center">
-              <ShieldCheckIcon className="h-5 w-5 mr-2" />
-              Subscribe to Updates
-            </button>
-            <Link 
-              to="/support"
-              className="btn-outline inline-flex items-center justify-center"
-            >
-              <ServerIcon className="h-5 w-5 mr-2" />
-              Report an Issue
-            </Link>
-          </div>
-        </div>
+        {/* External */}
+        <Reveal>
+          <h2 className="font-display font-semibold text-lg mb-3" style={{ color: 'var(--c-text-1)' }}>
+            Vendor status pages
+          </h2>
+          <ul className="flex flex-wrap gap-3 mb-12 list-none p-0 m-0">
+            {EXTERNAL_STATUS_LINKS.map((l) => (
+              <li key={l.url}>
+                <a
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg font-body text-sm font-medium border transition-colors"
+                  style={{ borderColor: 'var(--c-border)', color: 'var(--c-blue)' }}
+                >
+                  {l.name}
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </div>
   );

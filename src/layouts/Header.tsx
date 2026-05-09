@@ -1,286 +1,327 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bars3Icon, XMarkIcon, MagnifyingGlassIcon, ChevronDownIcon } from '@heroicons/react/24/outline';
-import Logo from '../components/Logo';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, ChevronDown } from 'lucide-react';
 import SearchModal from '../components/SearchModal';
+import { LocalPicture } from '../components/ui/LocalPicture';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [dropdownTimeout, setDropdownTimeout] = useState<number | null>(null);
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 10);
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === '/' && e.ctrlKey) {
-        e.preventDefault();
-        setIsSearchOpen(true);
-      }
+      if (e.key === '/' && e.ctrlKey) { e.preventDefault(); setIsSearchOpen(true); }
     };
-
-    const handleClickOutside = (e: MouseEvent) => {
-      const target = e.target as Element;
-      // Only close if clicking outside the dropdown and not on a dropdown trigger
-      if (!target.closest('[data-dropdown]') && !target.closest('[data-dropdown-trigger]')) {
-        setActiveDropdown(null);
-      }
+    const handleClick = (e: MouseEvent) => {
+      const t = e.target as Element;
+      if (!t.closest('[data-dropdown]') && !t.closest('[data-dropdown-trigger]')) setActiveDropdown(null);
     };
-
     window.addEventListener('scroll', handleScroll);
     document.addEventListener('keydown', handleKeyDown);
-    document.addEventListener('click', handleClickOutside);
-    
+    document.addEventListener('click', handleClick);
     return () => {
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener('click', handleClick);
     };
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [isMenuOpen]);
 
   const navigation = [
     { name: 'Home', href: '/' },
     { name: 'Products', href: '/products' },
-    { name: 'AI at Undash-cop', href: '/#ai-capabilities' },
+    { name: 'AI', href: '/ai' },
     { name: 'About', href: '/about' },
     { name: 'Careers', href: '/careers' },
-    { 
-      name: 'Resources', 
+    {
+      name: 'Resources',
       href: '#',
       dropdown: [
         { name: 'Blog', href: '/blog' },
         { name: 'Case Studies', href: '/case-studies' },
-        { name: 'Resource Center', href: '/resources' }
-      ]
+        { name: 'Resource Center', href: '/resources' },
+      ],
     },
     { name: 'Contact', href: '/contact' },
   ];
 
   const isActive = (path: string) => location.pathname === path;
+  const isDropdownActive = (items: { href: string }[]) => items.some(i => isActive(i.href));
 
   return (
-    <header className={`sticky-nav ${isScrolled ? 'sticky-nav-scrolled' : ''} top-0 z-50 transition-all duration-300`}>
-      <nav className="container-custom">
+    <header
+      className={`sticky-nav ${isScrolled ? 'sticky-nav-scrolled' : ''}`}
+    >
+      <div className="container-custom">
         <div className="flex justify-between items-center h-16">
-          <Logo variant="dark" size="md" showText={true} />
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-2.5 flex-shrink-0">
+            <LocalPicture
+              webpSrc="/logo-64.webp"
+              fallbackSrc="/logo-64.png"
+              alt="Undash-cop"
+              width={32}
+              height={32}
+              className="h-8 w-8 object-contain"
+              loading="eager"
+              fetchPriority="high"
+            />
+            <span
+              className="font-display font-bold text-lg"
+              style={{ color: 'var(--c-navy)' }}
+            >
+              Undash-cop
+            </span>
+          </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-5">
+          {/* Desktop nav */}
+          <div className="hidden lg:flex items-center gap-7">
             {navigation.map((item) => (
               <div key={item.name} className="relative">
                 {item.dropdown ? (
                   <div
-                    className="flex items-center space-x-1 cursor-pointer"
+                    className="flex items-center gap-1 cursor-pointer"
                     data-dropdown-trigger
-                    onMouseEnter={() => {
-                      if (dropdownTimeout) {
-                        clearTimeout(dropdownTimeout);
-                        setDropdownTimeout(null);
-                      }
-                      setActiveDropdown(item.name);
-                    }}
-                    onMouseLeave={() => {
-                      const timeout = setTimeout(() => {
-                        setActiveDropdown(null);
-                      }, 150);
-                      setDropdownTimeout(timeout as any);
-                    }}
+                    onMouseEnter={() => setActiveDropdown(item.name)}
+                    onMouseLeave={() => setActiveDropdown(null)}
                   >
-                    <span className={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-250 ${
-                      item.dropdown.some(subItem => isActive(subItem.href))
-                        ? 'text-primary-600 bg-primary-50'
-                        : 'text-neutral-700 hover:text-primary-600 hover:bg-neutral-50'
-                    }`}>
-                      {item.name}
-                    </span>
-                    <ChevronDownIcon className="h-4 w-4 text-neutral-500" />
-                    
-                    {/* Dropdown Menu */}
-                    {activeDropdown === item.name && (
-                      <div 
-                        className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-soft border border-neutral-200 py-2 z-[9999]" 
-                        data-dropdown
-                        style={{ 
-                          display: 'block',
-                          position: 'absolute',
-                          top: '100%',
-                          left: '0',
-                          marginTop: '0.5rem',
-                          zIndex: 9999
-                        }}
-                        onMouseEnter={() => {
-                          if (dropdownTimeout) {
-                            clearTimeout(dropdownTimeout);
-                            setDropdownTimeout(null);
-                          }
-                        }}
-                        onMouseLeave={() => {
-                          const timeout = setTimeout(() => {
-                            setActiveDropdown(null);
-                          }, 150);
-                          setDropdownTimeout(timeout as any);
-                        }}
-                      >
-                        {item.dropdown.map((subItem) => (
-                          <Link
-                            key={subItem.name}
-                            to={subItem.href}
-                            className={`block px-4 py-2 text-sm transition-colors duration-250 ${
-                              isActive(subItem.href)
-                                ? 'text-primary-600 bg-primary-50'
-                                : 'text-neutral-700 hover:text-primary-600 hover:bg-neutral-50'
-                            }`}
-                            onClick={() => setActiveDropdown(null)}
-                          >
-                            {subItem.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <Link
-                    to={item.href}
-                    className={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-250 ${
-                      isActive(item.href)
-                        ? 'text-primary-600 bg-primary-50'
-                        : 'text-neutral-700 hover:text-primary-600 hover:bg-neutral-50'
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                )}
-              </div>
-            ))}
-            <button
-              onClick={() => setIsSearchOpen(true)}
-              className="p-2 text-neutral-700 hover:text-primary-600 hover:bg-neutral-50 rounded-md transition-colors duration-250"
-              title="Search (Ctrl+/)"
-              aria-label="Open search"
-            >
-              <MagnifyingGlassIcon className="w-5 h-5" />
-            </button>
-            <Link
-              to="/contact"
-              className="btn-primary"
-            >
-              Get Started
-            </Link>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="lg:hidden">
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-neutral-700 hover:text-primary-600 focus:outline-none transition-colors duration-250"
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            >
-              {isMenuOpen ? (
-                <XMarkIcon className="h-6 w-6" />
-              ) : (
-                <Bars3Icon className="h-6 w-6" />
-              )}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation */}
-        <div className={`lg:hidden mobile-menu ${isMenuOpen ? 'mobile-menu-open' : 'mobile-menu-closed'}`}>
-          <div className="flex items-center justify-between p-4 border-b">
-            <div onClick={() => setIsMenuOpen(false)} style={{ cursor: 'pointer' }}>
-              <Logo variant="dark" size="sm" showText={true} className="text-neutral-900" />
-            </div>
-            <button
-              onClick={() => setIsMenuOpen(false)}
-              className="text-neutral-700 hover:text-primary-600 focus:outline-none transition-colors duration-250"
-              aria-label="Close menu"
-            >
-              <XMarkIcon className="h-6 w-6" />
-            </button>
-          </div>
-          <div className="px-4 pt-4 pb-6 space-y-2 bg-white">
-            {navigation.map((item) => (
-              <div key={item.name}>
-                {item.dropdown ? (
-                  <div data-dropdown>
-                    <button
-                      data-dropdown-trigger
-                      onClick={() => setActiveDropdown(activeDropdown === item.name ? null : item.name)}
-                      className={`w-full flex items-center justify-between px-4 py-3 rounded-lg text-base font-medium transition-colors duration-250 ${
-                        item.dropdown.some(subItem => isActive(subItem.href))
-                          ? 'text-primary-600 bg-primary-50 border-l-4 border-primary-600'
-                          : 'text-neutral-700 hover:text-primary-600 hover:bg-neutral-50'
-                      }`}
+                    <span
+                      className="font-body text-sm transition-colors duration-150"
+                      style={{
+                        color: isDropdownActive(item.dropdown) ? 'var(--c-blue)' : 'var(--c-text-2)',
+                        fontWeight: isDropdownActive(item.dropdown) ? 600 : 400,
+                      }}
                     >
                       {item.name}
-                      <ChevronDownIcon className={`h-4 w-4 transition-transform duration-200 ${
-                        activeDropdown === item.name ? 'rotate-180' : ''
-                      }`} />
-                    </button>
-                    {activeDropdown === item.name && (
-                      <div className="ml-4 mt-2 space-y-1 bg-white rounded-xl p-2 border border-neutral-200 shadow-soft">
-                        {item.dropdown.map((subItem) => (
-                          <Link
-                            key={subItem.name}
-                            to={subItem.href}
-                            className={`block px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ease-out ${
-                              isActive(subItem.href)
-                                ? 'text-primary-600 bg-primary-50 border-l-4 border-primary-600'
-                                : 'text-neutral-600 hover:text-primary-600 hover:bg-neutral-50 active:bg-neutral-100'
-                            }`}
-                            onClick={() => {
-                              setIsMenuOpen(false);
-                              setActiveDropdown(null);
-                            }}
-                          >
-                            {subItem.name}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
+                    </span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-150 ${activeDropdown === item.name ? 'rotate-180' : ''}`}
+                      style={{ color: 'var(--c-text-3)' }}
+                    />
+
+                    <AnimatePresence>
+                      {activeDropdown === item.name && (
+                        <motion.div
+                          data-dropdown
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 6 }}
+                          transition={{ duration: 0.15 }}
+                          className="absolute top-full left-0 mt-3 w-48 rounded-xl py-1.5 z-[9999]"
+                          style={{
+                            background: 'var(--c-surface)',
+                            border: '1px solid var(--c-border)',
+                            boxShadow: '0 8px 24px rgba(15,42,74,0.12)',
+                          }}
+                          onMouseEnter={() => setActiveDropdown(item.name)}
+                          onMouseLeave={() => setActiveDropdown(null)}
+                        >
+                          {item.dropdown.map((sub) => (
+                            <Link
+                              key={sub.name}
+                              to={sub.href}
+                              className="block px-4 py-2.5 font-body text-sm transition-colors duration-100"
+                              style={{
+                                color: isActive(sub.href) ? 'var(--c-blue)' : 'var(--c-text-2)',
+                                background: isActive(sub.href) ? 'var(--c-blue-light)' : 'transparent',
+                                fontWeight: isActive(sub.href) ? 600 : 400,
+                              }}
+                              onMouseOver={e => { if (!isActive(sub.href)) { (e.currentTarget as HTMLElement).style.background = 'var(--c-surface-2)'; (e.currentTarget as HTMLElement).style.color = 'var(--c-navy)'; } }}
+                              onMouseOut={e => { if (!isActive(sub.href)) { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = 'var(--c-text-2)'; } }}
+                              onClick={() => setActiveDropdown(null)}
+                            >
+                              {sub.name}
+                            </Link>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 ) : (
                   <Link
                     to={item.href}
-                    className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 ease-out ${
-                      isActive(item.href)
-                        ? 'text-primary-600 bg-primary-50 border-l-4 border-primary-600'
-                        : 'text-neutral-700 hover:text-primary-600 hover:bg-neutral-50 active:bg-neutral-100'
-                    }`}
-                    onClick={() => setIsMenuOpen(false)}
+                    className="font-body text-sm transition-colors duration-150 relative pb-0.5"
+                    style={{
+                      color: isActive(item.href) ? 'var(--c-blue)' : 'var(--c-text-2)',
+                      fontWeight: isActive(item.href) ? 600 : 400,
+                    }}
+                    onMouseOver={e => { if (!isActive(item.href)) (e.currentTarget as HTMLElement).style.color = 'var(--c-navy)'; }}
+                    onMouseOut={e => { if (!isActive(item.href)) (e.currentTarget as HTMLElement).style.color = 'var(--c-text-2)'; }}
                   >
                     {item.name}
+                    {isActive(item.href) && (
+                      <span
+                        className="absolute bottom-[-2px] left-0 right-0 h-[2px] rounded-full"
+                        style={{ background: 'var(--c-blue)' }}
+                      />
+                    )}
                   </Link>
                 )}
               </div>
             ))}
-            <button
-              onClick={() => {
-                setIsSearchOpen(true);
-                setIsMenuOpen(false);
+          </div>
+
+          {/* Right: CTAs (secondary “Book demo” keeps lg nav unclamped; full wording from xl+) */}
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <Link
+              to="/book-demo"
+              aria-current={isActive('/book-demo') ? 'page' : undefined}
+              className="btn-ghost whitespace-nowrap px-4 py-2.5 font-semibold"
+              style={{
+                borderColor: isActive('/book-demo') ? 'var(--c-blue)' : undefined,
+                color: isActive('/book-demo') ? 'var(--c-blue)' : undefined,
               }}
-              className="w-full flex items-center justify-center px-4 py-3 text-neutral-700 hover:text-primary-600 hover:bg-neutral-50 rounded-lg transition-colors duration-250"
             >
-              <MagnifyingGlassIcon className="w-5 h-5 mr-2" />
-              Search
-            </button>
+              <span className="xl:hidden">Book demo</span>
+              <span className="hidden xl:inline">Book a demo</span>
+            </Link>
             <Link
               to="/contact"
-              className="block w-full text-center btn-primary mt-6"
-              onClick={() => setIsMenuOpen(false)}
+              aria-current={isActive('/contact') ? 'page' : undefined}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap"
+              style={{ background: 'var(--c-blue)', color: '#ffffff' }}
+              onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
+              onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}
             >
-              Get Started
+              Get a Quote
             </Link>
           </div>
-        </div>
-      </nav>
 
-      {/* Search Modal */}
+          {/* Mobile toggle */}
+          <button
+            className="lg:hidden p-2 rounded-lg transition-colors duration-150"
+            style={{ color: 'var(--c-text-2)' }}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          >
+            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile drawer — slides from right */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-40 lg:hidden"
+              style={{ background: 'rgba(15,42,74,0.3)', backdropFilter: 'blur(4px)' }}
+              onClick={() => setIsMenuOpen(false)}
+            />
+            {/* Drawer */}
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.3, ease: 'easeInOut' }}
+              className="fixed top-0 right-0 bottom-0 z-50 w-80 flex flex-col lg:hidden"
+              style={{ background: 'var(--c-surface)', borderLeft: '1px solid var(--c-border)' }}
+            >
+              {/* Drawer header */}
+              <div
+                className="flex items-center justify-between px-5 h-16"
+                style={{ borderBottom: '1px solid var(--c-border)' }}
+              >
+                <Link to="/" className="flex items-center gap-2" onClick={() => setIsMenuOpen(false)}>
+                  <LocalPicture
+                    webpSrc="/logo-64.webp"
+                    fallbackSrc="/logo-64.png"
+                    alt="Undash-cop"
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 object-contain"
+                    loading="eager"
+                  />
+                  <span className="font-display font-bold" style={{ color: 'var(--c-navy)' }}>Undash-cop</span>
+                </Link>
+                <button onClick={() => setIsMenuOpen(false)} style={{ color: 'var(--c-text-3)' }}>
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Nav links */}
+              <nav className="flex-1 overflow-y-auto py-4" style={{ borderBottom: '1px solid var(--c-border)' }}>
+                {navigation.map((item) => (
+                  <div key={item.name}>
+                    {item.dropdown ? (
+                      <>
+                        <div
+                          className="px-5 py-3 font-body text-sm font-medium flex items-center justify-between"
+                          style={{ color: 'var(--c-text-2)', borderBottom: '1px solid var(--c-border)' }}
+                        >
+                          {item.name}
+                          <ChevronDown className="w-4 h-4" />
+                        </div>
+                        {item.dropdown.map(sub => (
+                          <Link
+                            key={sub.name}
+                            to={sub.href}
+                            className="block px-8 py-2.5 font-body text-sm transition-colors duration-100"
+                            style={{
+                              color: isActive(sub.href) ? 'var(--c-blue)' : 'var(--c-text-2)',
+                              background: isActive(sub.href) ? 'var(--c-blue-light)' : 'transparent',
+                              borderBottom: '1px solid var(--c-border)',
+                            }}
+                            onClick={() => setIsMenuOpen(false)}
+                          >
+                            {sub.name}
+                          </Link>
+                        ))}
+                      </>
+                    ) : (
+                      <Link
+                        to={item.href}
+                        className="block px-5 py-3 font-body text-sm font-medium transition-colors duration-100"
+                        style={{
+                          color: isActive(item.href) ? 'var(--c-blue)' : 'var(--c-text-2)',
+                          background: isActive(item.href) ? 'var(--c-blue-light)' : 'transparent',
+                          borderBottom: '1px solid var(--c-border)',
+                          fontWeight: isActive(item.href) ? 600 : 400,
+                        }}
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {item.name}
+                      </Link>
+                    )}
+                  </div>
+                ))}
+              </nav>
+
+              {/* CTAs */}
+              <div className="p-5 flex flex-col gap-3">
+                <Link
+                  to="/contact"
+                  className="btn-primary w-full justify-center text-sm py-3"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Get a Quote
+                </Link>
+                <Link
+                  to="/book-demo"
+                  className="btn-ghost w-full justify-center text-sm py-3"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Book a demo
+                </Link>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </header>
   );

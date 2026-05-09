@@ -1,373 +1,219 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { getBlogPostById, getRelatedPosts } from '../data/blogData';
+import { motion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, Calendar, Clock, Eye, Heart, Share2, BookOpen, Tag, ExternalLink } from 'lucide-react';
+import { getBlogPostById, getRelatedPosts, type BlogPost as BlogPostType } from '../data/blogData';
 import SEOHead from '../components/SEOHead';
 import { trackContentView } from '../hooks/useAnalytics';
-import { 
-  ArrowLeftIcon, 
-  CalendarIcon, 
-  ClockIcon, 
-  EyeIcon, 
-  HeartIcon, 
-  ShareIcon, 
-  BookOpenIcon,
-  TagIcon,
-  ArrowTopRightOnSquareIcon
-} from '@heroicons/react/24/outline';
+import { Reveal } from '../components/ui/Reveal';
+import { siteCanonical, absolutizeOgImage } from '../utils/seo';
+import { buildBlogPostArticleStructuredData } from '../utils/blogPostArticleSchema';
 
 const BlogPost = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [post, setPost] = useState<{
-    id: number;
-    title: string;
-    excerpt: string;
-    content: string;
-    author: string;
-    authorRole: string;
-    authorImage: string;
-    publishedDate: string;
-    readTime: string;
-    category: string;
-    image: string;
-    views: number;
-    likes: number;
-    comments: number;
-    tags: string[];
-    sources: { name: string; url: string; }[];
-    featured?: boolean;
-  } | null>(null);
-  const [relatedPosts, setRelatedPosts] = useState<NonNullable<typeof post>[]>([]);
+  const [post, setPost] = useState<BlogPostType | null>(null);
+  const [relatedPosts, setRelatedPosts] = useState<BlogPostType[]>([]);
   const [isLiked, setIsLiked] = useState(false);
   const [likes, setLikes] = useState(0);
 
   useEffect(() => {
-    // Get blog post by ID from centralized data
-    const foundPost = getBlogPostById(id || '0');
-    if (foundPost) {
-      setPost(foundPost);
-      setLikes(foundPost.likes);
-      trackContentView('blog', String(foundPost.id));
-      // Get related posts from centralized data
-      const related = getRelatedPosts(parseInt(id || '0'), 3);
-      setRelatedPosts(related);
-    } else {
-      // Post not found, redirect to blog page
-      navigate('/blog');
-    }
+    const found = getBlogPostById(id || '0');
+    if (found) {
+      setPost(found); setLikes(found.likes); trackContentView('blog', String(found.id));
+      setRelatedPosts(getRelatedPosts(parseInt(id || '0'), 3));
+    } else navigate('/blog');
   }, [id, navigate]);
 
-  const handleLike = () => {
-    if (!isLiked) {
-      setLikes(prev => prev + 1);
-      setIsLiked(true);
-    } else {
-      setLikes(prev => prev - 1);
-      setIsLiked(false);
-    }
-  };
-
+  const handleLike = () => { setLikes(p => isLiked ? p - 1 : p + 1); setIsLiked(!isLiked); };
   const handleShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: post?.title,
-          text: post?.excerpt,
-          url: window.location.href,
-        });
-      } catch (err) {
-        console.log('Error sharing:', err);
-      }
-    } else {
-      // Fallback: copy to clipboard
-      navigator.clipboard.writeText(window.location.href);
-      alert('Link copied to clipboard!');
-    }
+    if (navigator.share) try { await navigator.share({ title: post?.title, text: post?.excerpt, url: window.location.href }); } catch { /* cancelled */ }
+    else await navigator.clipboard.writeText(window.location.href);
   };
+  const formatDate = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  };
+  const articleStructuredData = useMemo(
+    () => (post ? buildBlogPostArticleStructuredData(post) : undefined),
+    [post],
+  );
 
-  if (!post) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
-          <p className="text-neutral-600">Loading article...</p>
-        </div>
-      </div>
-    );
-  }
+  if (!post) return <div className="min-h-[60vh] flex items-center justify-center" style={{ background: 'var(--c-bg)' }}><div className="w-10 h-10 rounded-full border-2 mx-auto loading-spinner" /></div>;
 
   return (
-    <div className="min-h-screen bg-neutral-50">
+    <div style={{ background: 'var(--c-bg)' }}>
       <SEOHead
         title={post.title}
-        description={post.excerpt}
-        canonicalUrl={`https://undash-cop.com/blog/${post.id}`}
-        ogImage={post.image}
+        description={post.excerpt.length > 160 ? `${post.excerpt.slice(0, 157)}…` : post.excerpt}
+        canonicalUrl={siteCanonical(`/blog/${post.id}`)}
+        ogImage={absolutizeOgImage(post.image)}
         ogType="article"
         keywords={[post.category, ...post.tags].join(', ')}
-        structuredData={{
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          "headline": post.title,
-          "description": post.excerpt,
-          "datePublished": post.publishedDate,
-          "dateModified": post.publishedDate,
-          "author": {
-            "@type": "Person",
-            "name": post.author
-          },
-          "image": post.image,
-          "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": `https://undash-cop.com/blog/${post.id}`
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "Undash-cop",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://undash-cop.com/logo.png"
-            }
-          },
-          "keywords": post.tags.join(', ')
-        }}
+        structuredData={articleStructuredData}
       />
-      {/* Header */}
-      <div className="bg-white border-b">
-        <div className="container-custom py-4">
-          <Link 
-            to="/blog" 
-            className="inline-flex items-center text-neutral-600 hover:text-primary-600 transition-colors"
-          >
-            <ArrowLeftIcon className="h-5 w-5 mr-2" />
-            Back to Blog
+
+      {/* Back nav */}
+      <div
+        className="sticky z-30 py-3 bg-white/95 backdrop-blur-sm"
+        style={{ top: 'var(--site-header-height)', borderBottom: '1px solid var(--c-border)' }}
+      >
+        <div className="container-custom">
+          <Link to="/blog" className="inline-flex items-center gap-2 font-body text-sm transition-colors" style={{ color: 'var(--c-text-2)' }}
+            onMouseOver={e => (e.currentTarget.style.color = 'var(--c-navy)')} onMouseOut={e => (e.currentTarget.style.color = 'var(--c-text-2)')}>
+            <ArrowLeft className="w-4 h-4" /> Back to Blog
           </Link>
         </div>
       </div>
 
-      {/* Article Header */}
-      <div className="bg-white">
-        <div className="container-custom py-12">
-          <div className="max-w-4xl mx-auto">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm font-medium">
-                {post.category}
-              </span>
-              {post.featured && (
-                <span className="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium">
-                  Featured
-                </span>
-              )}
+      {/* Article header */}
+      <header className="section-padding bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
+        <div className="container-custom max-w-3xl mx-auto">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <div className="flex items-center gap-2 mb-5">
+              <span className="tag" style={{ background: 'var(--c-blue-light)', color: 'var(--c-blue)' }}>{post.category}</span>
+              {post.featured && <span className="tag" style={{ background: 'var(--c-navy-light)', color: 'var(--c-navy)' }}>Featured</span>}
             </div>
-            
-            <h1 className="heading-page mb-6">
-              {post.title}
-            </h1>
-            
-            <p className="text-xl text-neutral-600 mb-8 leading-relaxed">
-              {post.excerpt}
-            </p>
-
-            {/* Author and Meta Info */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 pb-8 border-b border-neutral-200">
-              <div className="flex items-center gap-4 mb-4 md:mb-0">
-                <img
-                  src={post.authorImage}
-                  alt={post.author}
-                  className="w-12 h-12 rounded-full object-cover"
-                />
+            <h1 className="font-display font-bold leading-[1.15] tracking-[-0.02em] mb-5" style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', color: 'var(--c-text-1)' }}>{post.title}</h1>
+            <p className="font-body text-lg leading-relaxed mb-8" style={{ color: 'var(--c-text-2)' }}>{post.excerpt}</p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6" style={{ borderBottom: '1px solid var(--c-border)' }}>
+              <div className="flex items-center gap-3">
+                <img src={post.authorImage} alt={post.author} className="w-10 h-10 rounded-full object-cover" style={{ border: '2px solid var(--c-border)' }} loading="lazy" />
                 <div>
-                  <h3 className="font-semibold text-neutral-900">{post.author}</h3>
-                  <p className="text-sm text-neutral-600">{post.authorRole}</p>
+                  <p className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>{post.author}</p>
+                  <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>{post.authorRole}</p>
                 </div>
               </div>
-              
-              <div className="flex items-center gap-6 text-sm text-neutral-500">
-                <div className="flex items-center gap-1">
-                  <CalendarIcon className="h-4 w-4" />
-                  {formatDate(post.publishedDate)}
-                </div>
-                <div className="flex items-center gap-1">
-                  <ClockIcon className="h-4 w-4" />
-                  {post.readTime}
-                </div>
-                <div className="flex items-center gap-1">
-                  <EyeIcon className="h-4 w-4" />
-                  {post.views} views
-                </div>
+              <div className="flex items-center gap-5 font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
+                <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" />{formatDate(post.publishedDate)}</span>
+                <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" />{post.readTime}</span>
+                <span className="flex items-center gap-1.5"><Eye className="w-3.5 h-3.5" />{post.views}</span>
               </div>
             </div>
-
-            {/* Action Buttons */}
-            <div className="flex items-center gap-4">
-              <button
-                onClick={handleLike}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-                  isLiked 
-                    ? 'bg-red-100 text-red-600' 
-                    : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
-                }`}
-              >
-                <HeartIcon className={`h-5 w-5 ${isLiked ? 'fill-current' : ''}`} />
-                {likes} {likes === 1 ? 'Like' : 'Likes'}
-              </button>
-              
-              <button
-                onClick={handleShare}
-                className="flex items-center gap-2 px-4 py-2 bg-neutral-100 text-neutral-600 rounded-lg hover:bg-neutral-200 transition-colors"
-              >
-                <ShareIcon className="h-5 w-5" />
-                Share
-              </button>
+            <div className="flex items-center gap-3">
+              <motion.button whileTap={{ scale: 0.97 }} onClick={handleLike} className="flex items-center gap-2 px-4 py-2 rounded-lg font-body text-sm font-medium transition-all"
+                style={{ background: isLiked ? '#FEF2F2' : 'var(--c-surface-2)', color: isLiked ? '#DC2626' : 'var(--c-text-2)', border: `1px solid ${isLiked ? '#FECACA' : 'var(--c-border)'}` }}>
+                <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} /> {likes} Likes
+              </motion.button>
+              <motion.button whileTap={{ scale: 0.97 }} onClick={handleShare} className="flex items-center gap-2 px-4 py-2 rounded-lg font-body text-sm font-medium transition-all"
+                style={{ background: 'var(--c-surface-2)', color: 'var(--c-text-2)', border: '1px solid var(--c-border)' }}>
+                <Share2 className="w-4 h-4" /> Share
+              </motion.button>
             </div>
-          </div>
+          </motion.div>
         </div>
+      </header>
+
+      {/* Hero image */}
+      <div className="container-custom max-w-3xl py-8">
+        <Reveal>
+          <div className="rounded-xl overflow-hidden" style={{ border: '1px solid var(--c-border)' }}>
+            <img src={post.image} alt={post.title} className="w-full h-64 sm:h-80 object-cover" loading="lazy" />
+          </div>
+        </Reveal>
       </div>
 
-      {/* Article Image */}
-      <div className="container-custom py-8">
-        <div className="max-w-4xl mx-auto">
-          <img
-            src={post.image}
-            alt={post.title}
-            className="w-full h-96 object-cover rounded-lg shadow-lg"
-          />
+      {/* Content */}
+      <Reveal>
+        <div className="container-custom max-w-3xl pb-12">
+          <style>{`
+            .article-content h2, .article-content h3, .article-content h4 { font-family: "Plus Jakarta Sans", sans-serif; color: var(--c-text-1); margin-top: 2rem; margin-bottom: 0.75rem; font-weight: 700; letter-spacing: -0.02em; }
+            .article-content h2 { font-size: 1.5rem; } .article-content h3 { font-size: 1.25rem; }
+            .article-content p { margin-bottom: 1.25rem; line-height: 1.8; color: var(--c-text-2); font-family: "Inter", sans-serif; }
+            .article-content a { color: var(--c-blue); text-decoration: underline; text-underline-offset: 3px; }
+            .article-content ul, .article-content ol { margin-left: 1.5rem; margin-bottom: 1.25rem; }
+            .article-content li { margin-bottom: 0.5rem; color: var(--c-text-2); font-family: "Inter", sans-serif; }
+            .article-content strong { color: var(--c-text-1); font-weight: 600; }
+            .article-content blockquote { border-left: 3px solid var(--c-blue); padding-left: 1.25rem; margin: 1.5rem 0; color: var(--c-text-2); font-style: italic; }
+            .article-content code { background: var(--c-navy-light); border-radius: 4px; padding: 2px 6px; font-family: monospace; font-size: 0.875em; color: var(--c-navy); }
+            .article-content pre { background: var(--c-surface-2); border: 1px solid var(--c-border); border-radius: 0.75rem; padding: 1.25rem; overflow-x: auto; margin-bottom: 1.25rem; }
+            .article-content pre code { background: none; border: none; padding: 0; color: var(--c-text-1); }
+          `}</style>
+          <div className="article-content font-body text-base leading-relaxed" style={{ color: 'var(--c-text-2)' }} dangerouslySetInnerHTML={{ __html: post.content }} />
         </div>
-      </div>
-
-      {/* Article Content */}
-      <div className="bg-white">
-        <div className="container-custom py-12">
-          <div className="max-w-4xl mx-auto">
-            <div 
-              className="prose prose-lg max-w-none"
-              dangerouslySetInnerHTML={{ __html: post.content }}
-            />
-          </div>
-        </div>
-      </div>
+      </Reveal>
 
       {/* Sources */}
       {post.sources && post.sources.length > 0 && (
-        <div className="bg-neutral-50">
-          <div className="container-custom py-12">
-            <div className="max-w-4xl mx-auto">
-              <h3 className="heading-section mb-6">Sources & References</h3>
-              <div className="space-y-3">
-                {post.sources.map((source, index) => (
-                  <a
-                    key={index}
-                    href={source.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-primary-600 hover:text-primary-700 transition-colors"
-                  >
-                    <ArrowTopRightOnSquareIcon className="h-4 w-4" />
-                    {source.name}
-                  </a>
-                ))}
-              </div>
+        <Reveal><div className="container-custom max-w-3xl pb-8">
+          <div className="p-6 rounded-xl bg-white" style={{ border: '1px solid var(--c-border)' }}>
+            <h3 className="font-display font-semibold mb-4 text-sm" style={{ color: 'var(--c-text-1)' }}>Sources &amp; References</h3>
+            <div className="space-y-2">
+              {post.sources.map((s, i) => <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 font-body text-sm transition-opacity hover:opacity-70" style={{ color: 'var(--c-blue)' }}>
+                <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />{s.name}
+              </a>)}
             </div>
           </div>
-        </div>
+        </div></Reveal>
       )}
 
       {/* Tags */}
-      <div className="bg-white border-t">
-        <div className="container-custom py-8">
-          <div className="max-w-4xl mx-auto">
-            <div className="flex items-center gap-2 mb-4">
-              <TagIcon className="h-5 w-5 text-neutral-500" />
-              <span className="font-medium text-neutral-900">Tags:</span>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {post.tags.map((tag, index) => (
-                <span
-                  key={index}
-                  className="bg-neutral-100 text-neutral-700 px-3 py-1 rounded-full text-sm hover:bg-neutral-200 transition-colors cursor-pointer"
-                >
-                  {tag}
-                </span>
+      <Reveal><div className="container-custom max-w-3xl pb-10" style={{ borderBottom: '1px solid var(--c-border)' }}>
+        <div className="flex items-center gap-2 mb-3"><Tag className="w-4 h-4" style={{ color: 'var(--c-text-3)' }} /><span className="font-body text-sm font-medium" style={{ color: 'var(--c-text-2)' }}>Tags:</span></div>
+        <div className="flex flex-wrap gap-2">
+          {post.tags.map((t, i) => <span key={i} className="tag cursor-default">{t}</span>)}
+        </div>
+      </div></Reveal>
+
+      {/* Related */}
+      {relatedPosts.length > 0 && (
+        <section className="section-padding" style={{ background: 'var(--c-surface-2)' }}>
+          <div className="container-custom">
+            <Reveal className="text-center mb-10"><h3 className="font-display font-bold text-2xl" style={{ color: 'var(--c-text-1)' }}>Related Articles</h3></Reveal>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {relatedPosts.map((rp, i) => (
+                <Reveal key={rp.id} delay={i * 0.07}><Link to={`/blog/${rp.id}`} className="block group">
+                  <div className="rounded-xl overflow-hidden bg-white transition-all duration-200 h-full" style={{ border: '1px solid var(--c-border)' }}
+                    onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-blue)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 20px rgba(26,111,232,0.08)'; }}
+                    onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border)'; (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}>
+                    <div className="h-40 overflow-hidden"><img src={rp.image} alt={rp.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" /></div>
+                    <div className="p-5">
+                      <div className="flex items-center gap-2 mb-2"><span className="tag">{rp.category}</span><span className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>{rp.readTime}</span></div>
+                      <h4 className="font-display font-semibold mb-2 line-clamp-2" style={{ color: 'var(--c-text-1)', fontSize: '1rem' }}>{rp.title}</h4>
+                      <div className="flex items-center justify-between font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
+                        <span>{rp.author}</span><span>{formatDate(rp.publishedDate)}</span>
+                      </div>
+                    </div>
+                  </div>
+                </Link></Reveal>
               ))}
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Related Posts */}
-      {relatedPosts.length > 0 && (
-        <div className="bg-neutral-50">
-          <div className="container-custom py-16">
-            <div className="max-w-6xl mx-auto">
-              <h3 className="heading-section-lg mb-8 text-center">
-                Related Articles
-              </h3>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {relatedPosts.map((relatedPost) => (
-                  <Link
-                    key={relatedPost.id}
-                    to={`/blog/${relatedPost.id}`}
-                    className="card overflow-hidden"
-                  >
-                    <img
-                      src={relatedPost.image}
-                      alt={relatedPost.title}
-                      className="w-full h-48 object-cover"
-                    />
-                    <div className="p-6">
-                      <div className="flex items-center gap-2 mb-3">
-                        <span className="bg-neutral-100 text-neutral-700 px-2 py-1 rounded text-sm font-medium">
-                          {relatedPost.category}
-                        </span>
-                        <span className="text-sm text-neutral-500">{relatedPost.readTime}</span>
-                      </div>
-                      <h4 className="text-lg font-bold text-neutral-900 mb-2 line-clamp-2">
-                        {relatedPost.title}
-                      </h4>
-                      <p className="text-neutral-600 text-sm line-clamp-3">
-                        {relatedPost.excerpt}
-                      </p>
-                      <div className="flex items-center justify-between mt-4 text-sm text-neutral-500">
-                        <span>{relatedPost.author}</span>
-                        <span>{formatDate(relatedPost.publishedDate)}</span>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        </section>
       )}
 
-      {/* Back to Blog CTA */}
-      <div className="bg-primary-600">
-        <div className="container-custom py-12">
-          <div className="text-center">
-            <h3 className="heading-section text-white mb-0">
-              Discover More Insights
-            </h3>
-            <p className="text-primary-100 mb-6">
-              Explore our collection of articles on technology, automation, and business growth.
-            </p>
-            <Link
-              to="/blog"
-              className="inline-flex items-center gap-2 bg-white text-primary-600 px-6 py-3 rounded-lg font-medium hover:bg-neutral-100 transition-colors"
-            >
-              <BookOpenIcon className="h-5 w-5" />
-              Browse All Articles
-            </Link>
-          </div>
+      {/* CTA */}
+      <section className="py-16 md:py-20" style={{ background: 'var(--c-navy)' }}>
+        <div className="container-custom text-center max-w-xl mx-auto">
+          <Reveal>
+            <BookOpen className="w-8 h-8 mx-auto mb-4" style={{ color: 'rgba(255,255,255,0.6)' }} />
+            <h3 className="font-display font-bold mb-3 text-white" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}>Discover More Insights</h3>
+            <p className="font-body mb-8" style={{ color: '#8EA3B8' }}>Explore our collection of articles on technology, automation, and business growth.</p>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center">
+              <Link to="/blog" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-display font-semibold text-base transition-colors" style={{ background: '#ffffff', color: 'var(--c-navy)' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-surface-2)'; }} onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff'; }}>
+                Browse All Articles <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ border: '1px solid rgba(255,255,255,0.25)', color: '#C8D4E3' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = '#ffffff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.5)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.color = '#C8D4E3'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.25)'; }}
+              >
+                Talk to our team <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/book-demo"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ border: '1px solid rgba(255,255,255,0.25)', color: '#C8D4E3' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = '#ffffff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.5)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.color = '#C8D4E3'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.25)'; }}
+              >
+                Book a demo <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

@@ -1,4 +1,6 @@
 const settings = {
+  /** Company formation year (four digits, e.g. "2020"). */
+  companyLaunchDate: "2020",
   currency: "₹",
   revenue: {
     totalInvest: "8216278",
@@ -14,11 +16,58 @@ const settings = {
     phoneno: "+91 866 015 8001",
     mapLink:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4179.970424802299!2d77.78284361482304!3d13.069905290791402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x98aa9951e31c7b55!2sUndash-cop%20Private%20Limited!5e1!3m2!1sen!2sin!4v1594057443808!5m2!1sen!2sin",
+    /** Google Maps embed URL for the development office (Contact page). */
+    mapLinkDevOffice:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.614679956308!2d77.69306677507691!3d12.996479187321203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae110b3c1ae257%3A0x338aab3b907ba3d6!2sThe%20Hive%20-%20Flexible%20Workspaces%2C%20VR%20Bengaluru!5e0!3m2!1sen!2sin!4v1759492998310!5m2!1sen!2sin",
     facebook: "//www.facebook.com/undashcop7",
     twitter: "//twitter.com/UndashI",
     linkedin: "//www.linkedin.com/company/undash-cop",
     instagram: "//www.instagram.com/undash_cop",
   },
+  /**
+   * Official alliance / partner programs.
+   * Logos stored under /public/logos/alliance/ (see README if you replace assets).
+   */
+  officialPartnerships: [
+    {
+      name: "NxtGen Speedcloud",
+      url: "https://speedcloud.nxtgen.com/",
+      logo: "/logos/alliance/nxtgen-speedcloud.svg",
+      /** Landscape wordmark — wide frame on About/Home. */
+      logoFrame: "wide",
+      blurb:
+        "India-focused sovereign cloud (Speed Cloud AI): OpenStack & OpenShift foundations, GPU AI instances, and enterprise-scale workloads.",
+    },
+    {
+      name: "Anthropic Claude Partner Network",
+      url: "https://claude.com/partners",
+      logo: "/logos/alliance/claude-apple-touch.png",
+      logoFrame: "square",
+      blurb:
+        "Anthropic’s partner network for Claude — enterprise AI practice, certification, and services aligned with the Claude ecosystem.",
+    },
+  ],
+  /**
+   * Representative organizations we serve (non-exhaustive).
+   */
+  notableClients: [
+    {
+      name: "Fruition V Technologies",
+      url: "https://fvtechnos.com/",
+      logo: "/logos/alliance/fruition-v-technologies.jpg",
+      logoFrame: "square",
+      blurb:
+        "IT recruitment and talent consulting — permanent and contract staffing, payroll, and placement, based in Bangalore.",
+    },
+    {
+      name: "Hiring Journey",
+      url: "https://hiringjourney.com/",
+      logo: "/logos/alliance/hiring-journey-primary.svg",
+      logoFrame: "square",
+      blurb:
+        "AI-powered career platform for India: resume optimization, smart job discovery, interview prep, and application tracking (Hiring Journey LLC).",
+    },
+  ],
   features: [
     {
       title: "Content and analytics for global organisations",

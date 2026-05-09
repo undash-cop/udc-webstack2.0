@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import Header from './Header';
 import Footer from './Footer';
-import Breadcrumb from '../components/Breadcrumb';
 import CookieConsent from '../components/CookieConsent';
+import ScrollProgress from '../components/ScrollProgress';
 
 interface LayoutProps {
   children: ReactNode;
@@ -10,14 +10,11 @@ interface LayoutProps {
 
 const Layout = ({ children }: LayoutProps) => {
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50">
+    <div className="relative min-h-screen flex flex-col" style={{ background: 'var(--c-bg)' }}>
+      <ScrollProgress />
       <Header />
-      <div className="bg-neutral-50 border-b border-neutral-200">
-        <div className="container-custom py-4">
-          <Breadcrumb />
-        </div>
-      </div>
-      <main className="flex-grow">
+      {/* pt-16 to offset fixed header */}
+      <main className="flex-grow pt-[var(--site-header-height)]">
         {children}
       </main>
       <Footer />

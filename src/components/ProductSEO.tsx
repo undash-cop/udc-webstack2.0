@@ -1,5 +1,6 @@
 import { Title, Meta, Link, OpenGraph, TwitterCard, Schema } from 'react-meta-seo';
 import { useMemo } from 'react';
+import { SITE_ORIGIN, absolutizeOgImage } from '../utils/seo';
 
 interface ProductSEOProps {
   product: {
@@ -9,6 +10,8 @@ interface ProductSEOProps {
     features: string[];
     benefits: string[];
     pricing: string;
+    /** Product card / detail image URL (absolute or path) — used for Open Graph */
+    logo?: string;
     specifications?: {
       platform: string;
       deployment: string;
@@ -21,8 +24,10 @@ interface ProductSEOProps {
 }
 
 const ProductSEO: React.FC<ProductSEOProps> = ({ product }) => {
-  const productUrl = `https://undash-cop.com/products/${product.name.toLowerCase().replace(/\s+/g, '-')}`;
-  const productImage = `https://undash-cop.com/logos/${product.name.toLowerCase().replace(/\s+/g, '-')}.png`;
+  const slug = product.name.toLowerCase().replace(/\s+/g, '-');
+  const productUrl = `${SITE_ORIGIN}/products/${slug}`;
+  const fallbackImagePath = `/logos/${slug}.png`;
+  const productImage = absolutizeOgImage((product.logo && product.logo.trim()) || fallbackImagePath);
   const pageTitle = `${product.name} - ${product.category} Solution | Undash-cop`;
 
   const structuredData = useMemo(() => ({
@@ -45,7 +50,7 @@ const ProductSEO: React.FC<ProductSEOProps> = ({ product }) => {
       "@type": "Organization",
       "name": "Undash-cop Private Limited",
       "url": "https://undash-cop.com",
-      "logo": "https://undash-cop.com/logo.png"
+      "logo": `${SITE_ORIGIN}/logo-64.png`
     },
     "author": {
       "@type": "Organization",
@@ -68,7 +73,7 @@ const ProductSEO: React.FC<ProductSEOProps> = ({ product }) => {
       "https://twitter.com/undashcop",
       "https://www.facebook.com/undashcop"
     ]
-  }), [product.name, product.description, product.features, product.specifications?.platform]);
+  }), [product.name, product.description, product.category, product.features, product.specifications?.platform, productImage, productUrl]);
 
   const breadcrumbStructuredData = useMemo(() => ({
     "@context": "https://schema.org",
@@ -95,7 +100,7 @@ const ProductSEO: React.FC<ProductSEOProps> = ({ product }) => {
     "@type": "Organization",
     "name": "Undash-cop Private Limited",
     "url": "https://undash-cop.com",
-    "logo": "https://undash-cop.com/logo.png",
+    "logo": `${SITE_ORIGIN}/logo-64.png`,
     "description": "Software, cloud, and automation for startups and growing businesses. Engineering-first. AI-driven products.",
     "foundingDate": "2020",
     "sameAs": [

@@ -1,23 +1,34 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  MagnifyingGlassIcon, 
-  XMarkIcon,
-  DocumentTextIcon,
-  CogIcon,
-  UserGroupIcon,
-  HomeIcon,
-  ArrowRightIcon
-} from '@heroicons/react/24/outline';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Search, X, FileText, Settings, Users, Home, ArrowRight } from 'lucide-react';
 
 interface SearchResult {
-  id: string;
-  title: string;
-  description: string;
-  url: string;
-  type: 'page' | 'product' | 'blog' | 'feature';
-  category?: string;
+  id: string; title: string; description: string; url: string;
+  type: 'page' | 'product' | 'blog' | 'feature'; category?: string;
 }
+
+const searchData: SearchResult[] = [
+  { id: 'home', title: 'Home', description: 'Company overview and services', url: '/', type: 'page' },
+  { id: 'products', title: 'Products', description: 'Software, cloud, and automation products', url: '/products', type: 'page' },
+  { id: 'about', title: 'About', description: 'Company and team', url: '/about', type: 'page' },
+  { id: 'blog', title: 'Blog', description: 'Technical insights and updates', url: '/blog', type: 'page' },
+  { id: 'contact', title: 'Contact', description: 'Get in touch', url: '/contact', type: 'page' },
+  { id: 'book-demo', title: 'Book a Demo', description: 'Schedule a product walkthrough', url: '/book-demo', type: 'page' },
+  { id: 'careers', title: 'Careers', description: 'Join our team', url: '/careers', type: 'page' },
+  { id: 'support', title: 'Support', description: 'Help and support', url: '/support', type: 'page' },
+  { id: 'eup-dashboard', title: 'EUP Dashboard', description: 'HR and Finance management solution', url: '/products/eup-dashboard', type: 'product', category: 'HR & Finance' },
+  { id: 'serviso', title: 'Serviso', description: 'Business process automation tools', url: '/products/serviso', type: 'product', category: 'Business Tools' },
+  { id: 'futuro-expenses', title: 'Futuro Expenses', description: 'Personal finance tracking app', url: '/products/futuro-expenses', type: 'product', category: 'Personal Finance' },
+  { id: 'recruitai', title: 'RecruitAI', description: '87% automated recruitment platform', url: '/products/recruitai', type: 'product', category: 'AI + ATS' },
+  { id: 'game-of-coders', title: 'Game Of Coders', description: 'Real-time AI for technical interviews', url: '/products/game-of-coders', type: 'product', category: 'AI & Interview Tools' },
+  { id: 'aurum-signal', title: 'Aurum Signal', description: 'AI-powered communication platform', url: '/products/aurum-signal', type: 'product', category: 'AI & Communication' },
+];
+
+const typeIcon: Record<string, React.ReactNode> = {
+  page: <Home className="w-4 h-4" />, product: <Settings className="w-4 h-4" />,
+  blog: <FileText className="w-4 h-4" />, feature: <Users className="w-4 h-4" />,
+};
 
 const SearchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
   const [query, setQuery] = useState('');
@@ -26,221 +37,118 @@ const SearchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void
   const [selectedIndex, setSelectedIndex] = useState(0);
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
-  const resultsRef = useRef<HTMLDivElement>(null);
 
-  // Mock search data - in a real app, this would come from an API
-  const searchData: SearchResult[] = [
-    // Pages
-    { id: 'home', title: 'Home', description: 'Company overview and services', url: '/', type: 'page' },
-    { id: 'products', title: 'Products', description: 'Software, cloud, and automation products', url: '/products', type: 'page' },
-    { id: 'pricing', title: 'Pricing', description: 'Plans and pricing', url: '/pricing', type: 'page' },
-    { id: 'about', title: 'About', description: 'Company and team', url: '/about', type: 'page' },
-    { id: 'blog', title: 'Blog', description: 'Technical insights and updates', url: '/blog', type: 'page' },
-    { id: 'contact', title: 'Contact', description: 'Get in touch', url: '/contact', type: 'page' },
-    { id: 'careers', title: 'Careers', description: 'Join our team', url: '/careers', type: 'page' },
-    { id: 'support', title: 'Support', description: 'Help and support', url: '/support', type: 'page' },
-    
-    // Products
-    { id: 'eup-dashboard', title: 'EUP Dashboard', description: 'HR and Finance management solution', url: '/products', type: 'product', category: 'HR & Finance' },
-    { id: 'undash-studio', title: 'Undash-cop Studio', description: 'Web development and design platform', url: '/products', type: 'product', category: 'Web Development' },
-    { id: 'serviso', title: 'Serviso', description: 'Business process automation tools', url: '/products', type: 'product', category: 'Business Tools' },
-    { id: 'futuro-expenses', title: 'Futuro Expenses', description: 'Personal finance tracking app', url: '/products', type: 'product', category: 'Personal Finance' },
-    { id: 'yrb-services', title: 'YRB Services', description: 'IT services and infrastructure', url: '/products', type: 'product', category: 'IT Services' },
-    { id: 'fotralife', title: 'Fotralife', description: 'Travel and community platform', url: '/products', type: 'product', category: 'Travel & Community' },
-    
-    // Blog Posts
-    { id: 'ai-business', title: 'The Future of AI in Business', description: 'How AI is changing business operations in 2025', url: '/blog/1', type: 'blog', category: 'AI & Technology' },
-    { id: 'daily-automation', title: 'Daily Automation: 10 Tasks You Can Automate', description: 'Improve your workflow with simple automation techniques', url: '/blog/7', type: 'blog', category: 'Automation' },
-    { id: 'cloud-migration', title: 'Cloud Migration Best Practices', description: 'Complete guide to migrating your business to the cloud', url: '/blog/2', type: 'blog', category: 'Cloud Computing' },
-    { id: 'cybersecurity', title: 'Cybersecurity for Small Businesses', description: 'Essential security measures to protect your business', url: '/blog/3', type: 'blog', category: 'Security' },
-    
-    // Features
-    { id: 'analytics', title: 'Advanced Analytics', description: 'Real-time insights and reporting capabilities', url: '/products', type: 'feature', category: 'Analytics' },
-    { id: 'automation', title: 'Process Automation', description: 'Automate repetitive tasks and workflows', url: '/products', type: 'feature', category: 'Automation' },
-    { id: 'security', title: 'Enterprise Security', description: 'Bank-level security and compliance features', url: '/products', type: 'feature', category: 'Security' },
-    { id: 'integration', title: 'Third-party Integrations', description: 'Connect with your favorite tools and services', url: '/products', type: 'feature', category: 'Integrations' },
-  ];
+  useEffect(() => { if (isOpen && inputRef.current) inputRef.current.focus(); }, [isOpen]);
 
   useEffect(() => {
-    if (isOpen && inputRef.current) {
-      inputRef.current.focus();
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (query.length < 2) {
-      setResults([]);
-      return;
-    }
-
+    if (query.length < 2) { setResults([]); return; }
     setIsLoading(true);
-    
-    // Simulate API delay
-    const timeout = setTimeout(() => {
+    const t = setTimeout(() => {
       const filtered = searchData.filter(item =>
         item.title.toLowerCase().includes(query.toLowerCase()) ||
         item.description.toLowerCase().includes(query.toLowerCase()) ||
         (item.category && item.category.toLowerCase().includes(query.toLowerCase()))
       );
-      setResults(filtered.slice(0, 8)); // Limit to 8 results
+      setResults(filtered.slice(0, 8));
       setIsLoading(false);
-    }, 300);
-
-    return () => clearTimeout(timeout);
+      setSelectedIndex(0);
+    }, 200);
+    return () => clearTimeout(t);
   }, [query]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
-
-      if (e.key === 'Escape') {
-        onClose();
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        setSelectedIndex(prev => Math.min(prev + 1, results.length - 1));
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        setSelectedIndex(prev => Math.max(prev - 1, 0));
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        if (results[selectedIndex]) {
-          handleResultClick(results[selectedIndex]);
-        }
-      }
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowDown') { e.preventDefault(); setSelectedIndex(p => Math.min(p + 1, results.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setSelectedIndex(p => Math.max(p - 1, 0)); }
+      else if (e.key === 'Enter' && results[selectedIndex]) handleResultClick(results[selectedIndex]);
     };
-
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, results, selectedIndex, onClose]);
 
-  const handleResultClick = (result: SearchResult) => {
-    navigate(result.url);
-    onClose();
-    setQuery('');
-    setResults([]);
-  };
-
-  const getResultIcon = (type: string) => {
-    switch (type) {
-      case 'page': return <HomeIcon className="w-5 h-5" />;
-      case 'product': return <CogIcon className="w-5 h-5" />;
-      case 'blog': return <DocumentTextIcon className="w-5 h-5" />;
-      case 'feature': return <UserGroupIcon className="w-5 h-5" />;
-      default: return <MagnifyingGlassIcon className="w-5 h-5" />;
-    }
-  };
-
-  const getResultColor = (type: string) => {
-    switch (type) {
-      case 'page': return 'text-blue-600';
-      case 'product': return 'text-green-600';
-      case 'blog': return 'text-purple-600';
-      case 'feature': return 'text-orange-600';
-      default: return 'text-neutral-600';
-    }
-  };
-
-  if (!isOpen) return null;
+  const handleResultClick = (result: SearchResult) => { navigate(result.url); onClose(); setQuery(''); setResults([]); };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
-      {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-black bg-opacity-50 transition-opacity"
-        onClick={onClose}
-      />
-      
-      {/* Modal */}
-      <div className="flex min-h-full items-start justify-center p-4 pt-20">
-        <div className="relative w-full max-w-2xl">
-          {/* Search Input */}
-          <div className="bg-white rounded-xl shadow-soft-lg border border-neutral-200 overflow-hidden">
-            <div className="flex items-center px-4 py-3 border-b border-neutral-200">
-              <MagnifyingGlassIcon className="w-5 h-5 text-neutral-400 mr-3" />
-              <input
-                ref={inputRef}
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search pages, products, articles..."
-                className="flex-1 text-lg bg-transparent border-none outline-none text-neutral-900 placeholder-neutral-500"
-              />
-              <button
-                onClick={onClose}
-                className="p-2 text-neutral-400 hover:text-neutral-600 rounded-md hover:bg-neutral-100 transition-colors"
-                aria-label="Close search"
-                style={{ minWidth: '44px', minHeight: '44px' }}
-              >
-                <XMarkIcon className="w-6 h-6" />
-              </button>
-            </div>
-
-            {/* Results */}
-            <div ref={resultsRef} className="max-h-96 overflow-y-auto">
-              {isLoading ? (
-                <div className="px-4 py-8 text-center text-neutral-500">
-                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-600 mx-auto"></div>
-                  <p className="mt-2">Searching...</p>
-                </div>
-              ) : query.length < 2 ? (
-                <div className="px-4 py-8 text-center text-neutral-500">
-                  <MagnifyingGlassIcon className="w-8 h-8 mx-auto mb-2 text-neutral-300" />
-                  <p>Type at least 2 characters to search</p>
-                </div>
-              ) : results.length === 0 ? (
-                <div className="px-4 py-8 text-center text-neutral-500">
-                  <p>No results found for "{query}"</p>
-                </div>
-              ) : (
-                <div className="py-2">
-                  {results.map((result, index) => (
-                    <button
-                      key={result.id}
-                      onClick={() => handleResultClick(result)}
-                      className={`w-full px-4 py-3 text-left hover:bg-neutral-50 flex items-start space-x-3 ${
-                        index === selectedIndex ? 'bg-neutral-50' : ''
-                      }`}
-                    >
-                      <div className={`flex-shrink-0 mt-0.5 ${getResultColor(result.type)}`}>
-                        {getResultIcon(result.type)}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between">
-                          <p className="text-sm font-medium text-neutral-900 truncate">
-                            {result.title}
-                          </p>
-                          <ArrowRightIcon className="w-4 h-4 text-neutral-400" />
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}
+            className="fixed inset-0 z-50" style={{ background: 'rgba(15,42,74,0.4)', backdropFilter: 'blur(4px)' }}
+            onClick={onClose}
+          />
+          <motion.div initial={{ opacity: 0, scale: 0.97, y: -8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97, y: -8 }}
+            transition={{ duration: 0.15 }}
+            className="fixed z-50 top-20 left-1/2 -translate-x-1/2 w-full max-w-2xl px-4"
+          >
+            <div className="rounded-xl overflow-hidden" style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)', boxShadow: '0 24px 64px rgba(15,42,74,0.16)' }}>
+              {/* Input */}
+              <div className="flex items-center px-4 py-3.5" style={{ borderBottom: '1px solid var(--c-border)' }}>
+                <Search className="w-4 h-4 mr-3 flex-shrink-0" style={{ color: 'var(--c-text-3)' }} />
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
+                  placeholder="Search pages, products, articles..."
+                  className="flex-1 bg-transparent border-none outline-none font-body text-sm"
+                  style={{ color: 'var(--c-text-1)' }}
+                />
+                <button onClick={onClose} style={{ color: 'var(--c-text-3)' }}><X className="w-4 h-4" /></button>
+              </div>
+              {/* Results */}
+              <div className="max-h-80 overflow-y-auto">
+                {isLoading ? (
+                  <div className="px-4 py-10 text-center">
+                    <div className="w-5 h-5 rounded-full border-2 border-[var(--c-blue)] border-t-transparent mx-auto loading-spinner" />
+                    <p className="font-body text-sm mt-3" style={{ color: 'var(--c-text-3)' }}>Searching...</p>
+                  </div>
+                ) : query.length < 2 ? (
+                  <div className="px-4 py-10 text-center">
+                    <p className="font-body text-sm" style={{ color: 'var(--c-text-3)' }}>Type at least 2 characters to search</p>
+                  </div>
+                ) : results.length === 0 ? (
+                  <div className="px-4 py-10 text-center">
+                    <p className="font-body text-sm" style={{ color: 'var(--c-text-3)' }}>No results for "{query}"</p>
+                  </div>
+                ) : (
+                  <div className="py-1.5">
+                    {results.map((result, index) => (
+                      <button key={result.id} onClick={() => handleResultClick(result)}
+                        className="w-full px-4 py-3 text-left flex items-start gap-3 transition-colors duration-100"
+                        style={{ background: index === selectedIndex ? 'var(--c-blue-light)' : 'transparent' }}
+                        onMouseOver={e => (e.currentTarget.style.background = 'var(--c-surface-2)')}
+                        onMouseOut={e => (e.currentTarget.style.background = index === selectedIndex ? 'var(--c-blue-light)' : 'transparent')}
+                      >
+                        <div className="flex-shrink-0 mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'var(--c-blue-light)', color: 'var(--c-blue)' }}>
+                          {typeIcon[result.type]}
                         </div>
-                        <p className="text-sm text-neutral-500 mt-1">
-                          {result.description}
-                        </p>
-                        {result.category && (
-                          <span className="inline-block mt-1 px-2 py-0.5 text-xs font-medium bg-neutral-100 text-neutral-600 rounded">
-                            {result.category}
-                          </span>
-                        )}
-                      </div>
-                    </button>
-                  ))}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between">
+                            <p className="font-body font-medium text-sm truncate" style={{ color: 'var(--c-text-1)' }}>{result.title}</p>
+                            <ArrowRight className="w-3.5 h-3.5 flex-shrink-0 ml-2" style={{ color: 'var(--c-text-3)' }} />
+                          </div>
+                          <p className="font-body text-xs mt-0.5" style={{ color: 'var(--c-text-3)' }}>{result.description}</p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {/* Footer */}
+              <div className="px-4 py-2.5 flex items-center justify-between" style={{ borderTop: '1px solid var(--c-border)', background: 'var(--c-surface-2)' }}>
+                <div className="flex items-center gap-3 font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
+                  <span>↑↓ Navigate</span><span>↵ Select</span><span>Esc Close</span>
                 </div>
-              )}
-            </div>
-
-            {/* Footer */}
-            <div className="px-4 py-3 bg-neutral-50 border-t border-neutral-200">
-              <div className="flex items-center justify-between text-xs text-neutral-500">
-                <div className="flex items-center space-x-4">
-                  <span>↑↓ Navigate</span>
-                  <span>↵ Select</span>
-                  <span>Esc Close</span>
-                </div>
-                <span>{results.length} result{results.length !== 1 ? 's' : ''}</span>
+                <span className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>{results.length} result{results.length !== 1 ? 's' : ''}</span>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
   );
 };
 

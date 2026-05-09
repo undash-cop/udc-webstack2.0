@@ -1,51 +1,23 @@
-import { Link } from 'react-router-dom';
-import { ArrowLeftIcon, ReceiptRefundIcon, ClockIcon, XCircleIcon, CurrencyDollarIcon, DocumentMagnifyingGlassIcon, CreditCardIcon, CalendarDaysIcon, EnvelopeIcon, ExclamationTriangleIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
+import { LegalPage } from '../components/ui/LegalPage';
+import { ReceiptRefundIcon, ClockIcon, XCircleIcon, CurrencyDollarIcon, DocumentMagnifyingGlassIcon, CreditCardIcon, CalendarDaysIcon, EnvelopeIcon, ExclamationTriangleIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
 import companyData from '../data/companyData';
-
-const LAST_UPDATED = 'March 28, 2026';
 
 const RefundPolicy = () => {
   return (
-    <div className="bg-neutral-50 section-padding">
-      <div className="container-custom">
-        {/* Breadcrumbs */}
-        <nav className="flex items-center space-x-2 text-sm text-neutral-600 mb-8">
-          <Link to="/" className="hover:text-primary-600 active:text-primary-700 transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-primary-300/60 focus:ring-offset-2 focus:ring-offset-white rounded-sm">Home</Link>
-          <span>/</span>
-          <span className="text-neutral-900 font-medium">Refund Policy</span>
-        </nav>
-
-        {/* Back Button */}
-        <div className="mb-8">
-          <Link 
-            to="/" 
-            className="inline-flex items-center text-primary-600 hover:text-primary-700 active:text-primary-800 transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-primary-300/60 focus:ring-offset-2 focus:ring-offset-white rounded-sm"
-          >
-            <ArrowLeftIcon className="h-4 w-4 mr-2" />
-            Back to Home
-          </Link>
-        </div>
-
-        {/* Main Content */}
-        <div className="card p-8 lg:p-12">
-          {/* Header */}
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-primary-100 rounded-full mb-6">
-              <ReceiptRefundIcon className="h-8 w-8 text-primary-600" />
-            </div>
-            <h1 className="heading-page">Refund Policy</h1>
+    <LegalPage
+      title="Refund Policy"
+      lastUpdated="March 28, 2026"
+      canonicalPath="/refund-policy"
+      seoDescription="Refund and cancellation policy for Undash-cop products and subscriptions."
+    >
+                  <h1 className="heading-page">Refund Policy</h1>
             <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
               Our refund policy outlines the terms and conditions for refunds, cancellations, and returns of our services and products.
             </p>
             <div className="mt-6 text-sm text-neutral-500">
-              Last updated: {LAST_UPDATED}
+              Last updated: March 28, 2026
             </div>
-          </div>
-
-          {/* Content Sections */}
-          <div className="prose prose-lg max-w-none">
-            <div className="grid gap-8">
-              {/* Introduction */}
+                    {/* Introduction */}
               <section className="bg-neutral-50 rounded-lg p-6">
                 <h2 className="heading-section flex items-center">
                   <ReceiptRefundIcon className="h-6 w-6 text-primary-600 mr-3" />
@@ -408,11 +380,7 @@ const RefundPolicy = () => {
                   </p>
                 </div>
               </section>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </LegalPage>
   );
 };
 

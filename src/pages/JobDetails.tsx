@@ -1,284 +1,196 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { MapPin, Clock, Briefcase, GraduationCap, ArrowLeft, ArrowRight, CheckCircle, Bookmark, BookmarkCheck } from 'lucide-react';
 import jobOpeningsData from '../data/jobOpeningsData';
-import { 
-  MapPinIcon, 
-  ClockIcon, 
-  BriefcaseIcon,
-  AcademicCapIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  CheckCircleIcon,
-  HeartIcon,
-  StarIcon
-} from '@heroicons/react/24/outline';
+import { Reveal } from '../components/ui/Reveal';
+import SEOHead from '../components/SEOHead';
+import { siteCanonical } from '../utils/seo';
+import { buildJobDetailStructuredData } from '../utils/careersJobPostingSchema';
+
+interface Job {
+  id: number; title: string; department: string; location: string;
+  type: string; experience: string; salary: string; posted: string;
+  featured: boolean; urgent: boolean; description: string;
+  skills: string[]; responsibilities: string[];
+}
 
 const JobDetails = () => {
   const { jobId } = useParams();
   const navigate = useNavigate();
-  const [job, setJob] = useState<{
-    id: number;
-    title: string;
-    department: string;
-    location: string;
-    type: string;
-    experience: string;
-    salary: string;
-    posted: string;
-    featured: boolean;
-    urgent: boolean;
-    description: string;
-    skills: string[];
-    responsibilities: string[];
-  } | null>(null);
+  const [job, setJob] = useState<Job | null>(null);
   const [isSaved, setIsSaved] = useState(false);
   const compensationLabel = 'Competitive (discussed during hiring)';
 
   useEffect(() => {
     if (jobId) {
-      const foundJob = jobOpeningsData.find(j => j.id === parseInt(jobId));
-      if (foundJob) {
-        setJob(foundJob);
-      } else {
-        navigate('/careers');
-      }
+      const found = jobOpeningsData.find(j => j.id === parseInt(jobId));
+      if (found) setJob(found as Job);
+      else navigate('/careers');
     }
   }, [jobId, navigate]);
 
-  const handleApplyNow = () => {
-    navigate(`/apply/${jobId}`);
-  };
-
-  const handleSaveJob = () => {
-    setIsSaved(!isSaved);
-    // Here you would typically save to localStorage or send to backend
-    console.log('Job saved:', job);
-  };
+  const jobStructuredData = useMemo(
+    () => (job ? buildJobDetailStructuredData(job) : undefined),
+    [job],
+  );
 
   if (!job) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-[60vh] flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
-          <p className="text-neutral-600">Loading job details...</p>
+          <div className="w-10 h-10 rounded-full border-2 mx-auto mb-4 loading-spinner" />
+          <p className="font-body text-sm" style={{ color: 'var(--c-text-2)' }}>Loading job details...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50">
-      {/* Header */}
-      <div className="bg-white shadow-sm">
-        <div className="container-custom py-6">
+    <div style={{ background: 'var(--c-bg)' }}>
+      <SEOHead
+        title={`${job.title} — Careers at Undash-cop`}
+        description={job.description.length > 155 ? `${job.description.slice(0, 152)}…` : job.description}
+        keywords={`${job.title}, ${job.department}, careers, Undash-cop, ${job.location}`}
+        canonicalUrl={siteCanonical(`/job/${job.id}`)}
+        structuredData={jobStructuredData}
+      />
+      {/* Header bar */}
+      <div className="py-6" style={{ background: 'var(--c-surface)', borderBottom: '1px solid var(--c-border)' }}>
+        <div className="container-custom">
           <button
             onClick={() => navigate('/careers')}
-            className="flex items-center text-neutral-600 hover:text-neutral-900 mb-6 transition-colors"
+            className="flex items-center gap-2 mb-5 font-body text-sm transition-colors duration-200"
+            style={{ color: 'var(--c-text-3)' }}
+            onMouseOver={e => (e.currentTarget.style.color = 'var(--c-text-1)')}
+            onMouseOut={e => (e.currentTarget.style.color = 'var(--c-text-3)')}
           >
-            <ArrowLeftIcon className="w-5 h-5 mr-2" />
+            <ArrowLeft className="w-4 h-4" />
             Back to Careers
           </button>
-          
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div className="flex-1">
-              <div className="flex items-center space-x-3 mb-4">
-                <h1 className="heading-page mb-0">{job.title}</h1>
-                <div className="flex space-x-2">
-                  {job.featured && (
-                    <span className="bg-gradient-to-r from-primary-500 to-primary-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                      Featured
-                    </span>
-                  )}
-                  {job.urgent && (
-                    <span className="bg-gradient-to-r from-red-500 to-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold animate-pulse">
-                      Urgent
-                    </span>
-                  )}
-                </div>
+
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+            <div>
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <h1 className="font-display font-bold text-2xl" style={{ color: 'var(--c-text-1)' }}>{job.title}</h1>
+                {job.featured && (
+                  <span className="font-mono text-xs px-2.5 py-1 rounded-full" style={{ background: 'var(--c-cyan-dim)', color: 'var(--c-cyan)', border: '1px solid rgba(0,194,255,0.2)' }}>Featured</span>
+                )}
+                {job.urgent && (
+                  <span className="font-mono text-xs px-2.5 py-1 rounded-full" style={{ background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}>Urgent</span>
+                )}
               </div>
-              
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <div className="flex items-center text-neutral-600 bg-neutral-50 rounded-lg px-4 py-2">
-                  <BriefcaseIcon className="w-5 h-5 mr-2 text-primary-600" />
-                  <span className="font-medium">{job.department}</span>
-                </div>
-                <div className="flex items-center text-neutral-600 bg-neutral-50 rounded-lg px-4 py-2">
-                  <MapPinIcon className="w-5 h-5 mr-2 text-primary-600" />
-                  <span className="font-medium">{job.location}</span>
-                </div>
-                <div className="flex items-center text-neutral-600 bg-neutral-50 rounded-lg px-4 py-2">
-                  <ClockIcon className="w-5 h-5 mr-2 text-primary-600" />
-                  <span className="font-medium">{job.type}</span>
-                </div>
-                <div className="flex items-center text-neutral-600 bg-neutral-50 rounded-lg px-4 py-2">
-                  <AcademicCapIcon className="w-5 h-5 mr-2 text-primary-600" />
-                  <span className="font-medium">{job.experience}</span>
-                </div>
+              <div className="flex flex-wrap items-center gap-4 font-body text-sm" style={{ color: 'var(--c-text-3)' }}>
+                <span className="flex items-center gap-1.5"><Briefcase className="w-3.5 h-3.5" style={{ color: 'var(--c-cyan)' }} />{job.department}</span>
+                <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" style={{ color: 'var(--c-cyan)' }} />{job.location}</span>
+                <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" style={{ color: 'var(--c-cyan)' }} />{job.type}</span>
+                <span className="flex items-center gap-1.5"><GraduationCap className="w-3.5 h-3.5" style={{ color: 'var(--c-cyan)' }} />{job.experience}</span>
               </div>
             </div>
-            
-            <div className="text-right">
-              <div className="text-base font-semibold text-primary-600 mb-2">Compensation: {compensationLabel}</div>
-              <div className="text-sm text-neutral-500 mb-4">Posted {job.posted}</div>
-              <div className="flex gap-3">
-                <button
-                  onClick={handleSaveJob}
-                  className={`px-4 py-2 rounded-lg border transition-colors flex items-center ${
-                    isSaved 
-                      ? 'bg-red-50 border-red-300 text-red-600' 
-                      : 'bg-neutral-50 border-neutral-300 text-neutral-600 hover:bg-red-50 hover:border-red-300 hover:text-red-600'
-                  }`}
-                >
-                  <HeartIcon className={`w-4 h-4 mr-2 ${isSaved ? 'fill-current' : ''}`} />
-                  {isSaved ? 'Saved' : 'Save Job'}
-                </button>
-              </div>
+            <div className="flex flex-col sm:flex-row gap-3 lg:min-w-[240px]">
+              <motion.button
+                whileTap={{ scale: 0.97 }}
+                onClick={() => navigate(`/apply/${jobId}`)}
+                className="btn-primary flex-1 flex items-center justify-center gap-2"
+              >
+                Apply Now <ArrowRight className="w-4 h-4" />
+              </motion.button>
+              <button
+                onClick={() => setIsSaved(!isSaved)}
+                className="p-2.5 rounded-xl transition-all duration-200"
+                style={{ border: '1px solid var(--c-border)', color: isSaved ? 'var(--c-cyan)' : 'var(--c-text-3)', background: isSaved ? 'var(--c-cyan-dim)' : 'transparent' }}
+              >
+                {isSaved ? <BookmarkCheck className="w-5 h-5" /> : <Bookmark className="w-5 h-5" />}
+              </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Job Content */}
-      <div className="container-custom py-8">
-        <div className="max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Main Content */}
-            <div className="lg:col-span-2 space-y-8">
-              {/* Job Description */}
-              <div className="card p-8">
-                <h2 className="heading-section">Job Description</h2>
-                <p className="text-neutral-600 leading-relaxed text-lg">{job.description}</p>
+      {/* Content */}
+      <div className="container-custom py-10">
+        <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Main */}
+          <div className="lg:col-span-2 space-y-6">
+            <Reveal>
+              <div className="p-7 rounded-2xl" style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}>
+                <h2 className="font-display font-bold text-lg mb-4" style={{ color: 'var(--c-text-1)' }}>Job Description</h2>
+                <p className="font-body text-sm leading-relaxed" style={{ color: 'var(--c-text-2)' }}>{job.description}</p>
               </div>
+            </Reveal>
 
-              {/* Key Responsibilities */}
-              <div className="card p-8">
-                <h2 className="heading-section">Key Responsibilities</h2>
-                <ul className="space-y-4">
-                  {job.responsibilities.map((responsibility: string, index: number) => (
-                    <li key={index} className="flex items-start space-x-3">
-                      <CheckCircleIcon className="w-6 h-6 text-primary-600 flex-shrink-0 mt-0.5" />
-                      <span className="text-neutral-600 text-lg leading-relaxed">{responsibility}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Required Skills */}
-              <div className="card p-8">
-                <h2 className="heading-section">Required Skills</h2>
-                <div className="flex flex-wrap gap-3">
-                  {job.skills.map((skill: string, index: number) => (
-                    <span key={index} className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium">
-                      {skill}
-                    </span>
-                  ))}
+            {job.responsibilities && job.responsibilities.length > 0 && (
+              <Reveal delay={0.05}>
+                <div className="p-7 rounded-2xl" style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}>
+                  <h2 className="font-display font-bold text-lg mb-4" style={{ color: 'var(--c-text-1)' }}>Responsibilities</h2>
+                  <ul className="space-y-2.5">
+                    {job.responsibilities.map((r: string, i: number) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: 'var(--c-cyan)' }} />
+                        <span className="font-body text-sm leading-relaxed" style={{ color: 'var(--c-text-2)' }}>{r}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
+              </Reveal>
+            )}
 
-              {/* Company Culture */}
-              <div className="card p-8">
-                <h2 className="heading-section">Why Work With Us?</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="flex items-start space-x-3">
-                    <StarIcon className="w-6 h-6 text-yellow-500 flex-shrink-0 mt-1" />
-                    <div>
-                      <h3 className="heading-card mb-2">Competitive Benefits</h3>
-                      <p className="text-neutral-600">Health insurance, flexible PTO, and professional development opportunities.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <StarIcon className="w-6 h-6 text-yellow-500 flex-shrink-0 mt-1" />
-                    <div>
-                      <h3 className="heading-card mb-2">Growth Opportunities</h3>
-                      <p className="text-neutral-600">Clear career paths and mentorship programs to help you advance.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <StarIcon className="w-6 h-6 text-yellow-500 flex-shrink-0 mt-1" />
-                    <div>
-                      <h3 className="heading-card mb-2">Flexible Work</h3>
-                      <p className="text-neutral-600">Remote work options and flexible hours to support work-life balance.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <StarIcon className="w-6 h-6 text-yellow-500 flex-shrink-0 mt-1" />
-                    <div>
-                      <h3 className="heading-card mb-2">Meaningful Projects</h3>
-                      <p className="text-neutral-600">Work on modern technology and meaningful projects.</p>
-                    </div>
+            {job.skills && job.skills.length > 0 && (
+              <Reveal delay={0.1}>
+                <div className="p-7 rounded-2xl" style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}>
+                  <h2 className="font-display font-bold text-lg mb-4" style={{ color: 'var(--c-text-1)' }}>Required Skills</h2>
+                  <div className="flex flex-wrap gap-2">
+                    {job.skills.map((skill: string) => (
+                      <span
+                        key={skill}
+                        className="font-mono text-xs px-3 py-1.5 rounded-lg"
+                        style={{ background: 'var(--c-elevated)', color: 'var(--c-text-2)', border: '1px solid var(--c-border)' }}
+                      >
+                        {skill}
+                      </span>
+                    ))}
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Sidebar */}
-            <div className="space-y-6">
-              {/* Apply Card */}
-              <div className="card p-6 sticky top-6">
-                <h3 className="heading-subsection">Ready to Apply?</h3>
-                <p className="text-neutral-600 mb-6">
-                  Join a team that values consistent execution and engineering maturity—a long-term technology partner, not an early-stage sprint.
-                </p>
-                <button
-                  onClick={handleApplyNow}
-                  className="btn-apply w-full text-center py-4 text-lg font-semibold mb-4"
-                >
-                  Apply Now
-                  <ArrowRightIcon className="w-5 h-5 ml-2 inline" />
-                </button>
-                <button
-                  onClick={() => navigate('/send-resume')}
-                  className="btn-outline w-full text-center py-3"
-                >
-                  Send Resume Instead
-                </button>
-              </div>
-
-              {/* Job Summary */}
-              <div className="card p-6">
-                <h3 className="heading-subsection">Job Summary</h3>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center py-2 border-b border-neutral-100">
-                    <span className="text-neutral-600">Department</span>
-                    <span className="font-medium text-neutral-900">{job.department}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-neutral-100">
-                    <span className="text-neutral-600">Location</span>
-                    <span className="font-medium text-neutral-900">{job.location}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-neutral-100">
-                    <span className="text-neutral-600">Type</span>
-                    <span className="font-medium text-neutral-900">{job.type}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-neutral-100">
-                    <span className="text-neutral-600">Experience</span>
-                    <span className="font-medium text-neutral-900">{job.experience}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2">
-                    <span className="text-neutral-600">Compensation</span>
-                    <span className="font-bold text-primary-600">{compensationLabel}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Share Job */}
-              <div className="card p-6">
-                <h3 className="heading-subsection">Share This Job</h3>
-                <p className="text-neutral-600 mb-4">
-                  Know someone who would be perfect for this role?
-                </p>
-                <button
-                  onClick={() => {
-                    navigator.clipboard.writeText(window.location.href);
-                    alert('Job link copied to clipboard!');
-                  }}
-                  className="btn-outline w-full text-center py-3"
-                >
-                  Copy Job Link
-                </button>
-              </div>
-            </div>
+              </Reveal>
+            )}
           </div>
+
+          {/* Sidebar */}
+          <Reveal delay={0.08}>
+            <div className="space-y-5">
+              <div className="p-6 rounded-2xl" style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}>
+                <h3 className="font-display font-semibold mb-5" style={{ color: 'var(--c-text-1)' }}>Job Overview</h3>
+                <div className="space-y-4">
+                  {[
+                    { label: 'Department', value: job.department },
+                    { label: 'Location', value: job.location },
+                    { label: 'Job Type', value: job.type },
+                    { label: 'Experience', value: job.experience },
+                    { label: 'Compensation', value: compensationLabel },
+                    { label: 'Posted', value: job.posted },
+                  ].map(({ label, value }) => (
+                    <div key={label}>
+                      <p className="font-mono text-xs uppercase tracking-wider mb-1" style={{ color: 'var(--c-text-3)' }}>{label}</p>
+                      <p className="font-body text-sm" style={{ color: 'var(--c-text-2)' }}>{value}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-6 rounded-2xl" style={{ background: 'var(--c-cyan-dim)', border: '1px solid rgba(0,194,255,0.2)' }}>
+                <h3 className="font-display font-semibold mb-3" style={{ color: 'var(--c-text-1)' }}>Ready to Apply?</h3>
+                <p className="font-body text-xs mb-4" style={{ color: 'var(--c-text-2)' }}>
+                  Submit your application now and our team will review it within 3-5 business days.
+                </p>
+                <button
+                  onClick={() => navigate(`/apply/${jobId}`)}
+                  className="btn-primary w-full flex items-center justify-center gap-2 text-sm"
+                >
+                  Apply Now <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </div>

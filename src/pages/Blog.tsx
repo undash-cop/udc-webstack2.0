@@ -1,338 +1,403 @@
-import { useState } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import Card from '../components/Card';
+import { motion } from 'framer-motion';
+import { ArrowRight, Eye, Heart, MessageCircle, Sparkles, Search, BookOpen } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { blogData, getBlogPostsByCategory, getFeaturedBlogPosts } from '../data/blogData';
-import { 
-  ArrowRightIcon,
-  MagnifyingGlassIcon,
-  EyeIcon,
-  HeartIcon,
-  BookOpenIcon,
-  SparklesIcon,
-  ChartBarIcon,
-  ChatBubbleLeftIcon
-} from '@heroicons/react/24/outline';
+import { blogData, getBlogPostsByCategory, getFeaturedBlogPosts, type BlogPost } from '../data/blogData';
+import { Reveal } from '../components/ui/Reveal';
+import { siteCanonical, absolutizeOgImage } from '../utils/seo';
+import { buildBlogListingStructuredData } from '../utils/blogListingSchema';
+
+const selectStyle: React.CSSProperties = {
+  background: 'var(--c-surface)',
+  border: '1px solid var(--c-border)',
+  borderRadius: '0.75rem',
+  color: 'var(--c-text-2)',
+  padding: '0.5rem 1rem',
+  fontSize: '0.875rem',
+  fontFamily: '"Inter", sans-serif',
+  outline: 'none',
+  appearance: 'none',
+  cursor: 'pointer',
+};
 
 const Blog = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('latest');
-  const [viewMode, setViewMode] = useState('grid');
 
-  // Use centralized data
-  const blogPosts = blogData;
+  const listingStructuredData = useMemo(() => buildBlogListingStructuredData(blogData), []);
 
-  const categoryCountMap = blogPosts.reduce((acc: Record<string, number>, post: any) => {
-    const category = post.category || 'Uncategorized';
-    acc[category] = (acc[category] || 0) + 1;
-    return acc;
-  }, {});
+  const { categories, filteredPosts, featuredPosts } = useMemo(() => {
+    const posts = blogData;
+    const categoryCountMap = posts.reduce((acc: Record<string, number>, post: BlogPost) => {
+      const category = post.category || 'Uncategorized';
+      acc[category] = (acc[category] || 0) + 1;
+      return acc;
+    }, {});
 
-  const categories = [
-    { name: 'All', count: blogPosts.length },
-    ...Object.entries(categoryCountMap)
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([name, count]) => ({ name, count }))
-  ];
+    const cats = [
+      { name: 'All', count: posts.length },
+      ...Object.entries(categoryCountMap)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([name, count]) => ({ name, count })),
+    ];
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  };
-
-  const filteredPosts = getBlogPostsByCategory(selectedCategory).filter((post: any) => {
-    const matchesSearch = searchQuery === '' || 
-      post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      post.tags.some((tag: any) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchesSearch;
-  }).sort((a: any, b: any) => {
-    switch (sortBy) {
-      case 'popular':
-        return (b.views || 0) - (a.views || 0);
-      case 'trending':
-        return (b.likes || 0) - (a.likes || 0);
-      case 'latest':
-      default:
+    const filtered = getBlogPostsByCategory(selectedCategory)
+      .filter((post: BlogPost) => {
+        if (searchQuery === '') return true;
+        const q = searchQuery.toLowerCase();
+        return (
+          post.title.toLowerCase().includes(q) ||
+          post.excerpt.toLowerCase().includes(q) ||
+          post.author.toLowerCase().includes(q) ||
+          post.tags.some((t) => t.toLowerCase().includes(q))
+        );
+      })
+      .sort((a: BlogPost, b: BlogPost) => {
+        if (sortBy === 'popular') return (b.views || 0) - (a.views || 0);
+        if (sortBy === 'trending') return (b.likes || 0) - (a.likes || 0);
         return new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime();
-    }
-  });
+      });
 
-  const featuredPosts = getFeaturedBlogPosts();
-  const blogListingSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Undash-cop Blog Articles",
-    "itemListOrder": "https://schema.org/ItemListOrderDescending",
-    "numberOfItems": blogPosts.length,
-    "itemListElement": blogPosts.slice(0, 50).map((post: any, index: number) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "url": `https://undash-cop.com/blog/${post.id}`,
-      "name": post.title
-    }))
-  };
+    const featured = getFeaturedBlogPosts().slice(0, 3);
+
+    return { categories: cats, filteredPosts: filtered, featuredPosts: featured };
+  }, [selectedCategory, searchQuery, sortBy]);
+
+  const formatDate = useCallback(
+    (dateString: string) =>
+      new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+    [],
+  );
+
+  const clearFilters = useCallback(() => {
+    setSearchQuery('');
+    setSelectedCategory('All');
+  }, []);
 
   return (
     <div>
       <SEOHead
-        title="Blog - Engineering, Security & Reliability Insights"
-        description="Bi-weekly editorial coverage of real-world incidents, reliability lessons, and practical engineering playbooks."
-        canonicalUrl="https://undash-cop.com/blog"
-        keywords="engineering blog, reliability, security incidents, postmortems, devops"
-        structuredData={blogListingSchema}
+        title="Blog — Engineering, Security & Reliability | Undash-cop"
+        description="Incident analysis, reliability playbooks, and security lessons from production—from SRE and DevOps to application security. Articles for teams building serious systems."
+        canonicalUrl={siteCanonical('/blog')}
+        keywords="SRE blog, reliability engineering, incident postmortem, application security, DevOps, Undash-cop, engineering India"
+        ogImage={absolutizeOgImage('/logo.png')}
+        structuredData={listingStructuredData}
       />
-      {/* Hero Section */}
-      <section className="section-padding bg-neutral-50">
-        <div className="container-custom text-center">
-          <div className="inline-flex items-center gap-2 bg-primary-50 text-primary-700 px-4 py-2 rounded-full text-sm font-medium mb-6">
-            <SparklesIcon className="h-4 w-4" />
-            Insights & Updates
-          </div>
-          <h1 className="text-display md:text-display-lg font-semibold text-neutral-900 mb-6">
-            Technology & Automation Blog
-          </h1>
-          <p className="text-body-lg text-neutral-600 max-w-3xl mx-auto mb-8">
-            Technical insights on software, automation, and AI. Practical tips and updates 
-            for startups and growing businesses.
-          </p>
-          
-          {/* Search Bar */}
-          <div className="max-w-2xl mx-auto mb-8">
-            <div className="relative">
-              <MagnifyingGlassIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-neutral-400" />
+
+      {/* Hero */}
+      <section
+        className="relative overflow-hidden"
+        style={{
+          background: `radial-gradient(ellipse 60% 50% at 20% 50%, rgba(0,194,255,0.07) 0%, transparent 60%), var(--c-bg)`,
+          paddingTop: '5rem',
+          paddingBottom: '3rem',
+        }}
+      >
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center max-w-3xl mx-auto"
+          >
+            <span className="badge-cyan mb-5 inline-flex">
+              <Sparkles className="w-3 h-3" aria-hidden />
+              Insights
+            </span>
+            <h1
+              className="font-display font-extrabold tracking-tight mb-5 mt-4"
+              style={{ fontSize: 'clamp(2.25rem, 5.5vw, 3.25rem)', lineHeight: '1.08', color: 'var(--c-text-1)' }}
+            >
+              Engineering &amp;{' '}
+              <span
+                style={{
+                  background: 'linear-gradient(135deg, var(--c-cyan) 0%, #60a5fa 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
+                reliability blog
+              </span>
+            </h1>
+            <p className="font-body leading-relaxed mb-8 max-w-2xl mx-auto" style={{ color: 'var(--c-text-2)', fontSize: '1.0625rem' }}>
+              Field notes on outages, security, and shipping systems that stay up—written for builders, SREs, and tech leaders.
+            </p>
+
+            {/* Search */}
+            <div className="relative max-w-xl mx-auto mb-6">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" style={{ color: 'var(--c-text-3)' }} aria-hidden />
               <input
-                type="text"
-                placeholder="Search articles, topics, or authors..."
+                type="search"
+                placeholder="Search articles, topics, or authors…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-lg"
+                className="w-full pl-11 pr-4 py-3 rounded-xl font-body text-sm outline-none transition-all duration-200"
+                style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)', color: 'var(--c-text-1)' }}
+                aria-label="Search blog articles"
+                onFocusCapture={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-cyan)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = '0 0 0 3px var(--c-cyan-dim)';
+                }}
+                onBlurCapture={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border)';
+                  (e.currentTarget as HTMLElement).style.boxShadow = 'none';
+                }}
               />
             </div>
-          </div>
 
-          {/* Category Filter */}
-          <div className="flex flex-wrap justify-center gap-3 mb-8">
-            {categories.map((category) => (
-              <button
-                key={category.name}
-                onClick={() => setSelectedCategory(category.name)}
-                className={`px-6 py-3 rounded-full font-medium transition-all duration-200 ${
-                  selectedCategory === category.name
-                    ? 'bg-primary-600 text-white shadow-lg'
-                    : 'bg-white text-neutral-700 hover:bg-primary-50 hover:text-primary-600'
-                }`}
+            {/* Categories: horizontal scroll on small screens */}
+            <div className="flex flex-col sm:flex-row flex-wrap justify-center items-stretch sm:items-center gap-3">
+              <div
+                className="w-full sm:w-auto overflow-x-auto overscroll-x-contain pb-1 -mx-1 px-1 [scrollbar-width:thin]"
+                style={{ WebkitOverflowScrolling: 'touch' }}
+                role="tablist"
+                aria-label="Article categories"
               >
-                {category.name} ({category.count})
-              </button>
-            ))}
-          </div>
-
-          {/* Sort and View Options */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <div className="flex gap-2">
+                <div className="flex flex-nowrap sm:flex-wrap justify-start sm:justify-center gap-2 min-w-0">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat.name}
+                      type="button"
+                      role="tab"
+                      aria-selected={selectedCategory === cat.name}
+                      onClick={() => setSelectedCategory(cat.name)}
+                      className="px-3 py-1.5 rounded-lg font-body text-xs font-medium transition-all duration-200 whitespace-nowrap flex-shrink-0"
+                      style={{
+                        background: selectedCategory === cat.name ? 'var(--c-cyan)' : 'var(--c-surface)',
+                        color: selectedCategory === cat.name ? 'var(--c-bg)' : 'var(--c-text-2)',
+                        border: `1px solid ${selectedCategory === cat.name ? 'var(--c-cyan)' : 'var(--c-border)'}`,
+                      }}
+                    >
+                      {cat.name} ({cat.count})
+                    </button>
+                  ))}
+                </div>
+              </div>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                style={selectStyle}
+                aria-label="Sort articles"
+                className="w-full sm:w-auto min-w-[10rem]"
               >
                 <option value="latest">Latest</option>
-                <option value="popular">Most Popular</option>
-                <option value="trending">Trending</option>
+                <option value="popular">Most popular</option>
+                <option value="trending">Most liked</option>
               </select>
-              <div className="flex border border-neutral-300 rounded-lg overflow-hidden">
-                <button
-                  onClick={() => setViewMode('grid')}
-                  className={`px-3 py-2 ${viewMode === 'grid' ? 'bg-primary-600 text-white' : 'bg-white text-neutral-700'}`}
-                  aria-label="Switch to grid view"
-                >
-                  <ChartBarIcon className="h-5 w-5" />
-                </button>
-                <button
-                  onClick={() => setViewMode('list')}
-                  className={`px-3 py-2 ${viewMode === 'list' ? 'bg-primary-600 text-white' : 'bg-white text-neutral-700'}`}
-                  aria-label="Switch to list view"
-                >
-                  <BookOpenIcon className="h-5 w-5" />
-                </button>
-              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Featured Posts */}
-      {featuredPosts.length > 0 && (
-        <section className="py-16">
+      {/* Featured */}
+      {featuredPosts.length > 0 && selectedCategory === 'All' && searchQuery === '' && (
+        <section className="py-10 md:py-12" style={{ borderTop: '1px solid var(--c-border)' }}>
           <div className="container-custom">
-            <h2 className="heading-section mb-8 text-center">Featured Articles</h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {featuredPosts.slice(0, 3).map((post: any) => (
-                <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                  <div className="relative">
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-48 object-cover"
-                    />
-                    <div className="absolute top-4 left-4 bg-primary-600 text-white px-2 py-1 rounded text-xs font-medium">
-                      Featured
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="bg-neutral-100 text-neutral-700 px-2 py-1 rounded text-sm font-medium">
-                        {post.category}
-                      </span>
-                      <span className="text-sm text-neutral-500">{post.readTime}</span>
-                    </div>
-                    <h3 className="text-xl font-bold text-neutral-900 mb-3">{post.title}</h3>
-                    <p className="text-neutral-600 text-sm mb-4 line-clamp-3">{post.excerpt}</p>
-                    <div className="flex items-center justify-between text-sm text-neutral-500 mb-4">
-                      <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-1">
-                          <EyeIcon className="h-4 w-4" />
-                          {post.views}
+            <Reveal>
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-6 md:mb-8">
+                <h2 className="font-display font-bold" style={{ fontSize: 'clamp(1.35rem, 2.5vw, 1.75rem)', color: 'var(--c-text-1)' }}>
+                  Featured
+                </h2>
+                <p className="font-body text-sm" style={{ color: 'var(--c-text-3)' }}>
+                  Editor picks—start here.
+                </p>
+              </div>
+            </Reveal>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {featuredPosts.map((post: BlogPost, i: number) => (
+                <Reveal key={post.id} delay={Math.min(i * 0.06, 0.3)}>
+                  <Link to={`/blog/${post.id}`} className="block group h-full">
+                    <div
+                      className="rounded-2xl overflow-hidden h-full transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
+                      style={{
+                        background: 'var(--c-surface)',
+                        border: '1px solid var(--c-border)',
+                        boxShadow: '0 4px 24px rgba(15, 42, 74, 0.06)',
+                      }}
+                    >
+                      <div className="relative h-44 overflow-hidden bg-[var(--c-surface-2)]">
+                        <img
+                          src={post.image}
+                          alt=""
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                          decoding="async"
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          width={640}
+                          height={360}
+                        />
+                        <div className="absolute top-3 left-3" aria-hidden>
+                          <span className="font-mono text-xs px-2 py-0.5 rounded-full" style={{ background: 'var(--c-cyan)', color: 'var(--c-bg)' }}>
+                            Featured
+                          </span>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <HeartIcon className="h-4 w-4" />
-                          {post.likes}
+                      </div>
+                      <div className="p-5">
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="font-mono text-xs px-2 py-0.5 rounded" style={{ background: 'var(--c-elevated)', color: 'var(--c-text-3)' }}>
+                            {post.category}
+                          </span>
+                          <span className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
+                            {post.readTime}
+                          </span>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <ChatBubbleLeftIcon className="h-4 w-4" />
-                          {post.comments}
+                        <h3 className="font-display font-semibold mb-2 line-clamp-2 group-hover:text-[var(--c-cyan)] transition-colors" style={{ color: 'var(--c-text-1)', fontSize: '1.0625rem' }}>
+                          {post.title}
+                        </h3>
+                        <p className="font-body text-sm leading-relaxed mb-4 line-clamp-2" style={{ color: 'var(--c-text-2)' }}>
+                          {post.excerpt}
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3 font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
+                            <span className="flex items-center gap-1">
+                              <Eye className="w-3 h-3" aria-hidden />
+                              {post.views}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Heart className="w-3 h-3" aria-hidden />
+                              {post.likes}
+                            </span>
+                          </div>
+                          <span className="flex items-center gap-1 font-body text-xs font-medium" style={{ color: 'var(--c-cyan)' }}>
+                            Read <ArrowRight className="w-3 h-3" aria-hidden />
+                          </span>
                         </div>
                       </div>
                     </div>
-                    <Link
-                      to={`/blog/${post.id}`}
-                      className="text-primary-600 hover:text-primary-700 font-medium text-sm flex items-center"
-                    >
-                      Read Article
-                      <ArrowRightIcon className="h-4 w-4 ml-1" />
-                    </Link>
-                  </div>
-                </Card>
+                  </Link>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
       )}
 
-      {/* Latest Articles */}
-      <section className="section-padding bg-neutral-50">
+      {/* All articles */}
+      <section className="section-padding" style={{ background: 'var(--c-surface)', borderTop: '1px solid var(--c-border)' }}>
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <h2 className="heading-section mb-4">Latest Articles</h2>
-            <p className="text-lg text-neutral-600">
-              {filteredPosts.length} article{filteredPosts.length !== 1 ? 's' : ''} found
-            </p>
-          </div>
+          <Reveal className="mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <h2 className="font-display font-bold" style={{ fontSize: 'clamp(1.35rem, 2.5vw, 1.75rem)', color: 'var(--c-text-1)' }}>
+                {selectedCategory === 'All' && searchQuery === '' ? 'All articles' : 'Results'}
+              </h2>
+              <p className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
+                {filteredPosts.length} article{filteredPosts.length !== 1 ? 's' : ''}
+              </p>
+            </div>
+          </Reveal>
 
-          {viewMode === 'grid' ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredPosts.map((post: any) => (
-                <Link key={post.id} to={`/blog/${post.id}`} className="block">
-                  <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                    <div className="relative">
-                      <img
-                        src={post.image}
-                        alt={post.title}
-                        className="w-full h-48 object-cover"
-                      />
-                      {post.featured && (
-                        <div className="absolute top-4 left-4 bg-primary-600 text-white px-2 py-1 rounded text-xs font-medium">
-                          Featured
-                        </div>
-                      )}
-                    </div>
-                    <div className="p-6">
-                      <div className="flex items-center gap-2 mb-3">
-                        <span className="bg-neutral-100 text-neutral-700 px-2 py-1 rounded text-sm font-medium">
-                          {post.category}
-                        </span>
-                        <span className="text-sm text-neutral-500">{post.readTime}</span>
-                      </div>
-                      <h3 className="text-xl font-bold text-neutral-900 mb-3">{post.title}</h3>
-                      <p className="text-neutral-600 text-sm mb-4 line-clamp-3">{post.excerpt}</p>
-                      <div className="flex items-center justify-between text-sm text-neutral-500 mb-4">
-                        <div className="flex items-center gap-4">
-                          <div className="flex items-center gap-1">
-                            <EyeIcon className="h-4 w-4" />
-                            {post.views}
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <HeartIcon className="h-4 w-4" />
-                            {post.likes}
-                          </div>
-                        </div>
-                        <span className="text-xs text-neutral-400">{formatDate(post.publishedDate)}</span>
-                      </div>
-                      <div className="text-primary-600 hover:text-primary-700 font-medium text-sm flex items-center">
-                        Read More
-                        <ArrowRightIcon className="h-4 w-4 ml-1" />
-                      </div>
-                    </div>
-                  </Card>
-                </Link>
-              ))}
+          {filteredPosts.length === 0 ? (
+            <div className="text-center py-16 max-w-md mx-auto">
+              <BookOpen className="w-10 h-10 mx-auto mb-3" style={{ color: 'var(--c-text-3)' }} aria-hidden />
+              <p className="font-body font-medium mb-1" style={{ color: 'var(--c-text-1)' }}>
+                No articles match
+              </p>
+              <p className="font-body text-sm mb-5" style={{ color: 'var(--c-text-2)' }}>
+                Try another keyword or category.
+              </p>
+              <button type="button" onClick={clearFilters} className="btn-primary">
+                Clear search &amp; filters
+              </button>
             </div>
           ) : (
-            <div className="space-y-6">
-              {filteredPosts.map((post: any) => (
-                <Link key={post.id} to={`/blog/${post.id}`} className="block">
-                  <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
-                    <div className="md:flex">
-                      <div className="md:w-1/3">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredPosts.map((post: BlogPost, i: number) => (
+                <Reveal key={post.id} delay={Math.min(i * 0.04, 0.36)}>
+                  <Link to={`/blog/${post.id}`} className="block group h-full">
+                    <div
+                      className="rounded-2xl overflow-hidden h-full flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
+                      style={{
+                        background: 'var(--c-elevated)',
+                        border: '1px solid var(--c-border)',
+                        boxShadow: '0 2px 16px rgba(15, 42, 74, 0.04)',
+                      }}
+                    >
+                      <div className="relative h-40 overflow-hidden flex-shrink-0 bg-[var(--c-surface-2)]">
                         <img
                           src={post.image}
-                          alt={post.title}
-                          className="w-full h-48 md:h-full object-cover"
+                          alt=""
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                          decoding="async"
+                          sizes="(max-width: 768px) 100vw, (max-width:1024px) 50vw, 33vw"
+                          width={640}
+                          height={360}
                         />
                       </div>
-                      <div className="md:w-2/3 p-6">
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className="bg-neutral-100 text-neutral-700 px-2 py-1 rounded text-sm font-medium">
+                      <div className="p-5 flex flex-col flex-grow">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="font-mono text-xs px-2 py-0.5 rounded" style={{ background: 'var(--c-muted)', color: 'var(--c-text-3)' }}>
                             {post.category}
                           </span>
-                          <span className="text-sm text-neutral-500">{post.readTime}</span>
-                          {post.featured && (
-                            <span className="bg-primary-100 text-primary-700 px-2 py-1 rounded text-xs font-medium">
-                              Featured
-                            </span>
-                          )}
+                          <span className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
+                            {post.readTime}
+                          </span>
                         </div>
-                        <h3 className="text-xl font-bold text-neutral-900 mb-3">{post.title}</h3>
-                        <p className="text-neutral-600 mb-4">{post.excerpt}</p>
-                        <div className="flex items-center justify-between text-sm text-neutral-500">
-                          <div className="flex items-center gap-4">
-                            <div className="flex items-center gap-1">
-                              <EyeIcon className="h-4 w-4" />
+                        <h3 className="font-display font-semibold mb-2 line-clamp-2 flex-grow group-hover:text-[var(--c-cyan)] transition-colors" style={{ color: 'var(--c-text-1)', fontSize: '1rem' }}>
+                          {post.title}
+                        </h3>
+                        <p className="font-body text-xs leading-relaxed mb-3 line-clamp-2" style={{ color: 'var(--c-text-2)' }}>
+                          {post.excerpt}
+                        </p>
+                        <div className="flex items-center justify-between mt-auto pt-3" style={{ borderTop: '1px solid var(--c-border)' }}>
+                          <span className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
+                            {formatDate(post.publishedDate)}
+                          </span>
+                          <div className="flex items-center gap-2 font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
+                            <span className="flex items-center gap-1">
+                              <Eye className="w-3 h-3" aria-hidden />
                               {post.views}
-                            </div>
-                            <div className="flex items-center gap-1">
-                              <HeartIcon className="h-4 w-4" />
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Heart className="w-3 h-3" aria-hidden />
                               {post.likes}
-                            </div>
-                            <div className="flex items-center gap-1">
-                              <ChatBubbleLeftIcon className="h-4 w-4" />
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <MessageCircle className="w-3 h-3" aria-hidden />
                               {post.comments}
-                            </div>
+                            </span>
                           </div>
-                          <span className="text-xs text-neutral-400">{formatDate(post.publishedDate)}</span>
                         </div>
                       </div>
                     </div>
-                  </Card>
-                </Link>
+                  </Link>
+                </Reveal>
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="py-14 md:py-20" style={{ background: 'var(--c-navy)' }}>
+        <div className="container-custom text-center">
+          <Reveal>
+            <h2 className="font-display font-bold text-white mb-4" style={{ fontSize: 'clamp(1.65rem, 4vw, 2.35rem)' }}>
+              From reading to shipping
+            </h2>
+            <p className="font-body text-base md:text-lg mb-8 max-w-xl mx-auto" style={{ color: '#8EA3B8' }}>
+              We design and build software, cloud, and automation—discovery through production.
+            </p>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center items-center">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ background: '#ffffff', color: 'var(--c-navy)' }}
+              >
+                Talk to our team <ArrowRight className="w-4 h-4" aria-hidden />
+              </Link>
+              <Link
+                to="/book-demo"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ border: '1px solid rgba(255,255,255,0.2)', color: '#C8D4E3' }}
+              >
+                Book a demo <ArrowRight className="w-4 h-4" aria-hidden />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

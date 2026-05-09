@@ -1,609 +1,367 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import SEOHead from '../components/SEOHead';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  CheckCircle, ArrowRight, Shield, Settings, Cloud,
+  Globe, Lock, Users, Clock, BarChart3, Star,
+  ExternalLink, ChevronRight, ChevronDown, ChevronUp,
+  Sparkles, Building2, Briefcase, Zap,
+} from 'lucide-react';
 import ProductSEO from '../components/ProductSEO';
 import companyData from '../data/companyData.js';
-import { 
-  CheckCircleIcon,
-  ArrowRightIcon,
-  ShieldCheckIcon,
-  CogIcon,
-  CloudIcon,
-  StarIcon,
-  ClockIcon,
-  UsersIcon,
-  ChartBarIcon,
-  GlobeAltIcon,
-  LockClosedIcon,
-  ArrowLeftIcon,
-  ArrowTrendingUpIcon
-} from '@heroicons/react/24/outline';
-import AIBadge from '../components/AIBadge';
 import ProductionStatus from '../components/ProductionStatus';
 import { trackContentView } from '../hooks/useAnalytics';
+import { Reveal } from '../components/ui/Reveal';
 
-interface Product {
-  id: string;
-  name: string;
-  tagline?: string;
-  description: string;
-  logo: string;
-  features: string[];
-  benefits: string[];
-  pricing: string;
-  category: string;
-  link: string;
-  longDescription?: string;
-  specifications?: {
-    platform: string;
-    deployment: string;
-    users: string;
-    support: string;
-    security: string;
-    integration: string;
-  };
-  screenshots?: string[];
-  testimonials?: Array<{
-    name: string;
-    company: string;
-    role: string;
-    content: string;
-    rating: number;
-  }>;
-  faq?: Array<{
-    question: string;
-    answer: string;
-  }>;
+// ─── Types ────────────────────────────────────────────────────────────────────
+interface ProductSpec {
+  platform: string; deployment: string; users: string;
+  support: string; security: string; integration: string;
 }
 
+interface Product {
+  id: string; name: string; tagline?: string; description: string;
+  logo: string; features: string[]; benefits: string[];
+  pricing: string; category: string; link: string;
+  isAIPowered?: boolean; isOpenSource?: boolean;
+  productionStatus?: 'production' | 'stable' | 'evolving';
+  launchYear?: number;
+  longDescription?: string;
+  capabilities?: Array<{ icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; title: string; description: string }>;
+  whoItFor?: Array<{ persona: string; description: string }>;
+  specifications?: ProductSpec;
+  testimonials?: Array<{ name: string; company: string; role: string; content: string; rating: number }>;
+  faq?: Array<{ question: string; answer: string }>;
+}
+
+// ─── Static enrichment data (per-product) ────────────────────────────────────
+const AI_PRODUCTS = ['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal'];
+
+const CATEGORY_MAP: Record<string, string> = {
+  'EUP Dashboard': 'HR & Finance', 'Undash-cop Studio': 'Web Development',
+  'Serviso': 'Business Operations', 'Futuro Expenses': 'Personal Finance',
+  'YRB Services': 'Field Service Management', 'Fotralife': 'Travel & Community',
+  'Aurum Signal': 'Marketing Automation', 'RecruitAI': 'Recruitment & ATS',
+  'Game Of Coders': 'Interview Tooling', 'My Macros': 'Health & Fitness',
+  'Metrics Billing Platform': 'Open Source · FinOps',
+};
+
+const CAPABILITIES: Record<string, Array<{ icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; title: string; description: string }>> = {
+  'EUP Dashboard': [
+    { icon: Users, title: 'Complete HR Management', description: 'Manage the full employee lifecycle — from onboarding and payroll to performance and offboarding — in one unified platform.' },
+    { icon: BarChart3, title: 'Real-time Financial Analytics', description: 'Track expenses, budgets, and financial health with live dashboards and exportable reports built for decision-makers.' },
+    { icon: Briefcase, title: 'Applicant Tracking System', description: 'A built-in ATS to post roles, screen candidates, and coordinate interviews — no third-party tool needed.' },
+    { icon: Shield, title: 'Multi-role Access Control', description: 'Granular role-based permissions ensure sensitive HR and financial data stays visible only to the right people.' },
+  ],
+  'RecruitAI': [
+    { icon: Zap, title: '87% Automated Pipeline', description: 'From sourcing to scheduling, AI handles the repetitive work — your team focuses on final decisions and candidate relationships.' },
+    { icon: BarChart3, title: 'ML-based Candidate Matching', description: 'Machine learning trained on your historical hiring data ranks and scores applicants by fit — improving quality with every cycle.' },
+    { icon: Users, title: 'Auto-Sourced Talent Pool', description: 'RecruitAI pulls candidates from major job boards and networks automatically, expanding your reach without extra effort.' },
+    { icon: Clock, title: 'Reduced Time-to-Hire', description: 'Automated screening and scheduling eliminates the weeks of back-and-forth that delay most hiring processes.' },
+  ],
+  'Serviso': [
+    { icon: Zap, title: 'Automated Invoice Generation', description: 'Create professional invoices instantly from job records. No manual data entry — billing happens as part of the workflow.' },
+    { icon: BarChart3, title: 'Payment Tracking & Reminders', description: 'Monitor outstanding balances and trigger automated payment reminders so your cash flow stays healthy.' },
+    { icon: Shield, title: 'Multi-currency & Tax Compliance', description: 'Handle GST, multi-currency billing, and tax calculations correctly — built for Indian service businesses.' },
+    { icon: Users, title: 'Customer Management', description: 'Maintain a complete record of every customer, invoice, and interaction — searchable, exportable, and always accessible.' },
+  ],
+  'Futuro Expenses': [
+    { icon: BarChart3, title: 'INR-first Expense Tracking', description: 'Track every rupee in real time with smart AI categorization built for Indian spending patterns and UPI transactions.' },
+    { icon: Shield, title: 'GST-Ready & Tax Compliant', description: 'Export GST-ready reports and Indian tax documents directly — no reformatting required. Compliant with RBI & DPDPA 2023.' },
+    { icon: Lock, title: 'Privacy-first & India-stored', description: 'Bank-grade 256-bit encryption. Your financial data is stored in India and never shared with third parties.' },
+    { icon: Globe, title: '50K+ Active Users', description: 'Trusted by freelancers, consultants, and small business owners across India. Start free — no credit card required.' },
+  ],
+  'Aurum Signal': [
+    { icon: Globe, title: '20+ Indian Languages', description: 'Reach customers in Hindi, Kannada, Tamil, Telugu, Bengali, and 15+ more languages. AI adapts tone and content per channel.' },
+    { icon: Zap, title: 'WhatsApp & Social Automation', description: 'Automate customer messaging across WhatsApp Business, email, and social platforms with AI-generated, brand-consistent content.' },
+    { icon: BarChart3, title: 'Campaign Analytics', description: 'Track open rates, response rates, and conversion metrics across all channels in one dashboard.' },
+    { icon: Settings, title: 'Workflow Automation', description: 'Build multi-step communication sequences triggered by customer events — no code required.' },
+  ],
+  'Game Of Coders': [
+    { icon: Zap, title: 'Real-time AI Interview Assistant', description: 'Transcribes questions in real time and delivers AI-powered responses — reducing latency and keeping quality consistent under pressure.' },
+    { icon: Shield, title: 'Stealth Overlay — Undetectable', description: 'The transparent overlay is invisible during screen sharing. Works alongside all major video interview platforms.' },
+    { icon: Settings, title: 'Screenshot + AI Analysis', description: 'Capture code or diagrams during the interview. AI analyzes and explains them — improving accuracy and speed.' },
+    { icon: Globe, title: 'Cross-Platform', description: 'Available natively on Mac, Windows, and Linux. Local processing — no cloud, no data stored.' },
+  ],
+  'YRB Services': [
+    { icon: Settings, title: 'Work Order Management', description: 'Track every job from customer intake to completion — with status updates, technician assignments, and full history.' },
+    { icon: Users, title: 'Technician Scheduling & Dispatch', description: 'Assign technicians by skills and availability. Mobile app keeps field teams in sync with the service center.' },
+    { icon: BarChart3, title: 'Parts & Inventory Tracking', description: 'Real-time inventory visibility across locations. Automatic reorder alerts prevent job delays from missing parts.' },
+    { icon: Shield, title: 'Customer Portal & Feedback', description: 'Customers track their service status, access invoices, and leave feedback — improving transparency and satisfaction.' },
+  ],
+  'Fotralife': [
+    { icon: Globe, title: 'Travel Community Platform', description: 'Connect with fellow travelers, join forums by destination, and discover hidden gems through authentic community experiences.' },
+    { icon: Users, title: 'Photo & Story Sharing', description: 'Upload travel photos, write experience stories, and build your travel portfolio — all in one place.' },
+    { icon: Settings, title: 'Trip Itinerary Planning', description: 'Create and share detailed trip itineraries. Members can follow, fork, and adapt them for their own journeys.' },
+    { icon: BarChart3, title: 'Destination Discovery', description: 'AI-powered destination recommendations based on your travel history, preferences, and community ratings.' },
+  ],
+  'My Macros': [
+    { icon: Zap, title: 'AI Nutrition Guidance', description: 'Meal suggestions and health answers driven by models trained on nutritional data — improving consistency and outcomes.' },
+    { icon: BarChart3, title: 'Macro & Micronutrient Tracking', description: 'Track macros, vitamins, and minerals with precision. Visual dashboards show progress toward your daily and weekly goals.' },
+    { icon: Shield, title: 'Privacy-first Design', description: 'Your health data stays yours. End-to-end encryption, no ads, no third-party data sharing.' },
+    { icon: Globe, title: 'Offline Support & Sync', description: 'Works without an internet connection. Data syncs automatically when you reconnect.' },
+  ],
+  'Metrics Billing Platform': [
+    { icon: BarChart3, title: 'Usage-Based Billing Engine', description: 'Meter any event in real time. Aggregate, invoice monthly, and reconcile with Razorpay — fully automated.' },
+    { icon: Settings, title: 'Multi-Tenant Architecture', description: 'Designed for SaaS companies with multiple clients. Isolated billing, usage dashboards, and invoices per tenant.' },
+    { icon: Shield, title: 'Enterprise-Grade Security', description: 'API key hashing, RBAC, rate limiting, IP whitelisting, and full audit logging — production-ready from day one.' },
+    { icon: Globe, title: 'Open Source & Self-Hosted', description: 'Clone the repo, run the migrations, deploy to Cloudflare Workers + RDS — customized to your business in hours.' },
+  ],
+  'Undash-cop Studio': [
+    { icon: Zap, title: '72-Hour Deployment Guarantee', description: '100+ battle-tested templates ready to customize. Get a professional, SEO-optimized website live in 72 hours.' },
+    { icon: Globe, title: 'Fully Responsive & SEO-Optimized', description: 'Mobile-first design with structured data, meta tags, and performance-tuned HTML that Google rewards.' },
+    { icon: Settings, title: 'Zero-Code Customization', description: 'Drag-and-drop customization — no developer required. Integrate contact forms, analytics, and marketing tools easily.' },
+    { icon: Shield, title: 'Lifetime Updates & Support', description: 'Every template includes documentation, security updates, and support. Built to last, not just to launch.' },
+  ],
+};
+
+const WHO_IT_FOR: Record<string, Array<{ persona: string; description: string }>> = {
+  'EUP Dashboard': [
+    { persona: 'Startup Founders', description: 'Replace spreadsheets with a unified HR + finance platform as you scale from 10 to 200 people.' },
+    { persona: 'HR Managers', description: 'Automate payroll, manage leaves, and run hiring pipelines without juggling multiple tools.' },
+    { persona: 'Finance Teams', description: 'Real-time budget tracking and financial reporting without waiting for month-end exports.' },
+  ],
+  'RecruitAI': [
+    { persona: 'Staffing Consultancies', description: 'Handle high-volume recruitment at scale — source, screen, and schedule hundreds of candidates per month without growing headcount.' },
+    { persona: 'In-house Talent Teams', description: 'Cut time-to-hire by automating sourcing and screening while your team focuses on final decisions.' },
+    { persona: 'Hiring Managers', description: 'Get ranked, pre-screened candidates with confidence scores — no more sifting through unqualified applications.' },
+  ],
+  'Serviso': [
+    { persona: 'Service Center Owners', description: 'Eliminate paper invoices and manual billing. Serviso turns every completed job into a professional invoice automatically.' },
+    { persona: 'Billing Managers', description: 'Track every payment, outstanding balance, and customer account from one dashboard.' },
+    { persona: 'Micro-Sales Companies', description: 'Multi-currency support and tax compliance built for businesses operating across Indian states or internationally.' },
+  ],
+  'Futuro Expenses': [
+    { persona: 'Freelancers & Consultants', description: 'Track billable hours, project expenses, and generate GST-ready invoices for your clients — all in ₹.' },
+    { persona: 'Small Business Owners', description: 'Monitor cash flow, categorize expenses, and stay compliant with Indian tax requirements without an accountant.' },
+    { persona: 'Individuals', description: 'Budget smarter, understand your spending patterns, and hit your savings goals with AI-driven insights.' },
+  ],
+  'Aurum Signal': [
+    { persona: 'Local Businesses', description: 'Communicate with customers in their language — Hindi, Kannada, Tamil, and 17+ more — via WhatsApp and email.' },
+    { persona: 'E-commerce Brands', description: 'Automate order confirmations, delivery updates, and reactivation campaigns across all channels.' },
+    { persona: 'Marketing Teams', description: 'Run multi-language campaigns with AI content generation — 10x output without proportional headcount.' },
+  ],
+  'Game Of Coders': [
+    { persona: 'Software Engineers', description: 'Prepare for FAANG and enterprise technical interviews with real-time AI assistance during mock and live sessions.' },
+    { persona: 'Career Changers', description: 'Bridge the gap between your current skills and interview expectations with contextual, real-time guidance.' },
+    { persona: 'Developers Abroad', description: 'Navigate unfamiliar interview styles and coding environments with instant AI analysis of questions and screenshots.' },
+  ],
+  'YRB Services': [
+    { persona: 'IT Service Centers', description: 'Track every device repair from intake to delivery with full job history, parts used, and customer communication.' },
+    { persona: 'Hardware Repair Shops', description: 'Manage technicians, schedules, and inventory from one place — whether you have 2 or 20 service bays.' },
+    { persona: 'Multi-location Businesses', description: 'Centralize operations across branches with consolidated reporting and real-time technician visibility.' },
+  ],
+  'Fotralife': [
+    { persona: 'Travel Enthusiasts', description: 'Find like-minded travelers, share your experiences, and discover destinations through authentic community stories.' },
+    { persona: 'Solo Travelers', description: 'Connect with people at your destination before you arrive. Get real recommendations from people who\'ve been there.' },
+    { persona: 'Travel Creators', description: 'Build your travel portfolio, grow a following, and earn credibility through detailed trip stories and photo albums.' },
+  ],
+  'My Macros': [
+    { persona: 'Fitness Beginners', description: 'Start tracking your nutrition without feeling overwhelmed. AI guides you toward sustainable habits, not crash diets.' },
+    { persona: 'Health-Conscious Professionals', description: 'Get the data and insights you need to stay on track with your fitness goals — even on busy, unpredictable days.' },
+    { persona: 'Health Coaches (Beta)', description: 'Track client progress, set personalized goals, and review nutrition data — all with privacy-first architecture.' },
+  ],
+  'Metrics Billing Platform': [
+    { persona: 'SaaS Founders', description: 'Stop building billing from scratch. Clone, configure, and deploy a production-ready usage-based billing engine in hours.' },
+    { persona: 'Platform Engineers', description: 'Cloudflare Workers + D1 + RDS architecture gives you a battle-tested, cost-effective, globally distributed billing stack.' },
+    { persona: 'Indian SaaS Companies', description: 'Razorpay-native integration with webhook reconciliation, GST support, and INR billing — built for the Indian market.' },
+  ],
+  'Undash-cop Studio': [
+    { persona: 'Startups & Founders', description: 'Get a professional, conversion-optimized website live in 72 hours — without hiring a dev team.' },
+    { persona: 'Small Businesses', description: 'Stand out online with a professional web presence that\'s mobile-optimized and ready for Google Search from day one.' },
+    { persona: 'Marketing Agencies', description: 'Deploy client sites faster with 100+ customizable templates built for different industries and use cases.' },
+  ],
+};
+
+const SPECS: Record<string, ProductSpec> = {
+  'EUP Dashboard': { platform: 'Web (responsive), Mobile-ready', deployment: 'Cloud SaaS', users: 'Unlimited with RBAC', support: 'Email + priority support', security: 'SOC 2, encrypted at rest', integration: 'REST APIs, SSO, 50+ integrations' },
+  'RecruitAI': { platform: 'Web (responsive)', deployment: 'Cloud SaaS', users: 'Unlimited, role-based', support: '24/7 + dedicated account manager', security: 'GDPR compliant, end-to-end encryption', integration: 'Job boards, ATS, HRIS, calendar systems' },
+  'Serviso': { platform: 'Web + Mobile app', deployment: 'Cloud SaaS', users: 'Scalable 1–1,000+', support: 'Business hours + priority tier', security: 'Data encryption, daily backups', integration: 'Accounting software, ERP, CRM' },
+  'Futuro Expenses': { platform: 'iOS, Android, Web', deployment: 'Cloud, data in India', users: 'Personal & business accounts', support: 'In-app help + support portal', security: '256-bit AES, RBI/DPDPA/IT Act compliant', integration: 'UPI, GST export, bank sync' },
+  'Aurum Signal': { platform: 'Web (responsive)', deployment: 'Cloud SaaS', users: 'Scalable — individual to enterprise', support: 'Email + priority available', security: 'API key auth, encrypted data transit', integration: 'WhatsApp Business API, CRM, social platforms' },
+  'Game Of Coders': { platform: 'Mac, Windows, Linux desktop', deployment: 'Local install — no cloud', users: 'Single user per license', support: 'Email + community forum', security: 'Local processing only — no data collected', integration: 'Screen sharing platforms, custom AI API keys' },
+  'YRB Services': { platform: 'Web + Mobile technician app', deployment: 'Cloud SaaS', users: 'Multi-location enterprise', support: '24/7 monitoring + emergency response', security: 'Role-based access, audit trails', integration: 'Existing IT infrastructure, third-party tools' },
+  'Fotralife': { platform: 'iOS, Android, Web', deployment: 'Cloud + global CDN', users: 'Community platform', support: 'Community + premium support', security: 'User data protection, secure payments', integration: 'Social media, travel booking, maps' },
+  'My Macros': { platform: 'Web (responsive), Mobile-ready', deployment: 'Cloud SaaS (Beta)', users: 'Personal & family plans', support: 'Community support + beta feedback', security: 'End-to-end encryption, privacy-first', integration: 'Health devices, nutrition databases' },
+  'Metrics Billing Platform': { platform: 'Cloudflare Workers + Admin API', deployment: 'Self-hosted (cloud-native)', users: 'Multi-tenant — unlimited orgs', support: 'Open source community + docs', security: 'API key hashing, RBAC, rate limiting, audit log', integration: 'Razorpay, Cloudflare D1, Amazon RDS (Postgres)' },
+  'Undash-cop Studio': { platform: 'Cross-platform web', deployment: 'Cloud hosting + CDN', users: 'Unlimited concurrent visitors', support: 'Dedicated project manager', security: 'SSL/TLS, regular security patches', integration: 'Analytics, payment gateways, third-party APIs' },
+};
+
+const TESTIMONIALS: Record<string, Array<{ name: string; company: string; role: string; content: string; rating: number }>> = {
+  'EUP Dashboard': [
+    { name: 'Sarah Johnson', company: 'TechCorp Solutions', role: 'HR Director', content: 'EUP Dashboard eliminated 4 separate tools we were using for HR, payroll, and finance. The time savings are significant — our HR team now runs lean.', rating: 5 },
+    { name: 'Michael Chen', company: 'FinanceFlow Inc', role: 'CFO', content: 'Real-time financial dashboards changed how we make decisions. We now catch budget overruns in the same week instead of the same quarter.', rating: 5 },
+  ],
+  'RecruitAI': [
+    { name: 'Michael Chen', company: 'TechConsult Solutions', role: 'Head of Talent Acquisition', content: 'RecruitAI reduced our time-to-hire by over 40%. The ML matching surfaces candidates we\'d have missed manually — and the quality of shortlists has meaningfully improved.', rating: 5 },
+    { name: 'Sarah Johnson', company: 'Global Consulting Group', role: 'Recruitment Director', content: 'We process 3x more roles with the same team. Automated sourcing and screening handles the volume while our consultants focus on placement and relationships.', rating: 5 },
+  ],
+  'Futuro Expenses': [
+    { name: 'Priya M.', company: 'Independent Consultant', role: 'Bangalore', content: 'Finally an expense tracker built for India. INR-first, GST exports that actually work, and data stored in India. I recommend it to every freelancer I know.', rating: 5 },
+    { name: 'Rahul K.', company: 'Small Business Owner', role: 'Pune', content: 'Serviso replaced three tools I was using for invoicing, customer management, and payment tracking. My billing process is now fully automatic.', rating: 5 },
+  ],
+  'Aurum Signal': [
+    { name: 'Rajesh Kumar', company: 'Retail Chain Owner', role: 'Bengaluru', content: 'We communicate with customers in 6 different languages now. Engagement rates went up significantly within the first month of using Aurum Signal.', rating: 5 },
+    { name: 'Priya Sharma', company: 'D2C Brand', role: 'Marketing Lead', content: 'AI content generation saves my team hours every week. Consistent messaging across WhatsApp, email, and social — without consistent manual effort.', rating: 5 },
+  ],
+  'Serviso': [
+    { name: 'Lisa Wang', company: 'AutoServe Centers', role: 'Operations Manager', content: 'Billing used to take half a day. Serviso automated it completely — invoices go out the moment a job closes, payments tracked automatically.', rating: 5 },
+  ],
+  'Metrics Billing Platform': [
+    { name: 'Engineering Lead', company: 'SaaS Startup', role: 'Bengaluru', content: 'We needed usage-based billing with Razorpay in two weeks. Metrics Billing Platform got us there — deployed, tested, and running in production on day 8.', rating: 5 },
+    { name: 'Platform Engineer', company: 'Enterprise SaaS', role: 'India', content: 'The D1-as-queue + RDS as source of truth architecture is elegant and cost-effective. Full audit trail and idempotent ingestion out of the box — saved months of build time.', rating: 5 },
+  ],
+};
+
+const FAQ: Record<string, Array<{ question: string; answer: string }>> = {
+  'EUP Dashboard': [
+    { question: 'How quickly can we get started?', answer: 'Most organizations are up and running within 2–4 weeks, depending on data migration complexity and any customization needed. We provide onboarding support throughout.' },
+    { question: 'Does it integrate with our existing systems?', answer: 'Yes. EUP Dashboard connects via REST APIs with most payroll providers, accounting software, and job boards. SSO and HRMS integrations are also available.' },
+    { question: 'Is our employee data secure?', answer: 'Data is encrypted at rest and in transit. Role-based access control ensures that sensitive information is visible only to authorized personnel.' },
+    { question: 'Can it scale as we grow?', answer: 'Yes. EUP Dashboard is designed to grow with you — from 10 to 1,000+ employees without architecture changes or data migrations.' },
+  ],
+  'RecruitAI': [
+    { question: 'What does "87% automated" actually mean?', answer: 'It means sourcing, initial screening, candidate ranking, and interview scheduling all happen automatically. Your team handles final interviews and offer decisions — that\'s it.' },
+    { question: 'How accurate is the AI matching?', answer: 'The system learns from your hiring data. Matching accuracy improves over time as more decisions feed back into the model. Clients typically see measurable improvement within 3–4 hiring cycles.' },
+    { question: 'Which job boards does it integrate with?', answer: 'RecruitAI connects with major Indian and global job portals, LinkedIn, and internal referral pools. Custom integrations are available.' },
+    { question: 'Is it compliant with Indian data protection requirements?', answer: 'Yes. Candidate data handling follows DPDPA 2023 and GDPR guidelines. Data retention policies are configurable.' },
+  ],
+  'Futuro Expenses': [
+    { question: 'Is my financial data safe?', answer: 'Yes. 256-bit AES encryption, data stored in India, compliant with RBI guidelines, DPDPA 2023, and the IT Act. We never share your data with third parties for advertising.' },
+    { question: 'Does it support GST and Indian tax reporting?', answer: 'Yes. GST-ready exports, Indian tax reports, and UPI transaction categorization are built in — not add-ons.' },
+    { question: 'Can I use it for my business expenses?', answer: 'Absolutely. Futuro Expenses supports both personal and business tracking, with separate accounts, team access, and business-specific reporting.' },
+    { question: 'Is there a free plan?', answer: 'Yes — start free with no credit card required. Paid plans are priced in ₹ with no hidden fees. Cancel anytime.' },
+  ],
+  'Metrics Billing Platform': [
+    { question: 'Is it really fully open source?', answer: 'Yes. The complete source code is on GitHub at github.com/undash-cop/metrics-billable-platform. MIT licensed — fork, modify, and deploy commercially.' },
+    { question: 'What does the architecture look like?', answer: 'Clients send events to Cloudflare Workers. Events land in Cloudflare D1 (hot storage). A cron runs every 5 minutes, aggregating to Amazon RDS (Postgres) — your financial source of truth. Invoices and Razorpay webhooks are processed via the Admin API.' },
+    { question: 'How do I get started?', answer: 'Clone the repo, run the D1 and RDS migrations, configure your Razorpay keys and environment variables, then deploy with wrangler deploy. The README has a step-by-step quickstart.' },
+    { question: 'Can I use a different payment provider?', answer: 'The platform is Razorpay-native. Community contributions for Stripe and other providers are welcome — the billing engine is payment-provider-agnostic at the core.' },
+  ],
+};
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+function getProductData(name: string) {
+  return {
+    capabilities: CAPABILITIES[name] || [],
+    whoItFor: WHO_IT_FOR[name] || [],
+    specifications: SPECS[name],
+    testimonials: TESTIMONIALS[name] || [],
+    faq: FAQ[name] || [],
+  };
+}
+
+function getLongDesc(name: string, shortDesc: string): string {
+  const overrides: Record<string, string> = {
+    'EUP Dashboard': 'EUP Dashboard is the operating platform for growing businesses that have outgrown spreadsheets but don\'t need the complexity of enterprise ERP. It centralizes your entire HR and finance operation — employee records, payroll, ATS, and financial analytics — into one unified interface. Built for startups and SMBs that need precision without overhead.',
+    'RecruitAI': 'RecruitAI transforms recruitment from a manual, reactive process into an automated, data-driven one. AI handles sourcing, screening, and scheduling — your team focuses on building relationships and making final decisions. Built specifically for consultancies that manage high volumes of roles without proportional headcount growth.',
+    'Serviso': 'Serviso eliminates the billing chaos that plagues service businesses. The moment a job closes, an invoice is generated, payment is tracked, and the customer is notified — automatically. Built for service centers and micro-sales companies that waste hours on manual billing every week.',
+    'Futuro Expenses': 'Futuro Expenses is personal finance built for India — not adapted from a Western product. INR-first tracking, GST-ready exports, RBI-compliant data storage, and UPI integration make it the only expense tracker Indian professionals actually need. Trusted by 50,000+ users.',
+    'Aurum Signal': 'Aurum Signal gives Indian businesses the communication infrastructure to reach customers in their language — across every channel. AI generates and adapts content in 20+ Indian languages, automated workflows handle routine communication, and analytics track what\'s working. Built for the scale and diversity of the Indian market.',
+    'Metrics Billing Platform': 'Metrics Billing Platform is the open-source billing engine for Indian SaaS companies that need usage-based pricing without building billing infrastructure from scratch. Cloudflare Workers handle ingestion at scale. RDS is the financial source of truth. Razorpay handles payments with full webhook reconciliation. Production-ready from the first deploy.',
+  };
+  return overrides[name] || shortDesc;
+}
+
+// ─── FAQ Accordion ────────────────────────────────────────────────────────────
+function FAQAccordion({ items }: { items: Array<{ question: string; answer: string }> }) {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <div className="space-y-2">
+      {items.map((item, i) => (
+        <div
+          key={i}
+          className="rounded-xl overflow-hidden"
+          style={{ border: '1px solid var(--c-border)' }}
+        >
+          <button
+            onClick={() => setOpen(open === i ? null : i)}
+            className="w-full px-6 py-4 flex items-center justify-between text-left"
+            style={{ background: open === i ? 'var(--c-navy-light)' : 'var(--c-surface)' }}
+          >
+            <span className="font-display font-semibold text-sm pr-4" style={{ color: 'var(--c-text-1)' }}>
+              {item.question}
+            </span>
+            {open === i
+              ? <ChevronUp className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--c-blue)' }} />
+              : <ChevronDown className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--c-text-3)' }} />
+            }
+          </button>
+          <AnimatePresence>
+            {open === i && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="overflow-hidden"
+              >
+                <div className="px-6 pb-5 pt-2" style={{ borderTop: '1px solid var(--c-border)', background: 'var(--c-surface)' }}>
+                  <p className="font-body text-sm leading-relaxed" style={{ color: 'var(--c-text-2)' }}>{item.answer}</p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ─── Page Component ───────────────────────────────────────────────────────────
 const ProductDetail = () => {
   const { productId } = useParams<{ productId: string }>();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('overview');
 
   useEffect(() => {
-    // Find product by ID
-    const foundProduct = companyData.products.find((p: any) => 
-      p.name.toLowerCase().replace(/\s+/g, '-') === productId
+    const found = companyData.products.find(
+      (p: { name: string }) => p.name.toLowerCase().replace(/\s+/g, '-') === productId
     );
-
-    if (foundProduct) {
-      const enhancedProduct: Product = {
-        id: foundProduct.name.toLowerCase().replace(/\s+/g, '-'),
-        name: foundProduct.name,
-        tagline: foundProduct.tagline,
-        description: foundProduct.description,
-        logo: foundProduct.photo,
-        features: foundProduct.features || [],
-        benefits: foundProduct.benefits || [],
-        pricing: getProductCategory(foundProduct.name) === 'Open Source' ? 'Free / Open Source' : 'Contact for pricing',
-        category: getProductCategory(foundProduct.name),
-        link: foundProduct.link,
-        longDescription: getLongDescription(foundProduct.name),
-        specifications: getSpecifications(foundProduct.name),
-        screenshots: getScreenshots(),
-        testimonials: getTestimonials(foundProduct.name),
-        faq: getFAQ(foundProduct.name)
+    if (found) {
+      const p = found as {
+        name: string; tagline?: string; description: string; photo: string;
+        features?: string[]; benefits?: string[]; link: string; launchDate?: string;
       };
-      setProduct(enhancedProduct);
-      trackContentView('product', enhancedProduct.id);
+      const enriched = getProductData(p.name);
+      setProduct({
+        id: p.name.toLowerCase().replace(/\s+/g, '-'),
+        name: p.name,
+        tagline: p.tagline,
+        description: p.description,
+        logo: p.photo,
+        features: p.features || [],
+        benefits: p.benefits || [],
+        pricing: CATEGORY_MAP[p.name] === 'Open Source · FinOps' ? 'Free / Open Source' : 'Contact for pricing',
+        category: CATEGORY_MAP[p.name] || 'Software',
+        link: p.link,
+        isAIPowered: AI_PRODUCTS.includes(p.name),
+        isOpenSource: p.name === 'Metrics Billing Platform',
+        productionStatus: p.name === 'My Macros' ? 'evolving' : 'production',
+        launchYear: p.launchDate ? new Date(p.launchDate).getFullYear() : undefined,
+        longDescription: getLongDesc(p.name, p.description),
+        ...enriched,
+      });
+      trackContentView('product', p.name.toLowerCase().replace(/\s+/g, '-'));
     }
     setLoading(false);
   }, [productId]);
 
-  function getProductCategory(productName: string): string {
-    const categoryMap: { [key: string]: string } = {
-      'EUP Dashboard': 'HR & Finance',
-      'Undash-cop Studio': 'Web Development',
-      'Serviso': 'Business Tools',
-      'Futuro Expenses': 'Personal Finance',
-      'YRB Services': 'IT Services',
-      'Fotralife': 'Travel & Community',
-      'Aurum Signal': 'AI & Communication',
-      'RecruitAI': 'AI + ATS',
-      'Game Of Coders': 'AI & Interview Tools',
-      'My Macros': 'Health & Fitness (Beta)',
-      'Metrics Billing Platform': 'Open Source'
-    };
-    return categoryMap[productName] || 'Software Solutions';
-  }
-
-  function getLongDescription(productName: string): string {
-    const descriptions: { [key: string]: string } = {
-      'EUP Dashboard': `EUP Dashboard represents the pinnacle of integrated business management solutions, specifically engineered for modern enterprises seeking comprehensive control over their human resources and financial operations. This powerful platform combines intuitive design with robust functionality, enabling organizations to streamline their workforce management, track employee performance, manage payroll systems, and maintain detailed financial records all from a single, unified interface. Built with scalability in mind, EUP Dashboard adapts to businesses of all sizes, from growing startups to established enterprises, providing the tools necessary to make informed decisions and drive organizational success.`,
-      'Undash-cop Studio': `Undash-cop Studio is a web development platform for building high-performance websites and web applications. Our tools and templates combine modern technologies with clear design to deliver sites that meet current web standards. Responsive design, mobile optimization, and straightforward functionality help you get a professional site live.`,
-      'Serviso': `Serviso is a business management platform that streamlines operations and productivity. It integrates with your existing workflows, providing real-time insights, automated processes, and analytics for decision-making. Whether you're managing customer relationships, inventory, or team projects, Serviso gives you the tools and visibility you need.`,
-      'Futuro Expenses': `Futuro Expenses is an AI-powered expense tracker and personal finance app designed for individuals and small businesses in India. Track spending in INR, get GST-ready reports, and stay compliant with RBI guidelines, DPDPA 2023, and the IT Act 2000. Your data is stored securely in India with bank-grade 256-bit encryption. Whether you need expense management, budget planning, tax-ready exports, or multi-device sync, Futuro Expenses helps you take control of your finances. Join 50K+ users—start free, no credit card required. Built for the Indian market with INR-first design, UPI support, and transparent pricing in ₹.`,
-      'YRB Services': `YRB Services provides IT service management solutions that keep your technology infrastructure running smoothly. Our team delivers support, monitoring, and guidance so your systems stay secure, optimized, and aligned with your objectives. We cover network management, cybersecurity, and cloud solutions.`,
-      'Fotralife': `Fotralife is a travel and community platform that connects travelers with local experiences and fellow adventurers. It combines social networking with travel planning—discover places, share experiences, and build connections. Matching algorithms, social features, and destination guides help you plan trips and connect with other travelers. Mobile-first design so you have access wherever you go.`,
-      'Aurum Signal': `Aurum Signal uses AI in production for business communication in the Indian market. Communicate in 20+ Indian languages via WhatsApp, email, and social media. AI generates and adapts content to improve response quality and consistency. Automated workflows and analytics support reliability and scale.`,
-      'RecruitAI': `RecruitAI uses AI in production for recruitment. It automates sourcing, matching, screening, and scheduling—reducing time-to-hire and improving candidate fit. ML-based matching and ranking run on real hiring data. Built for consultancies that need reliable, scalable hiring without sacrificing quality.`,
-      'Game Of Coders': `Game Of Coders uses AI in production to assist during technical interviews. Screenshot analysis, real-time transcription, and automatic question detection improve speed and consistency. Dual audio capture and stealth overlay work during screen sharing. Available for Mac, Windows, and Linux.`,
-      'My Macros': `My Macros uses AI for nutrition and fitness guidance. Meal suggestions and health answers are driven by models trained on health data—improving consistency and outcomes. Nutrition tracking, macro and micronutrient tracking, real-time sync, offline support. Currently in beta; we're improving based on feedback.`,
-      'Metrics Billing Platform': `Metrics Billing Platform is a production-ready, open-source multi-tenant usage-based billing system built by Undash-cop. It is designed for India-first payments using Razorpay, with Cloudflare Workers handling event ingestion and APIs, Cloudflare D1 as hot event storage (acting as a queue with cron polling every 5 minutes), and Amazon RDS (PostgreSQL) as the financial source of truth. The platform supports high-throughput idempotent event ingestion, automated monthly invoice generation, Razorpay webhook reconciliation, professional PDF invoices, email notifications for invoices and payments, full and partial refunds, usage dashboards and analytics APIs, multi-currency support, and threshold, spike, and cost alerts. Security features include API key hashing, role-based access control, rate limiting, optional IP whitelisting, and full audit logging. The entire codebase is open source on GitHub—you can clone, deploy, and customize it for your organisation.`
-    };
-    return descriptions[productName] || productName;
-  }
-
-  function getSpecifications(productName: string) {
-    const specs: { [key: string]: any } = {
-      'EUP Dashboard': {
-        platform: 'Web-based, Mobile Responsive',
-        deployment: 'Cloud, On-premise, Hybrid',
-        users: 'Unlimited users with role-based access',
-        support: '24/7 technical support, Training included',
-        security: 'Enterprise-grade encryption, SOC 2 compliant',
-        integration: 'REST APIs, Webhooks, SSO, 100+ integrations'
-      },
-      'Undash-cop Studio': {
-        platform: 'Cross-platform (Web, Mobile, Desktop)',
-        deployment: 'Cloud hosting, CDN distribution',
-        users: 'Unlimited concurrent users',
-        support: 'Dedicated project manager, Ongoing maintenance',
-        security: 'SSL encryption, Regular security updates',
-        integration: 'Third-party APIs, Analytics, Payment gateways'
-      },
-      'Serviso': {
-        platform: 'Web-based, Mobile app available',
-        deployment: 'SaaS, Private cloud options',
-        users: 'Scalable from 10 to 10,000+ users',
-        support: 'Business hours support, Priority support available',
-        security: 'Data encryption, Regular backups, Access controls',
-        integration: 'ERP systems, CRM platforms, Accounting software'
-      },
-      'Futuro Expenses': {
-        platform: 'iOS, Android, Web application',
-        deployment: 'Cloud-based, data stored in India',
-        users: 'Individuals and small businesses, 50K+ active users',
-        support: 'In-app help, FAQ, support portal',
-        security: '256-bit encryption, RBI/DPDPA/IT Act compliant, no third-party sharing',
-        integration: 'UPI, local payments, GST exports, bank sync'
-      },
-      'YRB Services': {
-        platform: 'Multi-platform support',
-        deployment: 'On-site, Remote, Hybrid support',
-        users: 'Enterprise-level support',
-        support: '24/7 monitoring, Emergency response',
-        security: 'Advanced threat protection, Compliance management',
-        integration: 'Existing IT infrastructure, Third-party tools'
-      },
-      'Fotralife': {
-        platform: 'iOS, Android, Web platform',
-        deployment: 'Cloud-based with global CDN',
-        users: 'Community-driven platform',
-        support: 'Community support, Premium support available',
-        security: 'User data protection, Secure payments',
-        integration: 'Social media, Travel booking platforms, Maps'
-      },
-      'Aurum Signal': {
-        platform: 'Web-based, Mobile Responsive',
-        deployment: 'Cloud-based SaaS',
-        users: 'Scalable from individual to enterprise',
-        support: 'Email support, Priority support available',
-        security: 'Data encryption, Secure API access',
-        integration: 'WhatsApp Business API, Email providers, Social media platforms, CRM systems'
-      },
-      'RecruitAI': {
-        platform: 'Web-based, Mobile Responsive',
-        deployment: 'Cloud-based SaaS',
-        users: 'Unlimited users with role-based access',
-        support: '24/7 technical support, Dedicated account manager',
-        security: 'Enterprise-grade encryption, GDPR compliant, Data privacy protection',
-        integration: 'Job boards, ATS systems, Email providers, Calendar systems, HRIS platforms'
-      },
-      'Game Of Coders': {
-        platform: 'Desktop Application (Mac, Windows, Linux)',
-        deployment: 'Local installation, No cloud required',
-        users: 'Single user per license',
-        support: 'Email support, Documentation, Community forum',
-        security: 'Private & undetectable, Local processing, No data collection',
-        integration: 'Screen sharing platforms, Interview tools, AI API integration'
-      },
-      'My Macros': {
-        platform: 'Web-based, Mobile Responsive',
-        deployment: 'Cloud-based SaaS (Beta)',
-        users: 'Personal and family accounts',
-        support: 'Community support, Beta feedback welcome',
-        security: 'Privacy-first design, End-to-end encryption, Data ownership',
-        integration: 'Health devices, Nutrition databases, Fitness trackers'
-      },
-      'Metrics Billing Platform': {
-        platform: 'Cloudflare Workers, Admin API',
-        deployment: 'Cloud-native (Workers, D1, RDS)',
-        users: 'Multi-tenant, organisations and projects',
-        support: 'Open source, Documentation, Community',
-        security: 'API key hashing, RBAC, Rate limiting, Audit logging',
-        integration: 'Razorpay, PostgreSQL (RDS), Cloudflare D1'
-      }
-    };
-    return specs[productName] || {};
-  }
-
-  function getScreenshots(): string[] {
-    // Placeholder screenshots - in real implementation, these would be actual product screenshots
-    return [
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&auto=format',
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&auto=format',
-      'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop&auto=format'
-    ];
-  }
-
-  function getTestimonials(productName: string) {
-    const testimonials: { [key: string]: any[] } = {
-      'EUP Dashboard': [
-        {
-          name: 'Sarah Johnson',
-          company: 'TechCorp Solutions',
-          role: 'HR Director',
-          content: 'EUP Dashboard has improved our HR operations. The automation saves us significant time and the reporting gives us the insights we need.',
-          rating: 5
-        },
-        {
-          name: 'Michael Chen',
-          company: 'FinanceFlow Inc',
-          role: 'CFO',
-          content: 'The financial management tools in EUP Dashboard are solid. We track expenses, manage budgets, and generate reports with ease.',
-          rating: 5
-        }
-      ],
-      'Undash-cop Studio': [
-        {
-          name: 'Emily Rodriguez',
-          company: 'Creative Agency',
-          role: 'Creative Director',
-          content: 'The quality of work from Undash-cop Studio is strong. They understood our vision and delivered what we needed.',
-          rating: 5
-        },
-        {
-          name: 'David Kim',
-          company: 'StartupXYZ',
-          role: 'Founder',
-          content: 'Undash-cop Studio helped us build a stunning website that perfectly represents our brand. The team is professional and the results speak for themselves.',
-          rating: 5
-        }
-      ],
-      'Serviso': [
-        {
-          name: 'Lisa Wang',
-          company: 'RetailMax',
-          role: 'Operations Manager',
-          content: 'Serviso has streamlined our business operations significantly. The dashboard gives us real-time visibility into all aspects of our business.',
-          rating: 5
-        }
-      ],
-      'Futuro Expenses': [
-        {
-          name: 'Priya M.',
-          company: 'Small Business Owner',
-          role: 'India',
-          content: 'Finally an expense tracker built for India. INR, GST reports, and UPI—everything in one place. Data in India gives me peace of mind.',
-          rating: 5
-        },
-        {
-          name: 'Rahul K.',
-          company: 'Freelance Consultant',
-          role: 'Independent Professional',
-          content: 'Futuro Expenses has made managing my finances so much easier. Smart categorization and GST-ready exports save me hours every month.',
-          rating: 5
-        }
-      ],
-      'YRB Services': [
-        {
-          name: 'Maria Garcia',
-          company: 'Enterprise Corp',
-          role: 'IT Director',
-          content: 'YRB Services has been instrumental in keeping our IT infrastructure running smoothly. Their proactive approach prevents issues before they become problems.',
-          rating: 5
-        }
-      ],
-      'Fotralife': [
-        {
-          name: 'Alex Thompson',
-          company: 'Travel Enthusiast',
-          role: 'Community Member',
-          content: 'Fotralife has connected me with people and places. The community features make travel planning more enjoyable.',
-          rating: 5
-        }
-      ],
-      'Aurum Signal': [
-        {
-          name: 'Rajesh Kumar',
-          company: 'Local Retail Business',
-          role: 'Business Owner',
-          content: 'Aurum Signal has improved how we communicate with customers. Multi-language support has increased our engagement.',
-          rating: 5
-        },
-        {
-          name: 'Priya Sharma',
-          company: 'E-commerce Startup',
-          role: 'Marketing Manager',
-          content: 'Aurum Signal\'s AI content and automation have reduced our response time and kept messaging consistent. We focus on strategy while the system handles routine customer communication.',
-          rating: 5
-        }
-      ],
-      'RecruitAI': [
-        {
-          name: 'Michael Chen',
-          company: 'TechConsult Solutions',
-          role: 'Head of Talent Acquisition',
-          content: 'RecruitAI has improved our recruitment process. The 87% automation lets our team focus on building relationships with top candidates. We\'ve reduced time-to-hire while improving candidate quality.',
-          rating: 5
-        },
-        {
-          name: 'Sarah Johnson',
-          company: 'Global Consulting Group',
-          role: 'Recruitment Director',
-          content: 'Sourcing and matching with AI surface candidates we would have missed manually. The system has improved our placement success rate and reduced time-to-fill.',
-          rating: 5
-        },
-        {
-          name: 'David Kumar',
-          company: 'Executive Search Partners',
-          role: 'Managing Partner',
-          content: 'As a consultancy, we handle high-volume recruitment. RecruitAI has scaled our operations without compromising quality. The automated screening and ranking features ensure we only interview the best candidates.',
-          rating: 5
-        }
-      ],
-      'Game Of Coders': [
-        {
-          name: 'Alex Rodriguez',
-          company: 'Software Engineer',
-          role: 'Job Seeker',
-          content: 'Game Of Coders gave me real-time assistance during my technical interview. The overlay worked during screen sharing and helped me stay consistent under pressure.',
-          rating: 5
-        },
-        {
-          name: 'Priya Patel',
-          company: 'Full Stack Developer',
-          role: 'Career Changer',
-          content: 'The screenshot analysis helped me understand complex algorithms and coding problems during my interview. The auto-scroll kept everything visible and organized.',
-          rating: 5
-        },
-        {
-          name: 'James Wilson',
-          company: 'Data Scientist',
-          role: 'Interview Candidate',
-          content: 'Game Of Coders helped during my technical interview. The dual audio capture detected questions and provided relevant answers. The privacy features gave me peace of mind.',
-          rating: 5
-        }
-      ],
-      'My Macros': [
-        {
-          name: 'Sarah Mitchell',
-          company: 'Fitness Enthusiast',
-          role: 'Beta User',
-          content: 'My Macros has improved how I track nutrition. Meal suggestions and guidance are consistent and useful. Good beta experience.',
-          rating: 5
-        },
-        {
-          name: 'David Chen',
-          company: 'Health Coach',
-          role: 'Beta Tester',
-          content: 'The personalized goals and progress tracking are exactly what my clients need. The privacy-first design and offline support make it reliable for daily use. Great beta experience.',
-          rating: 5
-        }
-      ],
-      'Metrics Billing Platform': [
-        {
-          name: 'Tech Lead',
-          company: 'SaaS Startup',
-          role: 'Engineering Lead',
-          content: 'We needed usage-based billing with Razorpay and multi-tenant support. Metrics Billing Platform gave us a production-ready, open-source solution we could deploy on Cloudflare and RDS. Saved months of build time.',
-          rating: 5
-        },
-        {
-          name: 'DevOps Engineer',
-          company: 'Enterprise',
-          role: 'Platform Engineer',
-          content: 'Enterprise-grade security, idempotent ingestion, and full audit trail out of the box. The D1-as-queue and RDS as source of truth architecture is clean and cost-effective. Great open source project.',
-          rating: 5
-        }
-      ]
-    };
-    return testimonials[productName] || [];
-  }
-
-  function getFAQ(productName: string) {
-    const faqs: { [key: string]: any[] } = {
-      'EUP Dashboard': [
-        {
-          question: 'How quickly can we get started with EUP Dashboard?',
-          answer: 'Most organizations can be up and running within 2-4 weeks, depending on data migration complexity and customization requirements.'
-        },
-        {
-          question: 'Does EUP Dashboard integrate with our existing systems?',
-          answer: 'Yes, EUP Dashboard offers extensive integration capabilities with over 100+ popular business applications and systems.'
-        },
-        {
-          question: 'What kind of support do you provide?',
-          answer: 'We provide 24/7 technical support, comprehensive training, and ongoing maintenance to ensure your success.'
-        }
-      ],
-      'Undash-cop Studio': [
-        {
-          question: 'What technologies do you use for web development?',
-          answer: 'We use modern technologies including React, Next.js, Node.js, TypeScript, and other current frameworks.'
-        },
-        {
-          question: 'Do you provide ongoing maintenance and support?',
-          answer: 'Yes, we offer comprehensive maintenance packages including updates, security patches, and ongoing support.'
-        }
-      ],
-      'Serviso': [
-        {
-          question: 'Can Serviso scale with our growing business?',
-          answer: 'Absolutely! Serviso is designed to scale from small teams to large enterprises, adapting to your changing needs.'
-        }
-      ],
-      'Futuro Expenses': [
-        {
-          question: 'Is my financial data secure?',
-          answer: 'Yes. Futuro Expenses uses 256-bit encryption and stores your data in India. We are compliant with RBI guidelines, DPDPA 2023, and the IT Act. We do not share your data with third parties for advertising.'
-        },
-        {
-          question: 'Does Futuro Expenses support GST and Indian tax reports?',
-          answer: 'Yes. Futuro Expenses is built for India with INR-first tracking, GST-ready exports, Indian tax reports, and UPI and local payment support. Reports are designed for local compliance.'
-        },
-        {
-          question: 'Is there a free plan?',
-          answer: 'Yes. You can start free with no credit card required. Transparent pricing in ₹ with no hidden fees. Cancel anytime.'
-        }
-      ],
-      'YRB Services': [
-        {
-          question: 'What types of IT services do you provide?',
-          answer: 'We provide IT services including network management, cybersecurity, and cloud solutions.'
-        }
-      ],
-      'Fotralife': [
-        {
-          question: 'How does the community feature work?',
-          answer: 'Fotralife connects you with fellow travelers through advanced matching algorithms and social features.'
-        }
-      ],
-      'Aurum Signal': [
-        {
-          question: 'Which languages does Aurum Signal support?',
-          answer: 'Aurum Signal supports 20+ Indian languages including Hindi, Kannada, Tamil, Telugu, Bengali, Marathi, Gujarati, and many more, enabling businesses to communicate with customers in their preferred language.'
-        },
-        {
-          question: 'Can I integrate Aurum Signal with my existing systems?',
-          answer: 'Yes, Aurum Signal offers comprehensive API integration capabilities, allowing you to connect with WhatsApp Business API, email providers, social media platforms, and CRM systems.'
-        },
-        {
-          question: 'How does the AI content generation work?',
-          answer: 'Aurum Signal uses AI trained on communication data to generate and adapt content in multiple languages. It improves response quality and consistency while keeping your brand voice. The system runs in production and is tuned for reliability.'
-        }
-      ],
-      'RecruitAI': [
-        {
-          question: 'How does the 87% automation work?',
-          answer: 'RecruitAI automates sourcing from job pools, resume screening, candidate matching, interview scheduling, and communication. Humans handle final interviews and hiring decisions. The result is faster time-to-hire and more consistent screening.'
-        },
-        {
-          question: 'Which job pools does RecruitAI source candidates from?',
-          answer: 'RecruitAI integrates with major job boards, professional networks, and recruitment platforms. The system automatically searches and sources candidates from these pools based on your job requirements and preferences.'
-        },
-        {
-          question: 'How accurate is the AI candidate matching?',
-          answer: 'RecruitAI uses machine learning trained on your hiring data. The system analyzes skills, experience, and qualifications to rank candidates. Accuracy improves as more decisions feed back into the model. We focus on reliability and consistency in production.'
-        },
-        {
-          question: 'Can RecruitAI integrate with our existing ATS?',
-          answer: 'Yes, RecruitAI offers comprehensive integration capabilities with popular ATS systems, HRIS platforms, and recruitment tools, ensuring seamless workflow and data synchronization.'
-        },
-        {
-          question: 'Is RecruitAI suitable for high-volume recruitment?',
-          answer: 'Absolutely. RecruitAI is specifically designed for consultancies that handle high-volume recruitment. The platform can process hundreds of candidates simultaneously, making it ideal for scaling your hiring operations without increasing your team size.'
-        }
-      ],
-      'Game Of Coders': [
-        {
-          question: 'Is Game Of Coders detectable during screen sharing?',
-          answer: 'No, Game Of Coders features a stealth overlay mode that is undetectable during screen sharing. The transparent overlay works without being visible to interviewers or screen recording software.'
-        },
-        {
-          question: 'Which operating systems are supported?',
-          answer: 'Game Of Coders is available for Mac, Windows, and Linux, ensuring compatibility with all major desktop operating systems.'
-        },
-        {
-          question: 'How does the real-time audio transcription work?',
-          answer: 'Game Of Coders uses dual audio capture to detect interview questions in real time. The system transcribes audio and returns responses from production AI models—improving speed and consistency during the interview.'
-        },
-        {
-          question: 'Is my data private and secure?',
-          answer: 'Yes, Game Of Coders is designed with complete privacy in mind. The application processes data locally and does not collect or store any personal information. All AI processing can be done with your own API keys.'
-        },
-        {
-          question: 'How does the screenshot analysis feature work?',
-          answer: 'You can capture screenshots of code, diagrams, or technical problems during your interview. Game Of Coders runs them through production AI models to return explanations and solutions—reducing latency and keeping quality consistent.'
-        }
-      ],
-      'My Macros': [
-        {
-          question: 'What does "Beta" mean for My Macros?',
-          answer: 'My Macros is currently in beta, which means we\'re actively improving the product based on early user feedback. You get early access to new features and can help shape the future of the platform. Some features may change as we refine the experience.'
-        },
-        {
-          question: 'How does the AI health assistant work?',
-          answer: 'The health assistant uses AI trained on nutrition and health data to answer questions and suggest meals. Recommendations adapt to your goals and inputs. The system is built for consistency and reliability in daily use.'
-        },
-        {
-          question: 'Is my health data private?',
-          answer: 'Yes. My Macros is designed with privacy-first principles. Your health data is protected with enterprise-grade security, end-to-end encryption where applicable, and you retain full ownership of your data.'
-        },
-        {
-          question: 'Where can I try My Macros?',
-          answer: 'You can try My Macros at https://noobstoday.netlify.app/. Sign up to join the beta and start your health journey today.'
-        }
-      ],
-      'Metrics Billing Platform': [
-        {
-          question: 'Is Metrics Billing Platform really open source?',
-          answer: 'Yes. The full source code is available on GitHub at https://github.com/undash-cop/metrics-billable-platform. You can clone, deploy, and customize it for your organisation. It is production-ready with enterprise-grade security and reliability.'
-        },
-        {
-          question: 'What payment providers are supported?',
-          answer: 'The platform is designed for India-first payments using Razorpay, with webhook reconciliation for invoices, payments, and refunds. Multi-currency support and currency conversion are also available.'
-        },
-        {
-          question: 'What is the architecture?',
-          answer: 'Clients send events to Cloudflare Workers (/events). Events are stored in Cloudflare D1 (hot storage). A cron job runs every 5 minutes to migrate and aggregate data to Amazon RDS (PostgreSQL), which is the financial source of truth. Invoices and payments are processed via the Admin API and Razorpay.'
-        },
-        {
-          question: 'How do I get started?',
-          answer: 'Clone the repository from GitHub, run the RDS and D1 migrations, configure Razorpay and environment variables, then deploy with wrangler. Full documentation and quick start guides are available in the repository.'
-        }
-      ]
-    };
-    return faqs[productName] || [];
-  }
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": product?.name,
-    "description": product?.description,
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": product?.specifications?.platform || "Web",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "150"
-    },
-    "screenshot": product?.screenshots?.[0] || "",
-    "featureList": product?.features,
-    "provider": {
-      "@type": "Organization",
-      "name": "Undash-cop Private Limited",
-      "url": "https://undash-cop.com"
-    }
-  };
-
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+      <div className="min-h-[60vh] flex items-center justify-center" style={{ background: 'var(--c-bg)' }}>
+        <div className="w-10 h-10 rounded-full loading-spinner" />
       </div>
     );
   }
 
   if (!product) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-[60vh] flex items-center justify-center" style={{ background: 'var(--c-bg)' }}>
         <div className="text-center">
-          <h1 className="heading-section">Product Not Found</h1>
-          <p className="text-neutral-600 mb-8">The product you're looking for doesn't exist.</p>
-          <Link to="/products" className="btn-primary">
-            <ArrowLeftIcon className="w-5 h-5 mr-2" />
-            Back to Products
+          <h2 className="font-display font-bold text-xl mb-3" style={{ color: 'var(--c-text-1)' }}>Product Not Found</h2>
+          <Link to="/products" className="btn-primary inline-flex items-center gap-2">
+            <ChevronRight className="w-4 h-4 rotate-180" /> Back to Products
           </Link>
         </div>
       </div>
@@ -611,315 +369,451 @@ const ProductDetail = () => {
   }
 
   return (
-    <div>
-      <SEOHead 
-        title={`${product.name} - ${product.category} Solution | Undash-cop`}
-        description={product.description}
-        keywords={`${product.name}, ${product.category}, software solution, business tools`}
-        structuredData={structuredData}
-      />
+    <div style={{ background: 'var(--c-bg)' }}>
       <ProductSEO product={product} />
 
-      {/* Breadcrumb */}
-      <div className="bg-neutral-50 py-4">
-        <div className="container-custom">
-          <nav className="flex items-center space-x-2 text-sm">
-            <Link to="/" className="text-neutral-500 hover:text-primary-600">Home</Link>
-            <span className="text-neutral-400">/</span>
-            <Link to="/products" className="text-neutral-500 hover:text-primary-600">Products</Link>
-            <span className="text-neutral-400">/</span>
-            <span className="text-neutral-900 font-medium">{product.name}</span>
+      {/* ── Breadcrumb ─────────────────────────────────────────── */}
+      <div className="bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
+        <div className="container-custom py-3">
+          <nav className="flex items-center gap-2 font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
+            <Link to="/" className="transition-colors hover:text-[var(--c-navy)]">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <Link to="/products" className="transition-colors hover:text-[var(--c-navy)]">Products</Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <span style={{ color: 'var(--c-text-2)', fontWeight: 500 }}>{product.name}</span>
           </nav>
         </div>
       </div>
 
-      {/* Hero Section */}
-      <section className="section-padding bg-neutral-50">
+      {/* ── Hero ────────────────────────────────────────────────── */}
+      <section className="pt-12 pb-16 bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
         <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="flex items-center mb-6">
-                <div className="w-20 h-20 bg-white rounded-xl flex items-center justify-center mr-6 border border-neutral-200 shadow-soft">
-                  <img 
-                    src={product.logo} 
-                    alt={`${product.name} logo`}
-                    className="w-16 h-16 object-contain"
-                  />
-                </div>
-                <div>
-                  <h1 className="heading-page mb-3">{product.name}</h1>
-                  {product.tagline && (
-                    <p className="text-lg text-primary-600 font-semibold mb-4 italic">
-                      {product.tagline}
-                    </p>
-                  )}
-                  <div className="flex items-center gap-2 flex-wrap mb-4">
-                    <span className="inline-block px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-full">
-                      {product.category}
-                    </span>
-                    {product.name === 'My Macros' ? (
-                      <ProductionStatus status="evolving" />
-                    ) : (
-                      <ProductionStatus status="production" />
-                    )}
-                    {['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal'].includes(product.name) && (
-                      <AIBadge variant="default" size="sm" />
-                    )}
-                  </div>
-                  <div className="flex items-center gap-4 text-sm text-neutral-600 mb-6 flex-wrap">
-                    <span className="flex items-center gap-1.5">
-                      <CheckCircleIcon className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                      Production System
-                    </span>
-                    {['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal'].includes(product.name) && (
-                      <span className="flex items-center gap-1.5">
-                        <ArrowTrendingUpIcon className="w-4 h-4 text-primary-600 flex-shrink-0" />
-                        AI Continuously Evolving
-                      </span>
-                    )}
-                  </div>
-                </div>
+            {/* Left: text */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              {/* Category + status row */}
+              <div className="flex flex-wrap items-center gap-2 mb-5">
+                <span className="tag">{product.category}</span>
+                <ProductionStatus status={product.productionStatus} />
+                {product.isAIPowered && (
+                  <span className="tag flex items-center gap-1" style={{ background: 'var(--c-blue-light)', color: 'var(--c-blue)' }}>
+                    <Sparkles className="w-2.5 h-2.5" /> AI-powered
+                  </span>
+                )}
+                {product.isOpenSource && (
+                  <span className="tag" style={{ background: '#F0FDF4', color: '#16A34A', border: '1px solid #BBF7D0' }}>
+                    Open Source
+                  </span>
+                )}
+                {product.launchYear && (
+                  <span className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
+                    Since {product.launchYear}
+                  </span>
+                )}
               </div>
-              
-              <p className="text-xl text-neutral-600 leading-relaxed mb-4">
-                {product.description}
-              </p>
-              {['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal'].includes(product.name) && (
-                <p className="text-sm text-neutral-500 italic mb-8">
-                  AI capabilities are integrated and continuously improved based on real production usage and user feedback. This system evolves to deliver better reliability, speed, and outcomes over time.
+
+              <h1
+                className="font-display font-bold tracking-[-0.02em] leading-[1.15] mb-4"
+                style={{ fontSize: 'clamp(2rem, 5vw, 3.25rem)', color: 'var(--c-text-1)' }}
+              >
+                {product.name}
+              </h1>
+
+              {product.tagline && (
+                <p
+                  className="font-display font-semibold text-xl mb-5"
+                  style={{ color: 'var(--c-blue)', lineHeight: 1.3 }}
+                >
+                  {product.tagline}
                 </p>
               )}
 
-              <div className="flex flex-col sm:flex-row gap-4">
+              <p className="font-body text-lg leading-relaxed mb-8" style={{ color: 'var(--c-text-2)' }}>
+                {product.longDescription}
+              </p>
+
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                 <a
                   href={product.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary btn-lg inline-flex items-center justify-center"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors"
+                  style={{ background: 'var(--c-blue)', color: '#ffffff' }}
+                  onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
+                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}
                 >
-                  Try Now
-                  <ArrowRightIcon className="w-5 h-5 ml-2" />
+                  {product.isOpenSource ? 'View on GitHub' : 'Try it free'}
+                  <ExternalLink className="w-4 h-4" />
                 </a>
-                <div className="flex-1 text-center py-4 px-8 border border-primary-600 rounded-lg">
-                  <span className="text-2xl font-bold text-primary-600">
-                    {product.pricing}
-                  </span>
-                </div>
+                <Link
+                  to="/book-demo"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors"
+                  style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }}
+                  onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
+                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
+                >
+                  Book a demo <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors"
+                  style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }}
+                  onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
+                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
+                >
+                  Talk to our team <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="relative">
-              <div className="card p-8">
-                <h3 className="text-xl font-semibold text-neutral-900 mb-6">Key Features</h3>
-                <div className="space-y-4">
-                  {product.features.slice(0, 6).map((feature: string, index: number) => (
-                    <div key={index} className="flex items-start space-x-3">
-                      <div className="w-2 h-2 bg-green-500 rounded-full flex-shrink-0 mt-2"></div>
-                      <span className="text-neutral-600">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Navigation Tabs */}
-      <section className="bg-white border-b border-neutral-200">
-        <div className="container-custom">
-          <nav className="flex space-x-8">
-            {['overview', 'features', 'specifications', 'testimonials', 'faq'].map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`py-4 px-2 border-b-2 font-medium text-sm capitalize transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-primary-300/60 focus:ring-offset-2 focus:ring-offset-white ${
-                  activeTab === tab
-                    ? 'border-primary-600 text-primary-600'
-                    : 'border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300 active:text-neutral-800'
-                }`}
+            {/* Right: product logo + key stats */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="hidden lg:block"
+            >
+              <div
+                className="rounded-2xl p-10 text-center"
+                style={{ background: 'var(--c-surface-2)', border: '1px solid var(--c-border)' }}
               >
-                {tab}
-              </button>
-            ))}
-          </nav>
-        </div>
-      </section>
-
-      {/* Tab Content */}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          {activeTab === 'overview' && (
-            <div className="max-w-4xl">
-              <h2 className="heading-section-lg mb-8">Product Overview</h2>
-              <div className="prose prose-lg max-w-none">
-                <p className="text-neutral-600 leading-relaxed mb-6">
-                  {product.longDescription}
-                </p>
-              </div>
-
-              {/* Screenshots */}
-              {product.screenshots && product.screenshots.length > 0 && (
-                <div className="mt-12">
-                  <h3 className="heading-section mb-6">Screenshots</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {product.screenshots.map((screenshot: string, index: number) => (
-                      <div key={index} className="rounded-lg overflow-hidden shadow-lg">
-                        <img 
-                          src={screenshot} 
-                          alt={`${product.name} screenshot ${index + 1}`}
-                          className="w-full h-48 object-cover"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {activeTab === 'features' && (
-            <div className="max-w-4xl">
-              <h2 className="heading-section-lg mb-8">Features & Benefits</h2>
-              
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                {/* Features */}
-                <div>
-                  <h3 className="heading-section mb-6 flex items-center">
-                    <CogIcon className="w-6 h-6 mr-3 text-primary-600" />
-                    All Features
-                  </h3>
-                  <div className="space-y-4">
-                    {product.features.map((feature: string, index: number) => (
-                      <div key={index} className="flex items-start space-x-3">
-                        <CheckCircleIcon className="w-5 h-5 text-green-500 flex-shrink-0 mt-1" />
-                        <span className="text-neutral-600">{feature}</span>
-                      </div>
-                    ))}
-                  </div>
+                {/* Logo */}
+                <div
+                  className="w-28 h-28 rounded-2xl flex items-center justify-center mx-auto mb-6 bg-white"
+                  style={{ border: '1px solid var(--c-border)', padding: '20px' }}
+                >
+                  <img
+                    src={product.logo}
+                    alt={`${product.name}`}
+                    className="w-full h-full object-contain"
+                    loading="eager"
+                    decoding="async"
+                  />
                 </div>
 
-                {/* Benefits */}
-                <div>
-                  <h3 className="heading-section mb-6 flex items-center">
-                    <ShieldCheckIcon className="w-6 h-6 mr-3 text-primary-600" />
-                    Benefits
-                  </h3>
-                  <div className="space-y-4">
-                    {product.benefits.map((benefit: string, index: number) => (
-                      <div key={index} className="flex items-start space-x-3">
-                        <div className="w-2 h-2 bg-primary-500 rounded-full flex-shrink-0 mt-2"></div>
-                        <span className="text-neutral-600">{benefit}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'specifications' && product.specifications && (
-            <div className="max-w-4xl">
-              <h2 className="heading-section-lg mb-8">Technical Specifications</h2>
-              
-              <div className="bg-neutral-50 rounded-xl p-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {Object.entries(product.specifications).map(([key, value]) => (
-                    <div key={key} className="flex items-start space-x-4">
-                      <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        {key === 'platform' && <GlobeAltIcon className="w-6 h-6 text-primary-600" />}
-                        {key === 'deployment' && <CloudIcon className="w-6 h-6 text-primary-600" />}
-                        {key === 'users' && <UsersIcon className="w-6 h-6 text-primary-600" />}
-                        {key === 'support' && <ClockIcon className="w-6 h-6 text-primary-600" />}
-                        {key === 'security' && <LockClosedIcon className="w-6 h-6 text-primary-600" />}
-                        {key === 'integration' && <ChartBarIcon className="w-6 h-6 text-primary-600" />}
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-neutral-900 capitalize mb-1">
-                          {key.replace(/([A-Z])/g, ' $1').trim()}
-                        </h4>
-                        <p className="text-neutral-600">{value}</p>
-                      </div>
+                {/* Capability bullets */}
+                <div className="text-left space-y-3">
+                  {product.features.slice(0, 5).map((f, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: 'var(--c-blue)' }} />
+                      <span className="font-body text-sm" style={{ color: 'var(--c-text-2)' }}>{f}</span>
                     </div>
                   ))}
+                  {product.features.length > 5 && (
+                    <p className="font-body text-xs pl-7" style={{ color: 'var(--c-text-3)' }}>
+                      +{product.features.length - 5} more capabilities
+                    </p>
+                  )}
+                </div>
+
+                {/* Pricing */}
+                <div
+                  className="mt-6 pt-5 text-center"
+                  style={{ borderTop: '1px solid var(--c-border)' }}
+                >
+                  <p className="font-body text-xs uppercase tracking-wider mb-1" style={{ color: 'var(--c-text-3)' }}>Pricing</p>
+                  <p className="font-display font-bold" style={{ color: 'var(--c-navy)' }}>{product.pricing}</p>
                 </div>
               </div>
-            </div>
-          )}
-
-          {activeTab === 'testimonials' && product.testimonials && product.testimonials.length > 0 && (
-            <div className="max-w-4xl">
-              <h2 className="heading-section-lg mb-8">Customer Testimonials</h2>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {product.testimonials.map((testimonial: any, index: number) => (
-                  <div key={index} className="card p-6">
-                    <div className="flex items-center mb-4">
-                      <div className="flex text-yellow-400">
-                        {[...Array(5)].map((_, i) => (
-                          <StarIcon 
-                            key={i} 
-                            className={`w-5 h-5 ${i < testimonial.rating ? 'text-yellow-400' : 'text-neutral-300'}`} 
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    <p className="text-neutral-600 mb-4 italic">"{testimonial.content}"</p>
-                    <div className="flex items-center">
-                      <div>
-                        <h4 className="font-semibold text-neutral-900">{testimonial.name}</h4>
-                        <p className="text-sm text-neutral-500">{testimonial.role} at {testimonial.company}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {activeTab === 'faq' && product.faq && product.faq.length > 0 && (
-            <div className="max-w-4xl">
-              <h2 className="heading-section-lg mb-8">Frequently Asked Questions</h2>
-              
-              <div className="space-y-6">
-                {product.faq.map((item: any, index: number) => (
-                  <div key={index} className="bg-neutral-50 rounded-lg p-6">
-                    <h3 className="font-semibold text-neutral-900 mb-3">{item.question}</h3>
-                    <p className="text-neutral-600">{item.answer}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="section-padding bg-primary-600">
-        <div className="container-custom text-center">
-          <h2 className="heading-section text-white mb-0">
-            Ready to Get Started with {product.name}?
-          </h2>
-          <p className="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
-            Startups and growing businesses use our software, cloud, and automation. Get in touch to discuss your needs.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href={product.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary btn-lg inline-flex items-center justify-center"
-            >
-              Try {product.name} Now
-              <ArrowRightIcon className="w-5 h-5 ml-2" />
-            </a>
-            <Link
-              to="/contact"
-              className="btn-outline-light btn-lg inline-flex items-center justify-center"
-            >
-              Contact Sales
-            </Link>
+      {/* ── Key Capabilities ─────────────────────────────────────── */}
+      {product.capabilities && product.capabilities.length > 0 && (
+        <section className="section-padding" style={{ borderBottom: '1px solid var(--c-border)' }}>
+          <div className="container-custom">
+            <Reveal className="mb-12">
+              <p className="eyebrow">How it works</p>
+              <h2
+                className="font-display font-semibold tracking-[-0.02em] leading-[1.2] mt-1 max-w-2xl"
+                style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
+              >
+                What {product.name} delivers
+              </h2>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {product.capabilities.map(({ icon: Icon, title, description }, i) => (
+                <Reveal key={title} delay={i * 0.06}>
+                  <div
+                    className="p-6 rounded-xl bg-white flex items-start gap-5"
+                    style={{ border: '1px solid var(--c-border)' }}
+                  >
+                    <div
+                      className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{ background: 'var(--c-blue-light)' }}
+                    >
+                      <Icon className="w-5 h-5" style={{ color: 'var(--c-blue)' }} />
+                    </div>
+                    <div>
+                      <h3 className="font-display font-semibold mb-1.5" style={{ color: 'var(--c-text-1)' }}>{title}</h3>
+                      <p className="font-body text-sm leading-relaxed" style={{ color: 'var(--c-text-2)' }}>{description}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
+        </section>
+      )}
+
+      {/* ── Full Feature List ────────────────────────────────────── */}
+      {product.features.length > 0 && (
+        <section className="section-padding" style={{ background: 'var(--c-surface-2)', borderBottom: '1px solid var(--c-border)' }}>
+          <div className="container-custom">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+              <Reveal>
+                <p className="eyebrow">Features &amp; benefits</p>
+                <h2
+                  className="font-display font-semibold tracking-[-0.02em] leading-[1.2] mt-1 mb-4"
+                  style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
+                >
+                  Everything included
+                </h2>
+                <p className="font-body leading-relaxed mb-8" style={{ color: 'var(--c-text-2)' }}>
+                  {product.name} is a complete solution — no extra modules or paid add-ons for core functionality.
+                  Here's what comes included.
+                </p>
+                <Link
+                  to="/book-demo"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors"
+                  style={{ background: 'var(--c-blue)', color: '#ffffff' }}
+                  onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
+                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}
+                >
+                  Get a demo <ArrowRight className="w-4 h-4" />
+                </Link>
+              </Reveal>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+                {product.features.map((f, i) => (
+                  <Reveal key={i} delay={i * 0.04}>
+                    <div className="flex items-start gap-3">
+                      <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: 'var(--c-success)' }} />
+                      <span className="font-body text-sm" style={{ color: 'var(--c-text-2)' }}>{f}</span>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Who It's For ─────────────────────────────────────────── */}
+      {product.whoItFor && product.whoItFor.length > 0 && (
+        <section className="section-padding bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
+          <div className="container-custom">
+            <Reveal className="text-center mb-12">
+              <p className="eyebrow">Built for</p>
+              <h2
+                className="font-display font-semibold tracking-[-0.02em] leading-[1.2] mt-1"
+                style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
+              >
+                Who uses {product.name}
+              </h2>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {product.whoItFor.map(({ persona, description }, i) => (
+                <Reveal key={persona} delay={i * 0.07}>
+                  <div
+                    className="p-6 rounded-xl bg-white h-full"
+                    style={{ border: '1px solid var(--c-border)' }}
+                  >
+                    <div
+                      className="w-8 h-8 rounded-lg flex items-center justify-center mb-4"
+                      style={{ background: 'var(--c-navy-light)' }}
+                    >
+                      <Building2 className="w-4 h-4" style={{ color: 'var(--c-navy)' }} />
+                    </div>
+                    <h3 className="font-display font-semibold mb-2" style={{ color: 'var(--c-text-1)' }}>{persona}</h3>
+                    <p className="font-body text-sm leading-relaxed" style={{ color: 'var(--c-text-2)' }}>{description}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Testimonials ─────────────────────────────────────────── */}
+      {product.testimonials && product.testimonials.length > 0 && (
+        <section
+          className="section-padding"
+          style={{ background: 'var(--c-surface-2)', borderBottom: '1px solid var(--c-border)' }}
+        >
+          <div className="container-custom">
+            <Reveal className="text-center mb-12">
+              <p className="eyebrow">Customer stories</p>
+              <h2
+                className="font-display font-semibold tracking-[-0.02em] leading-[1.2] mt-1"
+                style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
+              >
+                What customers say
+              </h2>
+            </Reveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+              {product.testimonials.map((t, i) => (
+                <Reveal key={t.name} delay={i * 0.07}>
+                  <div className="p-7 rounded-xl bg-white h-full flex flex-col" style={{ border: '1px solid var(--c-border)' }}>
+                    <div className="flex gap-0.5 mb-4">
+                      {Array.from({ length: t.rating }).map((_, si) => (
+                        <Star key={si} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <p className="font-body italic leading-relaxed mb-6 flex-grow" style={{ color: 'var(--c-text-2)' }}>
+                      "{t.content}"
+                    </p>
+                    <div className="flex items-center gap-3 pt-4" style={{ borderTop: '1px solid var(--c-border)' }}>
+                      <div
+                        className="w-9 h-9 rounded-full flex items-center justify-center font-display font-semibold text-sm flex-shrink-0"
+                        style={{ background: 'var(--c-navy-light)', color: 'var(--c-navy)' }}
+                      >
+                        {t.name.charAt(0)}
+                      </div>
+                      <div>
+                        <p className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>{t.name}</p>
+                        <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>{t.role} · {t.company}</p>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Technical Specifications ─────────────────────────────── */}
+      {product.specifications && (
+        <section className="section-padding bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
+          <div className="container-custom">
+            <Reveal className="mb-10">
+              <p className="eyebrow">Technical details</p>
+              <h2
+                className="font-display font-semibold tracking-[-0.02em] mt-1"
+                style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
+              >
+                Specifications
+              </h2>
+            </Reveal>
+
+            <div
+              className="rounded-xl overflow-hidden"
+              style={{ border: '1px solid var(--c-border)' }}
+            >
+              {([
+                { key: 'platform', label: 'Platform', Icon: Globe },
+                { key: 'deployment', label: 'Deployment', Icon: Cloud },
+                { key: 'users', label: 'Users', Icon: Users },
+                { key: 'support', label: 'Support', Icon: Clock },
+                { key: 'security', label: 'Security', Icon: Shield },
+                { key: 'integration', label: 'Integrations', Icon: Settings },
+              ] as const).map(({ key, label, Icon }, i) => (
+                <Reveal key={key} delay={i * 0.04}>
+                  <div
+                    className="flex items-start gap-5 px-6 py-4"
+                    style={{
+                      borderBottom: i < 5 ? '1px solid var(--c-border)' : 'none',
+                      background: i % 2 === 0 ? 'var(--c-surface)' : 'var(--c-surface-2)',
+                    }}
+                  >
+                    <div
+                      className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
+                      style={{ background: 'var(--c-blue-light)' }}
+                    >
+                      <Icon className="w-4 h-4" style={{ color: 'var(--c-blue)' }} />
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
+                      <p className="font-body text-sm font-semibold" style={{ color: 'var(--c-text-1)' }}>{label}</p>
+                      <p className="font-body text-sm" style={{ color: 'var(--c-text-2)' }}>{product.specifications![key]}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── FAQ ─────────────────────────────────────────────────── */}
+      {product.faq && product.faq.length > 0 && (
+        <section
+          className="section-padding"
+          style={{ background: 'var(--c-surface-2)', borderBottom: '1px solid var(--c-border)' }}
+        >
+          <div className="container-custom max-w-3xl mx-auto">
+            <Reveal className="text-center mb-10">
+              <p className="eyebrow">FAQ</p>
+              <h2
+                className="font-display font-semibold tracking-[-0.02em] mt-1"
+                style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
+              >
+                Frequently asked questions
+              </h2>
+            </Reveal>
+            <FAQAccordion items={product.faq} />
+          </div>
+        </section>
+      )}
+
+      {/* ── CTA ─────────────────────────────────────────────────── */}
+      <section className="py-16 md:py-20" style={{ background: 'var(--c-navy)' }}>
+        <div className="container-custom text-center">
+          <Reveal>
+            <h2
+              className="font-display font-bold text-white mb-4"
+              style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}
+            >
+              Ready to get started with {product.name}?
+            </h2>
+            <p className="font-body text-lg mb-8 max-w-xl mx-auto" style={{ color: '#8EA3B8' }}>
+              {product.isOpenSource
+                ? 'Clone the repository, deploy, and customize it for your business — production-ready from day one.'
+                : 'Talk to our team about your requirements. We\'ll walk you through a live demo and scope a plan for your business.'}
+            </p>
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
+              <a
+                href={product.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ background: '#ffffff', color: 'var(--c-navy)' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-surface-2)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff'; }}
+              >
+                {product.isOpenSource ? 'View on GitHub' : `Try ${product.name}`}
+                <ExternalLink className="w-4 h-4" />
+              </a>
+              <Link
+                to="/book-demo"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ border: '1px solid rgba(255,255,255,0.25)', color: '#C8D4E3' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = '#ffffff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.5)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.color = '#C8D4E3'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.25)'; }}
+              >
+                Book a demo <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ border: '1px solid rgba(255,255,255,0.25)', color: '#C8D4E3' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = '#ffffff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.5)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.color = '#C8D4E3'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.25)'; }}
+              >
+                Talk to our team <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

@@ -1,161 +1,84 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { FileText, Video, BookOpen, Download, Calendar, Users, Search, Filter, ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { resourceData, getResourceCategories, getResourceTypes } from '../data/resourceData';
 import { trackContentView, trackDownload } from '../hooks/useAnalytics';
+import { Reveal } from '../components/ui/Reveal';
 
-// Simple interface for resource type
 interface Resource {
-  id: number;
-  title: string;
-  description: string;
-  type: string;
-  category: string;
-  author: string;
-  authorRole: string;
-  publishedDate: string;
-  downloads: number;
-  fileSize: string;
-  fileType: string;
-  image: string;
-  downloadUrl: string;
-  featured: boolean;
-  tags: string[];
-  duration?: string;
+  id: number; title: string; description: string; type: string; category: string;
+  author: string; authorRole: string; publishedDate: string; downloads: number;
+  fileSize: string; fileType: string; image: string; downloadUrl: string;
+  featured: boolean; tags: string[]; duration?: string;
 }
+interface Category { id: string; name: string; count: number; }
+interface ResourceType { id: string; name: string; count: number; }
 
-interface Category {
-  id: string;
-  name: string;
-  count: number;
-}
+const TYPE_ICON: Record<string, React.ReactNode> = {
+  'Whitepaper': <FileText className="w-4 h-4" />,
+  'Guide':      <BookOpen className="w-4 h-4" />,
+  'Template':   <FileText className="w-4 h-4" />,
+  'Video':      <Video className="w-4 h-4" />,
+  'Webinar':    <Video className="w-4 h-4" />,
+};
 
-interface ResourceType {
-  id: string;
-  name: string;
-  count: number;
-}
-import { 
-  DocumentTextIcon, 
-  VideoCameraIcon, 
-  BookOpenIcon, 
-  ArrowDownTrayIcon,
-  CalendarIcon,
-  UserGroupIcon,
-  TagIcon,
-  MagnifyingGlassIcon,
-  FunnelIcon
-} from '@heroicons/react/24/outline';
+const selectStyle: React.CSSProperties = {
+  background: 'var(--c-surface)', border: '1px solid var(--c-border)',
+  borderRadius: '0.5rem', color: 'var(--c-text-2)', padding: '0.5rem 0.875rem',
+  fontSize: '0.875rem', fontFamily: '"Inter", sans-serif', outline: 'none', appearance: 'none',
+};
 
 const ResourceCenter = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedType, setSelectedType] = useState('All');
 
-  // Handle download functionality
+  const categories: Category[] = getResourceCategories();
+  const resourceTypes: ResourceType[] = getResourceTypes();
+
   const handleDownload = (resource: Resource) => {
     trackContentView('resource', String(resource.id));
     trackDownload(resource.title, resource.fileType);
-    console.log(`Downloading: ${resource.title}`);
-    
-    // Create content based on resource type
-    let content = '';
-    let mimeType = 'text/plain';
-    let fileExtension = 'txt';
-    
-    switch (resource.type) {
-      case 'Video':
-        content = `Video Resource: ${resource.title}\n\nThis would be a video file (${resource.fileType}) in a real application.\n\nDetails:\n- Author: ${resource.author}\n- Duration: ${resource.duration || 'N/A'}\n- File Size: ${resource.fileSize}\n- Published: ${resource.publishedDate}`;
-        mimeType = 'text/plain';
-        fileExtension = 'txt';
-        break;
-      case 'Template':
-        content = `Title: ${resource.title}\n\n${resource.description}\n\nThis is a template file that would contain:\n- Structured format for ${resource.category.toLowerCase()}\n- Fillable sections\n- Guidelines and instructions\n\nAuthor: ${resource.author}\nFile Type: ${resource.fileType}\nFile Size: ${resource.fileSize}`;
-        mimeType = 'text/plain';
-        fileExtension = 'txt';
-        break;
-      case 'Whitepaper':
-        content = `Whitepaper: ${resource.title}\n\n${resource.description}\n\nExecutive Summary:\nThis comprehensive whitepaper covers ${resource.category.toLowerCase()} best practices and methodologies.\n\nTable of Contents:\n1. Introduction\n2. Key Concepts\n3. Implementation Strategies\n4. Case Studies\n5. Best Practices\n6. Conclusion\n\nAuthor: ${resource.author}\nPublished: ${resource.publishedDate}\nFile Size: ${resource.fileSize}`;
-        mimeType = 'text/plain';
-        fileExtension = 'txt';
-        break;
-      case 'Technical Guide':
-        content = `Technical Guide: ${resource.title}\n\n${resource.description}\n\nThis technical guide provides step-by-step instructions for ${resource.category.toLowerCase()} development.\n\nTopics Covered:\n- Fundamentals\n- Advanced Techniques\n- Code Examples\n- Troubleshooting\n- Best Practices\n\nAuthor: ${resource.author}\nFile Type: ${resource.fileType}\nFile Size: ${resource.fileSize}`;
-        mimeType = 'text/plain';
-        fileExtension = 'txt';
-        break;
-      default:
-        content = `Resource: ${resource.title}\n\n${resource.description}\n\nAuthor: ${resource.author}\nFile Type: ${resource.fileType}\nFile Size: ${resource.fileSize}\nPublished: ${resource.publishedDate}\nTags: ${resource.tags.join(', ')}`;
-        mimeType = 'text/plain';
-        fileExtension = 'txt';
-    }
-    
-    const blob = new Blob([content], { type: mimeType });
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${resource.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.${fileExtension}`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(url);
-    
-    // Show success message
-    alert(`✅ Download started: ${resource.title}\n\nThis is a demo download. In a real application, this would be the actual ${resource.fileType} file.`);
+    const content = `# ${resource.title}\n\n${resource.description}\n\nAuthor: ${resource.author}\nPublished: ${resource.publishedDate}\n\nFor the full resource, visit: https://undash-cop.com/resources`;
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${resource.title.toLowerCase().replace(/\s+/g, '-')}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   };
 
-  // Use centralized data
-  const categories = getResourceCategories();
-  const resourceTypes = getResourceTypes();
-  const resources = resourceData;
+  const formatDate = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
-  const filteredResources = resources.filter((resource: Resource) => {
-    const matchesCategory = selectedCategory === 'All' || resource.category === selectedCategory;
-    const matchesType = selectedType === 'All' || resource.type === selectedType;
-    const matchesSearch = searchQuery === '' || 
-      resource.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      resource.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      resource.tags.some((tag: string) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
-    return matchesCategory && matchesType && matchesSearch;
+  const filteredResources = resourceData.filter((r: Resource) => {
+    const matchesSearch = searchQuery === '' ||
+      r.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      r.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      r.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      r.tags.some((t: string) => t.toLowerCase().includes(searchQuery.toLowerCase()));
+    const matchesCategory = selectedCategory === 'All' || r.category === selectedCategory;
+    const matchesType = selectedType === 'All' || r.type === selectedType;
+    return matchesSearch && matchesCategory && matchesType;
   });
+
   const resourcesListingSchema = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
+    "@type": "CollectionPage",
     "name": "Undash-cop Resource Center",
-    "itemListOrder": "https://schema.org/ItemListOrderDescending",
-    "numberOfItems": resources.length,
-    "itemListElement": resources.slice(0, 50).map((resource: Resource, index: number) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "url": `https://undash-cop.com/resources#resource-${resource.id}`,
-      "name": resource.title
-    }))
+    "description": "Whitepapers, guides, templates, and tools for startups and growing businesses.",
+    "url": "https://undash-cop.com/resources",
+    "numberOfItems": resourceData.length,
   };
 
-  const getTypeIcon = (type: string) => {
-    switch (type.toLowerCase()) {
-      case 'whitepaper':
-      case 'technical guide':
-      case 'report':
-        return <DocumentTextIcon className="h-6 w-6" />;
-      case 'video':
-        return <VideoCameraIcon className="h-6 w-6" />;
-      case 'template':
-        return <BookOpenIcon className="h-6 w-6" />;
-      default:
-        return <DocumentTextIcon className="h-6 w-6" />;
-    }
-  };
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  };
+  const sectionBorder: React.CSSProperties = { borderBottom: '1px solid var(--c-border)' };
 
   return (
-    <div>
+    <div style={{ background: 'var(--c-bg)' }}>
       <SEOHead
         title="Resource Center - Guides, Templates & Tools"
         description="Whitepapers, guides, templates, and tools for startups and growing businesses."
@@ -164,183 +87,206 @@ const ResourceCenter = () => {
         structuredData={resourcesListingSchema}
       />
 
-      {/* Hero Section */}
-      <section className="section-padding bg-neutral-50">
-        <div className="container-custom text-center">
-          <h1 className="text-display md:text-display-lg font-semibold text-neutral-900 mb-6">
-            Resource Center
-          </h1>
-          <p className="text-body-lg text-neutral-600 max-w-3xl mx-auto mb-8">
-            Whitepapers, guides, templates, and tools for startups and growing businesses.
-          </p>
-          
-          {/* Search Bar */}
-          <div className="max-w-2xl mx-auto mb-8">
-            <div className="relative">
-              <MagnifyingGlassIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-neutral-400" />
-              <input
-                type="text"
-                placeholder="Search resources, topics, or authors..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent text-lg"
-              />
+      {/* Hero */}
+      <section className="pt-28 pb-16 bg-white" style={sectionBorder}>
+        <div className="container-custom">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+            <p className="eyebrow">Resources</p>
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mt-2">
+              <div className="max-w-2xl">
+                <h1
+                  className="font-display font-bold tracking-[-0.02em] leading-[1.15] mb-3"
+                  style={{ fontSize: 'clamp(2rem, 5vw, 3rem)', color: 'var(--c-text-1)' }}
+                >
+                  Resource Center
+                </h1>
+                <p className="font-body text-lg leading-relaxed" style={{ color: 'var(--c-text-2)' }}>
+                  Practical whitepapers, guides, templates, and tools for startups and growing businesses.
+                  Free to download.
+                </p>
+              </div>
+              <div className="flex gap-6 flex-shrink-0">
+                {[
+                  { val: resourceData.length.toString(), lbl: 'Resources' },
+                  { val: getResourceCategories().length.toString(), lbl: 'Categories' },
+                ].map(({ val, lbl }) => (
+                  <div key={lbl} className="text-center">
+                    <p className="font-display font-bold text-2xl" style={{ color: 'var(--c-navy)' }}>{val}</p>
+                    <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>{lbl}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Filter Buttons */}
-          <div className="flex flex-wrap justify-center gap-4">
-            <div className="flex items-center gap-2 bg-white rounded-lg px-4 py-2 shadow-sm">
-              <FunnelIcon className="h-5 w-5 text-neutral-500" />
-              <span className="text-sm font-medium text-neutral-700">Filter by Category:</span>
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="border-none focus:ring-0 text-sm"
-              >
-                {categories.map((category: Category) => (
-                  <option key={category.id} value={category.id}>
-                    {category.name} ({category.count})
-                  </option>
-                ))}
-              </select>
+            {/* Search + Filters */}
+            <div className="flex flex-col sm:flex-row gap-3 mt-8">
+              <div className="flex-1 relative">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--c-text-3)' }} />
+                <input
+                  type="text"
+                  placeholder="Search resources, topics, or authors..."
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2.5 rounded-lg font-body text-sm outline-none transition-all"
+                  style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)', color: 'var(--c-text-1)' }}
+                  onFocus={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-blue)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 0 0 3px rgba(26,111,232,0.10)'; }}
+                  onBlur={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border)'; (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}
+                />
+              </div>
+              <div className="flex gap-2 items-center">
+                <Filter className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--c-text-3)' }} />
+                <select value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)} style={selectStyle}>
+                  {categories.map((c: Category) => <option key={c.id} value={c.id}>{c.name} ({c.count})</option>)}
+                </select>
+                <select value={selectedType} onChange={e => setSelectedType(e.target.value)} style={selectStyle}>
+                  {resourceTypes.map((t: ResourceType) => <option key={t.id} value={t.id}>{t.name} ({t.count})</option>)}
+                </select>
+              </div>
             </div>
-            
-            <div className="flex items-center gap-2 bg-white rounded-lg px-4 py-2 shadow-sm">
-              <TagIcon className="h-5 w-5 text-neutral-500" />
-              <span className="text-sm font-medium text-neutral-700">Filter by Type:</span>
-              <select
-                value={selectedType}
-                onChange={(e) => setSelectedType(e.target.value)}
-                className="border-none focus:ring-0 text-sm"
-              >
-                {resourceTypes.map((type: ResourceType) => (
-                  <option key={type.id} value={type.id}>
-                    {type.name} ({type.count})
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Resources Grid */}
+      {/* Resources grid */}
       <section className="section-padding">
         <div className="container-custom">
-          <div className="text-center mb-12">
-            <h2 className="heading-section">
-              {filteredResources.length} Resource{filteredResources.length !== 1 ? 's' : ''} Found
-            </h2>
-            <p className="text-lg text-neutral-600">
-              Discover valuable resources to help you succeed
-            </p>
-          </div>
+          <Reveal className="mb-8">
+            <div className="flex items-center justify-between">
+              <p className="font-display font-semibold text-lg" style={{ color: 'var(--c-text-1)' }}>
+                {filteredResources.length} resource{filteredResources.length !== 1 ? 's' : ''} found
+              </p>
+            </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredResources.map((resource: Resource) => (
-              <div key={resource.id} className="card overflow-hidden">
-                <div className="relative">
-                  <img
-                    src={resource.image}
-                    alt={resource.title}
-                    className="w-full h-48 object-cover"
-                  />
-                  <div className="absolute top-4 left-4 bg-white bg-opacity-90 px-3 py-1 rounded-full text-sm font-medium text-neutral-700">
-                    {resource.type}
-                  </div>
-                  {resource.featured && (
-                    <div className="absolute top-4 right-4 bg-primary-600 text-white px-2 py-1 rounded text-xs font-medium">
-                      Featured
-                    </div>
-                  )}
-                </div>
-                
-                <div className="p-6">
-                  <div className="flex items-center gap-2 mb-3">
-                    <div className="text-primary-600">
-                      {getTypeIcon(resource.type)}
-                    </div>
-                    <span className="bg-neutral-100 text-neutral-700 px-2 py-1 rounded text-sm font-medium">
-                      {resource.category}
-                    </span>
-                  </div>
-                  
-                  <h3 className="text-xl font-bold text-neutral-900 mb-3 line-clamp-2">
-                    {resource.title}
-                  </h3>
-                  
-                  <p className="text-neutral-600 text-sm mb-4 line-clamp-3">
-                    {resource.description}
-                  </p>
-                  
-                  <div className="flex items-center justify-between text-sm text-neutral-500 mb-4">
-                    <div className="flex items-center gap-4">
-                      <div className="flex items-center gap-1">
-                        <UserGroupIcon className="h-4 w-4" />
-                        {resource.author}
+          {filteredResources.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredResources.map((resource: Resource, i: number) => (
+                <Reveal key={resource.id} delay={i * 0.04}>
+                  <div
+                    className="bg-white rounded-xl overflow-hidden flex flex-col h-full transition-all duration-200"
+                    style={{ border: '1px solid var(--c-border)' }}
+                    onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-blue)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 20px rgba(26,111,232,0.08)'; }}
+                    onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border)'; (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}
+                  >
+                    {/* Thumbnail */}
+                    <div className="relative h-44 overflow-hidden" style={{ background: 'var(--c-surface-2)' }}>
+                      <img src={resource.image} alt={resource.title} className="w-full h-full object-cover" loading="lazy" />
+                      <div
+                        className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full font-body text-xs font-medium"
+                        style={{ background: 'rgba(255,255,255,0.92)', color: 'var(--c-text-2)' }}
+                      >
+                        {TYPE_ICON[resource.type] ?? <FileText className="w-4 h-4" />}
+                        {resource.type}
                       </div>
-                      <div className="flex items-center gap-1">
-                        <CalendarIcon className="h-4 w-4" />
-                        {formatDate(resource.publishedDate)}
-                      </div>
+                      {resource.featured && (
+                        <div
+                          className="absolute top-3 right-3 px-2 py-0.5 rounded font-mono text-xs font-semibold"
+                          style={{ background: 'var(--c-navy)', color: '#ffffff' }}
+                        >
+                          Featured
+                        </div>
+                      )}
                     </div>
-                    <div className="text-xs text-neutral-400">
-                      {resource.fileSize}
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2 text-sm text-neutral-600">
-                      <ArrowDownTrayIcon className="h-4 w-4" />
-                      {resource.downloads} downloads
-                    </div>
-                    <button 
-                      onClick={() => handleDownload(resource)}
-                      className="btn-primary text-sm"
-                    >
-                      Download
-                    </button>
-                  </div>
-                  
-                  <div className="mt-4 flex flex-wrap gap-1">
-                    {resource.tags.slice(0, 3).map((tag: string, index: number) => (
-                      <span key={index} className="bg-neutral-100 text-neutral-600 px-2 py-1 rounded text-xs">
-                        {tag}
-                      </span>
-                    ))}
-                    {resource.tags.length > 3 && (
-                      <span className="text-neutral-400 text-xs">
-                        +{resource.tags.length - 3} more
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
 
-          {filteredResources.length === 0 && (
-            <div className="text-center py-12">
-              <div className="text-neutral-400 mb-4">
-                <MagnifyingGlassIcon className="h-16 w-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-semibold text-neutral-900 mb-2">No resources found</h3>
-              <p className="text-neutral-600 mb-4">
-                Try adjusting your search criteria or browse all resources
+                    {/* Content */}
+                    <div className="p-5 flex flex-col flex-grow">
+                      <div className="mb-3">
+                        <span className="tag">{resource.category}</span>
+                      </div>
+                      <h3 className="font-display font-semibold mb-2 line-clamp-2" style={{ color: 'var(--c-text-1)', fontSize: '1rem' }}>
+                        {resource.title}
+                      </h3>
+                      <p className="font-body text-xs leading-relaxed mb-4 line-clamp-3 flex-grow" style={{ color: 'var(--c-text-2)' }}>
+                        {resource.description}
+                      </p>
+
+                      <div className="flex items-center justify-between text-xs mb-4" style={{ color: 'var(--c-text-3)' }}>
+                        <span className="flex items-center gap-1"><Users className="w-3 h-3" />{resource.author}</span>
+                        <span className="flex items-center gap-1"><Calendar className="w-3 h-3" />{formatDate(resource.publishedDate)}</span>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-4" style={{ borderTop: '1px solid var(--c-border)' }}>
+                        <div className="flex items-center gap-1 font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
+                          <Download className="w-3.5 h-3.5" /> {resource.downloads} downloads
+                        </div>
+                        <motion.button
+                          whileTap={{ scale: 0.97 }}
+                          onClick={() => handleDownload(resource)}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg font-body text-xs font-semibold transition-colors"
+                          style={{ background: 'var(--c-blue)', color: '#ffffff' }}
+                          onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
+                          onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}
+                        >
+                          <Download className="w-3.5 h-3.5" /> Download
+                        </motion.button>
+                      </div>
+
+                      {resource.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-1 mt-3">
+                          {resource.tags.slice(0, 3).map((t: string, idx: number) => (
+                            <span key={idx} className="font-body text-xs px-2 py-0.5 rounded" style={{ background: 'var(--c-surface-2)', color: 'var(--c-text-3)' }}>
+                              {t}
+                            </span>
+                          ))}
+                          {resource.tags.length > 3 && (
+                            <span className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>+{resource.tags.length - 3}</span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-16">
+              <Search className="w-12 h-12 mx-auto mb-4" style={{ color: 'var(--c-text-3)' }} />
+              <h3 className="font-display font-semibold text-lg mb-2" style={{ color: 'var(--c-text-1)' }}>No resources found</h3>
+              <p className="font-body text-sm mb-5" style={{ color: 'var(--c-text-2)' }}>
+                Try adjusting your search criteria or browse all resources.
               </p>
               <button
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedCategory('All');
-                  setSelectedType('All');
-                }}
-                className="btn-primary"
+                onClick={() => { setSearchQuery(''); setSelectedCategory('All'); setSelectedType('All'); }}
+                className="btn-primary text-sm"
               >
                 Clear Filters
               </button>
             </div>
           )}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 md:py-20" style={{ background: 'var(--c-navy)' }}>
+        <div className="container-custom text-center">
+          <Reveal>
+            <h2 className="font-display font-bold text-white mb-4" style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}>
+              Need a custom resource?
+            </h2>
+            <p className="font-body text-lg mb-8 max-w-xl mx-auto" style={{ color: '#8EA3B8' }}>
+              Our team can create tailored guides, audits, and implementation playbooks specific to your business.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center flex-wrap">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ background: '#ffffff', color: 'var(--c-navy)' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-surface-2)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff'; }}
+              >
+                Talk to our team <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/book-demo"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                style={{ border: '1px solid rgba(255,255,255,0.25)', color: '#C8D4E3' }}
+                onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = '#ffffff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.5)'; }}
+                onMouseOut={e => { (e.currentTarget as HTMLElement).style.color = '#C8D4E3'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.25)'; }}
+              >
+                Book a demo <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </div>

@@ -38,6 +38,7 @@ const staticPages = [
   makeUrl(`${baseUrl}/resources`, latestResourceDate, 'weekly', 0.85),
   makeUrl(`${baseUrl}/about`, currentDate, 'monthly', 0.7),
   makeUrl(`${baseUrl}/contact`, currentDate, 'monthly', 0.7),
+  makeUrl(`${baseUrl}/book-demo`, currentDate, 'monthly', 0.72),
   makeUrl(`${baseUrl}/careers`, currentDate, 'weekly', 0.7),
   makeUrl(`${baseUrl}/support`, currentDate, 'monthly', 0.6),
   makeUrl(`${baseUrl}/privacy-policy`, currentDate, 'yearly', 0.3),

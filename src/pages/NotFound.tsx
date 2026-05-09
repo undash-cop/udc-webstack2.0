@@ -1,94 +1,47 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Home, ArrowLeft, ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { 
-  HomeIcon, 
-  ArrowLeftIcon,
-  ExclamationTriangleIcon,
-  MagnifyingGlassIcon
-} from '@heroicons/react/24/outline';
 
-const NotFound = () => {
-  return (
-    <div className="min-h-screen bg-neutral-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <SEOHead
-        title="404 - Page Not Found"
-        description="The page you're looking for doesn't exist. Return home or explore our products."
-        noIndex={true}
-      />
-      
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="card py-8 px-4 sm:px-10 text-center">
-          {/* 404 Icon */}
-          <div className="mx-auto flex items-center justify-center h-24 w-24 rounded-full bg-red-100 mb-6">
-            <ExclamationTriangleIcon className="h-12 w-12 text-red-600" />
-          </div>
-
-          {/* Error Message */}
-          <div className="mb-8">
-            <h1 className="text-6xl font-bold text-neutral-900 mb-4">404</h1>
-            <h2 className="heading-section mb-2">Page Not Found</h2>
-            <p className="text-neutral-600">
-              The page you're looking for wasn't found. It may have been moved or removed.
-            </p>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="space-y-4">
-            <Link
-              to="/"
-              className="btn-primary w-full flex justify-center items-center text-sm"
-            >
-              <HomeIcon className="w-4 h-4 mr-2" />
-              Go Home
-            </Link>
-            
-            <button
-              onClick={() => window.history.back()}
-              className="w-full flex justify-center items-center px-4 py-2 border border-neutral-300 rounded-md shadow-sm text-sm font-medium text-neutral-700 bg-white hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
-            >
-              <ArrowLeftIcon className="w-4 h-4 mr-2" />
-              Go Back
-            </button>
-          </div>
-
-          {/* Helpful Links */}
-          <div className="mt-8 pt-6 border-t border-neutral-200">
-            <p className="text-sm text-neutral-600 mb-4">Or try one of these:</p>
-            <div className="grid grid-cols-2 gap-2 text-sm">
-              <Link
-                to="/products"
-                className="text-primary-600 hover:text-primary-500 flex items-center justify-center py-2 px-3 rounded-md hover:bg-neutral-50"
-              >
-                <MagnifyingGlassIcon className="w-4 h-4 mr-1" />
-                Products
-              </Link>
-              <Link
-                to="/about"
-                className="text-primary-600 hover:text-primary-500 flex items-center justify-center py-2 px-3 rounded-md hover:bg-neutral-50"
-              >
-                <MagnifyingGlassIcon className="w-4 h-4 mr-1" />
-                About Us
-              </Link>
-              <Link
-                to="/blog"
-                className="text-primary-600 hover:text-primary-500 flex items-center justify-center py-2 px-3 rounded-md hover:bg-neutral-50"
-              >
-                <MagnifyingGlassIcon className="w-4 h-4 mr-1" />
-                Blog
-              </Link>
-              <Link
-                to="/contact"
-                className="text-primary-600 hover:text-primary-500 flex items-center justify-center py-2 px-3 rounded-md hover:bg-neutral-50"
-              >
-                <MagnifyingGlassIcon className="w-4 h-4 mr-1" />
-                Contact
-              </Link>
-            </div>
-          </div>
-        </div>
+const NotFound = () => (
+  <div className="min-h-[80vh] flex flex-col justify-center items-center px-4" style={{ background: 'var(--c-bg)' }}>
+    <SEOHead title="404 - Page Not Found" description="The page you're looking for doesn't exist." noIndex={true} />
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center max-w-md">
+      <p className="font-display font-bold mb-3" style={{ fontSize: 'clamp(5rem, 20vw, 9rem)', lineHeight: 1, color: 'var(--c-navy)' }}>
+        404
+      </p>
+      <h1 className="font-display font-bold text-2xl mb-3" style={{ color: 'var(--c-text-1)' }}>Page Not Found</h1>
+      <p className="font-body mb-8" style={{ color: 'var(--c-text-2)' }}>
+        The page you're looking for wasn't found. It may have been moved or removed.
+      </p>
+      <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
+        <Link to="/" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors" style={{ background: 'var(--c-blue)', color: '#ffffff' }}
+          onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
+          onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}>
+          <Home className="w-4 h-4" /> Go Home
+        </Link>
+        <Link to="/book-demo" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors" style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }}
+          onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
+          onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}>
+          Book a demo <ArrowRight className="w-4 h-4" />
+        </Link>
+        <button type="button" onClick={() => window.history.back()} className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors" style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }}
+          onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
+          onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}>
+          <ArrowLeft className="w-4 h-4" /> Go Back
+        </button>
       </div>
-    </div>
-  );
-};
+      <div className="mt-8 pt-6 flex flex-wrap justify-center gap-4" style={{ borderTop: '1px solid var(--c-border)' }}>
+        {[{ label: 'Products', href: '/products' }, { label: 'About', href: '/about' }, { label: 'Blog', href: '/blog' }, { label: 'Book a demo', href: '/book-demo' }, { label: 'Contact', href: '/contact' }].map(l => (
+          <Link key={l.href} to={l.href} className="font-body text-sm transition-colors" style={{ color: 'var(--c-blue)' }}
+            onMouseOver={e => (e.currentTarget.style.color = 'var(--c-blue-hover)')}
+            onMouseOut={e => (e.currentTarget.style.color = 'var(--c-blue)')}>
+            {l.label}
+          </Link>
+        ))}
+      </div>
+    </motion.div>
+  </div>
+);
 
 export default NotFound;

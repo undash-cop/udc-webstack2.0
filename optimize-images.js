@@ -1,3 +1,7 @@
+/**
+ * Generates WebP variants and logo PNG sizes from source assets in /public and /src/assets.
+ * Run: npm run optimize:images
+ */
 import sharp from 'sharp';
 import fs from 'fs';
 import path from 'path';
@@ -6,102 +10,78 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Image optimization script
+async function webpFromFile(inputPath, outputPath, { maxWidth = null, quality = 82 } = {}) {
+  let pipeline = sharp(inputPath);
+  if (maxWidth) {
+    pipeline = pipeline.resize(maxWidth, null, {
+      withoutEnlargement: true,
+      fit: 'inside',
+    });
+  }
+  await pipeline.webp({ quality }).toFile(outputPath);
+}
+
+async function ensureLogoVariants(publicDir) {
+  const logoInput = path.join(publicDir, 'logo.png');
+  const logo64Png = path.join(publicDir, 'logo-64.png');
+  if (!fs.existsSync(logoInput)) {
+    console.log('⚠ public/logo.png not found — skipping logo variants');
+    return;
+  }
+
+  console.log('Creating logo-64.png + WebP…');
+  await sharp(logoInput)
+    .resize(64, 64, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } })
+    .png({ compressionLevel: 9 })
+    .toFile(logo64Png);
+
+  await sharp(logo64Png).webp({ quality: 88 }).toFile(path.join(publicDir, 'logo-64.webp'));
+
+  for (const size of [32, 48]) {
+    const outp = path.join(publicDir, `logo-${size}.png`);
+    await sharp(logoInput)
+      .resize(size, size, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } })
+      .png({ compressionLevel: 9 })
+      .toFile(outp);
+    await sharp(outp).webp({ quality: 88 }).toFile(path.join(publicDir, `logo-${size}.webp`));
+    console.log(`✓ logo-${size}.png / logo-${size}.webp`);
+  }
+  console.log('✓ logo-64.png / logo-64.webp');
+}
+
 async function optimizeImages() {
   const publicDir = path.join(__dirname, 'public');
   const logosDir = path.join(publicDir, 'logos');
-  
-  // Large images that need optimization
-  const imagesToOptimize = [
-    {
-      input: path.join(logosDir, 'fotralife.png'),
-      output: path.join(logosDir, 'fotralife-optimized.webp'),
-      width: 800,
-      quality: 80
-    },
-    {
-      input: path.join(logosDir, 'yrb-services.png'),
-      output: path.join(logosDir, 'yrb-services-optimized.webp'),
-      width: 800,
-      quality: 80
-    },
-    {
-      input: path.join(logosDir, 'eup-dashboard.svg'),
-      output: path.join(logosDir, 'eup-dashboard-optimized.svg'),
-      width: 800,
-      quality: 80
-    },
-    {
-      input: path.join(publicDir, 'logo.png'),
-      output: path.join(publicDir, 'logo-optimized.webp'),
-      width: 400,
-      quality: 85
-    }
+  const assetsDir = path.join(__dirname, 'src', 'assets');
+
+  console.log('Starting image optimization…');
+
+  await ensureLogoVariants(publicDir);
+
+  const pngToWebp = [
+    { input: path.join(publicDir, 'fulllogo.png'), output: path.join(publicDir, 'fulllogo.webp'), maxWidth: 560 },
+    { input: path.join(assetsDir, 'fulllogo.png'), output: path.join(assetsDir, 'fulllogo.webp'), maxWidth: 560 },
+    { input: path.join(publicDir, 'fulllogo-alt.png'), output: path.join(publicDir, 'fulllogo-alt.webp'), maxWidth: 560 },
+    { input: path.join(logosDir, 'future-expenses.png'), output: path.join(logosDir, 'future-expenses.webp'), maxWidth: 800 },
   ];
 
-  console.log('Starting image optimization...');
-
-  // Create logo size variants for responsive loading
-  const logoSizes = [32, 48, 64];
-  const logoInput = path.join(publicDir, 'logo.png');
-  
-  console.log('Creating logo size variants...');
-  for (const size of logoSizes) {
+  for (const job of pngToWebp) {
     try {
-      if (fs.existsSync(logoInput)) {
-        const output = path.join(publicDir, `logo-${size}.png`);
-        await sharp(logoInput)
-          .resize(size, size, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } })
-          .png({ quality: 90 })
-          .toFile(output);
-        console.log(`✓ Created logo-${size}.png`);
+      if (!fs.existsSync(job.input)) {
+        console.log(`⚠ Skipped (missing): ${path.relative(__dirname, job.input)}`);
+        continue;
       }
-    } catch (error) {
-      console.error(`Error creating logo-${size}.png:`, error.message);
+      const stats = fs.statSync(job.input);
+      const beforeMb = (stats.size / (1024 * 1024)).toFixed(2);
+      await webpFromFile(job.input, job.output, { maxWidth: job.maxWidth, quality: 85 });
+      const afterMb = (fs.statSync(job.output).size / (1024 * 1024)).toFixed(2);
+      console.log(`✓ ${path.basename(job.output)}  (${beforeMb}MB PNG → ${afterMb}MB WebP)`);
+    } catch (e) {
+      console.error(`✗ ${job.input}`, e.message);
     }
   }
 
-  for (const image of imagesToOptimize) {
-    try {
-      if (fs.existsSync(image.input)) {
-        const stats = fs.statSync(image.input);
-        const fileSizeInMB = (stats.size / (1024 * 1024)).toFixed(2);
-        console.log(`Optimizing ${path.basename(image.input)} (${fileSizeInMB}MB)...`);
-
-        if (image.input.endsWith('.svg')) {
-          // For SVG, just copy and minify
-          const svgContent = fs.readFileSync(image.input, 'utf8');
-          const minifiedSvg = svgContent
-            .replace(/\s+/g, ' ')
-            .replace(/>\s+</g, '><')
-            .trim();
-          fs.writeFileSync(image.output, minifiedSvg);
-        } else {
-          // For PNG/JPG, convert to WebP
-          await sharp(image.input)
-            .resize(image.width, null, {
-              withoutEnlargement: true,
-              fit: 'inside'
-            })
-            .webp({ quality: image.quality })
-            .toFile(image.output);
-        }
-
-        const newStats = fs.statSync(image.output);
-        const newFileSizeInMB = (newStats.size / (1024 * 1024)).toFixed(2);
-        const savings = (((stats.size - newStats.size) / stats.size) * 100).toFixed(1);
-        
-        console.log(`✓ Optimized ${path.basename(image.input)}: ${fileSizeInMB}MB → ${newFileSizeInMB}MB (${savings}% savings)`);
-      } else {
-        console.log(`⚠ File not found: ${image.input}`);
-      }
-    } catch (error) {
-      console.error(`✗ Error optimizing ${image.input}:`, error.message);
-    }
-  }
-
-  console.log('Image optimization complete!');
+  console.log('Image optimization complete.');
 }
 
-// Run optimization
 optimizeImages().catch(console.error);
