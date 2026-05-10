@@ -131,10 +131,42 @@ function iso8601(dateStr) {
   return d.toISOString();
 }
 
-const blogSorted = [...blogData].sort(
-  (a, b) => new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime(),
-);
-const rssItems = blogSorted.slice(0, 100).map((post) => {
+const PRODUCT_BLOG_CATEGORY = 'Product & Platform';
+const RSS_FEED_ITEM_TARGET = 100;
+
+/**
+ * Pin `Product & Platform` items at the top (newest product posts first), then newest
+ * other posts, up to RSS_FEED_ITEM_TARGET — product posts never fall below the cutoff.
+ */
+function pickBlogPostsForFeed(posts) {
+  const byDateDesc = (a, b) =>
+    new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime();
+  const sorted = [...posts].sort(byDateDesc);
+  const productPosts = sorted.filter((p) => p.category === PRODUCT_BLOG_CATEGORY);
+  const generalPosts = sorted.filter((p) => p.category !== PRODUCT_BLOG_CATEGORY);
+
+  const seen = new Set();
+  const out = [];
+
+  for (const p of productPosts) {
+    if (seen.has(p.slug)) continue;
+    seen.add(p.slug);
+    out.push(p);
+  }
+
+  for (const p of generalPosts) {
+    if (out.length >= RSS_FEED_ITEM_TARGET) break;
+    if (seen.has(p.slug)) continue;
+    seen.add(p.slug);
+    out.push(p);
+  }
+
+  return out;
+}
+
+const feedBlogPosts = pickBlogPostsForFeed(blogData);
+
+const rssItems = feedBlogPosts.map((post) => {
   const link = `${baseUrl}/blog/${post.slug}`;
   const desc = stripHtml(post.excerpt).slice(0, 500);
   return `
@@ -171,7 +203,7 @@ fs.writeFileSync(rssPath, rssXml);
 
 /** Feed rebuild time — signals poll frequency to aggregators alongside entry dates. */
 const feedUpdated = new Date().toISOString();
-const atomEntries = blogSorted.slice(0, 100).map((post) => {
+const atomEntries = feedBlogPosts.map((post) => {
   const href = `${baseUrl}/blog/${post.slug}`;
   const summary = stripHtml(post.excerpt).slice(0, 500);
   const pu = iso8601(post.publishedDate);

@@ -5,7 +5,7 @@
     <link>https://undash-cop.com/blog</link>
     <description>Engineering, security, and reliability insights from Undash-cop Private Limited.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 10 May 2026 06:50:29 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 10 May 2026 07:18:59 GMT</lastBuildDate>
     <atom:link href="https://undash-cop.com/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://undash-cop.com/atom.xml" rel="alternate" type="application/atom+xml" title="Atom feed" />
     <image>
@@ -14,6 +14,78 @@
       <link>https://undash-cop.com/</link>
     </image>
     
+    <item>
+      <title>Metrics Billing Platform: why we open-sourced usage-based billing on Workers and Postgres</title>
+      <link>https://undash-cop.com/blog/metrics-billing-platform-why-we-open-sourced-usage-based-billing-on-workers-and-postgres</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/metrics-billing-platform-why-we-open-sourced-usage-based-billing-on-workers-and-postgres</guid>
+      <pubDate>Sun, 18 Jan 2026 00:00:00 GMT</pubDate>
+      <description>FinOps teams need idempotent ingestion, reconciled invoices, and an audit trail—our template stack marries Cloudflare Workers, D1, and RDS.</description>
+    </item>
+
+    <item>
+      <title>Fotralife: community trust, itineraries, and why travel UGC moderation is product work</title>
+      <link>https://undash-cop.com/blog/fotralife-community-trust-itineraries-and-why-travel-ugc-moderation-is-product-work</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/fotralife-community-trust-itineraries-and-why-travel-ugc-moderation-is-product-work</guid>
+      <pubDate>Wed, 03 Sep 2025 00:00:00 GMT</pubDate>
+      <description>Building destination hubs, itineraries, and real-time messaging when photo feeds outpace moderator headcount—and how we prioritize safety tooling alongside growth features.</description>
+    </item>
+
+    <item>
+      <title>Aurum Signal: multilingual outreach with AI content that still feels on-brand</title>
+      <link>https://undash-cop.com/blog/aurum-signal-multilingual-outreach-with-ai-content-that-still-feels-on-brand</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/aurum-signal-multilingual-outreach-with-ai-content-that-still-feels-on-brand</guid>
+      <pubDate>Sat, 30 Aug 2025 00:00:00 GMT</pubDate>
+      <description>Operating customer conversations across 20+ Indian languages means templates, tone control, and safety checks—not just translation toggles.</description>
+    </item>
+
+    <item>
+      <title>Why EUP Dashboard pairs HR operations and finance signals in one place</title>
+      <link>https://undash-cop.com/blog/why-eup-dashboard-pairs-hr-operations-and-finance-signals-in-one-place</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/why-eup-dashboard-pairs-hr-operations-and-finance-signals-in-one-place</guid>
+      <pubDate>Sat, 22 Mar 2025 00:00:00 GMT</pubDate>
+      <description>Lessons from rolling out our own HR, payroll, and ATS surface for teams that outgrow spreadsheets but still need audit-friendly controls.</description>
+    </item>
+
+    <item>
+      <title>RecruitAI: automating sourcing to scheduling while keeping recruiter judgment central</title>
+      <link>https://undash-cop.com/blog/recruitai-automating-sourcing-to-scheduling-while-keeping-recruiter-judgment-central</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/recruitai-automating-sourcing-to-scheduling-while-keeping-recruiter-judgment-central</guid>
+      <pubDate>Tue, 15 Oct 2024 00:00:00 GMT</pubDate>
+      <description>Where we use ranked matching and workflow automation in production—and where we insist humans stay in the loop for hiring decisions.</description>
+    </item>
+
+    <item>
+      <title>Futuro Expenses: INR-first ledger design for India’s compliance reality</title>
+      <link>https://undash-cop.com/blog/futuro-expenses-inr-first-ledger-design-for-indias-compliance-reality</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/futuro-expenses-inr-first-ledger-design-for-indias-compliance-reality</guid>
+      <pubDate>Tue, 07 May 2024 00:00:00 GMT</pubDate>
+      <description>How we scoped GST-ready exports, data residency posture, and day-to-day budgeting flows for tens of thousands of active users.</description>
+    </item>
+
+    <item>
+      <title>YRB Services: work orders, parts rooms, and the billing edge cases hardware shops actually hit</title>
+      <link>https://undash-cop.com/blog/yrb-services-work-orders-parts-rooms-and-the-billing-edge-cases-hardware-shops-actually-hit</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/yrb-services-work-orders-parts-rooms-and-the-billing-edge-cases-hardware-shops-actually-hit</guid>
+      <pubDate>Sun, 11 Feb 2024 00:00:00 GMT</pubDate>
+      <description>Dispatch, warranty paperwork, serialized inventory, and reconciled invoices on one surface—patterns from service centers tired of juggling spreadsheets.</description>
+    </item>
+
+    <item>
+      <title>Game Of Coders: shipping real-time interview assistance with privacy and resilience tradeoffs</title>
+      <link>https://undash-cop.com/blog/game-of-coders-shipping-real-time-interview-assistance-with-privacy-and-resilience-tradeoffs</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/game-of-coders-shipping-real-time-interview-assistance-with-privacy-and-resilience-tradeoffs</guid>
+      <pubDate>Tue, 19 Sep 2023 00:00:00 GMT</pubDate>
+      <description>Why dual audio capture, overlay ergonomics, and defensive failure modes matter when AI sits beside a live technical interview.</description>
+    </item>
+
+    <item>
+      <title>Undash-cop Studio: template fleets, launch SLAs, and how we ship “professional in 72 hours”</title>
+      <link>https://undash-cop.com/blog/undash-cop-studio-template-fleets-launch-slas-and-how-we-ship-professional-in-72-hours</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/undash-cop-studio-template-fleets-launch-slas-and-how-we-ship-professional-in-72-hours</guid>
+      <pubDate>Thu, 08 Jun 2023 00:00:00 GMT</pubDate>
+      <description>Why responsive HTML fleets, repeatable deployment runbooks, and documentation-first templates beat one-off brochure sites—and how demos stay truthful under real client edits.</description>
+    </item>
+
     <item>
       <title>Fastly Global CDN Outage (2021) and the New Rules of Production Readiness</title>
       <link>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-6</link>
@@ -740,78 +812,6 @@
       <guid isPermaLink="true">https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-3</guid>
       <pubDate>Fri, 18 Nov 2022 00:00:00 GMT</pubDate>
       <description>What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>Inside Log4Shell (CVE-2021-44228): A Practical Reliability Brief</title>
-      <link>https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-3</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-3</guid>
-      <pubDate>Fri, 04 Nov 2022 00:00:00 GMT</pubDate>
-      <description>What teams can learn from Log4Shell (CVE-2021-44228) to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>SolarWinds Supply Chain Attack: What Broke and What Strong Teams Fixed</title>
-      <link>https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-3</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-3</guid>
-      <pubDate>Fri, 21 Oct 2022 00:00:00 GMT</pubDate>
-      <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>From Change Healthcare Ransomware Incident (2024) to Better Systems: A Field Guide</title>
-      <link>https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-2</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-2</guid>
-      <pubDate>Fri, 07 Oct 2022 00:00:00 GMT</pubDate>
-      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>CrowdStrike Falcon Update Incident (2024) Revisited: Playbooks for Faster Recovery</title>
-      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-2</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-2</guid>
-      <pubDate>Fri, 23 Sep 2022 00:00:00 GMT</pubDate>
-      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>Beyond Headlines: Engineering Lessons from Cloudflare 2024 Service Incident</title>
-      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-2</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-2</guid>
-      <pubDate>Fri, 09 Sep 2022 00:00:00 GMT</pubDate>
-      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>MOVEit Transfer Exploitation (2023) and the New Rules of Production Readiness</title>
-      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-2</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-2</guid>
-      <pubDate>Fri, 26 Aug 2022 00:00:00 GMT</pubDate>
-      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>Inside LastPass Security Incidents (2022): A Practical Reliability Brief</title>
-      <link>https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-2</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-2</guid>
-      <pubDate>Fri, 12 Aug 2022 00:00:00 GMT</pubDate>
-      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>Okta Support System Breach (2022): What Broke and What Strong Teams Fixed</title>
-      <link>https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-2</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-2</guid>
-      <pubDate>Fri, 29 Jul 2022 00:00:00 GMT</pubDate>
-      <description>What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>From Facebook/Meta Service Outage (2021) to Better Systems: A Field Guide</title>
-      <link>https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-2</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-2</guid>
-      <pubDate>Fri, 15 Jul 2022 00:00:00 GMT</pubDate>
-      <description>What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</description>
     </item>
   </channel>
 </rss>

@@ -595,7 +595,7 @@ const settings = {
         "I started Undash-cop to build software that helps startups and founders ship faster. We focus on engineering-first delivery and products where AI is built in for reliability and outcomes. Outside work, I race and pursue motorsport.",
       photo: "https://drive.google.com/thumbnail?id=1UmzllytJ3x5RRhgawS53AEntf-uXe68Y",
       website: "https://sumankn.undash-cop.com",
-      linkedin: "https://in.linkedin.com/in/suman-kn",
+      linkedin: "https://www.linkedin.com/in/suman-kn",
       instagram: "https://www.instagram.com/suman_kn_racer",
       twitter: "https://twitter.com/suman_kn",
       facebook: "https://www.facebook.com/suman.kn.585",
@@ -608,7 +608,7 @@ const settings = {
       photo:
         "https://drive.google.com/thumbnail?id=1W1ARN1r2w0xlH-vA0B04mhlUkDJ3LlIz",
       website: "",
-      linkedin: "https://in.linkedin.com/in/yashwanth-hr-naidu-b6a4b4149",
+      linkedin: "https://www.linkedin.com/in/yashwanth-hr-naidu-b6a4b4149",
       instagram: "https://www.instagram.com/yashwanth_hr_naidu",
       twitter: "https://twitter.com/hrnaidu",
       facebook: "https://www.facebook.com/yashwanth.naidu.587",
@@ -621,7 +621,7 @@ const settings = {
       photo:
         "https://drive.google.com/thumbnail?id=1Ox51HTawBCKXSQprsm-Tfd_Vt992KzVx",
       website: "",
-      linkedin: "https://in.linkedin.com/in/nawaz-a",
+      linkedin: "https://www.linkedin.com/in/nawaz-a",
       instagram: "https://www.instagram.com/nawazf37",
       twitter: "",
       facebook: "https://www.facebook.com/mohammed.nawaz.921677",
@@ -646,7 +646,7 @@ const settings = {
       photo:
         "https://drive.google.com/thumbnail?id=1XNO92CHpgnSGwM38hzYOfOUKhGREeuLq",
       website: "",
-      linkedin: "https://www.linkedin.com/in/purushottam-gour-2a96ab148/",
+      linkedin: "https://www.linkedin.com/in/purushottam-gour-2a96ab148",
       instagram: "https://www.instagram.com/purushottam.gour/",
       twitter: "",
       facebook: "https://www.facebook.com/prince.gour.50",

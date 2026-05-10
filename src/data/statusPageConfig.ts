@@ -25,6 +25,7 @@ export const STATUS_METHODOLOGY = [
 
 export const EXTERNAL_STATUS_LINKS: { name: string; url: string }[] = [
   { name: 'Cloudflare', url: 'https://www.cloudflarestatus.com/' },
+  { name: 'Fastly', url: 'https://fastly.statuspage.io/' },
   { name: 'GitHub (source & CI)', url: 'https://www.githubstatus.com/' },
   { name: 'OVHcloud', url: 'https://www.status-ovhcloud.com/' },
 ];

@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Eye, Heart, Share2, BookOpen, Tag, ExternalLink } from 'lucide-react';
 import { resolveBlogPost, getRelatedPosts } from '../data/blogData';
+import { useBlogPrerenderOmitBodySEO } from '../contexts/BlogPrerenderOmitBodySEOContext';
 import SEOHead from '../components/SEOHead';
 import { trackContentView } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
@@ -10,6 +11,7 @@ import { siteCanonical, absolutizeOgImage } from '../utils/seo';
 import { buildBlogPostArticleStructuredData } from '../utils/blogPostArticleSchema';
 
 const BlogPost = () => {
+  const omitBodySEO = useBlogPrerenderOmitBodySEO();
   const { slug } = useParams();
   const navigate = useNavigate();
   const post = useMemo(() => resolveBlogPost(slug), [slug]);
@@ -57,15 +59,17 @@ const BlogPost = () => {
 
   return (
     <div style={{ background: 'var(--c-bg)' }}>
-      <SEOHead
-        title={post.title}
-        description={post.excerpt.length > 160 ? `${post.excerpt.slice(0, 157)}…` : post.excerpt}
-        canonicalUrl={siteCanonical(`/blog/${post.slug}`)}
-        ogImage={absolutizeOgImage(post.image)}
-        ogType="article"
-        keywords={[post.category, ...post.tags].join(', ')}
-        structuredData={articleStructuredData}
-      />
+      {!omitBodySEO && (
+        <SEOHead
+          title={post.title}
+          description={post.excerpt.length > 160 ? `${post.excerpt.slice(0, 157)}…` : post.excerpt}
+          canonicalUrl={siteCanonical(`/blog/${post.slug}`)}
+          ogImage={absolutizeOgImage(post.image)}
+          ogType="article"
+          keywords={[post.category, ...post.tags].join(', ')}
+          structuredData={articleStructuredData}
+        />
+      )}
 
       {/* Back nav */}
       <div

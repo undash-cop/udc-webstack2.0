@@ -9,8 +9,8 @@ const resourceThemes = [
     description: 'Practical response workflow modeled on lessons from major public cyber and service incidents.',
     tags: ['Incident Response', 'Security', 'Operations'],
     sources: [
-      { name: 'CISA Incident Response Resources', url: 'https://www.cisa.gov/resources-tools/services/incident-response' },
-      { name: 'NIST Computer Security Incident Handling Guide', url: 'https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final' }
+      { name: 'CISA US-CERT Resources', url: 'https://www.cisa.gov/uscert' },
+      { name: 'NIST Computer Security Incident Handling Guide (SP 800-61)', url: 'https://nist.gov/publications/computer-security-incident-handling-guide' }
     ]
   },
   {
@@ -21,7 +21,7 @@ const resourceThemes = [
     tags: ['Postmortem', 'SRE', 'Reliability'],
     sources: [
       { name: 'Google SRE Workbook', url: 'https://sre.google/workbook/table-of-contents/' },
-      { name: 'Cloudflare Postmortems', url: 'https://blog.cloudflare.com/tag/postmortem/' }
+      { name: 'Cloudflare Postmortems', url: 'https://blog.cloudflare.com/tag/post-mortem/' }
     ]
   },
   {
@@ -42,8 +42,56 @@ const resourceThemes = [
     description: 'Executive-ready template for quarterly technology risk review tied to real incident trends.',
     tags: ['Governance', 'Risk', 'Leadership'],
     sources: [
-      { name: 'ENISA Threat Landscape', url: 'https://www.enisa.europa.eu/publications/enisa-threat-landscape' },
+      { name: 'ENISA Threat Landscape', url: 'https://www.enisa.europa.eu/publications/enisa-threat-landscape-2023' },
       { name: 'Verizon DBIR', url: 'https://www.verizon.com/business/resources/reports/dbir/' }
+    ]
+  },
+  {
+    title: 'EUP Dashboard rollout kit',
+    type: 'Playbook',
+    category: 'Product',
+    description:
+      'Deployment notes for our unified HR, payroll, and ATS platform—data migration, permissions, and finance sign-off checkpoints used on real customer launches.',
+    tags: ['EUP Dashboard', 'HR', 'Payroll', 'Undash-cop'],
+    sources: [
+      { name: 'EUP Dashboard product', url: 'https://undash-cop.com/products/eup-dashboard' },
+      { name: 'Live product', url: 'https://eup.undash-cop.com' }
+    ]
+  },
+  {
+    title: 'Futuro Expenses GST & export reference',
+    type: 'Technical Guide',
+    category: 'Product',
+    description:
+      'Field guide to INR ledgers, GST-ready exports, and privacy posture for our India-first personal finance app—aligned with how Futuro ships reports.',
+    tags: ['Futuro Expenses', 'GST', 'India', 'Compliance'],
+    sources: [
+      { name: 'Futuro Expenses product', url: 'https://undash-cop.com/products/futuro-expenses' },
+      { name: 'Futuro site', url: 'https://futuro.undash-cop.com' }
+    ]
+  },
+  {
+    title: 'RecruitAI workflow patterns for consultancies',
+    type: 'Guide',
+    category: 'Product',
+    description:
+      'Sourcing, screening, and scheduling patterns we implement in RecruitAI—with emphasis on auditable automation and consultant ownership.',
+    tags: ['RecruitAI', 'Hiring', 'Automation', 'ATS'],
+    sources: [
+      { name: 'RecruitAI product', url: 'https://undash-cop.com/products/recruitai' },
+      { name: 'RecruitAI site', url: 'https://recruitai.undash-cop.com' }
+    ]
+  },
+  {
+    title: 'Serviso billing operations quickstart',
+    type: 'Template',
+    category: 'Product',
+    description:
+      'Invoice templates, acknowledgement flows, and reminder cadences tailored to service centers using Serviso day to day.',
+    tags: ['Serviso', 'Invoicing', 'SMB', 'Operations'],
+    sources: [
+      { name: 'Serviso product', url: 'https://undash-cop.com/products/serviso' },
+      { name: 'Serviso site', url: 'https://serviso.undash-cop.com' }
     ]
   }
 ];
@@ -74,7 +122,12 @@ const resourceImagePools = {
   Governance: [
     'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop&auto=format',
     'https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=400&h=300&fit=crop&auto=format',
-    'https://images.unsplash.com/photo-1554224155-3a589877462f?w=400&h=300&fit=crop&auto=format'
+    'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=300&fit=crop&auto=format'
+  ],
+  Product: [
+    'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=400&h=300&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop&auto=format'
   ]
 };
 const resourceFallbackImages = [
@@ -147,7 +200,7 @@ const generateResources = () => {
       image: resourceImage,
       downloadUrl: theme.sources[0].url,
       featured: id % 4 === 0,
-      tags: [...theme.tags, 'Industry Incidents']
+      tags: [...theme.tags, theme.category === 'Product' ? 'Undash-cop Products' : 'Industry Incidents']
     });
 
     cursor = addMonths(cursor, 3);

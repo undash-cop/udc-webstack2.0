@@ -217,6 +217,12 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://undash-cop.com/blog/metrics-billing-platform-why-we-open-sourced-usage-based-billing-on-workers-and-postgres</loc>
+    <lastmod>2026-01-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-5</loc>
     <lastmod>2026-01-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -273,6 +279,18 @@
   <url>
     <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022-5</loc>
     <lastmod>2025-09-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/blog/fotralife-community-trust-itineraries-and-why-travel-ugc-moderation-is-product-work</loc>
+    <lastmod>2025-09-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/blog/aurum-signal-multilingual-outreach-with-ai-content-that-still-feels-on-brand</loc>
+    <lastmod>2025-08-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -339,6 +357,12 @@
   <url>
     <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-5</loc>
     <lastmod>2025-04-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/blog/why-eup-dashboard-pairs-hr-operations-and-finance-signals-in-one-place</loc>
+    <lastmod>2025-03-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -415,6 +439,12 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://undash-cop.com/blog/recruitai-automating-sourcing-to-scheduling-while-keeping-recruiter-judgment-central</loc>
+    <lastmod>2024-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228-4</loc>
     <lastmod>2024-10-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -481,6 +511,12 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://undash-cop.com/blog/futuro-expenses-inr-first-ledger-design-for-indias-compliance-reality</loc>
+    <lastmod>2024-05-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-4</loc>
     <lastmod>2024-05-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -513,6 +549,12 @@
   <url>
     <loc>https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-4</loc>
     <lastmod>2024-02-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/blog/yrb-services-work-orders-parts-rooms-and-the-billing-edge-cases-hardware-shops-actually-hit</loc>
+    <lastmod>2024-02-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -583,6 +625,12 @@
     <priority>0.75</priority>
   </url>
   <url>
+    <loc>https://undash-cop.com/blog/game-of-coders-shipping-real-time-interview-assistance-with-privacy-and-resilience-tradeoffs</loc>
+    <lastmod>2023-09-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
     <loc>https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-3</loc>
     <lastmod>2023-09-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -621,6 +669,12 @@
   <url>
     <loc>https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide-3</loc>
     <lastmod>2023-06-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/blog/undash-cop-studio-template-fleets-launch-slas-and-how-we-ship-professional-in-72-hours</loc>
+    <lastmod>2023-06-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -1087,31 +1141,31 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2026-05</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2026-05</loc>
     <lastmod>2026-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2026-04</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-serviso-invoicing-modernization-for-repair-centers-in-production-2026-04</loc>
     <lastmod>2026-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2026-03</loc>
+    <loc>https://undash-cop.com/case-studies/futuro-expenses-adoption-for-a-distributed-team-implementation-review-2026-03</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2026-02</loc>
+    <loc>https://undash-cop.com/case-studies/recruitai-pipeline-for-a-hiring-consultancy-playbook-architecture-to-operations-2026-02</loc>
     <lastmod>2026-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2026-01</loc>
+    <loc>https://undash-cop.com/case-studies/eup-dashboard-for-a-multi-branch-services-company-outcomes-tradeoffs-and-lessons-2026-01</loc>
     <lastmod>2026-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
@@ -1153,145 +1207,145 @@
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/e-commerce-catalog-checkout-modernization-playbook-architecture-to-operations-2025-06</loc>
+    <loc>https://undash-cop.com/case-studies/serviso-invoicing-modernization-for-repair-centers-playbook-architecture-to-operations-2025-06</loc>
     <lastmod>2025-06-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2025-05</loc>
+    <loc>https://undash-cop.com/case-studies/futuro-expenses-adoption-for-a-distributed-team-outcomes-tradeoffs-and-lessons-2025-05</loc>
     <lastmod>2025-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2025-04</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-recruitai-pipeline-for-a-hiring-consultancy-in-production-2025-04</loc>
     <lastmod>2025-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2025-03</loc>
+    <loc>https://undash-cop.com/case-studies/eup-dashboard-for-a-multi-branch-services-company-implementation-review-2025-03</loc>
     <lastmod>2025-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2025-02</loc>
+    <loc>https://undash-cop.com/case-studies/e-commerce-catalog-checkout-modernization-playbook-architecture-to-operations-2025-02</loc>
     <lastmod>2025-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2025-01</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2025-01</loc>
     <lastmod>2025-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2024-12</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2024-12</loc>
     <lastmod>2024-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2024-11</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2024-11</loc>
     <lastmod>2024-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2024-10</loc>
+    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2024-10</loc>
     <lastmod>2024-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2024-09</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2024-09</loc>
     <lastmod>2024-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2024-08</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-serviso-invoicing-modernization-for-repair-centers-in-production-2024-08</loc>
     <lastmod>2024-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2024-07</loc>
+    <loc>https://undash-cop.com/case-studies/futuro-expenses-adoption-for-a-distributed-team-implementation-review-2024-07</loc>
     <lastmod>2024-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/e-commerce-catalog-checkout-modernization-playbook-architecture-to-operations-2024-06</loc>
+    <loc>https://undash-cop.com/case-studies/recruitai-pipeline-for-a-hiring-consultancy-playbook-architecture-to-operations-2024-06</loc>
     <lastmod>2024-06-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2024-05</loc>
+    <loc>https://undash-cop.com/case-studies/eup-dashboard-for-a-multi-branch-services-company-outcomes-tradeoffs-and-lessons-2024-05</loc>
     <lastmod>2024-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2024-04</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2024-04</loc>
     <lastmod>2024-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2024-03</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2024-03</loc>
     <lastmod>2024-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2024-02</loc>
+    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2024-02</loc>
     <lastmod>2024-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2024-01</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2024-01</loc>
     <lastmod>2024-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2023-12</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2023-12</loc>
     <lastmod>2023-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2023-11</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2023-11</loc>
     <lastmod>2023-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2023-10</loc>
+    <loc>https://undash-cop.com/case-studies/serviso-invoicing-modernization-for-repair-centers-playbook-architecture-to-operations-2023-10</loc>
     <lastmod>2023-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2023-09</loc>
+    <loc>https://undash-cop.com/case-studies/futuro-expenses-adoption-for-a-distributed-team-outcomes-tradeoffs-and-lessons-2023-09</loc>
     <lastmod>2023-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2023-08</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-recruitai-pipeline-for-a-hiring-consultancy-in-production-2023-08</loc>
     <lastmod>2023-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2023-07</loc>
+    <loc>https://undash-cop.com/case-studies/eup-dashboard-for-a-multi-branch-services-company-implementation-review-2023-07</loc>
     <lastmod>2023-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
@@ -1333,145 +1387,145 @@
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2022-12</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-serviso-invoicing-modernization-for-repair-centers-in-production-2022-12</loc>
     <lastmod>2022-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2022-11</loc>
+    <loc>https://undash-cop.com/case-studies/futuro-expenses-adoption-for-a-distributed-team-implementation-review-2022-11</loc>
     <lastmod>2022-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2022-10</loc>
+    <loc>https://undash-cop.com/case-studies/recruitai-pipeline-for-a-hiring-consultancy-playbook-architecture-to-operations-2022-10</loc>
     <lastmod>2022-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2022-09</loc>
+    <loc>https://undash-cop.com/case-studies/eup-dashboard-for-a-multi-branch-services-company-outcomes-tradeoffs-and-lessons-2022-09</loc>
     <lastmod>2022-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2022-08</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2022-08</loc>
     <lastmod>2022-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2022-07</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2022-07</loc>
     <lastmod>2022-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/e-commerce-catalog-checkout-modernization-playbook-architecture-to-operations-2022-06</loc>
+    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2022-06</loc>
     <lastmod>2022-06-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2022-05</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2022-05</loc>
     <lastmod>2022-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2022-04</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2022-04</loc>
     <lastmod>2022-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2022-03</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2022-03</loc>
     <lastmod>2022-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2022-02</loc>
+    <loc>https://undash-cop.com/case-studies/serviso-invoicing-modernization-for-repair-centers-playbook-architecture-to-operations-2022-02</loc>
     <lastmod>2022-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2022-01</loc>
+    <loc>https://undash-cop.com/case-studies/futuro-expenses-adoption-for-a-distributed-team-outcomes-tradeoffs-and-lessons-2022-01</loc>
     <lastmod>2022-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2021-12</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-recruitai-pipeline-for-a-hiring-consultancy-in-production-2021-12</loc>
     <lastmod>2021-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2021-11</loc>
+    <loc>https://undash-cop.com/case-studies/eup-dashboard-for-a-multi-branch-services-company-implementation-review-2021-11</loc>
     <lastmod>2021-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2021-10</loc>
+    <loc>https://undash-cop.com/case-studies/e-commerce-catalog-checkout-modernization-playbook-architecture-to-operations-2021-10</loc>
     <lastmod>2021-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2021-09</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2021-09</loc>
     <lastmod>2021-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2021-08</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2021-08</loc>
     <lastmod>2021-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2021-07</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2021-07</loc>
     <lastmod>2021-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/e-commerce-catalog-checkout-modernization-playbook-architecture-to-operations-2021-06</loc>
+    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2021-06</loc>
     <lastmod>2021-06-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2021-05</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2021-05</loc>
     <lastmod>2021-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2021-04</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-serviso-invoicing-modernization-for-repair-centers-in-production-2021-04</loc>
     <lastmod>2021-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2021-03</loc>
+    <loc>https://undash-cop.com/case-studies/futuro-expenses-adoption-for-a-distributed-team-implementation-review-2021-03</loc>
     <lastmod>2021-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2021-02</loc>
+    <loc>https://undash-cop.com/case-studies/recruitai-pipeline-for-a-hiring-consultancy-playbook-architecture-to-operations-2021-02</loc>
     <lastmod>2021-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2021-01</loc>
+    <loc>https://undash-cop.com/case-studies/eup-dashboard-for-a-multi-branch-services-company-outcomes-tradeoffs-and-lessons-2021-01</loc>
     <lastmod>2021-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
@@ -1573,25 +1627,25 @@
     <priority>0.62</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/operational-toolkit-quarterly-risk-review-deck-q2-2026</loc>
+    <loc>https://undash-cop.com/resources/operational-toolkit-serviso-billing-operations-quickstart-q2-2026</loc>
     <lastmod>2026-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/secure-dependency-management-guide-applied-field-version-q1-2026</loc>
+    <loc>https://undash-cop.com/resources/recruitai-workflow-patterns-for-consultancies-applied-field-version-q1-2026</loc>
     <lastmod>2026-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/reliability-postmortem-workbook-for-engineering-leaders-q4-2025</loc>
+    <loc>https://undash-cop.com/resources/futuro-expenses-gst-export-reference-for-engineering-leaders-q4-2025</loc>
     <lastmod>2025-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/incident-response-playbook-quarterly-edition-q3-2025</loc>
+    <loc>https://undash-cop.com/resources/eup-dashboard-rollout-kit-quarterly-edition-q3-2025</loc>
     <lastmod>2025-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
@@ -1621,25 +1675,25 @@
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/operational-toolkit-quarterly-risk-review-deck-q2-2024</loc>
+    <loc>https://undash-cop.com/resources/operational-toolkit-serviso-billing-operations-quickstart-q2-2024</loc>
     <lastmod>2024-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/secure-dependency-management-guide-applied-field-version-q1-2024</loc>
+    <loc>https://undash-cop.com/resources/recruitai-workflow-patterns-for-consultancies-applied-field-version-q1-2024</loc>
     <lastmod>2024-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/reliability-postmortem-workbook-for-engineering-leaders-q4-2023</loc>
+    <loc>https://undash-cop.com/resources/futuro-expenses-gst-export-reference-for-engineering-leaders-q4-2023</loc>
     <lastmod>2023-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/incident-response-playbook-quarterly-edition-q3-2023</loc>
+    <loc>https://undash-cop.com/resources/eup-dashboard-rollout-kit-quarterly-edition-q3-2023</loc>
     <lastmod>2023-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
@@ -1669,25 +1723,25 @@
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/operational-toolkit-quarterly-risk-review-deck-q2-2022</loc>
+    <loc>https://undash-cop.com/resources/operational-toolkit-serviso-billing-operations-quickstart-q2-2022</loc>
     <lastmod>2022-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/secure-dependency-management-guide-applied-field-version-q1-2022</loc>
+    <loc>https://undash-cop.com/resources/recruitai-workflow-patterns-for-consultancies-applied-field-version-q1-2022</loc>
     <lastmod>2022-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/reliability-postmortem-workbook-for-engineering-leaders-q4-2021</loc>
+    <loc>https://undash-cop.com/resources/futuro-expenses-gst-export-reference-for-engineering-leaders-q4-2021</loc>
     <lastmod>2021-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/incident-response-playbook-quarterly-edition-q3-2021</loc>
+    <loc>https://undash-cop.com/resources/eup-dashboard-rollout-kit-quarterly-edition-q3-2021</loc>
     <lastmod>2021-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>

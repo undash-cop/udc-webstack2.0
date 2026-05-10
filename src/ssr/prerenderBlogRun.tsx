@@ -7,6 +7,11 @@ import BlogPrerenderApp from './BlogPrerenderApp';
 import type { BlogPost } from '../data/blogData';
 import { blogData } from '../data/blogData';
 import { absolutizeOgImage, siteCanonical } from '../utils/seo';
+import { buildBlogPostArticleStructuredData } from '../utils/blogPostArticleSchema';
+
+function escapeClosingScript(json: string): string {
+  return json.replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -36,6 +41,11 @@ function applyBlogArticleHead(html: string, post: BlogPost): string {
   out = out.replace(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="description" content="${escapeAttr(optimizedDescription)}" />`,
+  );
+  const keywords = [post.category, ...post.tags].join(', ');
+  out = out.replace(
+    /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="keywords" content="${escapeAttr(keywords)}" />`,
   );
 
   const headClose = out.indexOf('</head>');
@@ -84,6 +94,14 @@ function applyBlogArticleHead(html: string, post: BlogPost): string {
     /<meta\s+property="twitter:image"\s+content="[^"]*"\s*\/?>/i,
     `<meta property="twitter:image" content="${escapeAttr(absoluteOg)}" />`,
   );
+
+  const ld = buildBlogPostArticleStructuredData(post);
+  const ldJson = escapeClosingScript(JSON.stringify(ld));
+  const headEnd = out.lastIndexOf('</head>');
+  if (headEnd !== -1) {
+    const block = `\n    <script type="application/ld+json">${ldJson}</script>\n  `;
+    out = `${out.slice(0, headEnd)}${block}${out.slice(headEnd)}`;
+  }
 
   return out;
 }

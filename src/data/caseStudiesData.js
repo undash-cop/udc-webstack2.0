@@ -49,14 +49,58 @@ const caseThemes = [
     challenge: 'Legacy storefront, inventory drift, and payment edge cases hurt conversion and support load.',
     solution: 'Rebuilt product catalog, checkout, and admin workflows with inventory sync and payment hardening.',
     technologies: ['React', 'Node.js', 'PostgreSQL', 'Payment APIs', 'Caching']
+  },
+  {
+    title: 'EUP Dashboard for a multi-branch services company',
+    client: 'India-based professional services partner',
+    industry: 'ERP & Operations',
+    challenge:
+      'Leadership lacked a trustworthy headcount-to-cash snapshot. HR records, recruiter exports, and finance models diverged every planning cycle.',
+    solution:
+      'Consolidated employee lifecycle, recruitment, and financial dashboards on EUP Dashboard with role-based access and reconciled payroll batches.',
+    technologies: ['React', 'TypeScript', 'PostgreSQL', 'EUP Dashboard'],
+    productStory: true
+  },
+  {
+    title: 'RecruitAI pipeline for a hiring consultancy',
+    client: 'Boutique recruitment firm (APAC)',
+    industry: 'SaaS',
+    challenge:
+      'Consultants spent cycles on duplicate sourcing, manual screening packets, and calendar ping-pong instead of closing roles.',
+    solution:
+      'Deployed RecruitAI for pooled sourcing, ranked shortlists with explainable notes, and automated scheduling handoffs while keeping human sign-off on offers.',
+    technologies: ['React', 'Node.js', 'RecruitAI', 'REST APIs'],
+    productStory: true
+  },
+  {
+    title: 'Futuro Expenses adoption for a distributed team',
+    client: 'Remote-first product team',
+    industry: 'FinTech',
+    challenge:
+      'Employees filed expenses in ad-hoc sheets; finance could not produce consistent GST-ready exports at month end.',
+    solution:
+      'Standardized capture on Futuro Expenses with shared categories, approvals, and export packs matched to accountant expectations.',
+    technologies: ['React', 'Futuro Expenses', 'Mobile', 'Exports'],
+    productStory: true
+  },
+  {
+    title: 'Serviso invoicing modernization for repair centers',
+    client: 'Multi-site hardware service network',
+    industry: 'E-Commerce',
+    challenge:
+      'Manual invoices, fragmented customer histories, and late payments strained technicians and billing staff.',
+    solution:
+      'Rolled out Serviso for templated invoicing, digital receipts, reminders, and reporting across locations with shared branding.',
+    technologies: ['React', 'Serviso', 'Cloud storage', 'PDF generation'],
+    productStory: true
   }
 ];
 
 const caseSources = [
   { name: 'CISA Cybersecurity Advisories', url: 'https://www.cisa.gov/news-events/cybersecurity-advisories' },
   { name: 'NIST National Vulnerability Database', url: 'https://nvd.nist.gov/' },
-  { name: 'Cloudflare Postmortems', url: 'https://blog.cloudflare.com/tag/postmortem/' },
-  { name: 'Google Cloud Incident History', url: 'https://status.cloud.google.com/incident/' },
+  { name: 'Cloudflare Postmortems', url: 'https://blog.cloudflare.com/tag/post-mortem/' },
+  { name: 'Google Cloud Status Dashboard', url: 'https://status.cloud.google.com/summary' },
   { name: 'Microsoft Azure Status History', url: 'https://azure.status.microsoft/status/history/' }
 ];
 
@@ -89,7 +133,7 @@ const caseImagePools = {
   'E-Commerce': [
     'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=400&fit=crop&auto=format',
     'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&h=400&fit=crop&auto=format',
-    'https://images.unsplash.com/photo-1556740757-90e3a5a9a29a?w=800&h=400&fit=crop&auto=format'
+    'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop&auto=format'
   ]
 };
 const caseFallbackImages = [
@@ -156,13 +200,24 @@ const generateCaseStudies = () => {
       budget: `$${(90 + id * 3) * 1000}`,
       image: caseImage,
       challenge: theme.challenge,
-      solution: `${theme.solution} This case study maps implementation choices to lessons from widely documented real-world incidents.`,
-      results: [
-        `${20 + (id % 35)}% faster incident triage`,
-        `${15 + (id % 30)}% lower recovery time`,
-        `${98 + ((id % 20) / 100)}% critical workflow availability`,
-        `${10 + (id % 25)}% reduction in repeat production defects`
-      ],
+      solution: `${theme.solution}${
+        theme.productStory
+          ? ' Success was measured on adoption, reconciliation accuracy, and hours returned to operators each week.'
+          : ' This case study maps implementation choices to lessons from widely documented real-world incidents.'
+      }`,
+      results: theme.productStory
+        ? [
+            `${22 + (id % 28)}% faster month-end operational reviews`,
+            `${18 + (id % 24)}% reduction in manual data re-entry`,
+            `${35 + (id % 30)}% more consistent reporting across teams`,
+            `${12 + (id % 18)}% improvement in on-time billing or reimbursements`
+          ]
+        : [
+            `${20 + (id % 35)}% faster incident triage`,
+            `${15 + (id % 30)}% lower recovery time`,
+            `${98 + ((id % 20) / 100)}% critical workflow availability`,
+            `${10 + (id % 25)}% reduction in repeat production defects`
+          ],
       technologies: theme.technologies,
       testimonial: {
         quote: 'This program improved resilience and gave leadership confidence during high-risk release windows.',
