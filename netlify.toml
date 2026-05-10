@@ -74,7 +74,8 @@
     X-Content-Type-Options = "nosniff"
     X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Allow Calendly embed (/book-demo) for video meetings; nested assets may load from *.calendly.com.
+    Permissions-Policy = "camera=(self \"https://calendly.com\" \"https://assets.calendly.com\"), microphone=(self \"https://calendly.com\" \"https://assets.calendly.com\"), geolocation=()"
     
     # Performance headers
     Vary = "Accept-Encoding"
@@ -82,8 +83,9 @@
     # HSTS (HTTP Strict Transport Security)
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
     
-    # Content Security Policy
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://js.hsforms.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://api.undash-cop.com; frame-src 'self' https://js.hsforms.net;"
+    # Content Security Policy (third-party: GA/GTM, Cloudflare Web Analytics beacon, HubSpot, Calendly, Maps)
+    # If you still see an OLD policy in DevTools, redeploy Netlify and check Cloudflare is not injecting a second CSP (multiple CSP headers combine with AND).
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://js.hsforms.net https://js.hs-scripts.com https://*.hs-scripts.com https://static.hsappstatic.net https://*.hubspot.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://forms.hsforms.com https://*.hsforms.com; font-src 'self' data: blob: https://fonts.gstatic.com https://*.gstatic.com https://fonts.googleapis.com https://*.hsforms.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://analytics.google.com https://stats.g.doubleclick.net https://api.undash-cop.com https://forms.hsforms.com https://*.hsforms.com https://api.hsforms.com https://*.hubspot.com https://*.hubapi.com https://cta-service-cms2.hubspot.com https://*.hsappstatic.net https://cloudflareinsights.com; frame-src 'self' https://js.hsforms.net https://forms.hsforms.com https://*.hsforms.com https://*.hubspot.com https://calendly.com https://*.calendly.com https://www.google.com https://maps.google.com; form-action 'self' https://forms.hsforms.com https://*.hsforms.com https://*.hubspot.com;"
     
     # Performance headers
     X-DNS-Prefetch-Control = "on"
