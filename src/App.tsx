@@ -29,6 +29,7 @@ const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
 const RefundPolicy = lazy(() => import('./pages/RefundPolicy'));
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy'));
 const ResourceCenter = lazy(() => import('./pages/ResourceCenter'));
+const ResourceDetail = lazy(() => import('./pages/ResourceDetail'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const AICapabilities = lazy(() => import('./pages/AICapabilities'));
 const BookDemo = lazy(() => import('./pages/BookDemo'));
@@ -107,13 +108,13 @@ function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/book-demo" element={<BookDemo />} />
                 <Route path="/blog" element={<Blog />} />
-                <Route path="/blog/:id" element={<BlogPost />} />
+                <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/case-studies" element={<CaseStudies />} />
-                <Route path="/case-studies/:id" element={<CaseStudyDetail />} />
+                <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
                 <Route path="/careers" element={<Careers />} />
-                <Route path="/apply/:jobId" element={<ApplyJob />} />
+                <Route path="/apply/:slug" element={<ApplyJob />} />
                 <Route path="/send-resume" element={<SendResume />} />
-                <Route path="/job/:jobId" element={<JobDetails />} />
+                <Route path="/job/:slug" element={<JobDetails />} />
                 <Route path="/support" element={<Support />} />
                 <Route path="/status" element={<Status />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
@@ -121,6 +122,7 @@ function App() {
                 <Route path="/refund-policy" element={<RefundPolicy />} />
                 <Route path="/cookies" element={<CookiePolicy />} />
                 <Route path="/resources" element={<ResourceCenter />} />
+                <Route path="/resources/:slug" element={<ResourceDetail />} />
                 <Route path="/ai" element={<AICapabilities />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>

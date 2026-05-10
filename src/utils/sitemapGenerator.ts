@@ -1,4 +1,5 @@
 import companyData from '../data/companyData.js';
+import { blogData } from '../data/blogData.js';
 
 export interface SitemapUrl {
   loc: string;
@@ -88,13 +89,12 @@ export const generateSitemap = (): SitemapUrl[] => {
     priority: 0.8
   }));
 
-  // Generate blog post pages
-  const blogPages: SitemapUrl[] = (companyData.blogs as Array<{ id?: string; date?: string }> | undefined)?.map((blog) => ({
-    loc: `${baseUrl}/blog/${blog.id ?? ''}`,
-    lastmod: blog.date ?? currentDate,
+  const blogPages: SitemapUrl[] = blogData.map((post) => ({
+    loc: `${baseUrl}/blog/${post.slug}`,
+    lastmod: post.publishedDate ?? currentDate,
     changefreq: 'monthly' as const,
     priority: 0.6
-  })) ?? [];
+  }));
 
   // Generate case study pages (if you have case study data)
   const caseStudyPages: SitemapUrl[] = [

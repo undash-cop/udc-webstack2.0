@@ -87,6 +87,8 @@ const resourceHeroPins = {
   'Q2 2026': 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop&auto=format'
 };
 const toISO = (date) => date.toISOString().split('T')[0];
+import { slugify } from '../utils/slug.js';
+
 const resourceTitleFormats = [
   (theme, quarterLabel) => `${theme.title}: Quarterly Edition ${quarterLabel}`,
   (theme, quarterLabel) => `${theme.title} for Engineering Leaders (${quarterLabel})`,
@@ -105,6 +107,7 @@ const generateResources = () => {
   let cursor = new Date(RESOURCE_START_DATE);
   let id = 1;
   const categoryUsage = {};
+  const slugUsed = new Set();
 
   while (cursor <= RESOURCE_END_DATE) {
     const theme = resourceThemes[(id - 1) % resourceThemes.length];
@@ -119,8 +122,18 @@ const generateResources = () => {
     const imagePool = resourceImagePools[theme.category] || resourceFallbackImages;
     const resourceImage = resourceHeroPins[quarterLabel] || imagePool[(usageCount - 1) % imagePool.length];
 
+    const baseSlug = slugify(resourceTitle) || `resource-${id}`;
+    let resSlug = baseSlug;
+    let slugN = 2;
+    while (slugUsed.has(resSlug)) {
+      resSlug = `${baseSlug}-${slugN}`;
+      slugN += 1;
+    }
+    slugUsed.add(resSlug);
+
     rows.push({
       id,
+      slug: resSlug,
       title: resourceTitle,
       type: theme.type,
       category: theme.category,
@@ -148,6 +161,14 @@ export const resourceData = generateResources();
 
 export const getResourceById = (id) => {
   return resourceData.find(resource => resource.id === parseInt(id));
+};
+
+/** Resolve by numeric id (legacy URLs) or slug. */
+export const resolveResource = (param) => {
+  if (param == null || param === '') return undefined;
+  const s = String(param);
+  if (/^\d+$/.test(s)) return resourceData.find((r) => r.id === parseInt(s, 10));
+  return resourceData.find((r) => r.slug === s);
 };
 
 export const getFeaturedResources = () => {

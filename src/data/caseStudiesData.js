@@ -102,6 +102,8 @@ const caseHeroPins = {
   '2026-05': 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=400&fit=crop&auto=format'
 };
 const toISO = (date) => date.toISOString().split('T')[0];
+import { slugify } from '../utils/slug.js';
+
 const caseTitleFormats = [
   (theme, monthLabel) => `${theme.title} — Implementation Review (${monthLabel})`,
   (theme, monthLabel) => `How We Delivered ${theme.title} in Production (${monthLabel})`,
@@ -120,6 +122,7 @@ const generateCaseStudies = () => {
   let cursor = new Date(CASE_START_DATE);
   let id = 1;
   const industryUsage = {};
+  const slugUsed = new Set();
 
   while (cursor <= CASE_END_DATE) {
     const theme = caseThemes[(id - 1) % caseThemes.length];
@@ -132,9 +135,20 @@ const generateCaseStudies = () => {
     const imagePool = caseImagePools[theme.industry] || caseFallbackImages;
     const caseImage = caseHeroPins[monthLabel] || imagePool[(usageCount - 1) % imagePool.length];
 
+    const titleStr = formatTitle(theme, monthLabel);
+    const baseSlug = slugify(titleStr) || `case-${id}`;
+    let slug = baseSlug;
+    let slugN = 2;
+    while (slugUsed.has(slug)) {
+      slug = `${baseSlug}-${slugN}`;
+      slugN += 1;
+    }
+    slugUsed.add(slug);
+
     items.push({
       id,
-      title: formatTitle(theme, monthLabel),
+      slug,
+      title: titleStr,
       client: theme.client,
       industry: theme.industry,
       duration: `${4 + (id % 5)} months`,
@@ -183,6 +197,14 @@ export const caseStudiesData = generateCaseStudies();
 
 export const getCaseStudyById = (id) => {
   return caseStudiesData.find(study => study.id === parseInt(id));
+};
+
+/** Resolve by numeric id (legacy URLs) or slug. */
+export const resolveCaseStudy = (param) => {
+  if (param == null || param === '') return undefined;
+  const s = String(param);
+  if (/^\d+$/.test(s)) return caseStudiesData.find((study) => study.id === parseInt(s, 10));
+  return caseStudiesData.find((study) => study.slug === s);
 };
 
 export const getFeaturedCaseStudies = () => {

@@ -1,4 +1,6 @@
-const jobOpeningsData = [
+import { slugify } from '../utils/slug.js';
+
+const rawJobOpeningsData = [
   {
     id: 1,
     title: "Senior Full Stack Developer",
@@ -249,4 +251,25 @@ const jobOpeningsData = [
   }
 ];
 
+const jobSlugUsed = new Set();
+const jobOpeningsData = rawJobOpeningsData.map((job) => {
+  const base = slugify(job.title) || `job-${job.id}`;
+  let slug = base;
+  let n = 2;
+  while (jobSlugUsed.has(slug)) {
+    slug = `${base}-${n}`;
+    n += 1;
+  }
+  jobSlugUsed.add(slug);
+  return { ...job, slug };
+});
+
 export default jobOpeningsData;
+
+/** Resolve by numeric id (legacy URLs) or slug. */
+export function getJobByParam(param) {
+  if (param == null || param === '') return undefined;
+  const s = String(param);
+  if (/^\d+$/.test(s)) return jobOpeningsData.find((j) => j.id === Number(s));
+  return jobOpeningsData.find((j) => j.slug === s);
+}

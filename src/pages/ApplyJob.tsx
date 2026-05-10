@@ -6,7 +6,7 @@ import { z } from 'zod';
 import toast from 'react-hot-toast';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, Briefcase, GraduationCap, ArrowLeft, CheckCircle } from 'lucide-react';
-import jobOpeningsData from '../data/jobOpeningsData';
+import { getJobByParam } from '../data/jobOpeningsData';
 import { API_ENDPOINTS } from '../config/api';
 import SEOHead from '../components/SEOHead';
 import { siteCanonical } from '../utils/seo';
@@ -29,7 +29,7 @@ const applySchema = z.object({
 type ApplyFormData = z.infer<typeof applySchema>;
 
 interface Job {
-  id: number; title: string; department: string; location: string;
+  id: number; slug: string; title: string; department: string; location: string;
   type: string; experience: string; salary: string; posted: string;
   featured: boolean; urgent: boolean; description: string;
   skills: string[]; responsibilities: string[];
@@ -57,18 +57,18 @@ const labelCls: React.CSSProperties = {
 };
 
 const ApplyJob = () => {
-  const { jobId } = useParams();
+  const { slug } = useParams();
   const navigate = useNavigate();
   const [job, setJob] = useState<Job | null>(null);
   const compensationLabel = 'Compensation: Competitive (shared during process)';
 
   useEffect(() => {
-    if (jobId) {
-      const found = jobOpeningsData.find(j => j.id === parseInt(jobId));
+    if (slug) {
+      const found = getJobByParam(slug);
       if (found) setJob(found as Job);
       else navigate('/careers');
     }
-  }, [jobId, navigate]);
+  }, [slug, navigate]);
 
   const { register, handleSubmit, formState: { errors, isSubmitting }, setValue, reset } = useForm<ApplyFormData>({
     resolver: zodResolver(applySchema),
@@ -83,7 +83,7 @@ const ApplyJob = () => {
   const onSubmit = async (data: ApplyFormData) => {
     try {
       const formData = new FormData();
-      formData.append('job_id', jobId || '');
+      formData.append('job_id', job ? String(job.id) : '');
       formData.append('first_name', data.firstName);
       formData.append('last_name', data.lastName);
       formData.append('email', data.email);
@@ -302,7 +302,7 @@ const ApplyJob = () => {
         title={`Apply for ${job.title}`}
         description={`Submit your application for ${job.title} — ${job.department}, ${job.location}. Undash-cop careers.`}
         keywords={`careers, apply, ${job.title}, Undash-cop`}
-        canonicalUrl={siteCanonical(jobId ? `/apply/${jobId}` : '/careers')}
+        canonicalUrl={siteCanonical(job ? `/apply/${job.slug}` : '/careers')}
       />
       {/* Header bar */}
       <div

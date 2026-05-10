@@ -8,7 +8,7 @@ import { trackContentView, trackDownload } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
 
 interface Resource {
-  id: number; title: string; description: string; type: string; category: string;
+  id: number; slug: string; title: string; description: string; type: string; category: string;
   author: string; authorRole: string; publishedDate: string; downloads: number;
   fileSize: string; fileType: string; image: string; downloadUrl: string;
   featured: boolean; tags: string[]; duration?: string;
@@ -169,7 +169,7 @@ const ResourceCenter = () => {
                     onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border)'; (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}
                   >
                     {/* Thumbnail */}
-                    <div className="relative h-44 overflow-hidden" style={{ background: 'var(--c-surface-2)' }}>
+                    <Link to={`/resources/${resource.slug}`} className="relative block h-44 overflow-hidden" style={{ background: 'var(--c-surface-2)' }}>
                       <img src={resource.image} alt={resource.title} className="w-full h-full object-cover" loading="lazy" />
                       <div
                         className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full font-body text-xs font-medium"
@@ -186,7 +186,7 @@ const ResourceCenter = () => {
                           Featured
                         </div>
                       )}
-                    </div>
+                    </Link>
 
                     {/* Content */}
                     <div className="p-5 flex flex-col flex-grow">
@@ -194,7 +194,9 @@ const ResourceCenter = () => {
                         <span className="tag">{resource.category}</span>
                       </div>
                       <h3 className="font-display font-semibold mb-2 line-clamp-2" style={{ color: 'var(--c-text-1)', fontSize: '1rem' }}>
-                        {resource.title}
+                        <Link to={`/resources/${resource.slug}`} className="hover:underline" style={{ color: 'inherit' }}>
+                          {resource.title}
+                        </Link>
                       </h3>
                       <p className="font-body text-xs leading-relaxed mb-4 line-clamp-3 flex-grow" style={{ color: 'var(--c-text-2)' }}>
                         {resource.description}

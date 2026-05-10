@@ -277,7 +277,7 @@ const Careers = () => {
                     }}
                   >
                     <Link
-                      to={`/job/${job.id}`}
+                      to={`/job/${job.slug}`}
                       className="flex-1 min-w-0 p-5 sm:p-6 block focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--c-blue)] focus-visible:ring-inset"
                       style={{ color: 'inherit' }}
                     >
@@ -326,14 +326,14 @@ const Careers = () => {
                     >
                       <button
                         type="button"
-                        onClick={() => navigate(`/apply/${job.id}`)}
+                        onClick={() => navigate(`/apply/${job.slug}`)}
                         className="flex-1 sm:flex-none px-4 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap"
                         style={{ background: 'var(--c-blue)', color: '#ffffff' }}
                       >
                         Apply
                       </button>
                       <Link
-                        to={`/job/${job.id}`}
+                        to={`/job/${job.slug}`}
                         className="flex-1 sm:flex-none inline-flex items-center justify-center px-4 py-2.5 rounded-lg font-body text-sm font-semibold border transition-colors duration-150 whitespace-nowrap"
                         style={{ borderColor: 'var(--c-border)', color: 'var(--c-text-2)' }}
                       >

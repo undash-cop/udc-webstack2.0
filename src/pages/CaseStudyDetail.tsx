@@ -6,20 +6,20 @@ import {
   CheckCircle, Building2, ArrowRight, Play
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { getCaseStudyById, type CaseStudy } from '../data/caseStudiesData';
+import { resolveCaseStudy, type CaseStudy } from '../data/caseStudiesData';
 import { trackContentView } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
 
 const CaseStudyDetail = () => {
-  const { id } = useParams();
+  const { slug } = useParams();
   const [caseStudy, setCaseStudy] = useState<CaseStudy | null>(null);
   const [isLiked, setIsLiked] = useState(false);
 
   useEffect(() => {
-    const study = getCaseStudyById(id || '0');
+    const study = resolveCaseStudy(slug);
     setCaseStudy(study || null);
     if (study) trackContentView('case_study', String(study.id));
-  }, [id]);
+  }, [slug]);
 
   const handleShare = () => {
     if (navigator.share) {
@@ -54,7 +54,7 @@ const CaseStudyDetail = () => {
         title={`${caseStudy.title} - Case Study`}
         description={caseStudy.challenge}
         keywords={`${caseStudy.industry}, case study, ${caseStudy.technologies.join(', ')}, project showcase`}
-        canonicalUrl={`https://undash-cop.com/case-studies/${caseStudy.id}`}
+        canonicalUrl={`https://undash-cop.com/case-studies/${caseStudy.slug}`}
         ogImage={caseStudy.image}
       />
 

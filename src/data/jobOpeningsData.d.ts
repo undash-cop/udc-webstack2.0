@@ -1,5 +1,6 @@
 export interface JobOpening {
   id: number;
+  slug: string;
   title: string;
   department: string;
   location: string;
@@ -16,3 +17,4 @@ export interface JobOpening {
 
 declare const jobOpeningsData: JobOpening[];
 export default jobOpeningsData;
+export declare function getJobByParam(param: string | undefined): JobOpening | undefined;

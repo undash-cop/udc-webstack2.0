@@ -190,6 +190,8 @@ const blogHeroPins = {
   'Cloudflare 2024 Service Incident': 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop&auto=format'
 };
 
+import { slugify } from '../utils/slug.js';
+
 const toISO = (date) => date.toISOString().split('T')[0];
 const blogTitleFormats = [
   (incident) => `${incident.name}: What Broke and What Strong Teams Fixed`,
@@ -205,6 +207,7 @@ const generateBlogData = () => {
   let date = new Date(BLOG_START_DATE);
   let id = 1;
   const incidentUsageCount = {};
+  const slugUsed = new Set();
 
   while (date <= BLOG_END_DATE) {
     const incident = incidents[(id - 1) % incidents.length];
@@ -217,10 +220,20 @@ const generateBlogData = () => {
     const incidentImage = blogHeroPins[incident.name] || imagePool[(incidentCount - 1) % imagePool.length];
 
     const formatTitle = blogTitleFormats[(id - 1) % blogTitleFormats.length];
+    const titleStr = formatTitle(incident);
+    const baseSlug = slugify(titleStr) || `post-${id}`;
+    let slug = baseSlug;
+    let slugN = 2;
+    while (slugUsed.has(slug)) {
+      slug = `${baseSlug}-${slugN}`;
+      slugN += 1;
+    }
+    slugUsed.add(slug);
 
     rows.push({
       id,
-      title: formatTitle(incident),
+      slug,
+      title: titleStr,
       excerpt: `What teams can learn from ${incident.name} to improve reliability, security posture, and operational readiness.`,
       content: `
         <p>${incident.summary}</p>
@@ -269,6 +282,14 @@ export const blogData = generateBlogData();
 
 export const getBlogPostById = (id) => {
   return blogData.find(post => post.id === parseInt(id));
+};
+
+/** Resolve by numeric id (legacy URLs) or slug. */
+export const resolveBlogPost = (param) => {
+  if (param == null || param === '') return undefined;
+  const s = String(param);
+  if (/^\d+$/.test(s)) return blogData.find((post) => post.id === parseInt(s, 10));
+  return blogData.find((post) => post.slug === s);
 };
 
 export const getFeaturedBlogPosts = () => {

@@ -1,5 +1,6 @@
 export interface BlogPost {
   id: number;
+  slug: string;
   title: string;
   excerpt: string;
   content: string;
@@ -26,6 +27,7 @@ export interface Category {
 
 export declare const blogData: BlogPost[];
 export declare function getBlogPostById(id: string | number): BlogPost | undefined;
+export declare function resolveBlogPost(param: string | undefined): BlogPost | undefined;
 export declare function getFeaturedBlogPosts(): BlogPost[];
 export declare function getBlogPostsByCategory(category: string): BlogPost[];
 export declare function getBlogPostsByTag(tag: string): BlogPost[];

@@ -69,7 +69,7 @@ function buildDescription(job: JobOpening): string {
 }
 
 function jobPostingObject(job: JobOpening): Record<string, unknown> {
-  const jobPageUrl = siteCanonical(`/job/${job.id}`);
+  const jobPageUrl = siteCanonical(`/job/${job.slug}`);
   const datePosted = postedToDatePosted(job.posted);
   const validThrough = addDays(datePosted, 90);
   const loc = parseLocation(job.location);
@@ -127,7 +127,7 @@ function jobPostingObject(job: JobOpening): Record<string, unknown> {
   return base;
 }
 
-/** Single-role JSON-LD for `/job/:id` (same JobPosting shape as on /careers). */
+/** Single-role JSON-LD for `/job/:slug` (same JobPosting shape as on /careers). */
 export function buildJobDetailStructuredData(job: JobOpening): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
@@ -148,7 +148,7 @@ export function buildCareersStructuredData(jobs: readonly JobOpening[]): Record<
   const itemListElement = jobs.map((job, index) => ({
     '@type': 'ListItem',
     position: index + 1,
-    item: { '@id': `${siteCanonical(`/job/${job.id}`)}#jobposting` },
+    item: { '@id': `${siteCanonical(`/job/${job.slug}`)}#jobposting` },
   }));
 
   return {

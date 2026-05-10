@@ -1,5 +1,6 @@
 export interface CaseStudy {
   id: number;
+  slug: string;
   title: string;
   client: string;
   industry: string;
@@ -48,5 +49,6 @@ export interface CaseStudy {
 
 export declare const caseStudiesData: CaseStudy[];
 export declare function getCaseStudyById(id: string | number): CaseStudy | undefined;
+export declare function resolveCaseStudy(param: string | undefined): CaseStudy | undefined;
 export declare function getFeaturedCaseStudies(): CaseStudy[];
 export declare function getCaseStudiesByIndustry(industry: string): CaseStudy[];

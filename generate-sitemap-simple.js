@@ -56,19 +56,23 @@ const productPages = (companyData.products || []).map((product) =>
 );
 
 const blogPages = blogData.map((post) =>
-  makeUrl(`${baseUrl}/blog/${post.id}`, post.publishedDate || currentDate, 'monthly', 0.75)
+  makeUrl(`${baseUrl}/blog/${post.slug}`, post.publishedDate || currentDate, 'monthly', 0.75)
 );
 
 const caseStudyPages = caseStudiesData.map((study) =>
-  makeUrl(`${baseUrl}/case-studies/${study.id}`, study.lastUpdated || study.publishedDate || currentDate, 'monthly', 0.72)
+  makeUrl(`${baseUrl}/case-studies/${study.slug}`, study.lastUpdated || study.publishedDate || currentDate, 'monthly', 0.72)
 );
 
 const jobPages = (jobOpeningsData || []).map((job) =>
-  makeUrl(`${baseUrl}/job/${job.id}`, currentDate, 'weekly', 0.62)
+  makeUrl(`${baseUrl}/job/${job.slug}`, currentDate, 'weekly', 0.62)
+);
+
+const resourcePages = resourceData.map((r) =>
+  makeUrl(`${baseUrl}/resources/${r.slug}`, r.publishedDate || currentDate, 'monthly', 0.65)
 );
 
 const dedupeMap = new Map();
-[...staticPages, ...productPages, ...blogPages, ...caseStudyPages, ...jobPages].forEach((url) => {
+[...staticPages, ...productPages, ...blogPages, ...caseStudyPages, ...jobPages, ...resourcePages].forEach((url) => {
   dedupeMap.set(url.loc, url);
 });
 const urls = Array.from(dedupeMap.values());

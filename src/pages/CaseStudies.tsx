@@ -141,7 +141,7 @@ const CaseStudies = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {featuredStudies.slice(0, 2).map((study: CaseStudy, i: number) => (
                 <Reveal key={study.id} delay={i * 0.07}>
-                  <Link to={`/case-studies/${study.id}`} className="block group">
+                  <Link to={`/case-studies/${study.slug}`} className="block group">
                     <motion.div
                       whileHover={{ y: -4, borderColor: 'rgba(0,194,255,0.35)' }}
                       transition={{ duration: 0.2 }}
@@ -205,7 +205,7 @@ const CaseStudies = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredStudies.map((study: CaseStudy, i: number) => (
                 <Reveal key={study.id} delay={i * 0.04}>
-                  <Link to={`/case-studies/${study.id}`} className="block group h-full">
+                  <Link to={`/case-studies/${study.slug}`} className="block group h-full">
                     <motion.div
                       whileHover={{ y: -3, borderColor: 'rgba(0,194,255,0.3)' }}
                       transition={{ duration: 0.2 }}

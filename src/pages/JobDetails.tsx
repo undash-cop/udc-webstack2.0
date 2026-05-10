@@ -2,33 +2,33 @@ import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, Briefcase, GraduationCap, ArrowLeft, ArrowRight, CheckCircle, Bookmark, BookmarkCheck } from 'lucide-react';
-import jobOpeningsData from '../data/jobOpeningsData';
+import { getJobByParam } from '../data/jobOpeningsData';
 import { Reveal } from '../components/ui/Reveal';
 import SEOHead from '../components/SEOHead';
 import { siteCanonical } from '../utils/seo';
 import { buildJobDetailStructuredData } from '../utils/careersJobPostingSchema';
 
 interface Job {
-  id: number; title: string; department: string; location: string;
+  id: number; slug: string; title: string; department: string; location: string;
   type: string; experience: string; salary: string; posted: string;
   featured: boolean; urgent: boolean; description: string;
   skills: string[]; responsibilities: string[];
 }
 
 const JobDetails = () => {
-  const { jobId } = useParams();
+  const { slug } = useParams();
   const navigate = useNavigate();
   const [job, setJob] = useState<Job | null>(null);
   const [isSaved, setIsSaved] = useState(false);
   const compensationLabel = 'Competitive (discussed during hiring)';
 
   useEffect(() => {
-    if (jobId) {
-      const found = jobOpeningsData.find(j => j.id === parseInt(jobId));
+    if (slug) {
+      const found = getJobByParam(slug);
       if (found) setJob(found as Job);
       else navigate('/careers');
     }
-  }, [jobId, navigate]);
+  }, [slug, navigate]);
 
   const jobStructuredData = useMemo(
     () => (job ? buildJobDetailStructuredData(job) : undefined),
@@ -52,7 +52,7 @@ const JobDetails = () => {
         title={`${job.title} — Careers at Undash-cop`}
         description={job.description.length > 155 ? `${job.description.slice(0, 152)}…` : job.description}
         keywords={`${job.title}, ${job.department}, careers, Undash-cop, ${job.location}`}
-        canonicalUrl={siteCanonical(`/job/${job.id}`)}
+        canonicalUrl={siteCanonical(`/job/${job.slug}`)}
         structuredData={jobStructuredData}
       />
       {/* Header bar */}
@@ -90,7 +90,7 @@ const JobDetails = () => {
             <div className="flex flex-col sm:flex-row gap-3 lg:min-w-[240px]">
               <motion.button
                 whileTap={{ scale: 0.97 }}
-                onClick={() => navigate(`/apply/${jobId}`)}
+                onClick={() => navigate(`/apply/${job.slug}`)}
                 className="btn-primary flex-1 flex items-center justify-center gap-2"
               >
                 Apply Now <ArrowRight className="w-4 h-4" />
@@ -183,7 +183,7 @@ const JobDetails = () => {
                   Submit your application now and our team will review it within 3-5 business days.
                 </p>
                 <button
-                  onClick={() => navigate(`/apply/${jobId}`)}
+                  onClick={() => navigate(`/apply/${job.slug}`)}
                   className="btn-primary w-full flex items-center justify-center gap-2 text-sm"
                 >
                   Apply Now <ArrowRight className="w-4 h-4" />

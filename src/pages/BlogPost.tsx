@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Eye, Heart, Share2, BookOpen, Tag, ExternalLink } from 'lucide-react';
-import { getBlogPostById, getRelatedPosts, type BlogPost as BlogPostType } from '../data/blogData';
+import { resolveBlogPost, getRelatedPosts, type BlogPost as BlogPostType } from '../data/blogData';
 import SEOHead from '../components/SEOHead';
 import { trackContentView } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
@@ -10,7 +10,7 @@ import { siteCanonical, absolutizeOgImage } from '../utils/seo';
 import { buildBlogPostArticleStructuredData } from '../utils/blogPostArticleSchema';
 
 const BlogPost = () => {
-  const { id } = useParams();
+  const { slug } = useParams();
   const navigate = useNavigate();
   const [post, setPost] = useState<BlogPostType | null>(null);
   const [relatedPosts, setRelatedPosts] = useState<BlogPostType[]>([]);
@@ -18,12 +18,12 @@ const BlogPost = () => {
   const [likes, setLikes] = useState(0);
 
   useEffect(() => {
-    const found = getBlogPostById(id || '0');
+    const found = resolveBlogPost(slug);
     if (found) {
       setPost(found); setLikes(found.likes); trackContentView('blog', String(found.id));
-      setRelatedPosts(getRelatedPosts(parseInt(id || '0'), 3));
+      setRelatedPosts(getRelatedPosts(found.id, 3));
     } else navigate('/blog');
-  }, [id, navigate]);
+  }, [slug, navigate]);
 
   const handleLike = () => { setLikes(p => isLiked ? p - 1 : p + 1); setIsLiked(!isLiked); };
   const handleShare = async () => {
@@ -44,7 +44,7 @@ const BlogPost = () => {
       <SEOHead
         title={post.title}
         description={post.excerpt.length > 160 ? `${post.excerpt.slice(0, 157)}…` : post.excerpt}
-        canonicalUrl={siteCanonical(`/blog/${post.id}`)}
+        canonicalUrl={siteCanonical(`/blog/${post.slug}`)}
         ogImage={absolutizeOgImage(post.image)}
         ogType="article"
         keywords={[post.category, ...post.tags].join(', ')}
@@ -160,7 +160,7 @@ const BlogPost = () => {
             <Reveal className="text-center mb-10"><h3 className="font-display font-bold text-2xl" style={{ color: 'var(--c-text-1)' }}>Related Articles</h3></Reveal>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {relatedPosts.map((rp, i) => (
-                <Reveal key={rp.id} delay={i * 0.07}><Link to={`/blog/${rp.id}`} className="block group">
+                <Reveal key={rp.id} delay={i * 0.07}><Link to={`/blog/${rp.slug}`} className="block group">
                   <div className="rounded-xl overflow-hidden bg-white transition-all duration-200 h-full" style={{ border: '1px solid var(--c-border)' }}
                     onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-blue)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 20px rgba(26,111,232,0.08)'; }}
                     onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border)'; (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}>

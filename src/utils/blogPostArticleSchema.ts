@@ -36,7 +36,7 @@ function wordCountFromText(text: string): number {
  * @see https://developers.google.com/search/docs/appearance/structured-data/article
  */
 export function buildBlogPostArticleStructuredData(post: BlogPost): Record<string, unknown> {
-  const pageUrl = siteCanonical(`/blog/${post.id}`);
+  const pageUrl = siteCanonical(`/blog/${post.slug}`);
   const articleId = `${pageUrl}#article`;
   const imageUrl = absolutizeOgImage(post.image);
   const logoUrl = `${SITE_ORIGIN}/logo.png`;

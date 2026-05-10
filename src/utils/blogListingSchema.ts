@@ -20,7 +20,7 @@ export function buildBlogListingStructuredData(posts: readonly BlogPost[]): Reco
   const listId = `${blogUrl}#articlelist`;
 
   const itemListElement = posts.map((post, index) => {
-    const postUrl = siteCanonical(`/blog/${post.id}`);
+    const postUrl = siteCanonical(`/blog/${post.slug}`);
     return {
       '@type': 'ListItem',
       position: index + 1,
@@ -58,7 +58,7 @@ export function buildBlogListingStructuredData(posts: readonly BlogPost[]): Reco
           url: SITE_ORIGIN,
           logo: `${SITE_ORIGIN}/logo.png`,
         },
-        blogPost: posts.map((p) => ({ '@id': `${siteCanonical(`/blog/${p.id}`)}#article` })),
+        blogPost: posts.map((p) => ({ '@id': `${siteCanonical(`/blog/${p.slug}`)}#article` })),
       },
       {
         '@type': 'ItemList',

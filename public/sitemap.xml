@@ -169,1395 +169,1539 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/153</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-6</loc>
     <lastmod>2026-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/152</loc>
+    <loc>https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-6</loc>
     <lastmod>2026-04-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/151</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-6</loc>
     <lastmod>2026-04-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/150</loc>
+    <loc>https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-5</loc>
     <lastmod>2026-03-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/149</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-5</loc>
     <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/148</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-5</loc>
     <lastmod>2026-02-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/147</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-5</loc>
     <lastmod>2026-02-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/146</loc>
+    <loc>https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-5</loc>
     <lastmod>2026-01-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/145</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-5</loc>
     <lastmod>2026-01-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/144</loc>
+    <loc>https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-5</loc>
     <lastmod>2025-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/143</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-revisited-playbooks-for-faster-recovery-5</loc>
     <lastmod>2025-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/142</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228-5</loc>
     <lastmod>2025-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/141</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-and-the-new-rules-of-production-readiness-5</loc>
     <lastmod>2025-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/140</loc>
+    <loc>https://undash-cop.com/blog/inside-change-healthcare-ransomware-incident-2024-a-practical-reliability-brief-5</loc>
     <lastmod>2025-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/139</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-what-broke-and-what-strong-teams-fixed-5</loc>
     <lastmod>2025-10-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/138</loc>
+    <loc>https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide-5</loc>
     <lastmod>2025-10-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/137</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-revisited-playbooks-for-faster-recovery-5</loc>
     <lastmod>2025-09-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/136</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022-5</loc>
     <lastmod>2025-09-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/135</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-and-the-new-rules-of-production-readiness-5</loc>
     <lastmod>2025-08-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/134</loc>
+    <loc>https://undash-cop.com/blog/inside-facebookmeta-service-outage-2021-a-practical-reliability-brief-5</loc>
     <lastmod>2025-08-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/133</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-what-broke-and-what-strong-teams-fixed-5</loc>
     <lastmod>2025-07-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/132</loc>
+    <loc>https://undash-cop.com/blog/from-log4shell-cve-2021-44228-to-better-systems-a-field-guide-5</loc>
     <lastmod>2025-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/131</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-5</loc>
     <lastmod>2025-06-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/130</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-5</loc>
     <lastmod>2025-06-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/129</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-5</loc>
     <lastmod>2025-05-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/128</loc>
+    <loc>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-5</loc>
     <lastmod>2025-05-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/127</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-5</loc>
     <lastmod>2025-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/126</loc>
+    <loc>https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-5</loc>
     <lastmod>2025-04-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/125</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-5</loc>
     <lastmod>2025-04-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/124</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-5</loc>
     <lastmod>2025-03-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/123</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-5</loc>
     <lastmod>2025-03-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/122</loc>
+    <loc>https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-5</loc>
     <lastmod>2025-02-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/121</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-5</loc>
     <lastmod>2025-02-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/120</loc>
+    <loc>https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-4</loc>
     <lastmod>2025-01-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/119</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-4</loc>
     <lastmod>2025-01-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/118</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-4</loc>
     <lastmod>2024-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/117</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-4</loc>
     <lastmod>2024-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/116</loc>
+    <loc>https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-4</loc>
     <lastmod>2024-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/115</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-4</loc>
     <lastmod>2024-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/114</loc>
+    <loc>https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-4</loc>
     <lastmod>2024-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/113</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-revisited-playbooks-for-faster-recovery-4</loc>
     <lastmod>2024-10-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/112</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228-4</loc>
     <lastmod>2024-10-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/111</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-and-the-new-rules-of-production-readiness-4</loc>
     <lastmod>2024-09-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/110</loc>
+    <loc>https://undash-cop.com/blog/inside-change-healthcare-ransomware-incident-2024-a-practical-reliability-brief-4</loc>
     <lastmod>2024-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/109</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-what-broke-and-what-strong-teams-fixed-4</loc>
     <lastmod>2024-08-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/108</loc>
+    <loc>https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide-4</loc>
     <lastmod>2024-08-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/107</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-revisited-playbooks-for-faster-recovery-4</loc>
     <lastmod>2024-07-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/106</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022-4</loc>
     <lastmod>2024-07-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/105</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-and-the-new-rules-of-production-readiness-4</loc>
     <lastmod>2024-06-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/104</loc>
+    <loc>https://undash-cop.com/blog/inside-facebookmeta-service-outage-2021-a-practical-reliability-brief-4</loc>
     <lastmod>2024-06-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/103</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-what-broke-and-what-strong-teams-fixed-4</loc>
     <lastmod>2024-05-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/102</loc>
+    <loc>https://undash-cop.com/blog/from-log4shell-cve-2021-44228-to-better-systems-a-field-guide-4</loc>
     <lastmod>2024-05-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/101</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-4</loc>
     <lastmod>2024-05-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/100</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-4</loc>
     <lastmod>2024-04-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/99</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-4</loc>
     <lastmod>2024-04-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/98</loc>
+    <loc>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-4</loc>
     <lastmod>2024-03-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/97</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-4</loc>
     <lastmod>2024-03-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/96</loc>
+    <loc>https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-4</loc>
     <lastmod>2024-02-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/95</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-4</loc>
     <lastmod>2024-02-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/94</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-4</loc>
     <lastmod>2024-01-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/93</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-4</loc>
     <lastmod>2024-01-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/92</loc>
+    <loc>https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-4</loc>
     <lastmod>2023-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/91</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-4</loc>
     <lastmod>2023-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/90</loc>
+    <loc>https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-3</loc>
     <lastmod>2023-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/89</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-3</loc>
     <lastmod>2023-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/88</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-3</loc>
     <lastmod>2023-11-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/87</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-3</loc>
     <lastmod>2023-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/86</loc>
+    <loc>https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-3</loc>
     <lastmod>2023-10-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/85</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-3</loc>
     <lastmod>2023-09-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/84</loc>
+    <loc>https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-3</loc>
     <lastmod>2023-09-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/83</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-revisited-playbooks-for-faster-recovery-3</loc>
     <lastmod>2023-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/82</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228-3</loc>
     <lastmod>2023-08-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/81</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-and-the-new-rules-of-production-readiness-3</loc>
     <lastmod>2023-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/80</loc>
+    <loc>https://undash-cop.com/blog/inside-change-healthcare-ransomware-incident-2024-a-practical-reliability-brief-3</loc>
     <lastmod>2023-07-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/79</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-what-broke-and-what-strong-teams-fixed-3</loc>
     <lastmod>2023-06-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/78</loc>
+    <loc>https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide-3</loc>
     <lastmod>2023-06-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/77</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-revisited-playbooks-for-faster-recovery-3</loc>
     <lastmod>2023-06-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/76</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022-3</loc>
     <lastmod>2023-05-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/75</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-and-the-new-rules-of-production-readiness-3</loc>
     <lastmod>2023-05-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/74</loc>
+    <loc>https://undash-cop.com/blog/inside-facebookmeta-service-outage-2021-a-practical-reliability-brief-3</loc>
     <lastmod>2023-04-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/73</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-what-broke-and-what-strong-teams-fixed-3</loc>
     <lastmod>2023-04-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/72</loc>
+    <loc>https://undash-cop.com/blog/from-log4shell-cve-2021-44228-to-better-systems-a-field-guide-3</loc>
     <lastmod>2023-03-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/71</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-3</loc>
     <lastmod>2023-03-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/70</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-3</loc>
     <lastmod>2023-02-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/69</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-3</loc>
     <lastmod>2023-02-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/68</loc>
+    <loc>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-3</loc>
     <lastmod>2023-01-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/67</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-3</loc>
     <lastmod>2023-01-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/66</loc>
+    <loc>https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-3</loc>
     <lastmod>2022-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/65</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-3</loc>
     <lastmod>2022-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/64</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-3</loc>
     <lastmod>2022-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/63</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-3</loc>
     <lastmod>2022-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/62</loc>
+    <loc>https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-3</loc>
     <lastmod>2022-11-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/61</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-3</loc>
     <lastmod>2022-10-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/60</loc>
+    <loc>https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-2</loc>
     <lastmod>2022-10-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/59</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-2</loc>
     <lastmod>2022-09-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/58</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-2</loc>
     <lastmod>2022-09-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/57</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-2</loc>
     <lastmod>2022-08-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/56</loc>
+    <loc>https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-2</loc>
     <lastmod>2022-08-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/55</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-2</loc>
     <lastmod>2022-07-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/54</loc>
+    <loc>https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-2</loc>
     <lastmod>2022-07-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/53</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-revisited-playbooks-for-faster-recovery-2</loc>
     <lastmod>2022-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/52</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228-2</loc>
     <lastmod>2022-06-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/51</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-and-the-new-rules-of-production-readiness-2</loc>
     <lastmod>2022-06-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/50</loc>
+    <loc>https://undash-cop.com/blog/inside-change-healthcare-ransomware-incident-2024-a-practical-reliability-brief-2</loc>
     <lastmod>2022-05-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/49</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-what-broke-and-what-strong-teams-fixed-2</loc>
     <lastmod>2022-05-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/48</loc>
+    <loc>https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide-2</loc>
     <lastmod>2022-04-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/47</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-revisited-playbooks-for-faster-recovery-2</loc>
     <lastmod>2022-04-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/46</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022-2</loc>
     <lastmod>2022-03-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/45</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-and-the-new-rules-of-production-readiness-2</loc>
     <lastmod>2022-03-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/44</loc>
+    <loc>https://undash-cop.com/blog/inside-facebookmeta-service-outage-2021-a-practical-reliability-brief-2</loc>
     <lastmod>2022-02-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/43</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-what-broke-and-what-strong-teams-fixed-2</loc>
     <lastmod>2022-02-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/42</loc>
+    <loc>https://undash-cop.com/blog/from-log4shell-cve-2021-44228-to-better-systems-a-field-guide-2</loc>
     <lastmod>2022-01-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/41</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-2</loc>
     <lastmod>2022-01-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/40</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-2</loc>
     <lastmod>2021-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/39</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-2</loc>
     <lastmod>2021-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/38</loc>
+    <loc>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-2</loc>
     <lastmod>2021-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/37</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-2</loc>
     <lastmod>2021-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/36</loc>
+    <loc>https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-2</loc>
     <lastmod>2021-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/35</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-2</loc>
     <lastmod>2021-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/34</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-2</loc>
     <lastmod>2021-10-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/33</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-2</loc>
     <lastmod>2021-09-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/32</loc>
+    <loc>https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-2</loc>
     <lastmod>2021-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/31</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-2</loc>
     <lastmod>2021-08-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/30</loc>
+    <loc>https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide</loc>
     <lastmod>2021-08-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/29</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery</loc>
     <lastmod>2021-07-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/28</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident</loc>
     <lastmod>2021-07-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/27</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness</loc>
     <lastmod>2021-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/26</loc>
+    <loc>https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief</loc>
     <lastmod>2021-06-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/25</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed</loc>
     <lastmod>2021-06-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/24</loc>
+    <loc>https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide</loc>
     <lastmod>2021-05-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/23</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-revisited-playbooks-for-faster-recovery</loc>
     <lastmod>2021-05-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/22</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228</loc>
     <lastmod>2021-04-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/21</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-and-the-new-rules-of-production-readiness</loc>
     <lastmod>2021-04-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/20</loc>
+    <loc>https://undash-cop.com/blog/inside-change-healthcare-ransomware-incident-2024-a-practical-reliability-brief</loc>
     <lastmod>2021-03-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/19</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-what-broke-and-what-strong-teams-fixed</loc>
     <lastmod>2021-03-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/18</loc>
+    <loc>https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide</loc>
     <lastmod>2021-02-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/17</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-revisited-playbooks-for-faster-recovery</loc>
     <lastmod>2021-02-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/16</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022</loc>
     <lastmod>2021-01-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/15</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-and-the-new-rules-of-production-readiness</loc>
     <lastmod>2021-01-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/14</loc>
+    <loc>https://undash-cop.com/blog/inside-facebookmeta-service-outage-2021-a-practical-reliability-brief</loc>
     <lastmod>2021-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/13</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-what-broke-and-what-strong-teams-fixed</loc>
     <lastmod>2020-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/12</loc>
+    <loc>https://undash-cop.com/blog/from-log4shell-cve-2021-44228-to-better-systems-a-field-guide</loc>
     <lastmod>2020-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/11</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery</loc>
     <lastmod>2020-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/10</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024</loc>
     <lastmod>2020-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/9</loc>
+    <loc>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness</loc>
     <lastmod>2020-10-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/8</loc>
+    <loc>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief</loc>
     <lastmod>2020-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/7</loc>
+    <loc>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed</loc>
     <lastmod>2020-09-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/6</loc>
+    <loc>https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide</loc>
     <lastmod>2020-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/5</loc>
+    <loc>https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery</loc>
     <lastmod>2020-08-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/4</loc>
+    <loc>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021</loc>
     <lastmod>2020-08-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/3</loc>
+    <loc>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness</loc>
     <lastmod>2020-07-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/2</loc>
+    <loc>https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief</loc>
     <lastmod>2020-07-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/1</loc>
+    <loc>https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed</loc>
     <lastmod>2020-07-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/71</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2026-05</loc>
     <lastmod>2026-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/70</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2026-04</loc>
     <lastmod>2026-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/69</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2026-03</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/68</loc>
+    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2026-02</loc>
     <lastmod>2026-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/67</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2026-01</loc>
     <lastmod>2026-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/66</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2025-12</loc>
     <lastmod>2025-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/65</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2025-11</loc>
     <lastmod>2025-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/64</loc>
+    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2025-10</loc>
     <lastmod>2025-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/63</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2025-09</loc>
     <lastmod>2025-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/62</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2025-08</loc>
     <lastmod>2025-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/61</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2025-07</loc>
     <lastmod>2025-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/60</loc>
+    <loc>https://undash-cop.com/case-studies/e-commerce-catalog-checkout-modernization-playbook-architecture-to-operations-2025-06</loc>
     <lastmod>2025-06-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/59</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2025-05</loc>
     <lastmod>2025-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/58</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2025-04</loc>
     <lastmod>2025-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/57</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2025-03</loc>
     <lastmod>2025-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/56</loc>
+    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2025-02</loc>
     <lastmod>2025-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/55</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2025-01</loc>
     <lastmod>2025-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/54</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2024-12</loc>
     <lastmod>2024-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/53</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2024-11</loc>
     <lastmod>2024-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/52</loc>
+    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2024-10</loc>
     <lastmod>2024-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/51</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2024-09</loc>
     <lastmod>2024-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/50</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2024-08</loc>
     <lastmod>2024-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/49</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2024-07</loc>
     <lastmod>2024-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/48</loc>
+    <loc>https://undash-cop.com/case-studies/e-commerce-catalog-checkout-modernization-playbook-architecture-to-operations-2024-06</loc>
     <lastmod>2024-06-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/47</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2024-05</loc>
     <lastmod>2024-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/46</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2024-04</loc>
     <lastmod>2024-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/45</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2024-03</loc>
     <lastmod>2024-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/44</loc>
+    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2024-02</loc>
     <lastmod>2024-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/43</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2024-01</loc>
     <lastmod>2024-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/42</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2023-12</loc>
     <lastmod>2023-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/41</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2023-11</loc>
     <lastmod>2023-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/40</loc>
+    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2023-10</loc>
     <lastmod>2023-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/39</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2023-09</loc>
     <lastmod>2023-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/38</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2023-08</loc>
     <lastmod>2023-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/37</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2023-07</loc>
     <lastmod>2023-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/36</loc>
+    <loc>https://undash-cop.com/case-studies/e-commerce-catalog-checkout-modernization-playbook-architecture-to-operations-2023-06</loc>
     <lastmod>2023-06-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/35</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2023-05</loc>
     <lastmod>2023-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/34</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2023-04</loc>
     <lastmod>2023-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/33</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2023-03</loc>
     <lastmod>2023-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/32</loc>
+    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2023-02</loc>
     <lastmod>2023-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/31</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2023-01</loc>
     <lastmod>2023-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/30</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2022-12</loc>
     <lastmod>2022-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/29</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2022-11</loc>
     <lastmod>2022-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/28</loc>
+    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2022-10</loc>
     <lastmod>2022-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/27</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2022-09</loc>
     <lastmod>2022-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/26</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2022-08</loc>
     <lastmod>2022-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/25</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2022-07</loc>
     <lastmod>2022-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/24</loc>
+    <loc>https://undash-cop.com/case-studies/e-commerce-catalog-checkout-modernization-playbook-architecture-to-operations-2022-06</loc>
     <lastmod>2022-06-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/23</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2022-05</loc>
     <lastmod>2022-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/22</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2022-04</loc>
     <lastmod>2022-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/21</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2022-03</loc>
     <lastmod>2022-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/20</loc>
+    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2022-02</loc>
     <lastmod>2022-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/19</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2022-01</loc>
     <lastmod>2022-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/18</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2021-12</loc>
     <lastmod>2021-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/17</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2021-11</loc>
     <lastmod>2021-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/16</loc>
+    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2021-10</loc>
     <lastmod>2021-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/15</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2021-09</loc>
     <lastmod>2021-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/14</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2021-08</loc>
     <lastmod>2021-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/13</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2021-07</loc>
     <lastmod>2021-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/12</loc>
+    <loc>https://undash-cop.com/case-studies/e-commerce-catalog-checkout-modernization-playbook-architecture-to-operations-2021-06</loc>
     <lastmod>2021-06-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/11</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-outcomes-tradeoffs-and-lessons-2021-05</loc>
     <lastmod>2021-05-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/10</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-finance-ops-billing-automation-in-production-2021-04</loc>
     <lastmod>2021-04-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/9</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-implementation-review-2021-03</loc>
     <lastmod>2021-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/8</loc>
+    <loc>https://undash-cop.com/case-studies/global-service-resilience-program-playbook-architecture-to-operations-2021-02</loc>
     <lastmod>2021-02-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/7</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-outcomes-tradeoffs-and-lessons-2021-01</loc>
     <lastmod>2021-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/6</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-e-commerce-catalog-checkout-modernization-in-production-2020-12</loc>
     <lastmod>2020-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/5</loc>
+    <loc>https://undash-cop.com/case-studies/erp-style-hr-operations-hub-implementation-review-2020-11</loc>
     <lastmod>2020-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/4</loc>
+    <loc>https://undash-cop.com/case-studies/finance-ops-billing-automation-playbook-architecture-to-operations-2020-10</loc>
     <lastmod>2020-10-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/3</loc>
+    <loc>https://undash-cop.com/case-studies/travel-marketplace-booking-platform-outcomes-tradeoffs-and-lessons-2020-09</loc>
     <lastmod>2020-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/2</loc>
+    <loc>https://undash-cop.com/case-studies/how-we-delivered-global-service-resilience-program-in-production-2020-08</loc>
     <lastmod>2020-08-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/1</loc>
+    <loc>https://undash-cop.com/case-studies/zero-trust-security-transformation-implementation-review-2020-07</loc>
     <lastmod>2020-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/job/1</loc>
+    <loc>https://undash-cop.com/job/senior-full-stack-developer</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.62</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/job/2</loc>
+    <loc>https://undash-cop.com/job/product-manager</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.62</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/job/3</loc>
+    <loc>https://undash-cop.com/job/uxui-designer</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.62</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/job/4</loc>
+    <loc>https://undash-cop.com/job/devops-engineer</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.62</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/job/5</loc>
+    <loc>https://undash-cop.com/job/marketing-manager</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.62</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/job/6</loc>
+    <loc>https://undash-cop.com/job/data-scientist</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.62</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/job/7</loc>
+    <loc>https://undash-cop.com/job/customer-success-manager</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.62</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/job/8</loc>
+    <loc>https://undash-cop.com/job/frontend-developer-intern</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.62</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/operational-toolkit-quarterly-risk-review-deck-q2-2026</loc>
+    <lastmod>2026-04-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/secure-dependency-management-guide-applied-field-version-q1-2026</loc>
+    <lastmod>2026-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/reliability-postmortem-workbook-for-engineering-leaders-q4-2025</loc>
+    <lastmod>2025-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/incident-response-playbook-quarterly-edition-q3-2025</loc>
+    <lastmod>2025-07-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/operational-toolkit-quarterly-risk-review-deck-q2-2025</loc>
+    <lastmod>2025-04-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/secure-dependency-management-guide-applied-field-version-q1-2025</loc>
+    <lastmod>2025-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/reliability-postmortem-workbook-for-engineering-leaders-q4-2024</loc>
+    <lastmod>2024-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/incident-response-playbook-quarterly-edition-q3-2024</loc>
+    <lastmod>2024-07-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/operational-toolkit-quarterly-risk-review-deck-q2-2024</loc>
+    <lastmod>2024-04-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/secure-dependency-management-guide-applied-field-version-q1-2024</loc>
+    <lastmod>2024-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/reliability-postmortem-workbook-for-engineering-leaders-q4-2023</loc>
+    <lastmod>2023-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/incident-response-playbook-quarterly-edition-q3-2023</loc>
+    <lastmod>2023-07-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/operational-toolkit-quarterly-risk-review-deck-q2-2023</loc>
+    <lastmod>2023-04-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/secure-dependency-management-guide-applied-field-version-q1-2023</loc>
+    <lastmod>2023-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/reliability-postmortem-workbook-for-engineering-leaders-q4-2022</loc>
+    <lastmod>2022-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/incident-response-playbook-quarterly-edition-q3-2022</loc>
+    <lastmod>2022-07-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/operational-toolkit-quarterly-risk-review-deck-q2-2022</loc>
+    <lastmod>2022-04-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/secure-dependency-management-guide-applied-field-version-q1-2022</loc>
+    <lastmod>2022-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/reliability-postmortem-workbook-for-engineering-leaders-q4-2021</loc>
+    <lastmod>2021-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/incident-response-playbook-quarterly-edition-q3-2021</loc>
+    <lastmod>2021-07-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/operational-toolkit-quarterly-risk-review-deck-q2-2021</loc>
+    <lastmod>2021-04-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/secure-dependency-management-guide-applied-field-version-q1-2021</loc>
+    <lastmod>2021-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/reliability-postmortem-workbook-for-engineering-leaders-q4-2020</loc>
+    <lastmod>2020-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/resources/incident-response-playbook-quarterly-edition-q3-2020</loc>
+    <lastmod>2020-07-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
   </url>
 </urlset>

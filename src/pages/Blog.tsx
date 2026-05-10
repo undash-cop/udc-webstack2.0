@@ -210,7 +210,7 @@ const Blog = () => {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {featuredPosts.map((post: BlogPost, i: number) => (
                 <Reveal key={post.id} delay={Math.min(i * 0.06, 0.3)}>
-                  <Link to={`/blog/${post.id}`} className="block group h-full">
+                  <Link to={`/blog/${post.slug}`} className="block group h-full">
                     <div
                       className="rounded-2xl overflow-hidden h-full transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
                       style={{
@@ -307,7 +307,7 @@ const Blog = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredPosts.map((post: BlogPost, i: number) => (
                 <Reveal key={post.id} delay={Math.min(i * 0.04, 0.36)}>
-                  <Link to={`/blog/${post.id}`} className="block group h-full">
+                  <Link to={`/blog/${post.slug}`} className="block group h-full">
                     <div
                       className="rounded-2xl overflow-hidden h-full flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
                       style={{
