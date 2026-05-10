@@ -21,7 +21,7 @@
     "upgrade:node22": "bash scripts/upgrade-to-node22.sh",
     "optimize:images": "node optimize-images.js",
     "generate:sitemap": "node generate-sitemap-simple.js",
-    "build:optimized": "npm run optimize:images && tsc -b && vite build",
+    "build:optimized": "npm run optimize:images && node generate-sitemap-simple.js && tsc -b && vite build",
     "build:analyze": "npm run build && npx vite-bundle-analyzer dist/assets/*.js",
     "worker:dev": "cd workers && wrangler dev",
     "worker:deploy": "cd workers && wrangler deploy",

@@ -5,6 +5,7 @@ import companyData from './src/data/companyData.js';
 import { blogData } from './src/data/blogData.js';
 import { caseStudiesData } from './src/data/caseStudiesData.js';
 import { resourceData } from './src/data/resourceData.js';
+import jobOpeningsData from './src/data/jobOpeningsData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,6 +42,9 @@ const staticPages = [
   makeUrl(`${baseUrl}/book-demo`, currentDate, 'monthly', 0.72),
   makeUrl(`${baseUrl}/careers`, currentDate, 'weekly', 0.7),
   makeUrl(`${baseUrl}/support`, currentDate, 'monthly', 0.6),
+  makeUrl(`${baseUrl}/status`, currentDate, 'weekly', 0.55),
+  makeUrl(`${baseUrl}/ai`, currentDate, 'monthly', 0.75),
+  makeUrl(`${baseUrl}/send-resume`, currentDate, 'monthly', 0.55),
   makeUrl(`${baseUrl}/privacy-policy`, currentDate, 'yearly', 0.3),
   makeUrl(`${baseUrl}/terms-and-conditions`, currentDate, 'yearly', 0.3),
   makeUrl(`${baseUrl}/refund-policy`, currentDate, 'yearly', 0.3),
@@ -59,8 +63,12 @@ const caseStudyPages = caseStudiesData.map((study) =>
   makeUrl(`${baseUrl}/case-studies/${study.id}`, study.lastUpdated || study.publishedDate || currentDate, 'monthly', 0.72)
 );
 
+const jobPages = (jobOpeningsData || []).map((job) =>
+  makeUrl(`${baseUrl}/job/${job.id}`, currentDate, 'weekly', 0.62)
+);
+
 const dedupeMap = new Map();
-[...staticPages, ...productPages, ...blogPages, ...caseStudyPages].forEach((url) => {
+[...staticPages, ...productPages, ...blogPages, ...caseStudyPages, ...jobPages].forEach((url) => {
   dedupeMap.set(url.loc, url);
 });
 const urls = Array.from(dedupeMap.values());
