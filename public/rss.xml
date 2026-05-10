@@ -1,0 +1,817 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Undash-cop Blog</title>
+    <link>https://undash-cop.com/blog</link>
+    <description>Engineering, security, and reliability insights from Undash-cop Private Limited.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 10 May 2026 06:50:29 GMT</lastBuildDate>
+    <atom:link href="https://undash-cop.com/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://undash-cop.com/atom.xml" rel="alternate" type="application/atom+xml" title="Atom feed" />
+    <image>
+      <url>https://undash-cop.com/logo-64.webp</url>
+      <title>Undash-cop</title>
+      <link>https://undash-cop.com/</link>
+    </image>
+    
+    <item>
+      <title>Fastly Global CDN Outage (2021) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-6</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-6</guid>
+      <pubDate>Fri, 01 May 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Log4Shell (CVE-2021-44228): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-6</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-6</guid>
+      <pubDate>Fri, 17 Apr 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Log4Shell (CVE-2021-44228) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>SolarWinds Supply Chain Attack: What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-6</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-6</guid>
+      <pubDate>Fri, 03 Apr 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Change Healthcare Ransomware Incident (2024) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-5</guid>
+      <pubDate>Fri, 20 Mar 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>CrowdStrike Falcon Update Incident (2024) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-5</guid>
+      <pubDate>Fri, 06 Mar 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Cloudflare 2024 Service Incident</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-5</guid>
+      <pubDate>Fri, 20 Feb 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>MOVEit Transfer Exploitation (2023) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-5</guid>
+      <pubDate>Fri, 06 Feb 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside LastPass Security Incidents (2022): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-5</guid>
+      <pubDate>Fri, 23 Jan 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Okta Support System Breach (2022): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-5</guid>
+      <pubDate>Fri, 09 Jan 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Facebook/Meta Service Outage (2021) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-5</guid>
+      <pubDate>Fri, 26 Dec 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Fastly Global CDN Outage (2021) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-revisited-playbooks-for-faster-recovery-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/fastly-global-cdn-outage-2021-revisited-playbooks-for-faster-recovery-5</guid>
+      <pubDate>Fri, 12 Dec 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Log4Shell (CVE-2021-44228)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228-5</guid>
+      <pubDate>Fri, 28 Nov 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Log4Shell (CVE-2021-44228) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>SolarWinds Supply Chain Attack and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/solarwinds-supply-chain-attack-and-the-new-rules-of-production-readiness-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-and-the-new-rules-of-production-readiness-5</guid>
+      <pubDate>Fri, 14 Nov 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Change Healthcare Ransomware Incident (2024): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-change-healthcare-ransomware-incident-2024-a-practical-reliability-brief-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-change-healthcare-ransomware-incident-2024-a-practical-reliability-brief-5</guid>
+      <pubDate>Fri, 31 Oct 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>CrowdStrike Falcon Update Incident (2024): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-what-broke-and-what-strong-teams-fixed-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-what-broke-and-what-strong-teams-fixed-5</guid>
+      <pubDate>Fri, 17 Oct 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Cloudflare 2024 Service Incident to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide-5</guid>
+      <pubDate>Fri, 03 Oct 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>MOVEit Transfer Exploitation (2023) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-revisited-playbooks-for-faster-recovery-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-revisited-playbooks-for-faster-recovery-5</guid>
+      <pubDate>Fri, 19 Sep 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from LastPass Security Incidents (2022)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022-5</guid>
+      <pubDate>Fri, 05 Sep 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Okta Support System Breach (2022) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/okta-support-system-breach-2022-and-the-new-rules-of-production-readiness-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/okta-support-system-breach-2022-and-the-new-rules-of-production-readiness-5</guid>
+      <pubDate>Fri, 22 Aug 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Facebook/Meta Service Outage (2021): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-facebookmeta-service-outage-2021-a-practical-reliability-brief-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-facebookmeta-service-outage-2021-a-practical-reliability-brief-5</guid>
+      <pubDate>Fri, 08 Aug 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Fastly Global CDN Outage (2021): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-what-broke-and-what-strong-teams-fixed-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/fastly-global-cdn-outage-2021-what-broke-and-what-strong-teams-fixed-5</guid>
+      <pubDate>Fri, 25 Jul 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Log4Shell (CVE-2021-44228) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-log4shell-cve-2021-44228-to-better-systems-a-field-guide-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-log4shell-cve-2021-44228-to-better-systems-a-field-guide-5</guid>
+      <pubDate>Fri, 11 Jul 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Log4Shell (CVE-2021-44228) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>SolarWinds Supply Chain Attack Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-5</guid>
+      <pubDate>Fri, 27 Jun 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Change Healthcare Ransomware Incident (2024)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-5</guid>
+      <pubDate>Fri, 13 Jun 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>CrowdStrike Falcon Update Incident (2024) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-5</guid>
+      <pubDate>Fri, 30 May 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Cloudflare 2024 Service Incident: A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-5</guid>
+      <pubDate>Fri, 16 May 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>MOVEit Transfer Exploitation (2023): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-5</guid>
+      <pubDate>Fri, 02 May 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From LastPass Security Incidents (2022) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-5</guid>
+      <pubDate>Fri, 18 Apr 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Okta Support System Breach (2022) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-5</guid>
+      <pubDate>Fri, 04 Apr 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Facebook/Meta Service Outage (2021)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-5</guid>
+      <pubDate>Fri, 21 Mar 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Fastly Global CDN Outage (2021) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-5</guid>
+      <pubDate>Fri, 07 Mar 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Log4Shell (CVE-2021-44228): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-5</guid>
+      <pubDate>Fri, 21 Feb 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Log4Shell (CVE-2021-44228) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>SolarWinds Supply Chain Attack: What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-5</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-5</guid>
+      <pubDate>Fri, 07 Feb 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Change Healthcare Ransomware Incident (2024) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-4</guid>
+      <pubDate>Fri, 24 Jan 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>CrowdStrike Falcon Update Incident (2024) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-4</guid>
+      <pubDate>Fri, 10 Jan 2025 00:00:00 GMT</pubDate>
+      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Cloudflare 2024 Service Incident</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-4</guid>
+      <pubDate>Fri, 27 Dec 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>MOVEit Transfer Exploitation (2023) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-4</guid>
+      <pubDate>Fri, 13 Dec 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside LastPass Security Incidents (2022): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-4</guid>
+      <pubDate>Fri, 29 Nov 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Okta Support System Breach (2022): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-4</guid>
+      <pubDate>Fri, 15 Nov 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Facebook/Meta Service Outage (2021) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-4</guid>
+      <pubDate>Fri, 01 Nov 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Fastly Global CDN Outage (2021) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-revisited-playbooks-for-faster-recovery-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/fastly-global-cdn-outage-2021-revisited-playbooks-for-faster-recovery-4</guid>
+      <pubDate>Fri, 18 Oct 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Log4Shell (CVE-2021-44228)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228-4</guid>
+      <pubDate>Fri, 04 Oct 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Log4Shell (CVE-2021-44228) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>SolarWinds Supply Chain Attack and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/solarwinds-supply-chain-attack-and-the-new-rules-of-production-readiness-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-and-the-new-rules-of-production-readiness-4</guid>
+      <pubDate>Fri, 20 Sep 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Change Healthcare Ransomware Incident (2024): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-change-healthcare-ransomware-incident-2024-a-practical-reliability-brief-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-change-healthcare-ransomware-incident-2024-a-practical-reliability-brief-4</guid>
+      <pubDate>Fri, 06 Sep 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>CrowdStrike Falcon Update Incident (2024): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-what-broke-and-what-strong-teams-fixed-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-what-broke-and-what-strong-teams-fixed-4</guid>
+      <pubDate>Fri, 23 Aug 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Cloudflare 2024 Service Incident to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide-4</guid>
+      <pubDate>Fri, 09 Aug 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>MOVEit Transfer Exploitation (2023) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-revisited-playbooks-for-faster-recovery-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-revisited-playbooks-for-faster-recovery-4</guid>
+      <pubDate>Fri, 26 Jul 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from LastPass Security Incidents (2022)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022-4</guid>
+      <pubDate>Fri, 12 Jul 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Okta Support System Breach (2022) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/okta-support-system-breach-2022-and-the-new-rules-of-production-readiness-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/okta-support-system-breach-2022-and-the-new-rules-of-production-readiness-4</guid>
+      <pubDate>Fri, 28 Jun 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Facebook/Meta Service Outage (2021): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-facebookmeta-service-outage-2021-a-practical-reliability-brief-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-facebookmeta-service-outage-2021-a-practical-reliability-brief-4</guid>
+      <pubDate>Fri, 14 Jun 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Fastly Global CDN Outage (2021): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-what-broke-and-what-strong-teams-fixed-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/fastly-global-cdn-outage-2021-what-broke-and-what-strong-teams-fixed-4</guid>
+      <pubDate>Fri, 31 May 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Log4Shell (CVE-2021-44228) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-log4shell-cve-2021-44228-to-better-systems-a-field-guide-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-log4shell-cve-2021-44228-to-better-systems-a-field-guide-4</guid>
+      <pubDate>Fri, 17 May 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Log4Shell (CVE-2021-44228) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>SolarWinds Supply Chain Attack Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-4</guid>
+      <pubDate>Fri, 03 May 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Change Healthcare Ransomware Incident (2024)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-4</guid>
+      <pubDate>Fri, 19 Apr 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>CrowdStrike Falcon Update Incident (2024) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-4</guid>
+      <pubDate>Fri, 05 Apr 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Cloudflare 2024 Service Incident: A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-4</guid>
+      <pubDate>Fri, 22 Mar 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>MOVEit Transfer Exploitation (2023): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-4</guid>
+      <pubDate>Fri, 08 Mar 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From LastPass Security Incidents (2022) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-4</guid>
+      <pubDate>Fri, 23 Feb 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Okta Support System Breach (2022) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-4</guid>
+      <pubDate>Fri, 09 Feb 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Facebook/Meta Service Outage (2021)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-4</guid>
+      <pubDate>Fri, 26 Jan 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Fastly Global CDN Outage (2021) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-4</guid>
+      <pubDate>Fri, 12 Jan 2024 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Log4Shell (CVE-2021-44228): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-4</guid>
+      <pubDate>Fri, 29 Dec 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Log4Shell (CVE-2021-44228) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>SolarWinds Supply Chain Attack: What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-4</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-4</guid>
+      <pubDate>Fri, 15 Dec 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Change Healthcare Ransomware Incident (2024) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-3</guid>
+      <pubDate>Fri, 01 Dec 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>CrowdStrike Falcon Update Incident (2024) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-3</guid>
+      <pubDate>Fri, 17 Nov 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Cloudflare 2024 Service Incident</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-3</guid>
+      <pubDate>Fri, 03 Nov 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>MOVEit Transfer Exploitation (2023) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-3</guid>
+      <pubDate>Fri, 20 Oct 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside LastPass Security Incidents (2022): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-3</guid>
+      <pubDate>Fri, 06 Oct 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Okta Support System Breach (2022): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-3</guid>
+      <pubDate>Fri, 22 Sep 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Facebook/Meta Service Outage (2021) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-3</guid>
+      <pubDate>Fri, 08 Sep 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Fastly Global CDN Outage (2021) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-revisited-playbooks-for-faster-recovery-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/fastly-global-cdn-outage-2021-revisited-playbooks-for-faster-recovery-3</guid>
+      <pubDate>Fri, 25 Aug 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Log4Shell (CVE-2021-44228)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-log4shell-cve-2021-44228-3</guid>
+      <pubDate>Fri, 11 Aug 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Log4Shell (CVE-2021-44228) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>SolarWinds Supply Chain Attack and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/solarwinds-supply-chain-attack-and-the-new-rules-of-production-readiness-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-and-the-new-rules-of-production-readiness-3</guid>
+      <pubDate>Fri, 28 Jul 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Change Healthcare Ransomware Incident (2024): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-change-healthcare-ransomware-incident-2024-a-practical-reliability-brief-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-change-healthcare-ransomware-incident-2024-a-practical-reliability-brief-3</guid>
+      <pubDate>Fri, 14 Jul 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>CrowdStrike Falcon Update Incident (2024): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-what-broke-and-what-strong-teams-fixed-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-what-broke-and-what-strong-teams-fixed-3</guid>
+      <pubDate>Fri, 30 Jun 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Cloudflare 2024 Service Incident to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-cloudflare-2024-service-incident-to-better-systems-a-field-guide-3</guid>
+      <pubDate>Fri, 16 Jun 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>MOVEit Transfer Exploitation (2023) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-revisited-playbooks-for-faster-recovery-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-revisited-playbooks-for-faster-recovery-3</guid>
+      <pubDate>Fri, 02 Jun 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from LastPass Security Incidents (2022)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-lastpass-security-incidents-2022-3</guid>
+      <pubDate>Fri, 19 May 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Okta Support System Breach (2022) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/okta-support-system-breach-2022-and-the-new-rules-of-production-readiness-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/okta-support-system-breach-2022-and-the-new-rules-of-production-readiness-3</guid>
+      <pubDate>Fri, 05 May 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Facebook/Meta Service Outage (2021): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-facebookmeta-service-outage-2021-a-practical-reliability-brief-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-facebookmeta-service-outage-2021-a-practical-reliability-brief-3</guid>
+      <pubDate>Fri, 21 Apr 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Fastly Global CDN Outage (2021): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-what-broke-and-what-strong-teams-fixed-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/fastly-global-cdn-outage-2021-what-broke-and-what-strong-teams-fixed-3</guid>
+      <pubDate>Fri, 07 Apr 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Log4Shell (CVE-2021-44228) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-log4shell-cve-2021-44228-to-better-systems-a-field-guide-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-log4shell-cve-2021-44228-to-better-systems-a-field-guide-3</guid>
+      <pubDate>Fri, 24 Mar 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Log4Shell (CVE-2021-44228) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>SolarWinds Supply Chain Attack Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-3</guid>
+      <pubDate>Fri, 10 Mar 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Change Healthcare Ransomware Incident (2024)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-3</guid>
+      <pubDate>Fri, 24 Feb 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>CrowdStrike Falcon Update Incident (2024) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-3</guid>
+      <pubDate>Fri, 10 Feb 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Cloudflare 2024 Service Incident: A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-3</guid>
+      <pubDate>Fri, 27 Jan 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>MOVEit Transfer Exploitation (2023): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-3</guid>
+      <pubDate>Fri, 13 Jan 2023 00:00:00 GMT</pubDate>
+      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From LastPass Security Incidents (2022) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-3</guid>
+      <pubDate>Fri, 30 Dec 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Okta Support System Breach (2022) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-3</guid>
+      <pubDate>Fri, 16 Dec 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Facebook/Meta Service Outage (2021)</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-3</guid>
+      <pubDate>Fri, 02 Dec 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Fastly Global CDN Outage (2021) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-3</guid>
+      <pubDate>Fri, 18 Nov 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Log4Shell (CVE-2021-44228): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-log4shell-cve-2021-44228-a-practical-reliability-brief-3</guid>
+      <pubDate>Fri, 04 Nov 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Log4Shell (CVE-2021-44228) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>SolarWinds Supply Chain Attack: What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-3</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-what-broke-and-what-strong-teams-fixed-3</guid>
+      <pubDate>Fri, 21 Oct 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Change Healthcare Ransomware Incident (2024) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-2</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-change-healthcare-ransomware-incident-2024-to-better-systems-a-field-guide-2</guid>
+      <pubDate>Fri, 07 Oct 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>CrowdStrike Falcon Update Incident (2024) Revisited: Playbooks for Faster Recovery</title>
+      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-2</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-revisited-playbooks-for-faster-recovery-2</guid>
+      <pubDate>Fri, 23 Sep 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Beyond Headlines: Engineering Lessons from Cloudflare 2024 Service Incident</title>
+      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-2</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-cloudflare-2024-service-incident-2</guid>
+      <pubDate>Fri, 09 Sep 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>MOVEit Transfer Exploitation (2023) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-2</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-and-the-new-rules-of-production-readiness-2</guid>
+      <pubDate>Fri, 26 Aug 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside LastPass Security Incidents (2022): A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-2</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-lastpass-security-incidents-2022-a-practical-reliability-brief-2</guid>
+      <pubDate>Fri, 12 Aug 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Okta Support System Breach (2022): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-2</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/okta-support-system-breach-2022-what-broke-and-what-strong-teams-fixed-2</guid>
+      <pubDate>Fri, 29 Jul 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>From Facebook/Meta Service Outage (2021) to Better Systems: A Field Guide</title>
+      <link>https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-2</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/from-facebookmeta-service-outage-2021-to-better-systems-a-field-guide-2</guid>
+      <pubDate>Fri, 15 Jul 2022 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+  </channel>
+</rss>

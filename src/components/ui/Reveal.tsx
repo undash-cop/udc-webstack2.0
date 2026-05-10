@@ -11,6 +11,15 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-40px' })
 
+  /** Prerender/SSR only: IntersectionObserver is not meaningful; motion would stay at opacity 0. */
+  if (typeof window === 'undefined') {
+    return (
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    )
+  }
+
   return (
     <motion.div
       ref={ref}

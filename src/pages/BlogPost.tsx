@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Eye, Heart, Share2, BookOpen, Tag, ExternalLink } from 'lucide-react';
-import { resolveBlogPost, getRelatedPosts, type BlogPost as BlogPostType } from '../data/blogData';
+import { resolveBlogPost, getRelatedPosts } from '../data/blogData';
 import SEOHead from '../components/SEOHead';
 import { trackContentView } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
@@ -12,20 +12,36 @@ import { buildBlogPostArticleStructuredData } from '../utils/blogPostArticleSche
 const BlogPost = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const [post, setPost] = useState<BlogPostType | null>(null);
-  const [relatedPosts, setRelatedPosts] = useState<BlogPostType[]>([]);
+  const post = useMemo(() => resolveBlogPost(slug), [slug]);
+  const relatedPosts = useMemo(
+    () => (post ? getRelatedPosts(post.id, 3) : []),
+    [post],
+  );
   const [isLiked, setIsLiked] = useState(false);
-  const [likes, setLikes] = useState(0);
+  const [likesAdjustment, setLikesAdjustment] = useState(0);
 
   useEffect(() => {
-    const found = resolveBlogPost(slug);
-    if (found) {
-      setPost(found); setLikes(found.likes); trackContentView('blog', String(found.id));
-      setRelatedPosts(getRelatedPosts(found.id, 3));
-    } else navigate('/blog');
-  }, [slug, navigate]);
+    if (!slug || post) return;
+    if (typeof window === 'undefined') return;
+    navigate('/blog');
+  }, [slug, post, navigate]);
 
-  const handleLike = () => { setLikes(p => isLiked ? p - 1 : p + 1); setIsLiked(!isLiked); };
+  useEffect(() => {
+    setLikesAdjustment(0);
+    setIsLiked(false);
+    if (post && typeof window !== 'undefined') {
+      trackContentView('blog', String(post.id));
+    }
+  }, [post]);
+
+  const disableHeaderMotion = typeof window === 'undefined';
+  const displayLikes = (post?.likes ?? 0) + likesAdjustment;
+
+  const handleLike = () => {
+    if (!post) return;
+    setLikesAdjustment((adj) => (isLiked ? adj - 1 : adj + 1));
+    setIsLiked((v) => !v);
+  };
   const handleShare = async () => {
     if (navigator.share) try { await navigator.share({ title: post?.title, text: post?.excerpt, url: window.location.href }); } catch { /* cancelled */ }
     else await navigator.clipboard.writeText(window.location.href);
@@ -67,7 +83,11 @@ const BlogPost = () => {
       {/* Article header */}
       <header className="section-padding bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
         <div className="container-custom max-w-3xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+          <motion.div
+            initial={disableHeaderMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
             <div className="flex items-center gap-2 mb-5">
               <span className="tag" style={{ background: 'var(--c-blue-light)', color: 'var(--c-blue)' }}>{post.category}</span>
               {post.featured && <span className="tag" style={{ background: 'var(--c-navy-light)', color: 'var(--c-navy)' }}>Featured</span>}
@@ -91,7 +111,7 @@ const BlogPost = () => {
             <div className="flex items-center gap-3">
               <motion.button whileTap={{ scale: 0.97 }} onClick={handleLike} className="flex items-center gap-2 px-4 py-2 rounded-lg font-body text-sm font-medium transition-all"
                 style={{ background: isLiked ? '#FEF2F2' : 'var(--c-surface-2)', color: isLiked ? '#DC2626' : 'var(--c-text-2)', border: `1px solid ${isLiked ? '#FECACA' : 'var(--c-border)'}` }}>
-                <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} /> {likes} Likes
+                <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} /> {displayLikes} Likes
               </motion.button>
               <motion.button whileTap={{ scale: 0.97 }} onClick={handleShare} className="flex items-center gap-2 px-4 py-2 rounded-lg font-body text-sm font-medium transition-all"
                 style={{ background: 'var(--c-surface-2)', color: 'var(--c-text-2)', border: '1px solid var(--c-border)' }}>

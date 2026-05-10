@@ -184,6 +184,26 @@
     Cache-Control = "public, max-age=86400"
     Content-Type = "application/xml"
 
+# Blog RSS — crawlers & readers poll this for new URLs / dates (shorter cache than static assets)
+[[headers]]
+  for = "/rss.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    Content-Type = "application/rss+xml; charset=utf-8"
+
+[[headers]]
+  for = "/atom.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
+    Content-Type = "application/atom+xml; charset=utf-8"
+
+# Optional curated summary for LLM / assistant tools (llms.txt convention)
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Type = "text/plain; charset=utf-8"
+
 # Headers for favicon
 [[headers]]
   for = "/favicon.ico"

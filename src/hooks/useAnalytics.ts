@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { readViteEnv } from '../utils/readViteEnv';
 
 // Google Analytics configuration
-const GA_TRACKING_ID = import.meta.env.VITE_GA_TRACKING_ID || 'G-XXXXXXXXXX';
+const ve = readViteEnv() as ImportMetaEnv & { VITE_GA_TRACKING_ID?: string };
+const GA_TRACKING_ID = ve.VITE_GA_TRACKING_ID ?? 'G-XXXXXXXXXX';
 const IS_GA_ENABLED = Boolean(GA_TRACKING_ID) && GA_TRACKING_ID !== 'G-XXXXXXXXXX';
 
 // Lazy load Google Analytics only when needed

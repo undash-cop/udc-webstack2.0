@@ -1,5 +1,101 @@
+# https://undash-cop.com — public marketing site
 User-agent: *
 Allow: /
+
 Sitemap: https://undash-cop.com/sitemap.xml
+
 Disallow: /admin/
 Disallow: /api/
+
+# Explicit allow (GPTBot — omit this block from robots.txt if you do not want this crawler)
+User-agent: GPTBot
+Allow: /
+
+Sitemap: https://undash-cop.com/sitemap.xml
+
+Disallow: /admin/
+Disallow: /api/
+
+# Explicit allow (ChatGPT-User — omit this block from robots.txt if you do not want this crawler)
+User-agent: ChatGPT-User
+Allow: /
+
+Sitemap: https://undash-cop.com/sitemap.xml
+
+Disallow: /admin/
+Disallow: /api/
+
+# Explicit allow (OAI-SearchBot — omit this block from robots.txt if you do not want this crawler)
+User-agent: OAI-SearchBot
+Allow: /
+
+Sitemap: https://undash-cop.com/sitemap.xml
+
+Disallow: /admin/
+Disallow: /api/
+
+# Explicit allow (Google-Extended — omit this block from robots.txt if you do not want this crawler)
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://undash-cop.com/sitemap.xml
+
+Disallow: /admin/
+Disallow: /api/
+
+# Explicit allow (anthropic-ai — omit this block from robots.txt if you do not want this crawler)
+User-agent: anthropic-ai
+Allow: /
+
+Sitemap: https://undash-cop.com/sitemap.xml
+
+Disallow: /admin/
+Disallow: /api/
+
+# Explicit allow (ClaudeBot — omit this block from robots.txt if you do not want this crawler)
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://undash-cop.com/sitemap.xml
+
+Disallow: /admin/
+Disallow: /api/
+
+# Explicit allow (Claude-Web — omit this block from robots.txt if you do not want this crawler)
+User-agent: Claude-Web
+Allow: /
+
+Sitemap: https://undash-cop.com/sitemap.xml
+
+Disallow: /admin/
+Disallow: /api/
+
+# Explicit allow (CCBot — omit this block from robots.txt if you do not want this crawler)
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://undash-cop.com/sitemap.xml
+
+Disallow: /admin/
+Disallow: /api/
+
+# Explicit allow (PerplexityBot — omit this block from robots.txt if you do not want this crawler)
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://undash-cop.com/sitemap.xml
+
+Disallow: /admin/
+Disallow: /api/
+
+# Explicit allow (Applebot-Extended — omit this block from robots.txt if you do not want this crawler)
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://undash-cop.com/sitemap.xml
+
+Disallow: /admin/
+Disallow: /api/
+
+# Discovery: feeds for new blog URLs — https://undash-cop.com/rss.xml | https://undash-cop.com/atom.xml
+# Curated overview: https://undash-cop.com/llms.txt

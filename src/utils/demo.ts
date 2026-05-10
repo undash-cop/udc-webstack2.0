@@ -1,11 +1,14 @@
 import { siteCanonical } from './seo';
+import { readViteEnv } from './readViteEnv';
 
 /**
  * Raw external scheduling URL (Calendly, HubSpot meetings, etc.).
  * Set `VITE_DEMO_BOOKING_URL` in the environment.
  */
+
 export function getDemoBookingUrlOrNull(): string | null {
-  const value = import.meta.env.VITE_DEMO_BOOKING_URL?.trim();
+  const env = readViteEnv() as ImportMetaEnv & { VITE_DEMO_BOOKING_URL?: string };
+  const value = env.VITE_DEMO_BOOKING_URL?.trim();
   return value && value.length > 0 ? value : null;
 }
 

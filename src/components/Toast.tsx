@@ -1,4 +1,4 @@
-import { useEffect, useCallback, useState } from 'react';
+import { createElement, useEffect, useCallback, useState } from 'react';
 import { CheckCircle, AlertTriangle, Info, X } from 'lucide-react';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
@@ -13,10 +13,10 @@ interface ToastProps {
 }
 
 const ICON_MAP = {
-  success: <CheckCircle className="h-5 w-5 text-green-600" />,
-  error:   <AlertTriangle className="h-5 w-5 text-red-600" />,
-  warning: <AlertTriangle className="h-5 w-5 text-amber-600" />,
-  info:    <Info className="h-5 w-5 text-blue-600" />,
+  success: createElement(CheckCircle, { className: 'h-5 w-5 text-green-600' }),
+  error: createElement(AlertTriangle, { className: 'h-5 w-5 text-red-600' }),
+  warning: createElement(AlertTriangle, { className: 'h-5 w-5 text-amber-600' }),
+  info: createElement(Info, { className: 'h-5 w-5 text-blue-600' }),
 };
 
 const BG_MAP = {

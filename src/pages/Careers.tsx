@@ -105,9 +105,9 @@ const Careers = () => {
     <div style={{ background: 'var(--c-bg)' }}>
       <SEOHead
         title="Careers — Build with Undash-cop"
-        description="Explore open roles across engineering, product, design, data, and customer teams at Undash-cop. Hoskote & Bengaluru."
+        description="Explore open roles across engineering, AI, product, design, data, and customer teams at Undash-cop. Hoskote & Bengaluru."
         canonicalUrl={siteCanonical('/careers')}
-        keywords="careers, jobs, engineering jobs, product jobs, undash-cop hiring, Bengaluru tech jobs"
+        keywords="careers, jobs, engineering jobs, AI jobs, product jobs, undash-cop hiring, Bengaluru tech jobs"
         structuredData={careersStructuredData}
       />
 

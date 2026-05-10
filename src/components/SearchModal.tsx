@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { createElement, useState, useEffect, useRef, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, FileText, Settings, Users, Home, ArrowRight } from 'lucide-react';
@@ -25,9 +25,11 @@ const searchData: SearchResult[] = [
   { id: 'aurum-signal', title: 'Aurum Signal', description: 'AI-powered communication platform', url: '/products/aurum-signal', type: 'product', category: 'AI & Communication' },
 ];
 
-const typeIcon: Record<string, React.ReactNode> = {
-  page: <Home className="w-4 h-4" />, product: <Settings className="w-4 h-4" />,
-  blog: <FileText className="w-4 h-4" />, feature: <Users className="w-4 h-4" />,
+const typeIcon: Record<string, ReactNode> = {
+  page: createElement(Home, { className: 'w-4 h-4' }),
+  product: createElement(Settings, { className: 'w-4 h-4' }),
+  blog: createElement(FileText, { className: 'w-4 h-4' }),
+  feature: createElement(Users, { className: 'w-4 h-4' }),
 };
 
 const SearchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {

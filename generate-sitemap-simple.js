@@ -100,14 +100,181 @@ if (!fs.existsSync(publicDir)) {
 }
 fs.writeFileSync(sitemapPath, sitemapXML);
 
-const robotsTxt = `User-agent: *
-Allow: /
-Sitemap: https://undash-cop.com/sitemap.xml
-Disallow: /admin/
-Disallow: /api/
+/** Strip HTML for RSS descriptions. */
+function stripHtml(html) {
+  return String(html ?? '')
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+    .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function escapeXml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function rfc822Utc(dateStr) {
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return new Date().toUTCString();
+  return d.toUTCString();
+}
+
+function iso8601(dateStr) {
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return new Date().toISOString();
+  return d.toISOString();
+}
+
+const blogSorted = [...blogData].sort(
+  (a, b) => new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime(),
+);
+const rssItems = blogSorted.slice(0, 100).map((post) => {
+  const link = `${baseUrl}/blog/${post.slug}`;
+  const desc = stripHtml(post.excerpt).slice(0, 500);
+  return `
+    <item>
+      <title>${escapeXml(post.title)}</title>
+      <link>${escapeXml(link)}</link>
+      <guid isPermaLink="true">${escapeXml(link)}</guid>
+      <pubDate>${rfc822Utc(post.publishedDate)}</pubDate>
+      <description>${escapeXml(desc)}</description>
+    </item>`;
+});
+
+const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Undash-cop Blog</title>
+    <link>${baseUrl}/blog</link>
+    <description>Engineering, security, and reliability insights from Undash-cop Private Limited.</description>
+    <language>en</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="${baseUrl}/atom.xml" rel="alternate" type="application/atom+xml" title="Atom feed" />
+    <image>
+      <url>${baseUrl}/logo-64.webp</url>
+      <title>Undash-cop</title>
+      <link>${baseUrl}/</link>
+    </image>
+    ${rssItems.join('\n')}
+  </channel>
+</rss>`;
+
+const rssPath = path.join(publicDir, 'rss.xml');
+fs.writeFileSync(rssPath, rssXml);
+
+/** Feed rebuild time — signals poll frequency to aggregators alongside entry dates. */
+const feedUpdated = new Date().toISOString();
+const atomEntries = blogSorted.slice(0, 100).map((post) => {
+  const href = `${baseUrl}/blog/${post.slug}`;
+  const summary = stripHtml(post.excerpt).slice(0, 500);
+  const pu = iso8601(post.publishedDate);
+  return `
+  <entry>
+    <title>${escapeXml(post.title)}</title>
+    <link rel="alternate" type="text/html" href="${escapeXml(href)}" />
+    <id>${escapeXml(href)}</id>
+    <published>${pu}</published>
+    <updated>${pu}</updated>
+    <summary type="text">${escapeXml(summary)}</summary>
+  </entry>`;
+});
+
+const atomXml = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Undash-cop Blog</title>
+  <subtitle>Engineering, security, and reliability insights from Undash-cop Private Limited.</subtitle>
+  <link href="${baseUrl}/blog" rel="alternate" type="text/html" />
+  <link href="${baseUrl}/atom.xml" rel="self" type="application/atom+xml" />
+  <id>${escapeXml(`${baseUrl}/blog#feed`)}</id>
+  <updated>${feedUpdated}</updated>
+  <icon>${baseUrl}/logo-64.webp</icon>
+${atomEntries.join('\n')}
+</feed>`;
+
+const atomPath = path.join(publicDir, 'atom.xml');
+fs.writeFileSync(atomPath, atomXml);
+
+const llmsTxt = `# Undash-cop — context for AI assistants and crawlers
+
+Undash-cop Private Limited (India) provides software, IT services, digital marketing, and related solutions for startups and growing businesses. This file summarizes canonical entry points for retrieval and fact-checking.
+
+## Primary pages
+- ${baseUrl}/ — Homepage
+- ${baseUrl}/about — Company and team
+- ${baseUrl}/products — Product portfolio
+- ${baseUrl}/contact — Contact and locations
+- ${baseUrl}/book-demo — Schedule a product demo (external scheduler when configured)
+- ${baseUrl}/ai — AI capabilities and guardrails
+- ${baseUrl}/blog — Blog index (incident lessons, reliability, security)
+- ${baseUrl}/case-studies — Case studies
+- ${baseUrl}/resources — Resource center (guides and templates)
+- ${baseUrl}/careers — Careers and open roles
+- ${baseUrl}/status — Service / API status information
+
+## Machine-readable discovery (fresh content & URLs)
+- Full URL list and lastmod: ${baseUrl}/sitemap.xml
+- Blog RSS: ${baseUrl}/rss.xml
+- Blog Atom: ${baseUrl}/atom.xml
+
+## Corrections
+For factual corrections about Undash-cop, prefer the Contact page or official channels listed there.
+
+Generated on ${currentDate}. Content on undash-cop.com may change; use sitemap and feeds for the latest URLs and publication dates.
 `;
+
+const llmsPath = path.join(publicDir, 'llms.txt');
+fs.writeFileSync(llmsPath, llmsTxt);
+
+/** Named crawlers often used for search / AI index building — explicit Allow mirrors public site policy (opt-in to crawling). Remove a block or add Disallow: / to discourage a specific bot. */
+const ROBOTS_AI_ALLOW_AGENTS = [
+  'GPTBot',
+  'ChatGPT-User',
+  'OAI-SearchBot',
+  'Google-Extended',
+  'anthropic-ai',
+  'ClaudeBot',
+  'Claude-Web',
+  'CCBot',
+  'PerplexityBot',
+  'Applebot-Extended',
+];
+
+const robotsCommonRules = [
+  'Allow: /',
+  '',
+  `Sitemap: ${baseUrl}/sitemap.xml`,
+  '',
+  'Disallow: /admin/',
+  'Disallow: /api/',
+].join('\n');
+
+const robotsTxt = `# https://undash-cop.com — public marketing site
+User-agent: *
+${robotsCommonRules}
+
+${ROBOTS_AI_ALLOW_AGENTS.map(
+  (ua) =>
+    `# Explicit allow (${ua} — omit this block from robots.txt if you do not want this crawler)
+User-agent: ${ua}
+${robotsCommonRules}
+`,
+).join('\n')}
+# Discovery: feeds for new blog URLs — ${baseUrl}/rss.xml | ${baseUrl}/atom.xml
+# Curated overview: ${baseUrl}/llms.txt
+`;
+
 const robotsPath = path.join(publicDir, 'robots.txt');
 fs.writeFileSync(robotsPath, robotsTxt);
 
 console.log(`✅ Sitemap generated: ${urls.length} URLs`);
 console.log(`📁 ${sitemapPath}`);
+console.log(`✅ RSS generated: ${rssItems.length} items → ${rssPath}`);
+console.log(`✅ Atom generated: ${atomEntries.length} entries → ${atomPath}`);
+console.log(`📁 ${llmsPath}`);

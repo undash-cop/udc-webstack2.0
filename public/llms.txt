@@ -1,0 +1,26 @@
+# Undash-cop — context for AI assistants and crawlers
+
+Undash-cop Private Limited (India) provides software, IT services, digital marketing, and related solutions for startups and growing businesses. This file summarizes canonical entry points for retrieval and fact-checking.
+
+## Primary pages
+- https://undash-cop.com/ — Homepage
+- https://undash-cop.com/about — Company and team
+- https://undash-cop.com/products — Product portfolio
+- https://undash-cop.com/contact — Contact and locations
+- https://undash-cop.com/book-demo — Schedule a product demo (external scheduler when configured)
+- https://undash-cop.com/ai — AI capabilities and guardrails
+- https://undash-cop.com/blog — Blog index (incident lessons, reliability, security)
+- https://undash-cop.com/case-studies — Case studies
+- https://undash-cop.com/resources — Resource center (guides and templates)
+- https://undash-cop.com/careers — Careers and open roles
+- https://undash-cop.com/status — Service / API status information
+
+## Machine-readable discovery (fresh content & URLs)
+- Full URL list and lastmod: https://undash-cop.com/sitemap.xml
+- Blog RSS: https://undash-cop.com/rss.xml
+- Blog Atom: https://undash-cop.com/atom.xml
+
+## Corrections
+For factual corrections about Undash-cop, prefer the Contact page or official channels listed there.
+
+Generated on 2026-05-10. Content on undash-cop.com may change; use sitemap and feeds for the latest URLs and publication dates.

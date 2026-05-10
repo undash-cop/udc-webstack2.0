@@ -1,3 +1,5 @@
+import { readViteEnv } from '../utils/readViteEnv';
+
 const LOCAL_WORKER_API_URL = 'http://localhost:8787/api';
 const DEPLOYED_WORKER_API_URL = 'https://udc-applications-worker.undash-cop2737.workers.dev/api';
 
@@ -6,12 +8,16 @@ const DEPLOYED_WORKER_API_URL = 'https://udc-applications-worker.undash-cop2737.
 // 2) In dev, use localhost worker only when VITE_USE_LOCAL_API=true.
 // 3) Otherwise default to deployed worker to avoid localhost fetch failures.
 const getApiUrl = () => {
-  const configuredApiUrl = import.meta.env.VITE_API_BASE_URL?.trim();
+  const env = readViteEnv() as ImportMetaEnv & {
+    VITE_API_BASE_URL?: string;
+    VITE_USE_LOCAL_API?: string;
+  };
+  const configuredApiUrl = env.VITE_API_BASE_URL?.trim();
   if (configuredApiUrl) {
     return configuredApiUrl.replace(/\/$/, '');
   }
 
-  if (import.meta.env.DEV && import.meta.env.VITE_USE_LOCAL_API === 'true') {
+  if (env.DEV && env.VITE_USE_LOCAL_API === 'true') {
     return LOCAL_WORKER_API_URL;
   }
 

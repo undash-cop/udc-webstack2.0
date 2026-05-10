@@ -160,7 +160,7 @@ export function buildCareersStructuredData(jobs: readonly JobOpening[]): Record<
         url: pageUrl,
         name: 'Careers at Undash-cop',
         description:
-          'Explore open roles across engineering, product, design, data, and customer teams at Undash-cop.',
+          'Explore open roles across engineering, AI, product, design, data, and customer teams at Undash-cop.',
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         mainEntity: { '@id': listId },
       },
