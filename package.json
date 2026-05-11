@@ -33,7 +33,8 @@
     "deploy:frontend": "npm run build:production",
     "deploy:backend": "npm run worker:deploy",
     "deploy:full": "npm run deploy:backend && npm run deploy:frontend",
-    "deploy": "npm run deploy:full"
+    "deploy": "npm run deploy:full",
+    "check:links": "node scripts/check-external-links.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

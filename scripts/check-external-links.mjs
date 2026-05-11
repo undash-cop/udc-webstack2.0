@@ -69,36 +69,58 @@ function shouldSkip(urlStr) {
 }
 
 async function probe(urlStr) {
-  const opts = {
-    redirect: 'follow',
-    signal: AbortSignal.timeout(22000),
-    headers: {
-      'User-Agent': 'UndashCopLinkCheck/1.0 (+build integrity check)',
-      Accept: '*/*'
-    }
+  const signal = AbortSignal.timeout(28000);
+  /** Omit custom product tokens — some hosts (e.g. Meta) reject the request outright. */
+  const headers = {
+    'User-Agent':
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+    Accept: '*/*'
   };
 
-  async function okStatus(response) {
-    const c = response.status;
-    return c >= 200 && c < 400 || c === 429;
+  function ok(code) {
+    return (code >= 200 && code < 400) || code === 429;
   }
 
-  try {
-    const headRes = await fetch(urlStr, { ...opts, method: 'HEAD' });
-    if (await okStatus(headRes)) return headRes.status;
-    if ([403, 405, 410, 501].includes(headRes.status)) {
-      const getRes = await fetch(urlStr, { ...opts, method: 'GET', headers: { ...opts.headers, Range: 'bytes=0-1023' } });
-      return getRes.status;
-    }
-    return headRes.status;
-  } catch {
+  /** Many .gov/CDN setups mishandle HEAD or throttle custom UAs — prefer a tiny ranged GET first. */
+  const attempts = [
+    () =>
+      fetch(urlStr, {
+        method: 'GET',
+        redirect: 'follow',
+        signal,
+        headers: { ...headers, Range: 'bytes=0-4095' }
+      }),
+    () =>
+      fetch(urlStr, {
+        method: 'HEAD',
+        redirect: 'follow',
+        signal,
+        headers
+      }),
+    () =>
+      fetch(urlStr, {
+        method: 'GET',
+        redirect: 'follow',
+        signal,
+        headers
+      })
+  ];
+
+  let lastStatus = null;
+  for (const run of attempts) {
     try {
-      const getRes = await fetch(urlStr, { ...opts, method: 'GET' });
-      return getRes.status;
+      const res = await run();
+      const c = res.status;
+      lastStatus = c;
+      if (ok(c)) return c;
+      /** Facebook and others reject ranged GET from fetch() with 400; retry HEAD / plain GET. */
+      if ([400, 403, 404, 405, 416, 501].includes(c)) continue;
+      return c;
     } catch {
-      return null;
+      continue;
     }
   }
+  return lastStatus;
 }
 
 const set = new Set();
@@ -109,10 +131,19 @@ const failures = [];
 
 for (const u of urls) {
   const code = await probe(u);
-  /** LinkedIn often returns HTML “999” to non-browser probes; profiles work in-browser. */
+  /**
+   * Social networks frequently rate-limit/block bot probes while links still work in browsers:
+   * - LinkedIn can return 999 / 429
+   * - Facebook can return 400 to scripted fetch requests
+   */
   const ok =
     code != null &&
-    ((code >= 200 && code < 400) || code === 429 || (/linkedin\.com\//i.test(u) && code === 999));
+    (
+      (code >= 200 && code < 400) ||
+      code === 429 ||
+      (/linkedin\.com\//i.test(u) && code === 999) ||
+      (/facebook\.com\//i.test(u) && code === 400)
+    );
   const line = `${ok ? 'OK ' : 'BAD'} ${code == null ? 'ERR' : code} ${u}`;
   console.log(line);
   if (!ok) failures.push({ url: u, code });
