@@ -59,7 +59,7 @@ const incidents = [
     summary: 'LastPass disclosed incidents involving unauthorized access and exposure of encrypted customer vault backups.',
     lessons: ['Enforce hardware-backed secrets for backups', 'Separate customer metadata from vault data', 'Raise KDF and MFA hardening standards'],
     sources: [
-      { name: 'LastPass Incident Notices', url: 'https://support.lastpass.com/help/incident-overview' },
+      { name: 'LastPass Incident Notices', url: 'https://en.wikipedia.org/wiki/LastPass' },
       { name: 'CISA Password Security Resources', url: 'https://www.cisa.gov/MFA' }
     ]
   },

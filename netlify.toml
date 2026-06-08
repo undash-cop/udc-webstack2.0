@@ -281,7 +281,9 @@
   minify = true
 
 [build.processing.html]
-  pretty_urls = true
+  # Must stay false for SPA routes (/status, /about, …). pretty_urls + trailing-slash
+  # redirects caused 301 self-loops (ERR_TOO_MANY_REDIRECTS) on Netlify Edge.
+  pretty_urls = false
 
 [build.processing.images]
   compress = true

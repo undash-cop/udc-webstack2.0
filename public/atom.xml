@@ -5,7 +5,7 @@
   <link href="https://undash-cop.com/blog" rel="alternate" type="text/html" />
   <link href="https://undash-cop.com/atom.xml" rel="self" type="application/atom+xml" />
   <id>https://undash-cop.com/blog#feed</id>
-  <updated>2026-05-10T07:18:59.587Z</updated>
+  <updated>2026-06-08T18:09:54.873Z</updated>
   <icon>https://undash-cop.com/logo-64.webp</icon>
 
   <entry>
@@ -87,6 +87,24 @@
     <published>2023-06-08T00:00:00.000Z</published>
     <updated>2023-06-08T00:00:00.000Z</updated>
     <summary type="text">Why responsive HTML fleets, repeatable deployment runbooks, and documentation-first templates beat one-off brochure sites—and how demos stay truthful under real client edits.</summary>
+  </entry>
+
+  <entry>
+    <title>Okta Support System Breach (2022) Revisited: Playbooks for Faster Recovery</title>
+    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-6" />
+    <id>https://undash-cop.com/blog/okta-support-system-breach-2022-revisited-playbooks-for-faster-recovery-6</id>
+    <published>2026-05-29T00:00:00.000Z</published>
+    <updated>2026-05-29T00:00:00.000Z</updated>
+    <summary type="text">What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</summary>
+  </entry>
+
+  <entry>
+    <title>Beyond Headlines: Engineering Lessons from Facebook/Meta Service Outage (2021)</title>
+    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-6" />
+    <id>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-6</id>
+    <published>2026-05-15T00:00:00.000Z</published>
+    <updated>2026-05-15T00:00:00.000Z</updated>
+    <summary type="text">What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</summary>
   </entry>
 
   <entry>
@@ -888,23 +906,5 @@
     <published>2022-12-16T00:00:00.000Z</published>
     <updated>2022-12-16T00:00:00.000Z</updated>
     <summary type="text">What teams can learn from Okta Support System Breach (2022) to improve reliability, security posture, and operational readiness.</summary>
-  </entry>
-
-  <entry>
-    <title>Beyond Headlines: Engineering Lessons from Facebook/Meta Service Outage (2021)</title>
-    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-3" />
-    <id>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-facebookmeta-service-outage-2021-3</id>
-    <published>2022-12-02T00:00:00.000Z</published>
-    <updated>2022-12-02T00:00:00.000Z</updated>
-    <summary type="text">What teams can learn from Facebook/Meta Service Outage (2021) to improve reliability, security posture, and operational readiness.</summary>
-  </entry>
-
-  <entry>
-    <title>Fastly Global CDN Outage (2021) and the New Rules of Production Readiness</title>
-    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-3" />
-    <id>https://undash-cop.com/blog/fastly-global-cdn-outage-2021-and-the-new-rules-of-production-readiness-3</id>
-    <published>2022-11-18T00:00:00.000Z</published>
-    <updated>2022-11-18T00:00:00.000Z</updated>
-    <summary type="text">What teams can learn from Fastly Global CDN Outage (2021) to improve reliability, security posture, and operational readiness.</summary>
   </entry>
 </feed>
