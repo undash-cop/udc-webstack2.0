@@ -2,6 +2,13 @@ import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import companyData from '../data/companyData.js';
 import { LocalPicture } from '../components/ui/LocalPicture';
+import { INFRA_STATUS_URL } from '../data/statusPageConfig';
+
+type FooterLink = { label: string; path?: string; href?: string };
+
+function isExternalFooterHref(href: string) {
+  return /^https?:\/\//i.test(href);
+}
 
 const FacebookIcon = () => (
   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -28,7 +35,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
   const telHref = companyData.address.phoneno.replace(/\s/g, '');
 
-  const footerCols = [
+  const footerCols: { title: string; links: FooterLink[] }[] = [
     {
       title: 'Company',
       links: [
@@ -52,7 +59,7 @@ const Footer = () => {
         { label: 'Contact Us', path: '/contact' },
         { label: 'Book a Demo', path: '/book-demo' },
         { label: 'Help Center', path: '/support' },
-        { label: 'Status', path: '/status' },
+        { label: 'Status', href: INFRA_STATUS_URL },
         { label: 'Privacy Policy', path: '/privacy-policy' },
         { label: 'Terms & Conditions', path: '/terms-and-conditions' },
         { label: 'Refund Policy', path: '/refund-policy' },
@@ -152,16 +159,30 @@ const Footer = () => {
                 }
               >
                 {col.links.map((link) => (
-                  <li key={link.path}>
-                    <Link
-                      to={link.path}
-                      className="font-body text-xs sm:text-sm transition-colors duration-150 block leading-snug"
-                      style={{ color: '#C8D4E3' }}
-                      onMouseOver={e => (e.currentTarget.style.color = '#ffffff')}
-                      onMouseOut={e => (e.currentTarget.style.color = '#C8D4E3')}
-                    >
-                      {link.label}
-                    </Link>
+                  <li key={link.href ?? link.path}>
+                    {link.href ? (
+                      <a
+                        href={link.href}
+                        target={isExternalFooterHref(link.href) ? '_blank' : undefined}
+                        rel={isExternalFooterHref(link.href) ? 'noopener noreferrer' : undefined}
+                        className="font-body text-xs sm:text-sm transition-colors duration-150 block leading-snug"
+                        style={{ color: '#C8D4E3' }}
+                        onMouseOver={e => (e.currentTarget.style.color = '#ffffff')}
+                        onMouseOut={e => (e.currentTarget.style.color = '#C8D4E3')}
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        to={link.path!}
+                        className="font-body text-xs sm:text-sm transition-colors duration-150 block leading-snug"
+                        style={{ color: '#C8D4E3' }}
+                        onMouseOver={e => (e.currentTarget.style.color = '#ffffff')}
+                        onMouseOut={e => (e.currentTarget.style.color = '#C8D4E3')}
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

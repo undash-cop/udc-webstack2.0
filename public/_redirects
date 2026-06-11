@@ -11,6 +11,9 @@ https://www.undash-cop.com/*    https://undash-cop.com/:splat    301!
 # Do not strip trailing slashes here — conflicts with Netlify pretty_urls / SPA rewrites
 # and caused ERR_TOO_MANY_REDIRECTS on paths like /status.
 
+# Live UDC infrastructure status (dedicated subdomain)
+/status    https://status.undash-cop.com/    302!
+
 # Error pages
 /404    /404.html    404
 /500    /500.html    500

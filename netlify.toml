@@ -55,6 +55,13 @@
   status = 301
   force = true
 
+# Dedicated infrastructure status (live UDC probes on status.undash-cop.com)
+[[redirects]]
+  from = "/status"
+  to = "https://status.undash-cop.com/"
+  status = 302
+  force = true
+
 # SPA fallback (must be last)
 [[redirects]]
   from = "/*"

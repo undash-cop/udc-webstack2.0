@@ -70,7 +70,7 @@ const ProductSEO: React.FC<ProductSEOProps> = ({ product }) => {
     "url": productUrl,
     "sameAs": [
       "https://www.linkedin.com/company/undash-cop",
-      "https://twitter.com/undashcop",
+      "https://x.com/undashi",
       "https://www.facebook.com/undashcop"
     ]
   }), [product.name, product.description, product.category, product.features, product.specifications?.platform, productImage, productUrl]);
@@ -105,7 +105,7 @@ const ProductSEO: React.FC<ProductSEOProps> = ({ product }) => {
     "foundingDate": "2020",
     "sameAs": [
       "https://www.linkedin.com/company/undash-cop",
-      "https://twitter.com/undashcop",
+      "https://x.com/undashi",
       "https://www.facebook.com/undashcop"
     ]
   }), []);

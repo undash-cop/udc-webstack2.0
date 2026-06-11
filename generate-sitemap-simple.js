@@ -11,6 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const baseUrl = 'https://undash-cop.com';
+const infraStatusUrl = 'https://status.undash-cop.com/';
 const currentDate = new Date().toISOString().split('T')[0];
 
 const toSlug = (value) => String(value || '')
@@ -42,7 +43,7 @@ const staticPages = [
   makeUrl(`${baseUrl}/book-demo`, currentDate, 'monthly', 0.72),
   makeUrl(`${baseUrl}/careers`, currentDate, 'weekly', 0.7),
   makeUrl(`${baseUrl}/support`, currentDate, 'monthly', 0.6),
-  makeUrl(`${baseUrl}/status`, currentDate, 'weekly', 0.55),
+  makeUrl(infraStatusUrl, currentDate, 'weekly', 0.55),
   makeUrl(`${baseUrl}/ai`, currentDate, 'monthly', 0.75),
   makeUrl(`${baseUrl}/send-resume`, currentDate, 'monthly', 0.55),
   makeUrl(`${baseUrl}/privacy-policy`, currentDate, 'yearly', 0.3),
@@ -248,7 +249,7 @@ Undash-cop Private Limited (India) provides software, IT services, digital marke
 - ${baseUrl}/case-studies — Case studies
 - ${baseUrl}/resources — Resource center (guides and templates)
 - ${baseUrl}/careers — Careers and open roles
-- ${baseUrl}/status — Service / API status information
+- ${infraStatusUrl} — Live UDC infrastructure status (edge, data, identity, apps)
 
 ## Machine-readable discovery (fresh content & URLs)
 - Full URL list and lastmod: ${baseUrl}/sitemap.xml
