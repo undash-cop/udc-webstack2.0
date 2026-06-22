@@ -18,6 +18,8 @@
     VITE_APP_ENV = "production"
     VITE_APP_BASE_URL = "https://undash-cop.com"
     VITE_RECRUITMENT_API_BASE = "https://app.undash-cop.com/api/v1/recruitment/public"
+    VITE_MEETINGS_API_BASE = "https://app.undash-cop.com/api/v1/meetings/public"
+    VITE_APP_BOOKING_ORIGIN = "https://app.undash-cop.com"
     
     # Enable optimizations
     VITE_ENABLE_ANALYTICS = "true"

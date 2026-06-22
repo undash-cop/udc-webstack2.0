@@ -52,3 +52,30 @@ const getLegacyWorkerApiUrl = () => {
 
 export const LEGACY_API_BASE_URL = getLegacyWorkerApiUrl();
 export const LEGACY_APPLICATIONS = `${LEGACY_API_BASE_URL}/applications`;
+
+const LOCAL_MEETINGS_PUBLIC = 'http://localhost:8000/api/v1/meetings/public';
+const DEFAULT_MEETINGS_PUBLIC = 'https://app.undash-cop.com/api/v1/meetings/public';
+const DEFAULT_APP_BOOKING_ORIGIN = 'https://app.undash-cop.com';
+
+const getMeetingsPublicBase = () => {
+  const env = readViteEnv() as ImportMetaEnv & { VITE_MEETINGS_API_BASE?: string };
+  const configured = env.VITE_MEETINGS_API_BASE?.trim();
+  if (configured) return configured.replace(/\/$/, '');
+  if (env.DEV) return LOCAL_MEETINGS_PUBLIC;
+  return DEFAULT_MEETINGS_PUBLIC;
+};
+
+export const MEETINGS_PUBLIC_BASE = getMeetingsPublicBase();
+
+export const getAppBookingOrigin = () => {
+  const env = readViteEnv() as ImportMetaEnv & { VITE_APP_BOOKING_ORIGIN?: string };
+  const configured = env.VITE_APP_BOOKING_ORIGIN?.trim();
+  if (configured) return configured.replace(/\/$/, '');
+  if (env.DEV) return 'http://localhost:3000';
+  return DEFAULT_APP_BOOKING_ORIGIN;
+};
+
+export const DEMO_BOOKING_ENDPOINTS = {
+  QUEUES: `${MEETINGS_PUBLIC_BASE}/queues/`,
+  queueBookingUrl: (slug: string) => `${getAppBookingOrigin()}/meetings/book/queue/${slug}`,
+} as const;

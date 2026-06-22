@@ -451,7 +451,7 @@ const ProductDetail = () => {
                   <ExternalLink className="w-4 h-4" />
                 </a>
                 <Link
-                  to="/book-demo"
+                  to={`/book-demo?queue=${productId}`}
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors"
                   style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }}
                   onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
@@ -582,7 +582,7 @@ const ProductDetail = () => {
                   Here's what comes included.
                 </p>
                 <Link
-                  to="/book-demo"
+                  to={`/book-demo?queue=${productId}`}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors"
                   style={{ background: 'var(--c-blue)', color: '#ffffff' }}
                   onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
@@ -795,7 +795,7 @@ const ProductDetail = () => {
                 <ExternalLink className="w-4 h-4" />
               </a>
               <Link
-                to="/book-demo"
+                to={`/book-demo?queue=${productId}`}
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
                 style={{ border: '1px solid rgba(255,255,255,0.25)', color: '#C8D4E3' }}
                 onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = '#ffffff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.5)'; }}

@@ -1,40 +1,71 @@
-import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarDays } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowRight, CalendarDays, Loader2 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { siteCanonical } from '../utils/seo';
-import {
-  getDemoBookingUrlOrNull,
-  getSchedulerEmbedSrc,
-} from '../utils/demo';
 import { Reveal } from '../components/ui/Reveal';
+import {
+  fetchBookingQueues,
+  redirectToQueueBooking,
+  STATIC_BOOKING_QUEUES,
+  type BookingQueue,
+} from '../services/demoBookingApi';
 
 const BOOK_PATH = '/book-demo';
 
-/** Host for Calendly embed_domain on first paint (SPA; no SSR). */
-function embedHost(): string {
-  if (typeof window === 'undefined') return 'undash-cop.com';
-  return window.location.hostname || 'undash-cop.com';
-}
-
 const BookDemo = () => {
-  const rawExternal = getDemoBookingUrlOrNull();
-  const iframeSrc = rawExternal
-    ? getSchedulerEmbedSrc(rawExternal, embedHost())
-    : null;
+  const [searchParams] = useSearchParams();
+  const preselected = searchParams.get('queue')?.trim() || '';
+
+  const [queues, setQueues] = useState<BookingQueue[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [selectedSlug, setSelectedSlug] = useState(preselected);
+
+  useEffect(() => {
+    let active = true;
+    fetchBookingQueues()
+      .then((list) => {
+        if (!active) return;
+        setQueues(list);
+        if (preselected && list.some((q) => q.slug === preselected)) {
+          redirectToQueueBooking(preselected);
+        }
+      })
+      .catch(() => {
+        if (!active) return;
+        setQueues(STATIC_BOOKING_QUEUES);
+        setError('Using default demo options — live list temporarily unavailable.');
+        if (preselected && STATIC_BOOKING_QUEUES.some((q) => q.slug === preselected)) {
+          redirectToQueueBooking(preselected);
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [preselected]);
+
+  const teamQueues = useMemo(() => queues.filter((q) => q.queue_type === 'team'), [queues]);
+  const productQueues = useMemo(() => queues.filter((q) => q.queue_type === 'product'), [queues]);
+
+  const handleContinue = () => {
+    if (!selectedSlug) return;
+    redirectToQueueBooking(selectedSlug);
+  };
 
   return (
     <div className="w-full" style={{ background: 'var(--c-bg)' }}>
       <SEOHead
         title="Book a Demo"
-        description="Schedule a live walkthrough with Undash-cop. See our products in context, ask technical questions, and align on next steps."
+        description="Schedule a live walkthrough with Undash-cop. Choose a product or team — we'll match you with an available specialist."
         keywords="book a demo, schedule demo, Undash-cop, product tour, enterprise software"
         canonicalUrl={siteCanonical(BOOK_PATH)}
       />
 
-      <section
-        className={`bg-white ${iframeSrc ? 'pt-20 pb-8 md:pb-10' : 'pt-28 pb-16'}`}
-        style={{ borderBottom: '1px solid var(--c-border)' }}
-      >
+      <section className="bg-white pt-28 pb-12" style={{ borderBottom: '1px solid var(--c-border)' }}>
         <div className="container-custom max-w-3xl mx-auto text-center">
           <Reveal>
             <p className="eyebrow">Schedule</p>
@@ -45,84 +76,132 @@ const BookDemo = () => {
               Book a demo
             </h1>
             <p className="font-body text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: 'var(--c-text-2)' }}>
-              {iframeSrc
-                ? 'Pick a time that works for you. The scheduler opens below — you can complete booking without leaving this page.'
-                : 'Online scheduling is not configured yet. Reach out through our contact form and we will set up a session.'}
+              Choose what you&apos;d like to explore. You&apos;ll pick a time on our scheduling app — a team member
+              will join based on availability (not a specific person you select).
             </p>
           </Reveal>
         </div>
       </section>
 
-      {iframeSrc ? (
-        <section className="w-full bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
-          <Reveal delay={0.08}>
-            <iframe
-              title="Book a demo — scheduling"
-              src={iframeSrc}
-              className="w-full border-0 block max-w-none"
-              style={{
-                /* Fits the viewport below hero; capped so we don’t reserve thousands of px of empty iframe */
-                height: 'min(920px, max(800px, calc(100dvh - 21rem)))',
-              }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allow="camera; microphone; fullscreen; clipboard-write; autoplay"
-            />
-            <p
-              className="font-body text-xs py-4 px-4 text-center border-t"
-              style={{ color: 'var(--c-text-3)', borderColor: 'var(--c-border)' }}
-            >
-              Having trouble loading the scheduler?{' '}
-              <a
-                href={rawExternal ?? undefined}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2"
-                style={{ color: 'var(--c-blue)' }}
-              >
-                Open in a new tab
-              </a>
-              {' · '}
-              <Link to="/contact" className="underline underline-offset-2" style={{ color: 'var(--c-blue)' }}>
-                Contact us instead
-              </Link>
-            </p>
-          </Reveal>
-        </section>
-      ) : (
-        <section className="section-padding pb-24">
-          <div className="container-custom max-w-xl">
+      <section className="section-padding pb-24">
+        <div className="container-custom max-w-2xl">
+          {loading ? (
+            <div className="flex items-center justify-center gap-2 py-16 text-gray-600">
+              <Loader2 className="w-5 h-5 animate-spin" />
+              Loading demo options…
+            </div>
+          ) : (
             <Reveal delay={0.06}>
-              <div
-                className="rounded-2xl p-8 md:p-10 text-center"
-                style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}
-              >
-                <div
-                  className="w-14 h-14 rounded-xl flex items-center justify-center mx-auto mb-6"
-                  style={{ background: 'var(--c-navy-light)' }}
-                >
-                  <CalendarDays className="w-7 h-7" style={{ color: 'var(--c-navy)' }} />
-                </div>
-                <h2 className="font-display font-semibold text-xl mb-3" style={{ color: 'var(--c-text-1)' }}>
-                  Request a demo via contact
-                </h2>
-                <p className="font-body text-sm leading-relaxed mb-8" style={{ color: 'var(--c-text-2)' }}>
-                  Share your goals, stack, and timeline — we will reply with available slots and a tailored walkthrough.
+              {error ? (
+                <p className="text-sm text-center mb-6" style={{ color: 'var(--c-text-3)' }}>
+                  {error}
                 </p>
+              ) : null}
+
+              {teamQueues.length > 0 && (
+                <div className="mb-10">
+                  <h2 className="font-display font-semibold text-lg mb-4" style={{ color: 'var(--c-text-1)' }}>
+                    By team
+                  </h2>
+                  <div className="space-y-2">
+                    {teamQueues.map((q) => (
+                      <label
+                        key={q.slug}
+                        className="flex items-start gap-3 p-4 rounded-xl cursor-pointer transition-colors"
+                        style={{
+                          border: `1.5px solid ${selectedSlug === q.slug ? 'var(--c-blue)' : 'var(--c-border)'}`,
+                          background: selectedSlug === q.slug ? 'var(--c-navy-light)' : 'var(--c-surface)',
+                        }}
+                      >
+                        <input
+                          type="radio"
+                          name="queue"
+                          value={q.slug}
+                          checked={selectedSlug === q.slug}
+                          onChange={() => setSelectedSlug(q.slug)}
+                          className="mt-1"
+                        />
+                        <div>
+                          <span className="font-body font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>
+                            {q.name}
+                          </span>
+                          {q.description ? (
+                            <p className="font-body text-xs mt-1" style={{ color: 'var(--c-text-2)' }}>
+                              {q.description}
+                            </p>
+                          ) : null}
+                        </div>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {productQueues.length > 0 && (
+                <div className="mb-10">
+                  <h2 className="font-display font-semibold text-lg mb-4" style={{ color: 'var(--c-text-1)' }}>
+                    By product
+                  </h2>
+                  <div className="grid sm:grid-cols-2 gap-2">
+                    {productQueues.map((q) => (
+                      <label
+                        key={q.slug}
+                        className="flex items-start gap-3 p-4 rounded-xl cursor-pointer transition-colors"
+                        style={{
+                          border: `1.5px solid ${selectedSlug === q.slug ? 'var(--c-blue)' : 'var(--c-border)'}`,
+                          background: selectedSlug === q.slug ? 'var(--c-navy-light)' : 'var(--c-surface)',
+                        }}
+                      >
+                        <input
+                          type="radio"
+                          name="queue"
+                          value={q.slug}
+                          checked={selectedSlug === q.slug}
+                          onChange={() => setSelectedSlug(q.slug)}
+                          className="mt-1"
+                        />
+                        <span className="font-body font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>
+                          {q.name}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                <button
+                  type="button"
+                  disabled={!selectedSlug}
+                  onClick={handleContinue}
+                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150 disabled:opacity-50"
+                  style={{ background: 'var(--c-blue)', color: '#ffffff' }}
+                >
+                  Continue to scheduling <ArrowRight className="w-4 h-4" />
+                </button>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
-                  style={{ background: 'var(--c-blue)', color: '#ffffff' }}
-                  onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
-                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold"
+                  style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }}
                 >
-                  Go to contact <ArrowRight className="w-4 h-4" />
+                  Contact us instead
                 </Link>
               </div>
+
+              <div
+                className="mt-12 rounded-2xl p-6 text-center"
+                style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}
+              >
+                <CalendarDays className="w-8 h-8 mx-auto mb-3" style={{ color: 'var(--c-navy)' }} />
+                <p className="font-body text-sm" style={{ color: 'var(--c-text-2)' }}>
+                  Scheduling opens on{' '}
+                  <strong>app.undash-cop.com</strong> — same secure booking used by our team internally.
+                </p>
+              </div>
             </Reveal>
-          </div>
-        </section>
-      )}
+          )}
+        </div>
+      </section>
     </div>
   );
 };

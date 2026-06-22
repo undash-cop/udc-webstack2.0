@@ -128,7 +128,8 @@ npm run analyze:bundle
    VITE_HUBSPOT_PORTAL_ID=********
    VITE_HUBSPOT_CONTACT_FORM_ID=**************
    VITE_APP_BASE_URL=https://undash-cop.com
-   VITE_DEMO_BOOKING_URL=https://calendly.com/your-team/demo
+   VITE_MEETINGS_API_BASE=https://app.undash-cop.com/api/v1/meetings/public
+   VITE_APP_BOOKING_ORIGIN=https://app.undash-cop.com
    ```
 3. **Deploy**: Automatic deployment on push to main branch
 
@@ -160,8 +161,9 @@ VITE_GA_TRACKING_ID=G-XXXXXXXXXX
 VITE_HUBSPOT_PORTAL_ID=********
 VITE_HUBSPOT_CONTACT_FORM_ID=**************
 
-# Demo Scheduling (embedded on /book-demo; optional — without it, /book-demo links users to /contact)
-VITE_DEMO_BOOKING_URL=https://calendly.com/your-team/demo
+# Demo scheduling (undash-cop.com /book-demo → app.undash-cop.com)
+VITE_MEETINGS_API_BASE=https://app.undash-cop.com/api/v1/meetings/public
+VITE_APP_BOOKING_ORIGIN=https://app.undash-cop.com
 
 # API Configuration
 VITE_API_BASE_URL=http://localhost:8787/api
