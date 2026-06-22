@@ -64,9 +64,19 @@ const caseStudyPages = caseStudiesData.map((study) =>
   makeUrl(`${baseUrl}/case-studies/${study.slug}`, study.lastUpdated || study.publishedDate || currentDate, 'monthly', 0.72)
 );
 
-const jobPages = (jobOpeningsData || []).map((job) =>
-  makeUrl(`${baseUrl}/job/${job.slug}`, currentDate, 'weekly', 0.62)
-);
+const jobPages = await (async () => {
+  const apiBase = (process.env.VITE_RECRUITMENT_API_BASE || 'https://app.undash-cop.com/api/v1/recruitment/public').replace(/\/$/, '');
+  try {
+    const response = await fetch(`${apiBase}/jobs/`);
+    if (response.ok) {
+      const jobs = await response.json();
+      return (jobs || []).map((job) => makeUrl(`${baseUrl}/job/${job.slug}`, currentDate, 'weekly', 0.62));
+    }
+  } catch {
+    // fall through to static data
+  }
+  return (jobOpeningsData || []).map((job) => makeUrl(`${baseUrl}/job/${job.slug}`, currentDate, 'weekly', 0.62));
+})();
 
 const resourcePages = resourceData.map((r) =>
   makeUrl(`${baseUrl}/resources/${r.slug}`, r.publishedDate || currentDate, 'monthly', 0.65)

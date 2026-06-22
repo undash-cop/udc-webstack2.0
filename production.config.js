@@ -26,7 +26,7 @@ export const productionConfig = {
 
   // API configuration
   api: {
-    baseUrl: process.env.VITE_API_BASE_URL || 'https://api.undash-cop.com',
+    baseUrl: process.env.VITE_API_BASE_URL || 'https://app.undash-cop.com/api',
     timeout: 10000,
     retries: 3,
   },

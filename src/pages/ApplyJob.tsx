@@ -6,8 +6,8 @@ import { z } from 'zod';
 import toast from 'react-hot-toast';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, Briefcase, GraduationCap, ArrowLeft, CheckCircle } from 'lucide-react';
+import { fetchJobBySlug, getApplicationsEndpoint, type JobOpening } from '../services/recruitmentApi';
 import { getJobByParam } from '../data/jobOpeningsData';
-import { API_ENDPOINTS } from '../config/api';
 import SEOHead from '../components/SEOHead';
 import { siteCanonical } from '../utils/seo';
 
@@ -28,12 +28,7 @@ const applySchema = z.object({
 
 type ApplyFormData = z.infer<typeof applySchema>;
 
-interface Job {
-  id: number; slug: string; title: string; department: string; location: string;
-  type: string; experience: string; salary: string; posted: string;
-  featured: boolean; urgent: boolean; description: string;
-  skills: string[]; responsibilities: string[];
-}
+interface Job extends JobOpening {}
 
 const inputCls = (hasError: boolean) => ({
   width: '100%',
@@ -63,11 +58,23 @@ const ApplyJob = () => {
   const compensationLabel = 'Compensation: Competitive (shared during process)';
 
   useEffect(() => {
-    if (slug) {
-      const found = getJobByParam(slug);
-      if (found) setJob(found as Job);
-      else navigate('/careers');
-    }
+    if (!slug) return;
+    let active = true;
+    fetchJobBySlug(slug)
+      .then((found) => {
+        if (!active) return;
+        if (found) setJob(found as Job);
+        else navigate('/careers');
+      })
+      .catch(() => {
+        if (!active) return;
+        const fallback = getJobByParam(slug);
+        if (fallback) setJob(fallback as Job);
+        else navigate('/careers');
+      });
+    return () => {
+      active = false;
+    };
   }, [slug, navigate]);
 
   const { register, handleSubmit, formState: { errors, isSubmitting }, setValue, reset } = useForm<ApplyFormData>({
@@ -84,6 +91,7 @@ const ApplyJob = () => {
     try {
       const formData = new FormData();
       formData.append('job_id', job ? String(job.id) : '');
+      if (job?.slug) formData.append('job_slug', job.slug);
       formData.append('first_name', data.firstName);
       formData.append('last_name', data.lastName);
       formData.append('email', data.email);
@@ -95,7 +103,7 @@ const ApplyJob = () => {
       formData.append('portfolio', data.portfolio || '');
       formData.append('resume', data.resume);
 
-      const response = await fetch(API_ENDPOINTS.APPLICATIONS, { method: 'POST', body: formData });
+      const response = await fetch(getApplicationsEndpoint(), { method: 'POST', body: formData });
       const result = await response.json();
 
       if (response.ok) {

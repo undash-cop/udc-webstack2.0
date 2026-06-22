@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, CheckCircle } from 'lucide-react';
+import toast from 'react-hot-toast';
 import { Reveal } from '../components/ui/Reveal';
 import SEOHead from '../components/SEOHead';
+import { getGeneralApplicationsEndpoint } from '../services/recruitmentApi';
 import { siteCanonical } from '../utils/seo';
 
 const ACCEPT_TYPES = [
@@ -57,12 +59,34 @@ const SendResume = () => {
     e.preventDefault();
     if (!validate()) return;
     setIsSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    alert('Resume submitted. We will keep you in mind for future roles.');
-    setFormData({ firstName: '', lastName: '', email: '', phone: '', currentRole: '', experience: '', skills: '', resume: null, linkedin: '', portfolio: '', message: '' });
-    setFieldErrors({});
-    setIsSubmitting(false);
-    navigate('/careers');
+    try {
+      const body = new FormData();
+      body.append('first_name', formData.firstName);
+      body.append('last_name', formData.lastName);
+      body.append('email', formData.email);
+      body.append('phone', formData.phone || '');
+      body.append('current_company', formData.currentRole || '');
+      body.append('experience', formData.experience || '');
+      body.append('message', formData.message || '');
+      body.append('linkedin', formData.linkedin || '');
+      body.append('portfolio', formData.portfolio || '');
+      if (formData.resume) body.append('resume', formData.resume);
+
+      const response = await fetch(getGeneralApplicationsEndpoint(), { method: 'POST', body });
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.error || 'Failed to submit resume');
+      }
+      toast.success(result.message || 'Resume submitted successfully');
+      setFormData({ firstName: '', lastName: '', email: '', phone: '', currentRole: '', experience: '', skills: '', resume: null, linkedin: '', portfolio: '', message: '' });
+      setFieldErrors({});
+      navigate('/careers');
+    } catch (error) {
+      console.error(error);
+      toast.error(error instanceof Error ? error.message : 'Failed to submit resume');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputStyle = (hasErr: boolean): React.CSSProperties => ({

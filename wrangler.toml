@@ -23,12 +23,12 @@ bucket_name = "resumes"
 
 # Routes (uncomment and modify as needed)
 # routes = [
-#   { pattern = "api.undash-cop.com/*", zone_name = "undash-cop.com" }
+#   { pattern = "app.undash-cop.com/api/*", zone_name = "undash-cop.com" }
 # ]
 
 # Custom domain (uncomment and modify as needed)
 # [env.production]
 # name = "udc-applications-worker"
 # routes = [
-#   { pattern = "api.undash-cop.com/*", zone_name = "undash-cop.com" }
+#   { pattern = "app.undash-cop.com/api/*", zone_name = "undash-cop.com" }
 # ]

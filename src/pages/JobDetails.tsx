@@ -3,17 +3,13 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, Briefcase, GraduationCap, ArrowLeft, ArrowRight, CheckCircle, Bookmark, BookmarkCheck } from 'lucide-react';
 import { getJobByParam } from '../data/jobOpeningsData';
+import { fetchJobBySlug, type JobOpening } from '../services/recruitmentApi';
 import { Reveal } from '../components/ui/Reveal';
 import SEOHead from '../components/SEOHead';
 import { siteCanonical } from '../utils/seo';
 import { buildJobDetailStructuredData } from '../utils/careersJobPostingSchema';
 
-interface Job {
-  id: number; slug: string; title: string; department: string; location: string;
-  type: string; experience: string; salary: string; posted: string;
-  featured: boolean; urgent: boolean; description: string;
-  skills: string[]; responsibilities: string[];
-}
+interface Job extends JobOpening {}
 
 const JobDetails = () => {
   const { slug } = useParams();
@@ -23,11 +19,23 @@ const JobDetails = () => {
   const compensationLabel = 'Competitive (discussed during hiring)';
 
   useEffect(() => {
-    if (slug) {
-      const found = getJobByParam(slug);
-      if (found) setJob(found as Job);
-      else navigate('/careers');
-    }
+    if (!slug) return;
+    let active = true;
+    fetchJobBySlug(slug)
+      .then((found) => {
+        if (!active) return;
+        if (found) setJob(found as Job);
+        else navigate('/careers');
+      })
+      .catch(() => {
+        if (!active) return;
+        const fallback = getJobByParam(slug);
+        if (fallback) setJob(fallback as Job);
+        else navigate('/careers');
+      });
+    return () => {
+      active = false;
+    };
   }, [slug, navigate]);
 
   const jobStructuredData = useMemo(

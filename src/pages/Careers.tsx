@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { clsx } from 'clsx';
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import jobOpeningsData from '../data/jobOpeningsData';
+import { fetchPublishedJobs, type JobOpening } from '../services/recruitmentApi';
 import { Reveal } from '../components/ui/Reveal';
 import { siteCanonical } from '../utils/seo';
 import { buildCareersStructuredData } from '../utils/careersJobPostingSchema';
@@ -54,10 +55,31 @@ const Careers = () => {
   const [selectedLocation, setSelectedLocation] = useState('All');
   const [selectedType, setSelectedType] = useState('All');
   const [showFilters, setShowFilters] = useState(false);
+  const [jobs, setJobs] = useState<JobOpening[]>(jobOpeningsData as JobOpening[]);
+  const [jobsLoading, setJobsLoading] = useState(true);
+  const [jobsError, setJobsError] = useState('');
 
-  const jobs = jobOpeningsData;
+  useEffect(() => {
+    let active = true;
+    fetchPublishedJobs()
+      .then((list) => {
+        if (active) setJobs(list);
+      })
+      .catch(() => {
+        if (active) {
+          setJobs(jobOpeningsData as JobOpening[]);
+          setJobsError('Showing cached roles — live listings temporarily unavailable.');
+        }
+      })
+      .finally(() => {
+        if (active) setJobsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const careersStructuredData = useMemo(() => buildCareersStructuredData(jobOpeningsData), []);
+  const careersStructuredData = useMemo(() => buildCareersStructuredData(jobs), [jobs]);
 
   const { departments, locations, types, filteredJobs, stats } = useMemo(() => {
     const dep = ['All', ...Array.from(new Set(jobs.map((j) => j.department)))];
@@ -189,6 +211,17 @@ const Careers = () => {
               </div>
             </div>
           </Reveal>
+
+          {jobsError && (
+            <p className="font-body text-sm text-center mb-4" style={{ color: 'var(--c-text-3)' }}>
+              {jobsError}
+            </p>
+          )}
+          {jobsLoading && (
+            <p className="font-body text-sm text-center mb-4" style={{ color: 'var(--c-text-3)' }}>
+              Loading open roles…
+            </p>
+          )}
 
           {/* Search + filters */}
           <div className="max-w-4xl mx-auto mb-8">
