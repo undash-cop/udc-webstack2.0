@@ -14,6 +14,13 @@ https://www.undash-cop.com/*    https://undash-cop.com/:splat    301!
 # Live UDC infrastructure status (dedicated subdomain)
 /status    https://status.undash-cop.com/    302!
 
+# EUP Dashboard → EUP Suite 2.0 rebrand (legacy URLs)
+/products/eup-dashboard    /products/eup-suite-20    301!
+/products/eup-suite-2.0    /products/eup-suite-20    301!
+/blog/why-eup-dashboard-pairs-hr-operations-and-finance-signals-in-one-place    /blog/why-eup-suite-20-pairs-hr-operations-and-finance-signals-in-one-place    301!
+/case-studies/eup-dashboard-for-a-multi-branch-services-company-*    /case-studies/eup-suite-20-for-a-multi-branch-services-company-:splat    301!
+/resources/eup-dashboard-rollout-kit-*    /resources/eup-suite-20-rollout-kit-:splat    301!
+
 # Error pages
 /404    /404.html    404
 /500    /500.html    500

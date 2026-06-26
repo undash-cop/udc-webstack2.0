@@ -41,7 +41,7 @@ const Testimonials = () => {
       company: "DataFlow Solutions",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
       rating: 5,
-      content: "The EUP Dashboard fits our HR and finance workflows well. The interface is clear, and the reporting gives us what we need. We recommend their services.",
+      content: "The EUP Suite 2.0 fits our HR and finance workflows well. The interface is clear, and the reporting gives us what we need. We recommend their services.",
       featured: true
     },
     {

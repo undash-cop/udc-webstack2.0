@@ -6,13 +6,15 @@ import {
   Sparkles, ExternalLink, TrendingUp, Package,
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
+import { slugify } from '../utils/slug.js';
 import companyData from '../data/companyData.js';
 import { Reveal } from '../components/ui/Reveal';
 import ProductionStatus from '../components/ProductionStatus';
 
 interface Product {
   id: string; name: string; tagline?: string; description: string;
-  logo: string; features: string[]; benefits: string[];
+  logo: string; logoFrame?: 'square' | 'wide';
+  features: string[]; benefits: string[];
   category: string; link: string; isAIPowered?: boolean;
   isOpenSource?: boolean; productionStatus?: 'production' | 'stable' | 'evolving';
   launchYear?: number;
@@ -20,6 +22,7 @@ interface Product {
 
 interface CompanyProduct {
   name: string; tagline?: string; description: string; photo: string;
+  logoFrame?: 'square' | 'wide';
   link: string; features?: string[]; benefits?: string[];
   launchDate?: string; industrySegment?: string;
 }
@@ -28,7 +31,7 @@ const AI_PRODUCTS = ['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal']
 const BETA_PRODUCTS = ['My Macros'];
 
 const SEGMENT_LABELS: Record<string, string> = {
-  'EUP Dashboard': 'HR & Finance',
+  'EUP Suite 2.0': 'HR & Finance',
   'Undash-cop Studio': 'Web Development',
   'Serviso': 'Business Operations',
   'Futuro Expenses': 'Personal Finance',
@@ -52,7 +55,7 @@ const FILTER_CATEGORIES = [
 function getFilterTag(name: string): string {
   if (name === 'Metrics Billing Platform') return 'Open Source';
   if (AI_PRODUCTS.includes(name)) return 'AI';
-  if (['EUP Dashboard', 'Serviso', 'YRB Services', 'Undash-cop Studio', 'Fotralife'].includes(name)) return 'Business';
+  if (['EUP Suite 2.0', 'Serviso', 'YRB Services', 'Undash-cop Studio', 'Fotralife'].includes(name)) return 'Business';
   if (['Futuro Expenses'].includes(name)) return 'Finance';
   return 'Business';
 }
@@ -62,7 +65,7 @@ const CAPABILITY_HIGHLIGHTS: Record<string, string[]> = {
   'Fotralife': ['Travel photo sharing & storytelling', 'Community forums & discovery', 'Trip itinerary planning'],
   'Game Of Coders': ['Real-time AI interview assistant', 'Stealth overlay — undetectable', 'Mac, Windows & Linux support'],
   'Aurum Signal': ['20+ Indian language support', 'WhatsApp, email & social media', 'AI content generation & automation'],
-  'EUP Dashboard': ['Payroll & HR in one platform', 'Built-in ATS for hiring', 'Real-time financial analytics'],
+  'EUP Suite 2.0': ['Payroll & HR in one platform', 'Built-in ATS for hiring', 'Real-time financial analytics'],
   'Undash-cop Studio': ['100+ professional templates', '72-hour deployment guarantee', 'SEO-optimized, fully responsive'],
   'Serviso': ['Automated invoice generation', 'Multi-currency & tax support', 'Payment tracking & reminders'],
   'Futuro Expenses': ['INR-first, GST-ready exports', 'RBI & DPDPA 2023 compliant', '50K+ active users, data in India'],
@@ -76,11 +79,12 @@ const Products = () => {
   const [activeFilter, setActiveFilter] = useState('All');
 
   const products: Product[] = companyData.products.map((p: CompanyProduct) => ({
-    id: p.name.toLowerCase().replace(/\s+/g, '-'),
+    id: slugify(p.name),
     name: p.name,
     tagline: p.tagline,
     description: p.description,
     logo: p.photo,
+    logoFrame: p.logoFrame,
     features: p.features || [],
     benefits: p.benefits || [],
     category: SEGMENT_LABELS[p.name] || 'Software',
@@ -186,8 +190,12 @@ const Products = () => {
                     <div className="flex items-start gap-4">
                       {/* Product logo */}
                       <div
-                        className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-white"
-                        style={{ border: '1px solid var(--c-border)', padding: '10px' }}
+                        className={
+                          product.logoFrame === 'wide'
+                            ? 'h-14 w-[7.5rem] rounded-xl flex items-center justify-center flex-shrink-0 bg-white'
+                            : 'w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-white'
+                        }
+                        style={{ border: '1px solid var(--c-border)', padding: product.logoFrame === 'wide' ? '6px 8px' : '10px' }}
                       >
                         <img
                           src={product.logo}

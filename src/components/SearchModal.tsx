@@ -17,7 +17,7 @@ const searchData: SearchResult[] = [
   { id: 'book-demo', title: 'Book a Demo', description: 'Schedule a product walkthrough', url: '/book-demo', type: 'page' },
   { id: 'careers', title: 'Careers', description: 'Join our team', url: '/careers', type: 'page' },
   { id: 'support', title: 'Support', description: 'Help and support', url: '/support', type: 'page' },
-  { id: 'eup-dashboard', title: 'EUP Dashboard', description: 'HR and Finance management solution', url: '/products/eup-dashboard', type: 'product', category: 'HR & Finance' },
+  { id: 'eup-suite-20', title: 'EUP Suite 2.0', description: 'HR and Finance management for startups', url: '/products/eup-suite-20', type: 'product', category: 'HR & Finance' },
   { id: 'serviso', title: 'Serviso', description: 'Business process automation tools', url: '/products/serviso', type: 'product', category: 'Business Tools' },
   { id: 'futuro-expenses', title: 'Futuro Expenses', description: 'Personal finance tracking app', url: '/products/futuro-expenses', type: 'product', category: 'Personal Finance' },
   { id: 'recruitai', title: 'RecruitAI', description: '87% automated recruitment platform', url: '/products/recruitai', type: 'product', category: 'AI + ATS' },

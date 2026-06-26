@@ -649,7 +649,7 @@ function TestimonialsSection() {
     },
     {
       name: 'Arjun Patel', role: 'CTO', company: 'DataFlow Solutions',
-      content: 'The EUP Dashboard fits our HR and finance workflows well. The interface is clear, and the reporting gives us what we need. We recommend their services.',
+      content: 'The EUP Suite 2.0 fits our HR and finance workflows well. The interface is clear, and the reporting gives us what we need. We recommend their services.',
       rating: 5,
     },
     {

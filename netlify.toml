@@ -65,6 +65,37 @@
   status = 302
   force = true
 
+# EUP Dashboard → EUP Suite 2.0 (legacy product & content URLs)
+[[redirects]]
+  from = "/products/eup-dashboard"
+  to = "/products/eup-suite-20"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/eup-suite-2.0"
+  to = "/products/eup-suite-20"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/why-eup-dashboard-pairs-hr-operations-and-finance-signals-in-one-place"
+  to = "/blog/why-eup-suite-20-pairs-hr-operations-and-finance-signals-in-one-place"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/case-studies/eup-dashboard-for-a-multi-branch-services-company-*"
+  to = "/case-studies/eup-suite-20-for-a-multi-branch-services-company-:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/resources/eup-dashboard-rollout-kit-*"
+  to = "/resources/eup-suite-20-rollout-kit-:splat"
+  status = 301
+  force = true
+
 # SPA fallback (must be last)
 [[redirects]]
   from = "/*"

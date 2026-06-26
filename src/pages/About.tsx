@@ -53,7 +53,7 @@ const About = () => {
       description:
         'Undash-cop launched on July 4, 2020 in Karnataka (Hoskote area), focused on practical software and automation for startups. Early analytics and operations work for initial clients shaped our delivery standards.',
     },
-    { year: '2021', title: 'From projects to products', description: 'Turned recurring client needs into reusable products, with EUP Dashboard and Serviso becoming core offerings.' },
+    { year: '2021', title: 'From projects to products', description: 'Turned recurring client needs into reusable products, with EUP Suite 2.0 and Serviso becoming core offerings.' },
     { year: '2022', title: 'Domain depth and scale', description: 'Expanded into finance and IT operations with products like Futuro Expenses and YRB Services.' },
     { year: '2023', title: 'AI added to real workflows', description: 'Brought AI into production use-cases where it improved outcomes, including hiring workflows through RecruitAI.' },
     { year: '2024', title: 'Broader portfolio', description: 'Continued expanding the product mix while improving reliability and delivery operations.' },

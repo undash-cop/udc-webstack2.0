@@ -213,7 +213,7 @@ function appendProductSpotlightPosts(rows, slugUsed) {
   let nextId = rows.reduce((m, r) => Math.max(m, r.id), 0) + 1;
   const spotlightTemplates = [
     {
-      title: 'Why EUP Dashboard pairs HR operations and finance signals in one place',
+      title: 'Why EUP Suite 2.0 pairs HR operations and finance signals in one place',
       publishedDate: '2025-03-22',
       excerpt:
         'Lessons from rolling out our own HR, payroll, and ATS surface for teams that outgrow spreadsheets but still need audit-friendly controls.',
@@ -221,7 +221,7 @@ function appendProductSpotlightPosts(rows, slugUsed) {
       featured: true,
       authorIdx: 2,
       html: `
-        <p>Early-stage companies rarely fail because they lack tools—they fail because workflows split across too many surfaces. EUP Dashboard exists to keep people, payroll, and basic financial signals aligned without bolting on fragile glue code.</p>
+        <p>Early-stage companies rarely fail because they lack tools—they fail because workflows split across too many surfaces. EUP Suite 2.0 exists to keep people, payroll, and basic financial signals aligned without bolting on fragile glue code.</p>
         <h2>What teams were missing</h2>
         <p>Hiring data lived in one ATS export, attendance in another spreadsheet, and payout assumptions in finance’s model. When headcount plans changed weekly, reconciliation became a meeting instead of a query.</p>
         <h2>What we optimized for</h2>
@@ -232,10 +232,10 @@ function appendProductSpotlightPosts(rows, slugUsed) {
         </ul>
         <h2>How we ship it</h2>
         <p>We prioritize boring reliability first—accurate totals, reproducible payroll runs, and clear permission boundaries—before expanding automation. Features earn their way in with rollback stories and observable batch jobs.</p>
-        <p><a href="/products/eup-dashboard">Explore EUP Dashboard on our products page →</a></p>
+        <p><a href="/products/eup-suite-20">Explore EUP Suite 2.0 on our products page →</a></p>
       `,
       sources: [
-        { name: 'EUP Dashboard — Undash-cop', url: `${SITE}/products/eup-dashboard` },
+        { name: 'EUP Suite 2.0 — Undash-cop', url: `${SITE}/products/eup-suite-20` },
         { name: 'EUP product site', url: 'https://eup.undash-cop.com' }
       ]
     },

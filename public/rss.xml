@@ -5,7 +5,7 @@
     <link>https://undash-cop.com/blog</link>
     <description>Engineering, security, and reliability insights from Undash-cop Private Limited.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 22 Jun 2026 20:46:34 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 26 Jun 2026 20:27:33 GMT</lastBuildDate>
     <atom:link href="https://undash-cop.com/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://undash-cop.com/atom.xml" rel="alternate" type="application/atom+xml" title="Atom feed" />
     <image>
@@ -39,9 +39,9 @@
     </item>
 
     <item>
-      <title>Why EUP Dashboard pairs HR operations and finance signals in one place</title>
-      <link>https://undash-cop.com/blog/why-eup-dashboard-pairs-hr-operations-and-finance-signals-in-one-place</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/why-eup-dashboard-pairs-hr-operations-and-finance-signals-in-one-place</guid>
+      <title>Why EUP Suite 2.0 pairs HR operations and finance signals in one place</title>
+      <link>https://undash-cop.com/blog/why-eup-suite-20-pairs-hr-operations-and-finance-signals-in-one-place</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/why-eup-suite-20-pairs-hr-operations-and-finance-signals-in-one-place</guid>
       <pubDate>Sat, 22 Mar 2025 00:00:00 GMT</pubDate>
       <description>Lessons from rolling out our own HR, payroll, and ATS surface for teams that outgrow spreadsheets but still need audit-friendly controls.</description>
     </item>
@@ -84,6 +84,14 @@
       <guid isPermaLink="true">https://undash-cop.com/blog/undash-cop-studio-template-fleets-launch-slas-and-how-we-ship-professional-in-72-hours</guid>
       <pubDate>Thu, 08 Jun 2023 00:00:00 GMT</pubDate>
       <description>Why responsive HTML fleets, repeatable deployment runbooks, and documentation-first templates beat one-off brochure sites—and how demos stay truthful under real client edits.</description>
+    </item>
+
+    <item>
+      <title>MOVEit Transfer Exploitation (2023): What Broke and What Strong Teams Fixed</title>
+      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-6</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-6</guid>
+      <pubDate>Fri, 26 Jun 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
     </item>
 
     <item>
@@ -804,14 +812,6 @@
       <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-3</guid>
       <pubDate>Fri, 13 Jan 2023 00:00:00 GMT</pubDate>
       <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>From LastPass Security Incidents (2022) to Better Systems: A Field Guide</title>
-      <link>https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-3</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/from-lastpass-security-incidents-2022-to-better-systems-a-field-guide-3</guid>
-      <pubDate>Fri, 30 Dec 2022 00:00:00 GMT</pubDate>
-      <description>What teams can learn from LastPass Security Incidents (2022) to improve reliability, security posture, and operational readiness.</description>
     </item>
   </channel>
 </rss>

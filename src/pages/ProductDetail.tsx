@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import ProductSEO from '../components/ProductSEO';
 import companyData from '../data/companyData.js';
+import { slugify } from '../utils/slug.js';
 import ProductionStatus from '../components/ProductionStatus';
 import { trackContentView } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
@@ -21,7 +22,8 @@ interface ProductSpec {
 
 interface Product {
   id: string; name: string; tagline?: string; description: string;
-  logo: string; features: string[]; benefits: string[];
+  logo: string; logoFrame?: 'square' | 'wide';
+  features: string[]; benefits: string[];
   pricing: string; category: string; link: string;
   isAIPowered?: boolean; isOpenSource?: boolean;
   productionStatus?: 'production' | 'stable' | 'evolving';
@@ -38,7 +40,7 @@ interface Product {
 const AI_PRODUCTS = ['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal'];
 
 const CATEGORY_MAP: Record<string, string> = {
-  'EUP Dashboard': 'HR & Finance', 'Undash-cop Studio': 'Web Development',
+  'EUP Suite 2.0': 'HR & Finance', 'Undash-cop Studio': 'Web Development',
   'Serviso': 'Business Operations', 'Futuro Expenses': 'Personal Finance',
   'YRB Services': 'Field Service Management', 'Fotralife': 'Travel & Community',
   'Aurum Signal': 'Marketing Automation', 'RecruitAI': 'Recruitment & ATS',
@@ -47,7 +49,7 @@ const CATEGORY_MAP: Record<string, string> = {
 };
 
 const CAPABILITIES: Record<string, Array<{ icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; title: string; description: string }>> = {
-  'EUP Dashboard': [
+  'EUP Suite 2.0': [
     { icon: Users, title: 'Complete HR Management', description: 'Manage the full employee lifecycle — from onboarding and payroll to performance and offboarding — in one unified platform.' },
     { icon: BarChart3, title: 'Real-time Financial Analytics', description: 'Track expenses, budgets, and financial health with live dashboards and exportable reports built for decision-makers.' },
     { icon: Briefcase, title: 'Applicant Tracking System', description: 'A built-in ATS to post roles, screen candidates, and coordinate interviews — no third-party tool needed.' },
@@ -116,7 +118,7 @@ const CAPABILITIES: Record<string, Array<{ icon: React.ComponentType<{ className
 };
 
 const WHO_IT_FOR: Record<string, Array<{ persona: string; description: string }>> = {
-  'EUP Dashboard': [
+  'EUP Suite 2.0': [
     { persona: 'Startup Founders', description: 'Replace spreadsheets with a unified HR + finance platform as you scale from 10 to 200 people.' },
     { persona: 'HR Managers', description: 'Automate payroll, manage leaves, and run hiring pipelines without juggling multiple tools.' },
     { persona: 'Finance Teams', description: 'Real-time budget tracking and financial reporting without waiting for month-end exports.' },
@@ -174,7 +176,7 @@ const WHO_IT_FOR: Record<string, Array<{ persona: string; description: string }>
 };
 
 const SPECS: Record<string, ProductSpec> = {
-  'EUP Dashboard': { platform: 'Web (responsive), Mobile-ready', deployment: 'Cloud SaaS', users: 'Unlimited with RBAC', support: 'Email + priority support', security: 'SOC 2, encrypted at rest', integration: 'REST APIs, SSO, 50+ integrations' },
+  'EUP Suite 2.0': { platform: 'Web (responsive), Mobile-ready', deployment: 'Cloud SaaS', users: 'Unlimited with RBAC', support: 'Email + priority support', security: 'SOC 2, encrypted at rest', integration: 'REST APIs, SSO, 50+ integrations' },
   'RecruitAI': { platform: 'Web (responsive)', deployment: 'Cloud SaaS', users: 'Unlimited, role-based', support: '24/7 + dedicated account manager', security: 'GDPR compliant, end-to-end encryption', integration: 'Job boards, ATS, HRIS, calendar systems' },
   'Serviso': { platform: 'Web + Mobile app', deployment: 'Cloud SaaS', users: 'Scalable 1–1,000+', support: 'Business hours + priority tier', security: 'Data encryption, daily backups', integration: 'Accounting software, ERP, CRM' },
   'Futuro Expenses': { platform: 'iOS, Android, Web', deployment: 'Cloud, data in India', users: 'Personal & business accounts', support: 'In-app help + support portal', security: '256-bit AES, RBI/DPDPA/IT Act compliant', integration: 'UPI, GST export, bank sync' },
@@ -188,8 +190,8 @@ const SPECS: Record<string, ProductSpec> = {
 };
 
 const TESTIMONIALS: Record<string, Array<{ name: string; company: string; role: string; content: string; rating: number }>> = {
-  'EUP Dashboard': [
-    { name: 'Sarah Johnson', company: 'TechCorp Solutions', role: 'HR Director', content: 'EUP Dashboard eliminated 4 separate tools we were using for HR, payroll, and finance. The time savings are significant — our HR team now runs lean.', rating: 5 },
+  'EUP Suite 2.0': [
+    { name: 'Sarah Johnson', company: 'TechCorp Solutions', role: 'HR Director', content: 'EUP Suite 2.0 eliminated 4 separate tools we were using for HR, payroll, and finance. The time savings are significant — our HR team now runs lean.', rating: 5 },
     { name: 'Michael Chen', company: 'FinanceFlow Inc', role: 'CFO', content: 'Real-time financial dashboards changed how we make decisions. We now catch budget overruns in the same week instead of the same quarter.', rating: 5 },
   ],
   'RecruitAI': [
@@ -214,11 +216,11 @@ const TESTIMONIALS: Record<string, Array<{ name: string; company: string; role: 
 };
 
 const FAQ: Record<string, Array<{ question: string; answer: string }>> = {
-  'EUP Dashboard': [
+  'EUP Suite 2.0': [
     { question: 'How quickly can we get started?', answer: 'Most organizations are up and running within 2–4 weeks, depending on data migration complexity and any customization needed. We provide onboarding support throughout.' },
-    { question: 'Does it integrate with our existing systems?', answer: 'Yes. EUP Dashboard connects via REST APIs with most payroll providers, accounting software, and job boards. SSO and HRMS integrations are also available.' },
+    { question: 'Does it integrate with our existing systems?', answer: 'Yes. EUP Suite 2.0 connects via REST APIs with most payroll providers, accounting software, and job boards. SSO and HRMS integrations are also available.' },
     { question: 'Is our employee data secure?', answer: 'Data is encrypted at rest and in transit. Role-based access control ensures that sensitive information is visible only to authorized personnel.' },
-    { question: 'Can it scale as we grow?', answer: 'Yes. EUP Dashboard is designed to grow with you — from 10 to 1,000+ employees without architecture changes or data migrations.' },
+    { question: 'Can it scale as we grow?', answer: 'Yes. EUP Suite 2.0 is designed to grow with you — from 10 to 1,000+ employees without architecture changes or data migrations.' },
   ],
   'RecruitAI': [
     { question: 'What does "87% automated" actually mean?', answer: 'It means sourcing, initial screening, candidate ranking, and interview scheduling all happen automatically. Your team handles final interviews and offer decisions — that\'s it.' },
@@ -253,7 +255,7 @@ function getProductData(name: string) {
 
 function getLongDesc(name: string, shortDesc: string): string {
   const overrides: Record<string, string> = {
-    'EUP Dashboard': 'EUP Dashboard is the operating platform for growing businesses that have outgrown spreadsheets but don\'t need the complexity of enterprise ERP. It centralizes your entire HR and finance operation — employee records, payroll, ATS, and financial analytics — into one unified interface. Built for startups and SMBs that need precision without overhead.',
+    'EUP Suite 2.0': 'EUP Suite 2.0 is the operating platform for growing businesses that have outgrown spreadsheets but don\'t need the complexity of enterprise ERP. It centralizes your entire HR and finance operation — employee records, payroll, ATS, and financial analytics — into one unified interface. Built for startups and SMBs that need precision without overhead.',
     'RecruitAI': 'RecruitAI transforms recruitment from a manual, reactive process into an automated, data-driven one. AI handles sourcing, screening, and scheduling — your team focuses on building relationships and making final decisions. Built specifically for consultancies that manage high volumes of roles without proportional headcount growth.',
     'Serviso': 'Serviso eliminates the billing chaos that plagues service businesses. The moment a job closes, an invoice is generated, payment is tracked, and the customer is notified — automatically. Built for service centers and micro-sales companies that waste hours on manual billing every week.',
     'Futuro Expenses': 'Futuro Expenses is personal finance built for India — not adapted from a Western product. INR-first tracking, GST-ready exports, RBI-compliant data storage, and UPI integration make it the only expense tracker Indian professionals actually need. Trusted by 50,000+ users.',
@@ -316,20 +318,22 @@ const ProductDetail = () => {
 
   useEffect(() => {
     const found = companyData.products.find(
-      (p: { name: string }) => p.name.toLowerCase().replace(/\s+/g, '-') === productId
+      (p: { name: string }) => slugify(p.name) === productId
     );
     if (found) {
       const p = found as {
         name: string; tagline?: string; description: string; photo: string;
+        logoFrame?: 'square' | 'wide';
         features?: string[]; benefits?: string[]; link: string; launchDate?: string;
       };
       const enriched = getProductData(p.name);
       setProduct({
-        id: p.name.toLowerCase().replace(/\s+/g, '-'),
+        id: slugify(p.name),
         name: p.name,
         tagline: p.tagline,
         description: p.description,
         logo: p.photo,
+        logoFrame: p.logoFrame,
         features: p.features || [],
         benefits: p.benefits || [],
         pricing: CATEGORY_MAP[p.name] === 'Open Source · FinOps' ? 'Free / Open Source' : 'Contact for pricing',
@@ -342,7 +346,7 @@ const ProductDetail = () => {
         longDescription: getLongDesc(p.name, p.description),
         ...enriched,
       });
-      trackContentView('product', p.name.toLowerCase().replace(/\s+/g, '-'));
+      trackContentView('product', slugify(p.name));
     }
     setLoading(false);
   }, [productId]);
@@ -484,8 +488,15 @@ const ProductDetail = () => {
               >
                 {/* Logo */}
                 <div
-                  className="w-28 h-28 rounded-2xl flex items-center justify-center mx-auto mb-6 bg-white"
-                  style={{ border: '1px solid var(--c-border)', padding: '20px' }}
+                  className={
+                    product.logoFrame === 'wide'
+                      ? 'w-full max-w-xs h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 bg-white'
+                      : 'w-28 h-28 rounded-2xl flex items-center justify-center mx-auto mb-6 bg-white'
+                  }
+                  style={{
+                    border: '1px solid var(--c-border)',
+                    padding: product.logoFrame === 'wide' ? '12px 16px' : '20px',
+                  }}
                 >
                   <img
                     src={product.logo}

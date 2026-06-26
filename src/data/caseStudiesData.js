@@ -51,14 +51,14 @@ const caseThemes = [
     technologies: ['React', 'Node.js', 'PostgreSQL', 'Payment APIs', 'Caching']
   },
   {
-    title: 'EUP Dashboard for a multi-branch services company',
+    title: 'EUP Suite 2.0 for a multi-branch services company',
     client: 'India-based professional services partner',
     industry: 'ERP & Operations',
     challenge:
       'Leadership lacked a trustworthy headcount-to-cash snapshot. HR records, recruiter exports, and finance models diverged every planning cycle.',
     solution:
-      'Consolidated employee lifecycle, recruitment, and financial dashboards on EUP Dashboard with role-based access and reconciled payroll batches.',
-    technologies: ['React', 'TypeScript', 'PostgreSQL', 'EUP Dashboard'],
+      'Consolidated employee lifecycle, recruitment, and financial dashboards on EUP Suite 2.0 with role-based access and reconciled payroll batches.',
+    technologies: ['React', 'TypeScript', 'PostgreSQL', 'EUP Suite 2.0'],
     productStory: true
   },
   {

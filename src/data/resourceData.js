@@ -47,14 +47,14 @@ const resourceThemes = [
     ]
   },
   {
-    title: 'EUP Dashboard rollout kit',
+    title: 'EUP Suite 2.0 rollout kit',
     type: 'Playbook',
     category: 'Product',
     description:
       'Deployment notes for our unified HR, payroll, and ATS platform—data migration, permissions, and finance sign-off checkpoints used on real customer launches.',
-    tags: ['EUP Dashboard', 'HR', 'Payroll', 'Undash-cop'],
+    tags: ['EUP Suite 2.0', 'HR', 'Payroll', 'Undash-cop'],
     sources: [
-      { name: 'EUP Dashboard product', url: 'https://undash-cop.com/products/eup-dashboard' },
+      { name: 'EUP Suite 2.0 product', url: 'https://undash-cop.com/products/eup-suite-20' },
       { name: 'Live product', url: 'https://eup.undash-cop.com' }
     ]
   },

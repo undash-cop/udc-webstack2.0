@@ -76,6 +76,8 @@ export interface CompanyData {
     tagline?: string;
     description: string;
     photo: string;
+    /** `wide` = landscape wordmark (e.g. EUP Suite); default square icon frame. */
+    logoFrame?: 'square' | 'wide';
     link: string;
     features?: string[];
     benefits?: string[];

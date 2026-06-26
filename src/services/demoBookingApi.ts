@@ -16,7 +16,7 @@ export const STATIC_BOOKING_QUEUES: BookingQueue[] = [
   { slug: 'engineering', name: 'Engineering', queue_type: 'team', default_duration_minutes: 30 },
   { slug: 'futuro-expenses', name: 'Futuro Expenses', queue_type: 'product', product_slug: 'futuro-expenses', default_duration_minutes: 30 },
   { slug: 'recruitai', name: 'RecruitAI', queue_type: 'product', product_slug: 'recruitai', default_duration_minutes: 30 },
-  { slug: 'eup-dashboard', name: 'EUP Dashboard', queue_type: 'product', product_slug: 'eup-dashboard', default_duration_minutes: 30 },
+  { slug: 'eup-suite-20', name: 'EUP Suite 2.0', queue_type: 'product', product_slug: 'eup-suite-20', default_duration_minutes: 30 },
 ];
 
 export async function fetchBookingQueues(): Promise<BookingQueue[]> {

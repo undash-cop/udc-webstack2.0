@@ -358,11 +358,12 @@ const settings = {
       ]
     },
     {
-      name: "EUP Dashboard",
-      tagline: "Unified HR & Finance. Simplified Operations.",
+      name: "EUP Suite 2.0",
+      tagline: "Built for startups.",
       description:
-        "EUP Dashboard is an integrated HR and Financial Operations platform for startups and small businesses. It centralizes employee data, automates payroll, manages recruitment via a built-in ATS, and provides financial tracking in a unified interface. Organizations use it to handle HR processes, monitor financial health, and get actionable insights with real-time analytics and customizable dashboards.",
-      photo: "/logos/eup-dashboard.svg",
+        "EUP Suite 2.0 is an integrated HR and Financial Operations platform for startups and small businesses. It centralizes employee data, automates payroll, manages recruitment via a built-in ATS, and provides financial tracking in a unified interface. Organizations use it to handle HR processes, monitor financial health, and get actionable insights with real-time analytics and customizable dashboards.",
+      photo: "/logos/eup-suite.jpg",
+      logoFrame: "wide",
       link: "//eup.undash-cop.com",
       launchDate: "2019-09-18",
       industrySegment: "hr-finance",
