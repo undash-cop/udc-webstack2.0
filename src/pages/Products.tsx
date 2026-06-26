@@ -13,7 +13,7 @@ import ProductionStatus from '../components/ProductionStatus';
 
 interface Product {
   id: string; name: string; tagline?: string; description: string;
-  logo: string; logoFrame?: 'square' | 'wide';
+  logo: string; logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
   features: string[]; benefits: string[];
   category: string; link: string; isAIPowered?: boolean;
   isOpenSource?: boolean; productionStatus?: 'production' | 'stable' | 'evolving';
@@ -22,7 +22,7 @@ interface Product {
 
 interface CompanyProduct {
   name: string; tagline?: string; description: string; photo: string;
-  logoFrame?: 'square' | 'wide';
+  logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
   link: string; features?: string[]; benefits?: string[];
   launchDate?: string; industrySegment?: string;
 }
@@ -85,6 +85,7 @@ const Products = () => {
     description: p.description,
     logo: p.photo,
     logoFrame: p.logoFrame,
+    logoTransparent: p.logoTransparent,
     features: p.features || [],
     benefits: p.benefits || [],
     category: SEGMENT_LABELS[p.name] || 'Software',
@@ -191,11 +192,19 @@ const Products = () => {
                       {/* Product logo */}
                       <div
                         className={
-                          product.logoFrame === 'wide'
-                            ? 'h-14 w-[7.5rem] rounded-xl flex items-center justify-center flex-shrink-0 bg-white'
-                            : 'w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-white'
+                          product.logoTransparent
+                            ? product.logoFrame === 'wide'
+                              ? 'h-14 w-[7.5rem] flex items-center justify-center flex-shrink-0'
+                              : 'w-14 h-14 flex items-center justify-center flex-shrink-0'
+                            : product.logoFrame === 'wide'
+                              ? 'h-14 w-[7.5rem] rounded-xl flex items-center justify-center flex-shrink-0 bg-white'
+                              : 'w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-white'
                         }
-                        style={{ border: '1px solid var(--c-border)', padding: product.logoFrame === 'wide' ? '6px 8px' : '10px' }}
+                        style={
+                          product.logoTransparent
+                            ? { padding: product.logoFrame === 'wide' ? '2px 0' : '4px' }
+                            : { border: '1px solid var(--c-border)', padding: product.logoFrame === 'wide' ? '6px 8px' : '10px' }
+                        }
                       >
                         <img
                           src={product.logo}

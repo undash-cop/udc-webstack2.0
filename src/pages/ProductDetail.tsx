@@ -22,7 +22,7 @@ interface ProductSpec {
 
 interface Product {
   id: string; name: string; tagline?: string; description: string;
-  logo: string; logoFrame?: 'square' | 'wide';
+  logo: string; logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
   features: string[]; benefits: string[];
   pricing: string; category: string; link: string;
   isAIPowered?: boolean; isOpenSource?: boolean;
@@ -323,7 +323,7 @@ const ProductDetail = () => {
     if (found) {
       const p = found as {
         name: string; tagline?: string; description: string; photo: string;
-        logoFrame?: 'square' | 'wide';
+        logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
         features?: string[]; benefits?: string[]; link: string; launchDate?: string;
       };
       const enriched = getProductData(p.name);
@@ -334,6 +334,7 @@ const ProductDetail = () => {
         description: p.description,
         logo: p.photo,
         logoFrame: p.logoFrame,
+        logoTransparent: p.logoTransparent,
         features: p.features || [],
         benefits: p.benefits || [],
         pricing: CATEGORY_MAP[p.name] === 'Open Source · FinOps' ? 'Free / Open Source' : 'Contact for pricing',
@@ -489,14 +490,22 @@ const ProductDetail = () => {
                 {/* Logo */}
                 <div
                   className={
-                    product.logoFrame === 'wide'
-                      ? 'w-full max-w-xs h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 bg-white'
-                      : 'w-28 h-28 rounded-2xl flex items-center justify-center mx-auto mb-6 bg-white'
+                    product.logoTransparent
+                      ? product.logoFrame === 'wide'
+                        ? 'w-full max-w-xs h-20 flex items-center justify-center mx-auto mb-6'
+                        : 'w-28 h-28 flex items-center justify-center mx-auto mb-6'
+                      : product.logoFrame === 'wide'
+                        ? 'w-full max-w-xs h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 bg-white'
+                        : 'w-28 h-28 rounded-2xl flex items-center justify-center mx-auto mb-6 bg-white'
                   }
-                  style={{
-                    border: '1px solid var(--c-border)',
-                    padding: product.logoFrame === 'wide' ? '12px 16px' : '20px',
-                  }}
+                  style={
+                    product.logoTransparent
+                      ? { padding: product.logoFrame === 'wide' ? '4px 0' : '8px' }
+                      : {
+                          border: '1px solid var(--c-border)',
+                          padding: product.logoFrame === 'wide' ? '12px 16px' : '20px',
+                        }
+                  }
                 >
                   <img
                     src={product.logo}

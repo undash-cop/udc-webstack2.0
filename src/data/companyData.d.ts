@@ -78,6 +78,8 @@ export interface CompanyData {
     photo: string;
     /** `wide` = landscape wordmark (e.g. EUP Suite); default square icon frame. */
     logoFrame?: 'square' | 'wide';
+    /** PNG/SVG with alpha — skip boxed logo chrome on product pages. */
+    logoTransparent?: boolean;
     link: string;
     features?: string[];
     benefits?: string[];
