@@ -5,7 +5,7 @@
     <link>https://undash-cop.com/blog</link>
     <description>Engineering, security, and reliability insights from Undash-cop Private Limited.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 28 Jun 2026 12:46:26 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 28 Jun 2026 18:57:48 GMT</lastBuildDate>
     <atom:link href="https://undash-cop.com/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://undash-cop.com/atom.xml" rel="alternate" type="application/atom+xml" title="Atom feed" />
     <image>
@@ -79,11 +79,11 @@
     </item>
 
     <item>
-      <title>Undash-cop Studio: template fleets, launch SLAs, and how we ship “professional in 72 hours”</title>
-      <link>https://undash-cop.com/blog/undash-cop-studio-template-fleets-launch-slas-and-how-we-ship-professional-in-72-hours</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/undash-cop-studio-template-fleets-launch-slas-and-how-we-ship-professional-in-72-hours</guid>
+      <title>Undash Studio: from prompt to live site for Indian businesses</title>
+      <link>https://undash-cop.com/blog/undash-studio-from-prompt-to-live-site-for-indian-businesses</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/undash-studio-from-prompt-to-live-site-for-indian-businesses</guid>
       <pubDate>Thu, 08 Jun 2023 00:00:00 GMT</pubDate>
-      <description>Why responsive HTML fleets, repeatable deployment runbooks, and documentation-first templates beat one-off brochure sites—and how demos stay truthful under real client edits.</description>
+      <description>How Undash Studio combines chat-first AI generation, visual editing, and one-click deploy — built for agencies and founders who need premium sites without template-shop compromises.</description>
     </item>
 
     <item>

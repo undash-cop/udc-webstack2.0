@@ -361,27 +361,28 @@ function appendProductSpotlightPosts(rows, slugUsed) {
       ]
     },
     {
-      title: 'Undash-cop Studio: template fleets, launch SLAs, and how we ship “professional in 72 hours”',
+      title: 'Undash Studio: from prompt to live site for Indian businesses',
       publishedDate: '2023-06-08',
       excerpt:
-        'Why responsive HTML fleets, repeatable deployment runbooks, and documentation-first templates beat one-off brochure sites—and how demos stay truthful under real client edits.',
+        'How Undash Studio combines chat-first AI generation, visual editing, and one-click deploy — built for agencies and founders who need premium sites without template-shop compromises.',
       image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=400&fit=crop&auto=format',
       featured: true,
       authorIdx: 5,
       html: `
-        <p>Studio exists for teams who need credible marketing and landing pages yesterday without pretending “no-code” means no maintenance strategy. Hundreds of curated templates shorten design cycles; disciplined delivery windows keep stakeholder trust.</p>
-        <h2>What we standardized</h2>
+        <p>Undash Studio is India's AI-first website builder: describe what you want in chat, preview in a live sandbox, refine visually without burning credits, then deploy on Undash hosting or export React + Tailwind.</p>
+        <h2>The workflow we ship</h2>
         <ul>
-          <li>Semantic structure and Lighthouse-friendly defaults—not decorative div soup</li>
-          <li>Contact and analytics hooks that migrate cleanly across client brands</li>
-          <li>Update paths documented so fractional marketing teams aren’t hostage to one engineer</li>
+          <li><strong>Describe</strong> — tell the AI what you are building: portfolio, SaaS landing page, or storefront</li>
+          <li><strong>Preview</strong> — full site in under 60 seconds inside a live sandbox</li>
+          <li><strong>Refine</strong> — visual edit mode for copy, colors, and sections (no credits needed)</li>
+          <li><strong>Ship</strong> — one-click deploy or export clean files to GitHub</li>
         </ul>
-        <p>We deliberately cap bespoke scope per rollout so SLA dates stay credible. Complexity moves into optional modules, not bespoke CSS sprawl buried in unreadable exports.</p>
-        <p><a href="/products/undash-cop-studio">Undash-cop Studio product overview →</a></p>
+        <p>10 credits on signup, INR pricing, and Razorpay billing — built for Indian agencies who draft with AI, polish in Studio, and ship same-day.</p>
+        <p><a href="/products/undash-studio">Undash Studio product overview →</a></p>
       `,
       sources: [
-        { name: 'Undash-cop Studio — demos', url: `${SITE}/products/undash-cop-studio` },
-        { name: 'Studio demos portal', url: 'https://demos.undash-cop.com' }
+        { name: 'Undash Studio — product page', url: `${SITE}/products/undash-studio` },
+        { name: 'Open builder', url: 'https://studio.undash-cop.com' }
       ]
     },
     {

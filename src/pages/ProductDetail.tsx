@@ -37,10 +37,10 @@ interface Product {
 }
 
 // ─── Static enrichment data (per-product) ────────────────────────────────────
-const AI_PRODUCTS = ['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal'];
+const AI_PRODUCTS = ['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal', 'Undash Studio'];
 
 const CATEGORY_MAP: Record<string, string> = {
-  'EUP Suite 2.0': 'HR & Finance', 'Undash-cop Studio': 'Web Development',
+  'EUP Suite 2.0': 'HR & Finance', 'Undash Studio': 'AI · Website Builder',
   'Serviso': 'Business Operations', 'Futuro Expenses': 'Personal Finance',
   'YRB Services': 'Field Service Management', 'Fotralife': 'Travel & Community',
   'Aurum Signal': 'Marketing Automation', 'RecruitAI': 'Recruitment & ATS',
@@ -109,11 +109,13 @@ const CAPABILITIES: Record<string, Array<{ icon: React.ComponentType<{ className
     { icon: Shield, title: 'Enterprise-Grade Security', description: 'API key hashing, RBAC, rate limiting, IP whitelisting, and full audit logging — production-ready from day one.' },
     { icon: Globe, title: 'Open Source & Self-Hosted', description: 'Clone the repo, run the migrations, deploy to Cloudflare Workers + RDS — customized to your business in hours.' },
   ],
-  'Undash-cop Studio': [
-    { icon: Zap, title: '72-Hour Deployment Guarantee', description: '100+ battle-tested templates ready to customize. Get a professional, SEO-optimized website live in 72 hours.' },
-    { icon: Globe, title: 'Fully Responsive & SEO-Optimized', description: 'Mobile-first design with structured data, meta tags, and performance-tuned HTML that Google rewards.' },
-    { icon: Settings, title: 'Zero-Code Customization', description: 'Drag-and-drop customization — no developer required. Integrate contact forms, analytics, and marketing tools easily.' },
-    { icon: Shield, title: 'Lifetime Updates & Support', description: 'Every template includes documentation, security updates, and support. Built to last, not just to launch.' },
+  'Undash Studio': [
+    { icon: Sparkles, title: 'Chat to Build', description: 'Natural language in, structured site out. Describe a portfolio, landing page, or storefront — no drag-and-drop from a blank canvas.' },
+    { icon: Settings, title: 'Visual Editor', description: 'Switch to click-to-edit mode after the AI draft. Tweak copy, colors, and sections without spending credits.' },
+    { icon: Globe, title: 'Live Preview', description: 'Watch a full site appear in a live sandbox. Sandboxed iframe updates as you iterate — see changes instantly.' },
+    { icon: Zap, title: 'Fair Credits', description: 'Pay for AI generations only. Visual edits and spec saves are free — INR pricing with Razorpay credits.' },
+    { icon: Cloud, title: 'You Own the Code', description: 'Export React + Tailwind or deploy to a live URL. No lock-in, no proprietary format.' },
+    { icon: Shield, title: 'Mobile Ready', description: 'Every generation is responsive by default. One-click deploy to Undash hosting when you are ready to ship.' },
   ],
 };
 
@@ -168,10 +170,10 @@ const WHO_IT_FOR: Record<string, Array<{ persona: string; description: string }>
     { persona: 'Platform Engineers', description: 'Cloudflare Workers + D1 + RDS architecture gives you a battle-tested, cost-effective, globally distributed billing stack.' },
     { persona: 'Indian SaaS Companies', description: 'Razorpay-native integration with webhook reconciliation, GST support, and INR billing — built for the Indian market.' },
   ],
-  'Undash-cop Studio': [
-    { persona: 'Startups & Founders', description: 'Get a professional, conversion-optimized website live in 72 hours — without hiring a dev team.' },
-    { persona: 'Small Businesses', description: 'Stand out online with a professional web presence that\'s mobile-optimized and ready for Google Search from day one.' },
-    { persona: 'Marketing Agencies', description: 'Deploy client sites faster with 100+ customizable templates built for different industries and use cases.' },
+  'Undash Studio': [
+    { persona: 'D2C Founders', description: 'Go from WhatsApp brief to a live storefront in one evening — AI draft, visual polish, same-day deploy on Undash hosting.' },
+    { persona: 'Agency Leads', description: 'Draft client landing pages with AI, refine in Studio, and ship same-day with INR billing instead of a week-long retainer.' },
+    { persona: 'Consultants & Freelancers', description: 'Ship premium client sites without a template shop feel — export React + Tailwind or host on Undash when the client is ready.' },
   ],
 };
 
@@ -186,7 +188,7 @@ const SPECS: Record<string, ProductSpec> = {
   'Fotralife': { platform: 'iOS, Android, Web', deployment: 'Cloud + global CDN', users: 'Community platform', support: 'Community + premium support', security: 'User data protection, secure payments', integration: 'Social media, travel booking, maps' },
   'My Macros': { platform: 'Web (responsive), Mobile-ready', deployment: 'Cloud SaaS (Beta)', users: 'Personal & family plans', support: 'Community support + beta feedback', security: 'End-to-end encryption, privacy-first', integration: 'Health devices, nutrition databases' },
   'Metrics Billing Platform': { platform: 'Cloudflare Workers + Admin API', deployment: 'Self-hosted (cloud-native)', users: 'Multi-tenant — unlimited orgs', support: 'Open source community + docs', security: 'API key hashing, RBAC, rate limiting, audit log', integration: 'Razorpay, Cloudflare D1, Amazon RDS (Postgres)' },
-  'Undash-cop Studio': { platform: 'Cross-platform web', deployment: 'Cloud hosting + CDN', users: 'Unlimited concurrent visitors', support: 'Dedicated project manager', security: 'SSL/TLS, regular security patches', integration: 'Analytics, payment gateways, third-party APIs' },
+  'Undash Studio': { platform: 'Web builder (chat + visual editor)', deployment: 'Undash hosting or export to GitHub', users: 'Individual builders, agencies, and teams', support: 'Dashboard, docs, and in-app help', security: 'SSL/TLS on hosted sites, secure builder sandbox', integration: 'Razorpay credits, one-click deploy, React + Tailwind export' },
 };
 
 const TESTIMONIALS: Record<string, Array<{ name: string; company: string; role: string; content: string; rating: number }>> = {
@@ -212,6 +214,11 @@ const TESTIMONIALS: Record<string, Array<{ name: string; company: string; role: 
   'Metrics Billing Platform': [
     { name: 'Engineering Lead', company: 'SaaS Startup', role: 'Bengaluru', content: 'We needed usage-based billing with Razorpay in two weeks. Metrics Billing Platform got us there — deployed, tested, and running in production on day 8.', rating: 5 },
     { name: 'Platform Engineer', company: 'Enterprise SaaS', role: 'India', content: 'The D1-as-queue + RDS as source of truth architecture is elegant and cost-effective. Full audit trail and idempotent ingestion out of the box — saved months of build time.', rating: 5 },
+  ],
+  'Undash Studio': [
+    { name: 'Priya Sharma', company: 'Bengaluru D2C', role: 'Founder', content: 'We went from WhatsApp brief to a live storefront in one evening. The visual editor saved us an agency retainer.', rating: 5 },
+    { name: 'Arjun Mehta', company: 'Mumbai Agency', role: 'Agency Lead', content: 'Client landing pages used to take a week. Now we draft with AI, polish in Studio, and ship same-day with INR billing.', rating: 5 },
+    { name: 'Ananya Reddy', company: 'Hyderabad', role: 'Consultant', content: 'Finally an AI builder that feels premium — not a toy template shop. Razorpay credits and deploy just work.', rating: 5 },
   ],
 };
 
@@ -240,6 +247,12 @@ const FAQ: Record<string, Array<{ question: string; answer: string }>> = {
     { question: 'How do I get started?', answer: 'Clone the repo, run the D1 and RDS migrations, configure your Razorpay keys and environment variables, then deploy with wrangler deploy. The README has a step-by-step quickstart.' },
     { question: 'Can I use a different payment provider?', answer: 'The platform is Razorpay-native. Community contributions for Stripe and other providers are welcome — the billing engine is payment-provider-agnostic at the core.' },
   ],
+  'Undash Studio': [
+    { question: 'How does the chat-to-build workflow work?', answer: 'Describe what you are building in natural language — a portfolio, SaaS landing page, or restaurant site. Undash Studio generates a full preview in under 60 seconds, then you refine with follow-up prompts or the visual editor.' },
+    { question: 'Do visual edits use credits?', answer: 'No. You pay for AI generations only. Visual edits, copy tweaks, and spec saves are free so teams can polish without watching the meter.' },
+    { question: 'Can I export or self-host?', answer: 'Yes. Export clean React + Tailwind files to GitHub anytime, or one-click deploy to a live URL on Undash hosting. There is no proprietary lock-in.' },
+    { question: 'What do I get on signup?', answer: '10 credits on signup with INR pricing via Razorpay — no card required. Open the builder at studio.undash-cop.com to start from a prompt.' },
+  ],
 };
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -261,6 +274,7 @@ function getLongDesc(name: string, shortDesc: string): string {
     'Futuro Expenses': 'Futuro Expenses is personal finance built for India — not adapted from a Western product. INR-first tracking, GST-ready exports, RBI-compliant data storage, and UPI integration make it the only expense tracker Indian professionals actually need. Trusted by 50,000+ users.',
     'Aurum Signal': 'Aurum Signal gives Indian businesses the communication infrastructure to reach customers in their language — across every channel. AI generates and adapts content in 20+ Indian languages, automated workflows handle routine communication, and analytics track what\'s working. Built for the scale and diversity of the Indian market.',
     'Metrics Billing Platform': 'Metrics Billing Platform is the open-source billing engine for Indian SaaS companies that need usage-based pricing without building billing infrastructure from scratch. Cloudflare Workers handle ingestion at scale. RDS is the financial source of truth. Razorpay handles payments with full webhook reconciliation. Production-ready from the first deploy.',
+    'Undash Studio': 'Undash Studio is India\'s AI-first website builder — from prompt to live site on Undash hosting. Describe what you want in chat, preview in a live sandbox, refine visually without burning credits, then deploy or export React + Tailwind. Built for Indian agencies, founders, and consultants who need premium output at AI speed.',
   };
   return overrides[name] || shortDesc;
 }

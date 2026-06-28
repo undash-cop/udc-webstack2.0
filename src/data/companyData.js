@@ -388,31 +388,31 @@ const settings = {
       ]
     },
     {
-      name: "Undash-cop Studio",
-      tagline: "100+ Templates. 72-Hour Launch. Zero Code.",
+      name: "Undash Studio",
+      tagline: "Ideas to live sites in one conversation",
       description:
-        "Undash-cop Studio delivers 100+ professional HTML templates with responsive design and SEO in mind. Launch in 72 hours with drag-and-drop customization, no code required. Templates include documentation, updates, and support. Modern designs, contact forms, and integrations with analytics and marketing tools help you get a professional site live quickly.",
+        "Premium AI website builder for Indian businesses. Describe in chat, refine visually, go live on Undash hosting — we handle the rest.",
       photo: "/logos/undash-cop-studio.png",
-      link: "//demos.undash-cop.com",
+      link: "https://studio.undash-cop.com",
       launchDate: "2020-01-12",
       industrySegment: "web-tools",
       features: [
-        "100+ Professional Templates",
-        "72-Hour Deployment Guarantee",
-        "Fully Responsive Design",
-        "SEO-Optimized Structure",
-        "Cross-Browser Compatibility",
-        "Easy Customization Options",
-        "Comprehensive Documentation",
-        "Lifetime Updates & Support"
+        "Chat to Build — natural language in, structured site out",
+        "Visual Editor — click-to-edit sections, colors, and copy",
+        "Live Preview — sandboxed iframe updates as you iterate",
+        "Fair Credits — pay for AI generations only; visual edits are free",
+        "You Own the Code — export React + Tailwind, no lock-in",
+        "Mobile Ready — every generation is responsive by default",
+        "One-Click Deploy — publish to a live URL on Undash hosting",
+        "INR Pricing — Razorpay credits; 10 credits on signup, no card required"
       ],
       benefits: [
-        "Rapid Time-to-Market",
-        "Professional Design Quality",
-        "Cost-Effective Development",
-        "No Technical Expertise Required",
-        "Mobile-First Approach",
-        "Search Engine Ready"
+        "Under 60s AI preview from your first prompt",
+        "Hybrid workflow — chat first, polish visually, ship when ready",
+        "From prompt to published — built for Indian agencies",
+        "Export clean files to GitHub anytime",
+        "Visual edits and spec saves do not consume credits",
+        "Premium feel — not a toy template shop"
       ]
     },
     {

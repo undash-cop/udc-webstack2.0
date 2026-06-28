@@ -27,12 +27,12 @@ interface CompanyProduct {
   launchDate?: string; industrySegment?: string;
 }
 
-const AI_PRODUCTS = ['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal'];
+const AI_PRODUCTS = ['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal', 'Undash Studio'];
 const BETA_PRODUCTS = ['My Macros'];
 
 const SEGMENT_LABELS: Record<string, string> = {
   'EUP Suite 2.0': 'HR & Finance',
-  'Undash-cop Studio': 'Web Development',
+  'Undash Studio': 'AI · Website Builder',
   'Serviso': 'Business Operations',
   'Futuro Expenses': 'Personal Finance',
   'YRB Services': 'Field Service Management',
@@ -55,7 +55,7 @@ const FILTER_CATEGORIES = [
 function getFilterTag(name: string): string {
   if (name === 'Metrics Billing Platform') return 'Open Source';
   if (AI_PRODUCTS.includes(name)) return 'AI';
-  if (['EUP Suite 2.0', 'Serviso', 'YRB Services', 'Undash-cop Studio', 'Fotralife'].includes(name)) return 'Business';
+  if (['EUP Suite 2.0', 'Serviso', 'YRB Services', 'Undash Studio', 'Fotralife'].includes(name)) return 'Business';
   if (['Futuro Expenses'].includes(name)) return 'Finance';
   return 'Business';
 }
@@ -66,7 +66,7 @@ const CAPABILITY_HIGHLIGHTS: Record<string, string[]> = {
   'Game Of Coders': ['Real-time AI interview assistant', 'Stealth overlay — undetectable', 'Mac, Windows & Linux support'],
   'Aurum Signal': ['20+ Indian language support', 'WhatsApp, email & social media', 'AI content generation & automation'],
   'EUP Suite 2.0': ['Payroll & HR in one platform', 'Built-in ATS for hiring', 'Real-time financial analytics'],
-  'Undash-cop Studio': ['100+ professional templates', '72-hour deployment guarantee', 'SEO-optimized, fully responsive'],
+  'Undash Studio': ['Chat-to-build AI website builder', 'Visual editor + live sandbox preview', 'One-click deploy or React export'],
   'Serviso': ['Automated invoice generation', 'Multi-currency & tax support', 'Payment tracking & reminders'],
   'Futuro Expenses': ['INR-first, GST-ready exports', 'RBI & DPDPA 2023 compliant', '50K+ active users, data in India'],
   'YRB Services': ['Work order & job management', 'Technician scheduling & dispatch', 'Customer portal & mobile app'],

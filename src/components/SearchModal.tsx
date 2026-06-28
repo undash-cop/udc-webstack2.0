@@ -21,6 +21,7 @@ const searchData: SearchResult[] = [
   { id: 'serviso', title: 'Serviso', description: 'Business process automation tools', url: '/products/serviso', type: 'product', category: 'Business Tools' },
   { id: 'futuro-expenses', title: 'Futuro Expenses', description: 'Personal finance tracking app', url: '/products/futuro-expenses', type: 'product', category: 'Personal Finance' },
   { id: 'recruitai', title: 'RecruitAI', description: '87% automated recruitment platform', url: '/products/recruitai', type: 'product', category: 'AI + ATS' },
+  { id: 'undash-studio', title: 'Undash Studio', description: 'AI website builder — chat to live site', url: '/products/undash-studio', type: 'product', category: 'AI · Web' },
   { id: 'game-of-coders', title: 'Game Of Coders', description: 'Real-time AI for technical interviews', url: '/products/game-of-coders', type: 'product', category: 'AI & Interview Tools' },
   { id: 'aurum-signal', title: 'Aurum Signal', description: 'AI-powered communication platform', url: '/products/aurum-signal', type: 'product', category: 'AI & Communication' },
 ];

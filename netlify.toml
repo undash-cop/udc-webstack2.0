@@ -96,6 +96,18 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "/products/undash-cop-studio"
+  to = "/products/undash-studio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/undash-cop-studio-template-fleets-launch-slas-and-how-we-ship-professional-in-72-hours"
+  to = "/blog/undash-studio-from-prompt-to-live-site-for-indian-businesses"
+  status = 301
+  force = true
+
 # SPA fallback (must be last)
 [[redirects]]
   from = "/*"
