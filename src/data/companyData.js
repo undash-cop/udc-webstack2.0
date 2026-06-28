@@ -584,11 +584,6 @@ const settings = {
       ]
     },
   ],
-  hs_form_contact: {
-    portalId: "9104225",
-    contactFormId: "ba9c8ad0-b250-481d-b2b4-b59c4945b849",
-    jobFormId: "dd76cc4a-0142-41ca-b5c7-9ff4cc914026",
-  },
   members: [
     {
       name: "Suman KN",

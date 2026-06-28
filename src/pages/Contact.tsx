@@ -1,7 +1,7 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, CheckCircle, ChevronDown, ExternalLink } from 'lucide-react';
-import HubSpotForm from '../components/HubSpotForm';
+import { Mail, Phone, MapPin, ChevronDown, ExternalLink } from 'lucide-react';
+import ContactFormEmbed from '../components/ContactFormEmbed';
 import companyData from '../data/companyData.js';
 import { Reveal } from '../components/ui/Reveal';
 import SEOHead from '../components/SEOHead';
@@ -28,8 +28,6 @@ const CONTACT_FAQS: ContactFaqItem[] = [
 ];
 
 const Contact = () => {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
   const telHref = companyData.address.phoneno.replace(/\s/g, '');
 
   const contactStructuredData = useMemo(
@@ -60,28 +58,6 @@ const Contact = () => {
       mapsHref: googleMapsSearchUrl(companyData.address.devOffice),
     },
   ];
-
-  const handleFormSubmitted = useCallback(() => {
-    setIsSubmitted(true);
-  }, []);
-
-  if (isSubmitted) {
-    return (
-      <div className="min-h-[min(70vh,32rem)] flex items-center justify-center px-4" style={{ background: 'var(--c-bg)' }}>
-        <SEOHead title="Thank You for Contacting Undash-cop" description="Your message was received. We will respond within 24 hours." canonicalUrl={siteCanonical('/contact')} />
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center max-w-md w-full">
-          <div className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-5" style={{ background: '#ECFDF5' }}>
-            <CheckCircle className="w-7 h-7" style={{ color: 'var(--c-success)' }} />
-          </div>
-          <h2 className="font-display font-bold text-2xl mb-3" style={{ color: 'var(--c-text-1)' }}>Thank You!</h2>
-          <p className="font-body mb-6" style={{ color: 'var(--c-text-2)' }}>
-            Your message has been sent successfully. We'll get back to you within 24 hours.
-          </p>
-          <button type="button" onClick={() => setIsSubmitted(false)} className="btn-primary">Send Another Message</button>
-        </motion.div>
-      </div>
-    );
-  }
 
   return (
     <div style={{ background: 'var(--c-bg)' }}>
@@ -148,16 +124,11 @@ const Contact = () => {
             <div className="lg:col-span-3">
               <Reveal delay={0.1}>
                 <div className="rounded-2xl p-8" style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}>
-                  <h3 className="font-display font-semibold text-xl mb-2" style={{ color: 'var(--c-text-1)' }}>Send us a message</h3>
+                  <h2 className="font-display font-semibold text-xl mb-2" style={{ color: 'var(--c-text-1)' }}>Contact Us</h2>
                   <p className="font-body text-sm mb-7" style={{ color: 'var(--c-text-2)' }}>
-                    Fill out the form below and we'll get back to you as soon as possible.
+                    Reach our team for sales, support, or partnership inquiries. We typically respond within one business day.
                   </p>
-                  <HubSpotForm
-                    formId={companyData.hs_form_contact.contactFormId}
-                    portalId={companyData.hs_form_contact.portalId}
-                    onFormSubmitted={handleFormSubmitted}
-                    className="w-full"
-                  />
+                  <ContactFormEmbed />
                   <div className="mt-5 pt-5" style={{ borderTop: '1px solid var(--c-border)' }}>
                     <p className="font-body text-xs text-center" style={{ color: 'var(--c-text-3)' }}>
                       Having trouble? Email us at{' '}

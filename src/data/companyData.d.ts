@@ -84,11 +84,6 @@ export interface CompanyData {
     features?: string[];
     benefits?: string[];
   }>;
-  hs_form_contact: {
-    portalId: string;
-    contactFormId: string;
-    jobFormId: string;
-  };
   members: Array<{
     name: string;
     title: string;

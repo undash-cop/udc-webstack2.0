@@ -125,8 +125,6 @@ npm run analyze:bundle
 2. **Set Environment Variables**:
    ```bash
    VITE_GA_TRACKING_ID=G-XXXXXXXXXX
-   VITE_HUBSPOT_PORTAL_ID=********
-   VITE_HUBSPOT_CONTACT_FORM_ID=**************
    VITE_APP_BASE_URL=https://undash-cop.com
    VITE_MEETINGS_API_BASE=https://app.undash-cop.com/api/v1/meetings/public
    VITE_APP_BOOKING_ORIGIN=https://app.undash-cop.com
@@ -156,10 +154,6 @@ VITE_APP_ENV=development
 
 # Analytics
 VITE_GA_TRACKING_ID=G-XXXXXXXXXX
-
-# HubSpot Integration
-VITE_HUBSPOT_PORTAL_ID=********
-VITE_HUBSPOT_CONTACT_FORM_ID=**************
 
 # Demo scheduling (undash-cop.com /book-demo → app.undash-cop.com)
 VITE_MEETINGS_API_BASE=https://app.undash-cop.com/api/v1/meetings/public

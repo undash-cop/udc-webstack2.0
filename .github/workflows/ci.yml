@@ -33,8 +33,6 @@ jobs:
         run: npm run build
         env:
           VITE_GA_TRACKING_ID: ${{ secrets.VITE_GA_TRACKING_ID }}
-          VITE_HUBSPOT_PORTAL_ID: ${{ secrets.VITE_HUBSPOT_PORTAL_ID }}
-          VITE_HUBSPOT_CONTACT_FORM_ID: ${{ secrets.VITE_HUBSPOT_CONTACT_FORM_ID }}
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

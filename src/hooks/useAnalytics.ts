@@ -151,11 +151,6 @@ export const trackEngagement = (action: string, element: string) => {
   trackEvent(action, 'engagement', element);
 };
 
-// Track form submissions
-export const trackFormSubmission = (formName: string, success = true) => {
-  trackEvent(success ? 'form_submit_success' : 'form_submit_error', 'form', formName);
-};
-
 // Track button clicks
 export const trackButtonClick = (buttonName: string, location: string) => {
   trackEvent('click', 'button', `${buttonName}_${location}`);
@@ -211,7 +206,6 @@ export const useAnalytics = () => {
     trackEvent,
     trackConversion,
     trackEngagement,
-    trackFormSubmission,
     trackButtonClick,
     trackSearch,
     trackDownload,
