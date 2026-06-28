@@ -22,7 +22,7 @@ const ContactFormEmbed = () => {
   const src = useMemo(() => buildEmbedSrc(searchParams), [searchParams]);
 
   return (
-    <section className="form-embed w-full max-w-[720px] mx-auto" aria-label="Contact Us">
+    <div className="form-embed w-full max-w-[720px] mx-auto">
       <iframe
         src={src}
         width="100%"
@@ -31,7 +31,7 @@ const ContactFormEmbed = () => {
         loading="lazy"
         title="Contact Us"
       />
-    </section>
+    </div>
   );
 };
 

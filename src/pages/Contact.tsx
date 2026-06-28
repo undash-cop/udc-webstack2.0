@@ -120,23 +120,12 @@ const Contact = () => {
               </Reveal>
             </div>
 
-            {/* Right form */}
+            {/* Right form — title/description live inside the hosted iframe */}
             <div className="lg:col-span-3">
               <Reveal delay={0.1}>
-                <div className="rounded-2xl p-8" style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}>
-                  <h2 className="font-display font-semibold text-xl mb-2" style={{ color: 'var(--c-text-1)' }}>Contact Us</h2>
-                  <p className="font-body text-sm mb-7" style={{ color: 'var(--c-text-2)' }}>
-                    Reach our team for sales, support, or partnership inquiries. We typically respond within one business day.
-                  </p>
+                <div className="rounded-2xl p-6 sm:p-8" style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}>
+                  <h2 className="sr-only">Contact Us</h2>
                   <ContactFormEmbed />
-                  <div className="mt-5 pt-5" style={{ borderTop: '1px solid var(--c-border)' }}>
-                    <p className="font-body text-xs text-center" style={{ color: 'var(--c-text-3)' }}>
-                      Having trouble? Email us at{' '}
-                      <a href={`mailto:${companyData.address.email}`} className="font-medium" style={{ color: 'var(--c-blue)' }}>
-                        {companyData.address.email}
-                      </a>
-                    </p>
-                  </div>
                 </div>
               </Reveal>
             </div>
