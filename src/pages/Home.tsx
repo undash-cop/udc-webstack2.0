@@ -785,7 +785,7 @@ const Home = () => {
     <div>
       <SEOHead
         title="Undash-cop - Proven Delivery. AI Built In."
-        description="Undash-cop delivers proven results. AI is a core capability across our products—used in production to improve reliability, speed, and outcomes. Established. Reliable."
+        description="Undash-cop delivers proven results. AI is built into our products to improve reliability, speed, and outcomes. Established. Reliable."
         keywords="software, cloud, automation, AI, startups, founders, proven delivery, engineering, SaaS, production AI"
         canonicalUrl={siteCanonical('/')}
         structuredData={structuredData}

@@ -475,7 +475,7 @@ const settings = {
       name: "YRB Services",
       tagline: "Complete Service Management. Maximum Efficiency.",
       description:
-        "YRB Services is an IT hardware service management platform for service centers and hardware repair businesses. It offers end-to-end service management: customer intake, job and work order tracking, and automated billing. Features include technician scheduling and dispatch, parts and inventory management, and a customer portal for status and feedback. Warranty and service history, analytics dashboards, mobile technician app, and notifications help service centers run efficiently and serve customers well.",
+        "YRB Services is Undash-cop's IT hardware service-management software for repair shops and service centers — work orders, technician dispatch, parts inventory, and billing in one platform. Not a walk-in laptop shop: a SaaS ops system built for multi-bay hardware service businesses.",
       photo: "/logos/yrb-services.png",
       link: "//yrb-services.undash-cop.com",
       launchDate: "2019-05-18",

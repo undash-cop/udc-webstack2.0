@@ -5,7 +5,7 @@
     <link>https://undash-cop.com/blog</link>
     <description>Engineering, security, and reliability insights from Undash-cop Private Limited.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 28 Jun 2026 18:57:48 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 24 Jul 2026 16:57:58 GMT</lastBuildDate>
     <atom:link href="https://undash-cop.com/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://undash-cop.com/atom.xml" rel="alternate" type="application/atom+xml" title="Atom feed" />
     <image>
@@ -84,6 +84,22 @@
       <guid isPermaLink="true">https://undash-cop.com/blog/undash-studio-from-prompt-to-live-site-for-indian-businesses</guid>
       <pubDate>Thu, 08 Jun 2023 00:00:00 GMT</pubDate>
       <description>How Undash Studio combines chat-first AI generation, visual editing, and one-click deploy — built for agencies and founders who need premium sites without template-shop compromises.</description>
+    </item>
+
+    <item>
+      <title>CrowdStrike Falcon Update Incident (2024) and the New Rules of Production Readiness</title>
+      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-6</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-6</guid>
+      <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
+    </item>
+
+    <item>
+      <title>Inside Cloudflare 2024 Service Incident: A Practical Reliability Brief</title>
+      <link>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-6</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-6</guid>
+      <pubDate>Fri, 10 Jul 2026 00:00:00 GMT</pubDate>
+      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
     </item>
 
     <item>
@@ -796,22 +812,6 @@
       <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-3</guid>
       <pubDate>Fri, 10 Feb 2023 00:00:00 GMT</pubDate>
       <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>Inside Cloudflare 2024 Service Incident: A Practical Reliability Brief</title>
-      <link>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-3</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-3</guid>
-      <pubDate>Fri, 27 Jan 2023 00:00:00 GMT</pubDate>
-      <description>What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>MOVEit Transfer Exploitation (2023): What Broke and What Strong Teams Fixed</title>
-      <link>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-3</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-3</guid>
-      <pubDate>Fri, 13 Jan 2023 00:00:00 GMT</pubDate>
-      <description>What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</description>
     </item>
   </channel>
 </rss>

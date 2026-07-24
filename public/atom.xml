@@ -5,7 +5,7 @@
   <link href="https://undash-cop.com/blog" rel="alternate" type="text/html" />
   <link href="https://undash-cop.com/atom.xml" rel="self" type="application/atom+xml" />
   <id>https://undash-cop.com/blog#feed</id>
-  <updated>2026-06-28T18:57:48.463Z</updated>
+  <updated>2026-07-24T16:57:58.744Z</updated>
   <icon>https://undash-cop.com/logo-64.webp</icon>
 
   <entry>
@@ -87,6 +87,24 @@
     <published>2023-06-08T00:00:00.000Z</published>
     <updated>2023-06-08T00:00:00.000Z</updated>
     <summary type="text">How Undash Studio combines chat-first AI generation, visual editing, and one-click deploy — built for agencies and founders who need premium sites without template-shop compromises.</summary>
+  </entry>
+
+  <entry>
+    <title>CrowdStrike Falcon Update Incident (2024) and the New Rules of Production Readiness</title>
+    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-6" />
+    <id>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-6</id>
+    <published>2026-07-24T00:00:00.000Z</published>
+    <updated>2026-07-24T00:00:00.000Z</updated>
+    <summary type="text">What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</summary>
+  </entry>
+
+  <entry>
+    <title>Inside Cloudflare 2024 Service Incident: A Practical Reliability Brief</title>
+    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-6" />
+    <id>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-6</id>
+    <published>2026-07-10T00:00:00.000Z</published>
+    <updated>2026-07-10T00:00:00.000Z</updated>
+    <summary type="text">What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</summary>
   </entry>
 
   <entry>
@@ -888,23 +906,5 @@
     <published>2023-02-10T00:00:00.000Z</published>
     <updated>2023-02-10T00:00:00.000Z</updated>
     <summary type="text">What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</summary>
-  </entry>
-
-  <entry>
-    <title>Inside Cloudflare 2024 Service Incident: A Practical Reliability Brief</title>
-    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-3" />
-    <id>https://undash-cop.com/blog/inside-cloudflare-2024-service-incident-a-practical-reliability-brief-3</id>
-    <published>2023-01-27T00:00:00.000Z</published>
-    <updated>2023-01-27T00:00:00.000Z</updated>
-    <summary type="text">What teams can learn from Cloudflare 2024 Service Incident to improve reliability, security posture, and operational readiness.</summary>
-  </entry>
-
-  <entry>
-    <title>MOVEit Transfer Exploitation (2023): What Broke and What Strong Teams Fixed</title>
-    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-3" />
-    <id>https://undash-cop.com/blog/moveit-transfer-exploitation-2023-what-broke-and-what-strong-teams-fixed-3</id>
-    <published>2023-01-13T00:00:00.000Z</published>
-    <updated>2023-01-13T00:00:00.000Z</updated>
-    <summary type="text">What teams can learn from MOVEit Transfer Exploitation (2023) to improve reliability, security posture, and operational readiness.</summary>
   </entry>
 </feed>

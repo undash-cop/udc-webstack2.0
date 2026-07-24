@@ -8,8 +8,10 @@ import {
   Sparkles, Building2, Briefcase, Zap,
 } from 'lucide-react';
 import ProductSEO from '../components/ProductSEO';
+import SEOHead from '../components/SEOHead';
 import companyData from '../data/companyData.js';
 import { slugify } from '../utils/slug.js';
+import { siteCanonical } from '../utils/seo';
 import ProductionStatus from '../components/ProductionStatus';
 import { trackContentView } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
@@ -377,8 +379,14 @@ const ProductDetail = () => {
   if (!product) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center" style={{ background: 'var(--c-bg)' }}>
+        <SEOHead
+          title="Product Not Found"
+          description="This product page is unavailable. Browse Undash-cop products for HR, finance, AI, and field service software."
+          noIndex
+          canonicalUrl={siteCanonical('/products')}
+        />
         <div className="text-center">
-          <h2 className="font-display font-bold text-xl mb-3" style={{ color: 'var(--c-text-1)' }}>Product Not Found</h2>
+          <h1 className="font-display font-bold text-xl mb-3" style={{ color: 'var(--c-text-1)' }}>Product Not Found</h1>
           <Link to="/products" className="btn-primary inline-flex items-center gap-2">
             <ChevronRight className="w-4 h-4 rotate-180" /> Back to Products
           </Link>

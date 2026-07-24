@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "npm run check:node && vite",
-    "build": "npm run check:node && node generate-sitemap-simple.js && tsc -b && vite build && node --import tsx scripts/prerender-blog.mjs",
+    "build": "npm run check:node && node generate-sitemap-simple.js && tsc -b && vite build && node scripts/prerender-meta-pages.mjs && node --import tsx scripts/prerender-blog.mjs",
     "build:production": "npm run build",
     "preview": "vite preview",
     "start": "npm run build && npm run preview",
@@ -22,7 +22,7 @@
     "upgrade:node22": "bash scripts/upgrade-to-node22.sh",
     "optimize:images": "node optimize-images.js",
     "generate:sitemap": "node generate-sitemap-simple.js",
-    "build:optimized": "npm run optimize:images && node generate-sitemap-simple.js && tsc -b && vite build && node --import tsx scripts/prerender-blog.mjs",
+    "build:optimized": "npm run optimize:images && node generate-sitemap-simple.js && tsc -b && vite build && node scripts/prerender-meta-pages.mjs && node --import tsx scripts/prerender-blog.mjs",
     "build:analyze": "npm run build && npx vite-bundle-analyzer dist/assets/*.js",
     "worker:dev": "cd workers && wrangler dev",
     "worker:deploy": "cd workers && wrangler deploy",
