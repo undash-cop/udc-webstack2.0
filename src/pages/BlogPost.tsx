@@ -9,6 +9,7 @@ import { trackContentView } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
 import { siteCanonical, absolutizeOgImage } from '../utils/seo';
 import { buildBlogPostArticleStructuredData } from '../utils/blogPostArticleSchema';
+import { formatContentDate } from '../utils/dates';
 
 const BlogPost = () => {
   const omitBodySEO = useBlogPrerenderOmitBodySEO();
@@ -48,7 +49,7 @@ const BlogPost = () => {
     if (navigator.share) try { await navigator.share({ title: post?.title, text: post?.excerpt, url: window.location.href }); } catch { /* cancelled */ }
     else await navigator.clipboard.writeText(window.location.href);
   };
-  const formatDate = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const formatDate = (d: string) => formatContentDate(d, 'long');
 
   const articleStructuredData = useMemo(
     () => (post ? buildBlogPostArticleStructuredData(post) : undefined),

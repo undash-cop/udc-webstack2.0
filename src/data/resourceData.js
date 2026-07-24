@@ -93,6 +93,90 @@ const resourceThemes = [
       { name: 'Serviso product', url: 'https://undash-cop.com/products/serviso' },
       { name: 'Serviso site', url: 'https://serviso.undash-cop.com' }
     ]
+  },
+  {
+    title: 'Undash Studio prompt-to-publish field guide',
+    type: 'Guide',
+    category: 'Product',
+    description:
+      'Chat prompts, visual-edit workflows, credit usage rules, and deploy/export checklists for Undash Studio agency and founder teams.',
+    tags: ['Undash Studio', 'AI Builder', 'Web', 'INR'],
+    sources: [
+      { name: 'Undash Studio product', url: 'https://undash-cop.com/products/undash-studio' },
+      { name: 'Open builder', url: 'https://studio.undash-cop.com' }
+    ]
+  },
+  {
+    title: 'Fotralife community moderation checklist',
+    type: 'Template',
+    category: 'Product',
+    description:
+      'Escalation paths, reputation thresholds, and itinerary QA steps used when Fotralife destination hubs go live.',
+    tags: ['Fotralife', 'Travel', 'UGC', 'Moderation'],
+    sources: [
+      { name: 'Fotralife product', url: 'https://undash-cop.com/products/fotralife' },
+      { name: 'Undash-cop products', url: 'https://undash-cop.com/products' },
+    ]
+  },
+  {
+    title: 'Game Of Coders interview assist runbook',
+    type: 'Playbook',
+    category: 'Product',
+    description:
+      'Consent copy, latency budgets, and failure modes for coaches piloting Game Of Coders beside live technical interviews.',
+    tags: ['Game Of Coders', 'Interviews', 'Privacy', 'Desktop'],
+    sources: [
+      { name: 'Game Of Coders product', url: 'https://undash-cop.com/products/game-of-coders' },
+      { name: 'Game Of Coders app', url: 'https://gameofcoders.app/' }
+    ]
+  },
+  {
+    title: 'Aurum Signal multilingual campaign kit',
+    type: 'Template',
+    category: 'Product',
+    description:
+      'Brand-voice templates, locale fallbacks, and regional kill-switch patterns for Aurum Signal WhatsApp and email campaigns.',
+    tags: ['Aurum Signal', 'WhatsApp', 'Multilingual', 'Marketing'],
+    sources: [
+      { name: 'Aurum Signal product', url: 'https://undash-cop.com/products/aurum-signal' },
+      { name: 'Aurum Signal site', url: 'https://aurumsignal.undash-cop.com' }
+    ]
+  },
+  {
+    title: 'YRB Services shop-floor operations pack',
+    type: 'Workbook',
+    category: 'Product',
+    description:
+      'Work-order intake, parts reservation, warranty history, and GST billing checklists for YRB Services repair centers.',
+    tags: ['YRB Services', 'Field Service', 'Warranty', 'GST'],
+    sources: [
+      { name: 'YRB Services product', url: 'https://undash-cop.com/products/yrb-services' },
+      { name: 'YRB site', url: 'https://yrb-services.undash-cop.com' }
+    ]
+  },
+  {
+    title: 'Metrics Billing Platform fork & deploy guide',
+    type: 'Technical Guide',
+    category: 'Product',
+    description:
+      'Workers + D1 + RDS setup, Razorpay webhook reconciliation, and re-runnable invoice jobs for Metrics Billing Platform.',
+    tags: ['Metrics Billing', 'Open Source', 'FinOps', 'Razorpay'],
+    sources: [
+      { name: 'Metrics Billing product', url: 'https://undash-cop.com/products/metrics-billing-platform' },
+      { name: 'GitHub repository', url: 'https://github.com/undash-cop/metrics-billable-platform' }
+    ]
+  },
+  {
+    title: 'My Macros coach onboarding sheet',
+    type: 'Template',
+    category: 'Product',
+    description:
+      'Privacy posture, macro goal setup, and offline sync expectations for wellness coaches introducing My Macros to clients.',
+    tags: ['My Macros', 'Nutrition', 'Health', 'Privacy'],
+    sources: [
+      { name: 'My Macros product', url: 'https://undash-cop.com/products/my-macros' },
+      { name: 'Undash-cop products', url: 'https://undash-cop.com/products' },
+    ]
   }
 ];
 
@@ -210,7 +294,59 @@ const generateResources = () => {
   return rows.sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 };
 
-export const resourceData = generateResources();
+/** Dedicated product resources appended on top of the quarterly catalog (keeps all generated rows). */
+function appendProductResources(rows) {
+  const slugUsed = new Set(rows.map((r) => r.slug));
+  let nextId = rows.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+  const productThemes = resourceThemes.filter((t) => t.category === 'Product');
+  // Most recent → oldest publish dates for product resources
+  const dates = productThemes.map((_, idx) => {
+    const d = new Date();
+    d.setDate(d.getDate() - idx * 14);
+    return toISO(d);
+  });
+
+  productThemes.forEach((theme, idx) => {
+    const resourceTitle = theme.title;
+    const baseSlug = slugify(resourceTitle) || `product-resource-${nextId}`;
+    let resSlug = baseSlug;
+    let slugN = 2;
+    while (slugUsed.has(resSlug)) {
+      resSlug = `${baseSlug}-${slugN}`;
+      slugN += 1;
+    }
+    slugUsed.add(resSlug);
+
+    const author = resourceAuthors[idx % resourceAuthors.length];
+    const imagePool = resourceImagePools.Product || resourceFallbackImages;
+    const publishedDate = dates[idx % dates.length];
+    const primarySource = theme.sources[0]?.url || 'https://undash-cop.com/products';
+
+    rows.push({
+      id: nextId,
+      slug: resSlug,
+      title: resourceTitle,
+      type: theme.type,
+      category: theme.category,
+      description: `${theme.description} Includes reference links for verification and product alignment.`,
+      author: author.name,
+      authorRole: author.role,
+      publishedDate,
+      downloads: 900 + nextId * 41,
+      fileSize: `${(0.9 + (idx % 5) * 0.3).toFixed(1)} MB`,
+      fileType: 'PDF',
+      image: imagePool[idx % imagePool.length],
+      downloadUrl: primarySource,
+      featured: idx % 3 === 0,
+      tags: [...theme.tags, 'Undash-cop Products'],
+    });
+    nextId += 1;
+  });
+
+  return rows.sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
+}
+
+export const resourceData = appendProductResources(generateResources());
 
 export const getResourceById = (id) => {
   return resourceData.find(resource => resource.id === parseInt(id));
@@ -225,17 +361,26 @@ export const resolveResource = (param) => {
 };
 
 export const getFeaturedResources = () => {
-  return resourceData.filter(resource => resource.featured);
+  return resourceData
+    .filter(resource => resource.featured)
+    .slice()
+    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 };
 
 export const getResourcesByCategory = (category) => {
   if (category === 'All') return resourceData;
-  return resourceData.filter(resource => resource.category === category);
+  return resourceData
+    .filter(resource => resource.category === category)
+    .slice()
+    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 };
 
 export const getResourcesByType = (type) => {
   if (type === 'All') return resourceData;
-  return resourceData.filter(resource => resource.type === type);
+  return resourceData
+    .filter(resource => resource.type === type)
+    .slice()
+    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 };
 
 export const getResourceCategories = () => {

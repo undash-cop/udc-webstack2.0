@@ -7,6 +7,7 @@ import { blogData, getBlogPostsByCategory, getFeaturedBlogPosts, type BlogPost }
 import { Reveal } from '../components/ui/Reveal';
 import { siteCanonical, absolutizeOgImage } from '../utils/seo';
 import { buildBlogListingStructuredData } from '../utils/blogListingSchema';
+import { byPublishedDateDesc, formatContentDate } from '../utils/dates';
 
 const selectStyle: React.CSSProperties = {
   background: 'var(--c-surface)',
@@ -57,7 +58,7 @@ const Blog = () => {
       .sort((a: BlogPost, b: BlogPost) => {
         if (sortBy === 'popular') return (b.views || 0) - (a.views || 0);
         if (sortBy === 'trending') return (b.likes || 0) - (a.likes || 0);
-        return new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime();
+        return byPublishedDateDesc(a, b);
       });
 
     const featured = getFeaturedBlogPosts().slice(0, 3);
@@ -66,8 +67,7 @@ const Blog = () => {
   }, [selectedCategory, searchQuery, sortBy]);
 
   const formatDate = useCallback(
-    (dateString: string) =>
-      new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+    (dateString: string) => formatContentDate(dateString, 'short'),
     [],
   );
 

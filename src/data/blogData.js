@@ -431,6 +431,53 @@ function appendProductSpotlightPosts(rows, slugUsed) {
         { name: 'YRB Services — Undash-cop', url: `${SITE}/products/yrb-services` },
         { name: 'YRB product site', url: 'https://yrb-services.undash-cop.com' }
       ]
+    },
+    {
+      title: 'Serviso: turning closed jobs into invoices without the end-of-day scramble',
+      publishedDate: '2024-07-21',
+      excerpt:
+        'How service centers use Serviso for templated invoices, payment reminders, and customer histories that survive multi-bay chaos.',
+      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=400&fit=crop&auto=format',
+      featured: false,
+      authorIdx: 2,
+      html: `
+        <p>Serviso exists for shops where a finished repair must become a professional invoice before the next ticket hits the counter. Spreadsheet billing fails the moment technicians rotate bays mid-shift.</p>
+        <h2>What we automated first</h2>
+        <ul>
+          <li>Invoice generation tied to closed work orders—not a separate finance ritual</li>
+          <li>Digital receipts and reminders that reduce chase-up calls</li>
+          <li>Shared branding and tax lines across multi-location networks</li>
+        </ul>
+        <p>Reporting stays operational: outstanding balances, acknowledgement rates, and technician throughput beat vanity dashboards nobody opens during peak hours.</p>
+        <p><a href="/products/serviso">Serviso product overview →</a></p>
+      `,
+      sources: [
+        { name: 'Serviso — Undash-cop', url: `${SITE}/products/serviso` },
+        { name: 'Serviso site', url: 'https://serviso.undash-cop.com' }
+      ]
+    },
+    {
+      title: 'My Macros: privacy-first nutrition tracking that coaches can actually recommend',
+      publishedDate: '2025-11-12',
+      excerpt:
+        'Why offline sync, encrypted health data, and AI meal guidance matter when wellness clients abandon half-finished food logs.',
+      image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&h=400&fit=crop&auto=format',
+      featured: false,
+      authorIdx: 1,
+      html: `
+        <p>My Macros is nutrition tracking for people who travel, skip Wi‑Fi, and refuse ads against their health history. Coaches need progress views without building a custom app for every cohort.</p>
+        <h2>Product bets</h2>
+        <ul>
+          <li>Macro and micronutrient dashboards that stay readable on busy weeks</li>
+          <li>Offline capture with sync when the client reconnects</li>
+          <li>Privacy-first storage—no ad networks on health events</li>
+        </ul>
+        <p>AI suggestions stay advisory: the coach owns the plan; the app removes friction from logging and reviewing.</p>
+        <p><a href="/products/my-macros">My Macros on our products page →</a></p>
+      `,
+      sources: [
+        { name: 'My Macros — Undash-cop', url: `${SITE}/products/my-macros` }
+      ]
     }
   ];
 
@@ -564,16 +611,25 @@ export const resolveBlogPost = (param) => {
 };
 
 export const getFeaturedBlogPosts = () => {
-  return blogData.filter(post => post.featured);
+  return blogData
+    .filter(post => post.featured)
+    .slice()
+    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 };
 
 export const getBlogPostsByCategory = (category) => {
   if (category === 'All') return blogData;
-  return blogData.filter(post => post.category === category);
+  return blogData
+    .filter(post => post.category === category)
+    .slice()
+    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 };
 
 export const getBlogPostsByTag = (tag) => {
-  return blogData.filter(post => post.tags.includes(tag));
+  return blogData
+    .filter(post => post.tags.includes(tag))
+    .slice()
+    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 };
 
 export const getRelatedPosts = (currentPostId, limit = 3) => {
@@ -582,5 +638,7 @@ export const getRelatedPosts = (currentPostId, limit = 3) => {
   
   return blogData
     .filter(post => post.id !== currentPostId && post.category === currentPost.category)
+    .slice()
+    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate))
     .slice(0, limit);
 };

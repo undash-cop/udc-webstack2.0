@@ -5,6 +5,7 @@ import { ArrowRight, Clock, Eye, Users, BarChart3, Search } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { caseStudiesData, getCaseStudiesByIndustry, type CaseStudy } from '../data/caseStudiesData';
 import { Reveal } from '../components/ui/Reveal';
+import { byPublishedDateDesc, formatContentDate } from '../utils/dates';
 
 const CaseStudies = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -12,7 +13,7 @@ const CaseStudies = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const caseStudies = caseStudiesData;
-  const categories = ['All', 'Cybersecurity', 'SaaS', 'Travel & Hospitality', 'FinTech', 'ERP & Operations', 'E-Commerce'];
+  const categories = ['All', 'Cybersecurity', 'SaaS', 'Travel & Hospitality', 'FinTech', 'ERP & Operations', 'E-Commerce', 'Health & Fitness'];
 
   const filteredStudies = getCaseStudiesByIndustry(selectedCategory).filter((study: CaseStudy) => {
     const matchesSearch = searchQuery === '' ||
@@ -22,11 +23,14 @@ const CaseStudies = () => {
     return matchesSearch;
   }).sort((a: CaseStudy, b: CaseStudy) => {
     if (sortBy === 'popular') return (b.views || 0) - (a.views || 0);
-    if (sortBy === 'featured') return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-    return new Date(b.publishedDate || b.lastUpdated || 0).getTime() - new Date(a.publishedDate || a.lastUpdated || 0).getTime();
+    if (sortBy === 'featured') return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || byPublishedDateDesc(a, b);
+    return byPublishedDateDesc(a, b);
   });
 
-  const featuredStudies = caseStudies.filter((s: CaseStudy) => s.featured);
+  const featuredStudies = caseStudies
+    .filter((s: CaseStudy) => s.featured)
+    .slice()
+    .sort(byPublishedDateDesc);
 
   const caseStudiesListingSchema = {
     "@context": "https://schema.org",
@@ -157,8 +161,9 @@ const CaseStudies = () => {
                       <div className="p-6">
                         <div className="flex items-center justify-between mb-3">
                           <span className="font-mono text-xs px-2 py-0.5 rounded" style={{ background: 'var(--c-elevated)', color: 'var(--c-text-3)' }}>{study.industry}</span>
-                          <span className="flex items-center gap-1 font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
-                            <Clock className="w-3 h-3" />{study.duration}
+                          <span className="flex items-center gap-2 font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
+                            <span>{formatContentDate(study.publishedDate, 'short')}</span>
+                            <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{study.duration}</span>
                           </span>
                         </div>
                         <h3 className="font-display font-bold text-lg mb-2" style={{ color: 'var(--c-text-1)' }}>{study.title}</h3>
@@ -218,8 +223,9 @@ const CaseStudies = () => {
                         </div>
                       )}
                       <div className="p-5 flex flex-col flex-grow">
-                        <div className="flex items-center gap-2 mb-2">
+                        <div className="flex items-center gap-2 mb-2 flex-wrap">
                           <span className="font-mono text-xs px-2 py-0.5 rounded" style={{ background: 'var(--c-muted)', color: 'var(--c-text-3)' }}>{study.industry}</span>
+                          <span className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>{formatContentDate(study.publishedDate, 'short')}</span>
                           {study.duration && <span className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>{study.duration}</span>}
                         </div>
                         <h3 className="font-display font-semibold mb-2" style={{ color: 'var(--c-text-1)', fontSize: '1rem' }}>{study.title}</h3>

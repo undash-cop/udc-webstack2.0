@@ -93,6 +93,83 @@ const caseThemes = [
       'Rolled out Serviso for templated invoicing, digital receipts, reminders, and reporting across locations with shared branding.',
     technologies: ['React', 'Serviso', 'Cloud storage', 'PDF generation'],
     productStory: true
+  },
+  {
+    title: 'Undash Studio AI builder rollout for an agency team',
+    client: 'Mumbai digital agency',
+    industry: 'SaaS',
+    challenge:
+      'Client landing pages took a week of design and handoff; briefs arrived over WhatsApp and stalled in review cycles.',
+    solution:
+      'Adopted Undash Studio chat-to-build for first drafts, visual polish without burning credits, and same-day deploy or React export.',
+    technologies: ['Undash Studio', 'React', 'Tailwind', 'Razorpay'],
+    productStory: true
+  },
+  {
+    title: 'Fotralife community launch for a travel network',
+    client: 'Regional travel community partner',
+    industry: 'Travel & Hospitality',
+    challenge:
+      'UGC photos and itineraries outpaced moderation; destination hubs lacked trustworthy discovery and abuse escalation.',
+    solution:
+      'Launched Fotralife with reputation-weighted uploads, searchable itineraries, and moderator tooling shipped alongside growth features.',
+    technologies: ['Fotralife', 'React', 'CDN', 'Moderation APIs'],
+    productStory: true
+  },
+  {
+    title: 'Game Of Coders interview assist for a hiring program',
+    client: 'Engineering talent accelerator',
+    industry: 'SaaS',
+    challenge:
+      'Candidates struggled with live technical interviews; tools either leaked presence on screen share or failed under latency.',
+    solution:
+      'Piloted Game Of Coders with dual-audio capture, stealth overlays, and offline-tolerant assist paths that keep consent explicit.',
+    technologies: ['Game Of Coders', 'Desktop', 'Local AI', 'WebRTC'],
+    productStory: true
+  },
+  {
+    title: 'Aurum Signal multilingual outreach for a D2C brand',
+    client: 'Bengaluru D2C retailer',
+    industry: 'E-Commerce',
+    challenge:
+      'Customer messaging across WhatsApp, email, and social needed 6+ Indian languages without cloning content teams.',
+    solution:
+      'Deployed Aurum Signal with brand-constrained templates, locale-safe fallbacks, and campaign kill switches by region.',
+    technologies: ['Aurum Signal', 'WhatsApp Business API', 'CRM hooks'],
+    productStory: true
+  },
+  {
+    title: 'YRB Services ops stack for multi-bay repair shops',
+    client: 'Hardware service franchise group',
+    industry: 'ERP & Operations',
+    challenge:
+      'Work orders, warranty claims, serialized parts, and GST billing lived in separate sheets—disputes months later had no audit trail.',
+    solution:
+      'Standardized YRB Services for intake-to-invoice, parts reservations, technician mobile flows, and receivables aging reports.',
+    technologies: ['YRB Services', 'Mobile', 'PostgreSQL', 'GST exports'],
+    productStory: true
+  },
+  {
+    title: 'Metrics Billing Platform adoption for a SaaS finops team',
+    client: 'India-first B2B SaaS',
+    industry: 'FinTech',
+    challenge:
+      'Usage events, Razorpay webhooks, and multi-tenant invoices lacked idempotent replay—month-end reconciliation was manual.',
+    solution:
+      'Forked Metrics Billing Platform on Workers + Postgres with D1 ingestion, re-runnable invoice jobs, and full audit trails.',
+    technologies: ['Metrics Billing Platform', 'Cloudflare Workers', 'RDS', 'Razorpay'],
+    productStory: true
+  },
+  {
+    title: 'My Macros nutrition tracking pilot for a wellness cohort',
+    client: 'Digital wellness coaching practice',
+    industry: 'Health & Fitness',
+    challenge:
+      'Clients abandoned food logs mid-week; coaches lacked privacy-safe progress views without building custom apps.',
+    solution:
+      'Rolled out My Macros with AI meal guidance, macro dashboards, and encrypted sync that works offline between sessions.',
+    technologies: ['My Macros', 'React', 'Encryption', 'Health data APIs'],
+    productStory: true
   }
 ];
 
@@ -134,6 +211,11 @@ const caseImagePools = {
     'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=400&fit=crop&auto=format',
     'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&h=400&fit=crop&auto=format',
     'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&h=400&fit=crop&auto=format'
+  ],
+  'Health & Fitness': [
+    'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1576671081837-49000212a370?w=800&h=400&fit=crop&auto=format',
+    'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=800&h=400&fit=crop&auto=format'
   ]
 };
 const caseFallbackImages = [
@@ -248,7 +330,80 @@ const generateCaseStudies = () => {
   return items.sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 };
 
-export const caseStudiesData = generateCaseStudies();
+/** Dedicated product case studies appended on top of the monthly catalog (keeps all generated rows). */
+function appendProductCaseStudies(items) {
+  const slugUsed = new Set(items.map((i) => i.slug));
+  let nextId = items.reduce((m, r) => Math.max(m, r.id), 0) + 1;
+
+  const spotlights = caseThemes.filter((t) => t.productStory);
+  // Most recent → oldest publish dates for product spotlights
+  const dates = spotlights.map((_, idx) => {
+    const d = new Date();
+    d.setDate(d.getDate() - idx * 12);
+    return toISO(d);
+  });
+
+  spotlights.forEach((theme, idx) => {
+    const titleStr = theme.title;
+    const baseSlug = slugify(titleStr) || `product-case-${nextId}`;
+    let slug = baseSlug;
+    let slugN = 2;
+    while (slugUsed.has(slug)) {
+      slug = `${baseSlug}-${slugN}`;
+      slugN += 1;
+    }
+    slugUsed.add(slug);
+
+    const imagePool = caseImagePools[theme.industry] || caseFallbackImages;
+    const publishedDate = dates[idx % dates.length];
+
+    items.push({
+      id: nextId,
+      slug,
+      title: titleStr,
+      client: theme.client,
+      industry: theme.industry,
+      duration: `${4 + (idx % 5)} months`,
+      teamSize: `${6 + (idx % 9)} developers`,
+      budget: `$${(120 + idx * 8) * 1000}`,
+      image: imagePool[idx % imagePool.length],
+      challenge: theme.challenge,
+      solution: `${theme.solution} Success was measured on adoption, reconciliation accuracy, and hours returned to operators each week.`,
+      results: [
+        `${22 + (idx % 28)}% faster operational reviews`,
+        `${18 + (idx % 24)}% reduction in manual re-entry`,
+        `${35 + (idx % 30)}% more consistent reporting`,
+        `${12 + (idx % 18)}% improvement in on-time outcomes`,
+      ],
+      technologies: theme.technologies,
+      testimonial: {
+        quote: 'This program improved day-to-day operations and gave leadership clearer signals without adding headcount.',
+        author: 'Program Sponsor',
+        role: 'Technology Leader',
+        company: theme.client,
+      },
+      featured: idx % 3 === 0,
+      views: 1200 + nextId * 19,
+      likes: 60 + (nextId % 90),
+      shares: 14 + (nextId % 30),
+      comments: 6 + (nextId % 18),
+      publishedDate,
+      lastUpdated: publishedDate,
+      status: 'completed',
+      projectPhase: 'Live & Maintained',
+      documents: [
+        { name: 'Implementation Summary', type: 'PDF', size: '2.0 MB' },
+        { name: 'Product Outcomes Brief', type: 'PDF', size: '1.1 MB' },
+        { name: `Product: ${theme.technologies.find((t) => !['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Mobile', 'CDN'].includes(t)) || theme.title}`, type: 'LINKS', size: 'N/A' },
+      ],
+    });
+    nextId += 1;
+  });
+
+  return items.sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
+}
+
+export const caseStudiesData = appendProductCaseStudies(generateCaseStudies());
 
 export const getCaseStudyById = (id) => {
   return caseStudiesData.find(study => study.id === parseInt(id));
@@ -263,10 +418,16 @@ export const resolveCaseStudy = (param) => {
 };
 
 export const getFeaturedCaseStudies = () => {
-  return caseStudiesData.filter(study => study.featured);
+  return caseStudiesData
+    .filter(study => study.featured)
+    .slice()
+    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 };
 
 export const getCaseStudiesByIndustry = (industry) => {
   if (industry === 'All') return caseStudiesData;
-  return caseStudiesData.filter(study => study.industry === industry);
+  return caseStudiesData
+    .filter(study => study.industry === industry)
+    .slice()
+    .sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
 };

@@ -5,7 +5,7 @@
   <link href="https://undash-cop.com/blog" rel="alternate" type="text/html" />
   <link href="https://undash-cop.com/atom.xml" rel="self" type="application/atom+xml" />
   <id>https://undash-cop.com/blog#feed</id>
-  <updated>2026-07-24T16:57:58.744Z</updated>
+  <updated>2026-07-24T17:36:29.990Z</updated>
   <icon>https://undash-cop.com/logo-64.webp</icon>
 
   <entry>
@@ -15,6 +15,15 @@
     <published>2026-01-18T00:00:00.000Z</published>
     <updated>2026-01-18T00:00:00.000Z</updated>
     <summary type="text">FinOps teams need idempotent ingestion, reconciled invoices, and an audit trail—our template stack marries Cloudflare Workers, D1, and RDS.</summary>
+  </entry>
+
+  <entry>
+    <title>My Macros: privacy-first nutrition tracking that coaches can actually recommend</title>
+    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/my-macros-privacy-first-nutrition-tracking-that-coaches-can-actually-recommend" />
+    <id>https://undash-cop.com/blog/my-macros-privacy-first-nutrition-tracking-that-coaches-can-actually-recommend</id>
+    <published>2025-11-12T00:00:00.000Z</published>
+    <updated>2025-11-12T00:00:00.000Z</updated>
+    <summary type="text">Why offline sync, encrypted health data, and AI meal guidance matter when wellness clients abandon half-finished food logs.</summary>
   </entry>
 
   <entry>
@@ -51,6 +60,15 @@
     <published>2024-10-15T00:00:00.000Z</published>
     <updated>2024-10-15T00:00:00.000Z</updated>
     <summary type="text">Where we use ranked matching and workflow automation in production—and where we insist humans stay in the loop for hiring decisions.</summary>
+  </entry>
+
+  <entry>
+    <title>Serviso: turning closed jobs into invoices without the end-of-day scramble</title>
+    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/serviso-turning-closed-jobs-into-invoices-without-the-end-of-day-scramble" />
+    <id>https://undash-cop.com/blog/serviso-turning-closed-jobs-into-invoices-without-the-end-of-day-scramble</id>
+    <published>2024-07-21T00:00:00.000Z</published>
+    <updated>2024-07-21T00:00:00.000Z</updated>
+    <summary type="text">How service centers use Serviso for templated invoices, payment reminders, and customer histories that survive multi-bay chaos.</summary>
   </entry>
 
   <entry>
@@ -888,23 +906,5 @@
     <published>2023-03-10T00:00:00.000Z</published>
     <updated>2023-03-10T00:00:00.000Z</updated>
     <summary type="text">What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</summary>
-  </entry>
-
-  <entry>
-    <title>Beyond Headlines: Engineering Lessons from Change Healthcare Ransomware Incident (2024)</title>
-    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-3" />
-    <id>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-3</id>
-    <published>2023-02-24T00:00:00.000Z</published>
-    <updated>2023-02-24T00:00:00.000Z</updated>
-    <summary type="text">What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</summary>
-  </entry>
-
-  <entry>
-    <title>CrowdStrike Falcon Update Incident (2024) and the New Rules of Production Readiness</title>
-    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-3" />
-    <id>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-3</id>
-    <published>2023-02-10T00:00:00.000Z</published>
-    <updated>2023-02-10T00:00:00.000Z</updated>
-    <summary type="text">What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</summary>
   </entry>
 </feed>

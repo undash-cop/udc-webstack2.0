@@ -6,6 +6,7 @@ import SEOHead from '../components/SEOHead';
 import { resourceData, getResourceCategories, getResourceTypes } from '../data/resourceData';
 import { trackContentView, trackDownload } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
+import { byPublishedDateDesc, formatContentDate } from '../utils/dates';
 
 interface Resource {
   id: number; slug: string; title: string; description: string; type: string; category: string;
@@ -53,18 +54,21 @@ const ResourceCenter = () => {
     URL.revokeObjectURL(url);
   };
 
-  const formatDate = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  const formatDate = (d: string) => formatContentDate(d, 'short');
 
-  const filteredResources = resourceData.filter((r: Resource) => {
-    const matchesSearch = searchQuery === '' ||
-      r.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      r.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      r.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      r.tags.some((t: string) => t.toLowerCase().includes(searchQuery.toLowerCase()));
-    const matchesCategory = selectedCategory === 'All' || r.category === selectedCategory;
-    const matchesType = selectedType === 'All' || r.type === selectedType;
-    return matchesSearch && matchesCategory && matchesType;
-  });
+  const filteredResources = resourceData
+    .filter((r: Resource) => {
+      const matchesSearch = searchQuery === '' ||
+        r.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        r.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        r.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        r.tags.some((t: string) => t.toLowerCase().includes(searchQuery.toLowerCase()));
+      const matchesCategory = selectedCategory === 'All' || r.category === selectedCategory;
+      const matchesType = selectedType === 'All' || r.type === selectedType;
+      return matchesSearch && matchesCategory && matchesType;
+    })
+    .slice()
+    .sort(byPublishedDateDesc);
 
   const resourcesListingSchema = {
     "@context": "https://schema.org",

@@ -9,6 +9,7 @@ import SEOHead from '../components/SEOHead';
 import { resolveCaseStudy, type CaseStudy } from '../data/caseStudiesData';
 import { trackContentView } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
+import { formatContentDate } from '../utils/dates';
 
 const CaseStudyDetail = () => {
   const { slug } = useParams();
@@ -128,7 +129,7 @@ const CaseStudyDetail = () => {
 
               <div className="flex items-center gap-5 mb-8 font-body text-sm" style={{ color: 'var(--c-text-3)' }}>
                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4" style={{ color: 'var(--c-cyan)' }} />{caseStudy.client}</span>
-                <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" style={{ color: 'var(--c-cyan)' }} />{caseStudy.publishedDate}</span>
+                <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" style={{ color: 'var(--c-cyan)' }} />{formatContentDate(caseStudy.publishedDate, 'long')}</span>
               </div>
 
               <div className="flex items-center gap-3">

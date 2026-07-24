@@ -6,6 +6,7 @@ import { resolveResource, type Resource } from '../data/resourceData';
 import { trackContentView, trackDownload } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
 import { siteCanonical, absolutizeOgImage } from '../utils/seo';
+import { formatContentDate } from '../utils/dates';
 
 const ResourceDetail = () => {
   const { slug } = useParams();
@@ -34,8 +35,7 @@ const ResourceDetail = () => {
     URL.revokeObjectURL(url);
   };
 
-  const formatDate = (d: string) =>
-    new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const formatDate = (d: string) => formatContentDate(d, 'long');
 
   if (!resource) {
     return (

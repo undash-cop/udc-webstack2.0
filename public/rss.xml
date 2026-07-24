@@ -5,7 +5,7 @@
     <link>https://undash-cop.com/blog</link>
     <description>Engineering, security, and reliability insights from Undash-cop Private Limited.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 24 Jul 2026 16:57:58 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 24 Jul 2026 17:36:29 GMT</lastBuildDate>
     <atom:link href="https://undash-cop.com/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://undash-cop.com/atom.xml" rel="alternate" type="application/atom+xml" title="Atom feed" />
     <image>
@@ -20,6 +20,14 @@
       <guid isPermaLink="true">https://undash-cop.com/blog/metrics-billing-platform-why-we-open-sourced-usage-based-billing-on-workers-and-postgres</guid>
       <pubDate>Sun, 18 Jan 2026 00:00:00 GMT</pubDate>
       <description>FinOps teams need idempotent ingestion, reconciled invoices, and an audit trail—our template stack marries Cloudflare Workers, D1, and RDS.</description>
+    </item>
+
+    <item>
+      <title>My Macros: privacy-first nutrition tracking that coaches can actually recommend</title>
+      <link>https://undash-cop.com/blog/my-macros-privacy-first-nutrition-tracking-that-coaches-can-actually-recommend</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/my-macros-privacy-first-nutrition-tracking-that-coaches-can-actually-recommend</guid>
+      <pubDate>Wed, 12 Nov 2025 00:00:00 GMT</pubDate>
+      <description>Why offline sync, encrypted health data, and AI meal guidance matter when wellness clients abandon half-finished food logs.</description>
     </item>
 
     <item>
@@ -52,6 +60,14 @@
       <guid isPermaLink="true">https://undash-cop.com/blog/recruitai-automating-sourcing-to-scheduling-while-keeping-recruiter-judgment-central</guid>
       <pubDate>Tue, 15 Oct 2024 00:00:00 GMT</pubDate>
       <description>Where we use ranked matching and workflow automation in production—and where we insist humans stay in the loop for hiring decisions.</description>
+    </item>
+
+    <item>
+      <title>Serviso: turning closed jobs into invoices without the end-of-day scramble</title>
+      <link>https://undash-cop.com/blog/serviso-turning-closed-jobs-into-invoices-without-the-end-of-day-scramble</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/serviso-turning-closed-jobs-into-invoices-without-the-end-of-day-scramble</guid>
+      <pubDate>Sun, 21 Jul 2024 00:00:00 GMT</pubDate>
+      <description>How service centers use Serviso for templated invoices, payment reminders, and customer histories that survive multi-bay chaos.</description>
     </item>
 
     <item>
@@ -796,22 +812,6 @@
       <guid isPermaLink="true">https://undash-cop.com/blog/solarwinds-supply-chain-attack-revisited-playbooks-for-faster-recovery-3</guid>
       <pubDate>Fri, 10 Mar 2023 00:00:00 GMT</pubDate>
       <description>What teams can learn from SolarWinds Supply Chain Attack to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>Beyond Headlines: Engineering Lessons from Change Healthcare Ransomware Incident (2024)</title>
-      <link>https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-3</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/beyond-headlines-engineering-lessons-from-change-healthcare-ransomware-incident-2024-3</guid>
-      <pubDate>Fri, 24 Feb 2023 00:00:00 GMT</pubDate>
-      <description>What teams can learn from Change Healthcare Ransomware Incident (2024) to improve reliability, security posture, and operational readiness.</description>
-    </item>
-
-    <item>
-      <title>CrowdStrike Falcon Update Incident (2024) and the New Rules of Production Readiness</title>
-      <link>https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-3</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/crowdstrike-falcon-update-incident-2024-and-the-new-rules-of-production-readiness-3</guid>
-      <pubDate>Fri, 10 Feb 2023 00:00:00 GMT</pubDate>
-      <description>What teams can learn from CrowdStrike Falcon Update Incident (2024) to improve reliability, security posture, and operational readiness.</description>
     </item>
   </channel>
 </rss>
