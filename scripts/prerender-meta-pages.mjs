@@ -5,8 +5,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -207,32 +206,38 @@ function writePage(routePath, meta, shellHtml) {
   return outPath;
 }
 
-if (!fs.existsSync(indexPath)) {
-  console.error('prerender-meta-pages: dist/index.html missing — run vite build first');
+async function main() {
+  if (!fs.existsSync(indexPath)) {
+    console.error('prerender-meta-pages: dist/index.html missing — run vite build first');
+    process.exit(1);
+  }
+
+  const shellHtml = fs.readFileSync(indexPath, 'utf8');
+  let written = 0;
+
+  for (const page of STATIC_PAGES) {
+    writePage(page.path, page, shellHtml);
+    written += 1;
+  }
+
+  const companyMod = await import(pathToFileURL(path.join(root, 'src/data/companyData.js')).href);
+  const companyData = companyMod.default || companyMod;
+
+  const products = companyData?.products || [];
+  for (const product of products) {
+    const slug = slugify(product.name);
+    if (!slug) continue;
+    writePage(`/products/${slug}`, {
+      title: `${product.name} | Undash-cop`,
+      description: product.description || product.tagline || `${product.name} by Undash-cop`,
+    }, shellHtml);
+    written += 1;
+  }
+
+  console.log(`Meta prerender: wrote ${written} HTML shells under dist/`);
+}
+
+main().catch((err) => {
+  console.error('prerender-meta-pages failed:', err);
   process.exit(1);
-}
-
-const shellHtml = fs.readFileSync(indexPath, 'utf8');
-let written = 0;
-
-for (const page of STATIC_PAGES) {
-  writePage(page.path, page, shellHtml);
-  written += 1;
-}
-
-const require = createRequire(import.meta.url);
-const companyData = require(path.join(root, 'src/data/companyData.js')).default
-  || require(path.join(root, 'src/data/companyData.js'));
-
-const products = companyData?.products || [];
-for (const product of products) {
-  const slug = slugify(product.name);
-  if (!slug) continue;
-  writePage(`/products/${slug}`, {
-    title: `${product.name} | Undash-cop`,
-    description: product.description || product.tagline || `${product.name} by Undash-cop`,
-  }, shellHtml);
-  written += 1;
-}
-
-console.log(`Meta prerender: wrote ${written} HTML shells under dist/`);
+});
