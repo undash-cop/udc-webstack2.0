@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   CheckCircle, ArrowRight, Shield, Settings, Cloud,
-  Globe, Lock, Users, Clock, BarChart3, Star,
+  Globe, Lock, Users, Clock, BarChart3,
   ExternalLink, ChevronRight, ChevronDown, ChevronUp,
   Sparkles, Building2, Briefcase, Zap,
 } from 'lucide-react';
@@ -15,6 +15,7 @@ import { siteCanonical } from '../utils/seo';
 import ProductionStatus from '../components/ProductionStatus';
 import { trackContentView } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
+import { AI_PRODUCTS, PRODUCT_CATEGORIES } from '../data/productMeta';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface ProductSpec {
@@ -26,42 +27,33 @@ interface Product {
   id: string; name: string; tagline?: string; description: string;
   logo: string; logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
   features: string[]; benefits: string[];
-  pricing: string; category: string; link: string;
+  pricing: string; category: string; link?: string;
   isAIPowered?: boolean; isOpenSource?: boolean;
   productionStatus?: 'production' | 'stable' | 'evolving';
   launchYear?: number;
+  launchDate?: string;
   longDescription?: string;
   capabilities?: Array<{ icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; title: string; description: string }>;
   whoItFor?: Array<{ persona: string; description: string }>;
   specifications?: ProductSpec;
-  testimonials?: Array<{ name: string; company: string; role: string; content: string; rating: number }>;
   faq?: Array<{ question: string; answer: string }>;
 }
 
 // ─── Static enrichment data (per-product) ────────────────────────────────────
-const AI_PRODUCTS = ['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal', 'Undash Studio'];
-
-const CATEGORY_MAP: Record<string, string> = {
-  'EUP Suite 2.0': 'HR & Finance', 'Undash Studio': 'AI · Website Builder',
-  'Serviso': 'Business Operations', 'Futuro Expenses': 'Personal Finance',
-  'YRB Services': 'Field Service Management', 'Fotralife': 'Travel & Community',
-  'Aurum Signal': 'Marketing Automation', 'RecruitAI': 'Recruitment & ATS',
-  'Game Of Coders': 'Interview Tooling', 'My Macros': 'Health & Fitness',
-  'Metrics Billing Platform': 'Open Source · FinOps',
-};
-
 const CAPABILITIES: Record<string, Array<{ icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; title: string; description: string }>> = {
   'EUP Suite 2.0': [
-    { icon: Users, title: 'Complete HR Management', description: 'Manage the full employee lifecycle — from onboarding and payroll to performance and offboarding — in one unified platform.' },
-    { icon: BarChart3, title: 'Real-time Financial Analytics', description: 'Track expenses, budgets, and financial health with live dashboards and exportable reports built for decision-makers.' },
-    { icon: Briefcase, title: 'Applicant Tracking System', description: 'A built-in ATS to post roles, screen candidates, and coordinate interviews — no third-party tool needed.' },
-    { icon: Shield, title: 'Multi-role Access Control', description: 'Granular role-based permissions ensure sensitive HR and financial data stays visible only to the right people.' },
+    { icon: Settings, title: 'Work', description: 'Tasks, project boards, and timesheets that feed directly into billing.' },
+    { icon: Users, title: 'Grow', description: 'Forms that become leads, scheduling links, a light CRM, and marketing lists.' },
+    { icon: BarChart3, title: 'Money', description: 'Clients and GST invoices with HSN/SAC codes, tax breakup, and payment status.' },
+    { icon: Briefcase, title: 'People', description: 'A lean applicant tracking system from application to hire, built for small teams.' },
+    { icon: Sparkles, title: 'AI Layer', description: 'A daily brief, drafts, and WhatsApp-friendly follow-ups, including unpaid invoice nudges.' },
+    { icon: Shield, title: 'India-ready', description: 'GSTIN company profile, INR defaults, and DPDP-minded privacy controls.' },
   ],
   'RecruitAI': [
-    { icon: Zap, title: '87% Automated Pipeline', description: 'From sourcing to scheduling, AI handles the repetitive work — your team focuses on final decisions and candidate relationships.' },
-    { icon: BarChart3, title: 'ML-based Candidate Matching', description: 'Machine learning trained on your historical hiring data ranks and scores applicants by fit — improving quality with every cycle.' },
-    { icon: Users, title: 'Auto-Sourced Talent Pool', description: 'RecruitAI pulls candidates from major job boards and networks automatically, expanding your reach without extra effort.' },
-    { icon: Clock, title: 'Reduced Time-to-Hire', description: 'Automated screening and scheduling eliminates the weeks of back-and-forth that delay most hiring processes.' },
+    { icon: Zap, title: 'AI Resume Parsing', description: 'Extract contact details, skills, and experience from PDF, DOCX, and TXT resumes in seconds.' },
+    { icon: BarChart3, title: 'Ranked Candidate Shortlists', description: 'Score candidates consistently against role requirements so your team starts with the strongest matches.' },
+    { icon: Clock, title: 'Interview Scheduling', description: 'Coordinate interviews with calendar sync and reminders for candidates and interviewers.' },
+    { icon: Globe, title: 'Built for India', description: 'INR pricing, GST invoicing, Hindi support, and workflows for local job boards.' },
   ],
   'Serviso': [
     { icon: Zap, title: 'Automated Invoice Generation', description: 'Create professional invoices instantly from job records. No manual data entry — billing happens as part of the workflow.' },
@@ -94,10 +86,10 @@ const CAPABILITIES: Record<string, Array<{ icon: React.ComponentType<{ className
     { icon: Shield, title: 'Customer Portal & Feedback', description: 'Customers track their service status, access invoices, and leave feedback — improving transparency and satisfaction.' },
   ],
   'Fotralife': [
-    { icon: Globe, title: 'Travel Community Platform', description: 'Connect with fellow travelers, join forums by destination, and discover hidden gems through authentic community experiences.' },
-    { icon: Users, title: 'Photo & Story Sharing', description: 'Upload travel photos, write experience stories, and build your travel portfolio — all in one place.' },
-    { icon: Settings, title: 'Trip Itinerary Planning', description: 'Create and share detailed trip itineraries. Members can follow, fork, and adapt them for their own journeys.' },
-    { icon: BarChart3, title: 'Destination Discovery', description: 'AI-powered destination recommendations based on your travel history, preferences, and community ratings.' },
+    { icon: Globe, title: 'Adventure Events', description: 'Join organized treks, bike rides, and outdoor adventures across India, with options for every experience level.' },
+    { icon: Shield, title: 'Safety-first Planning', description: 'Events are organized with experienced guides, safety equipment, and well-planned itineraries.' },
+    { icon: Users, title: 'Adventure Community', description: 'Explore member profiles and connect with other riders, trekkers, and explorers.' },
+    { icon: Briefcase, title: 'Adventure Gear', description: 'Shop for outdoor equipment, trekking gear, and biking accessories selected by the community.' },
   ],
   'My Macros': [
     { icon: Zap, title: 'AI Nutrition Guidance', description: 'Meal suggestions and health answers driven by models trained on nutritional data — improving consistency and outcomes.' },
@@ -123,14 +115,14 @@ const CAPABILITIES: Record<string, Array<{ icon: React.ComponentType<{ className
 
 const WHO_IT_FOR: Record<string, Array<{ persona: string; description: string }>> = {
   'EUP Suite 2.0': [
-    { persona: 'Startup Founders', description: 'Replace spreadsheets with a unified HR + finance platform as you scale from 10 to 200 people.' },
-    { persona: 'HR Managers', description: 'Automate payroll, manage leaves, and run hiring pipelines without juggling multiple tools.' },
-    { persona: 'Finance Teams', description: 'Real-time budget tracking and financial reporting without waiting for month-end exports.' },
+    { persona: 'Solo Founders', description: 'Run projects, leads, invoicing, and hiring from one workspace without juggling separate tools.' },
+    { persona: 'Micro Pvt Ltd Teams', description: 'Keep a 2–3 person Indian Private Limited company aligned on work, sales, and billing.' },
+    { persona: 'Growing Startups', description: 'Add seats as the team grows and hand your CA clean, GST-ready records.' },
   ],
   'RecruitAI': [
-    { persona: 'Staffing Consultancies', description: 'Handle high-volume recruitment at scale — source, screen, and schedule hundreds of candidates per month without growing headcount.' },
-    { persona: 'In-house Talent Teams', description: 'Cut time-to-hire by automating sourcing and screening while your team focuses on final decisions.' },
-    { persona: 'Hiring Managers', description: 'Get ranked, pre-screened candidates with confidence scores — no more sifting through unqualified applications.' },
+    { persona: 'Startups & Small Teams', description: 'Screen applicants and build shortlists without adding hiring headcount.' },
+    { persona: 'HR & Talent Teams', description: 'Spend less time on manual screening and interview coordination.' },
+    { persona: 'Hiring Managers', description: 'Review ranked candidates with clear insights into their skills and fit.' },
   ],
   'Serviso': [
     { persona: 'Service Center Owners', description: 'Eliminate paper invoices and manual billing. Serviso turns every completed job into a professional invoice automatically.' },
@@ -158,9 +150,9 @@ const WHO_IT_FOR: Record<string, Array<{ persona: string; description: string }>
     { persona: 'Multi-location Businesses', description: 'Centralize operations across branches with consolidated reporting and real-time technician visibility.' },
   ],
   'Fotralife': [
-    { persona: 'Travel Enthusiasts', description: 'Find like-minded travelers, share your experiences, and discover destinations through authentic community stories.' },
-    { persona: 'Solo Travelers', description: 'Connect with people at your destination before you arrive. Get real recommendations from people who\'ve been there.' },
-    { persona: 'Travel Creators', description: 'Build your travel portfolio, grow a following, and earn credibility through detailed trip stories and photo albums.' },
+    { persona: 'Riders', description: 'Find group bike rides, from coastal routes to multi-day trips through mountain passes.' },
+    { persona: 'Trekkers', description: 'Join guided treks in the Western Ghats, the Himalayas, and beyond.' },
+    { persona: 'Explorers', description: 'Meet other outdoor enthusiasts and discover new places across India, whatever your experience level.' },
   ],
   'My Macros': [
     { persona: 'Fitness Beginners', description: 'Start tracking your nutrition without feeling overwhelmed. AI guides you toward sustainable habits, not crash diets.' },
@@ -180,62 +172,31 @@ const WHO_IT_FOR: Record<string, Array<{ persona: string; description: string }>
 };
 
 const SPECS: Record<string, ProductSpec> = {
-  'EUP Suite 2.0': { platform: 'Web (responsive), Mobile-ready', deployment: 'Cloud SaaS', users: 'Unlimited with RBAC', support: 'Email + priority support', security: 'SOC 2, encrypted at rest', integration: 'REST APIs, SSO, 50+ integrations' },
-  'RecruitAI': { platform: 'Web (responsive)', deployment: 'Cloud SaaS', users: 'Unlimited, role-based', support: '24/7 + dedicated account manager', security: 'GDPR compliant, end-to-end encryption', integration: 'Job boards, ATS, HRIS, calendar systems' },
+  'EUP Suite 2.0': { platform: 'Web', deployment: 'Cloud SaaS', users: '1–10 seats, custom plans available', support: 'Knowledge base + email', security: 'Keycloak auth, org-scoped API, backups', integration: 'REST API, WhatsApp-friendly workflows, CA exports' },
+  'RecruitAI': { platform: 'Web (responsive)', deployment: 'Cloud SaaS, on-premise option on Enterprise', users: '3 or 15 team members, unlimited on Enterprise', support: 'Email & WhatsApp; priority on Growth; 24/7 and an account manager on Enterprise', security: 'Advanced security & compliance on Enterprise', integration: 'Indian job boards, ATS (Growth+), calendars' },
   'Serviso': { platform: 'Web + Mobile app', deployment: 'Cloud SaaS', users: 'Scalable 1–1,000+', support: 'Business hours + priority tier', security: 'Data encryption, daily backups', integration: 'Accounting software, ERP, CRM' },
   'Futuro Expenses': { platform: 'iOS, Android, Web', deployment: 'Cloud, data in India', users: 'Personal & business accounts', support: 'In-app help + support portal', security: '256-bit AES, RBI/DPDPA/IT Act compliant', integration: 'UPI, GST export, bank sync' },
   'Aurum Signal': { platform: 'Web (responsive)', deployment: 'Cloud SaaS', users: 'Scalable — individual to enterprise', support: 'Email + priority available', security: 'API key auth, encrypted data transit', integration: 'WhatsApp Business API, CRM, social platforms' },
   'Game Of Coders': { platform: 'Mac, Windows, Linux desktop', deployment: 'Local install — no cloud', users: 'Single user per license', support: 'Email + community forum', security: 'Local processing only — no data collected', integration: 'Screen sharing platforms, custom AI API keys' },
-  'YRB Services': { platform: 'Web + Mobile technician app', deployment: 'Cloud SaaS', users: 'Multi-location enterprise', support: '24/7 monitoring + emergency response', security: 'Role-based access, audit trails', integration: 'Existing IT infrastructure, third-party tools' },
-  'Fotralife': { platform: 'iOS, Android, Web', deployment: 'Cloud + global CDN', users: 'Community platform', support: 'Community + premium support', security: 'User data protection, secure payments', integration: 'Social media, travel booking, maps' },
+  'YRB Services': { platform: 'Web + Mobile technician app', deployment: 'Cloud SaaS', users: 'Multi-location enterprise', support: 'Email and phone support', security: 'Role-based access, audit trails', integration: 'Existing IT infrastructure, third-party tools' },
+  'Fotralife': { platform: 'Web', deployment: 'Hosted community platform', users: 'Riders, trekkers, and explorers', support: 'WhatsApp chat and contact form', security: 'Member accounts with password recovery', integration: 'WhatsApp, Instagram, email newsletter' },
   'My Macros': { platform: 'Web (responsive), Mobile-ready', deployment: 'Cloud SaaS (Beta)', users: 'Personal & family plans', support: 'Community support + beta feedback', security: 'End-to-end encryption, privacy-first', integration: 'Health devices, nutrition databases' },
   'Metrics Billing Platform': { platform: 'Cloudflare Workers + Admin API', deployment: 'Self-hosted (cloud-native)', users: 'Multi-tenant — unlimited orgs', support: 'Open source community + docs', security: 'API key hashing, RBAC, rate limiting, audit log', integration: 'Razorpay, Cloudflare D1, Amazon RDS (Postgres)' },
   'Undash Studio': { platform: 'Web builder (chat + visual editor)', deployment: 'Undash hosting or export to GitHub', users: 'Individual builders, agencies, and teams', support: 'Dashboard, docs, and in-app help', security: 'SSL/TLS on hosted sites, secure builder sandbox', integration: 'Razorpay credits, one-click deploy, React + Tailwind export' },
 };
 
-const TESTIMONIALS: Record<string, Array<{ name: string; company: string; role: string; content: string; rating: number }>> = {
-  'EUP Suite 2.0': [
-    { name: 'Sarah Johnson', company: 'TechCorp Solutions', role: 'HR Director', content: 'EUP Suite 2.0 eliminated 4 separate tools we were using for HR, payroll, and finance. The time savings are significant — our HR team now runs lean.', rating: 5 },
-    { name: 'Michael Chen', company: 'FinanceFlow Inc', role: 'CFO', content: 'Real-time financial dashboards changed how we make decisions. We now catch budget overruns in the same week instead of the same quarter.', rating: 5 },
-  ],
-  'RecruitAI': [
-    { name: 'Michael Chen', company: 'TechConsult Solutions', role: 'Head of Talent Acquisition', content: 'RecruitAI reduced our time-to-hire by over 40%. The ML matching surfaces candidates we\'d have missed manually — and the quality of shortlists has meaningfully improved.', rating: 5 },
-    { name: 'Sarah Johnson', company: 'Global Consulting Group', role: 'Recruitment Director', content: 'We process 3x more roles with the same team. Automated sourcing and screening handles the volume while our consultants focus on placement and relationships.', rating: 5 },
-  ],
-  'Futuro Expenses': [
-    { name: 'Priya M.', company: 'Independent Consultant', role: 'Bangalore', content: 'Finally an expense tracker built for India. INR-first, GST exports that actually work, and data stored in India. I recommend it to every freelancer I know.', rating: 5 },
-    { name: 'Rahul K.', company: 'Small Business Owner', role: 'Pune', content: 'Serviso replaced three tools I was using for invoicing, customer management, and payment tracking. My billing process is now fully automatic.', rating: 5 },
-  ],
-  'Aurum Signal': [
-    { name: 'Rajesh Kumar', company: 'Retail Chain Owner', role: 'Bengaluru', content: 'We communicate with customers in 6 different languages now. Engagement rates went up significantly within the first month of using Aurum Signal.', rating: 5 },
-    { name: 'Priya Sharma', company: 'D2C Brand', role: 'Marketing Lead', content: 'AI content generation saves my team hours every week. Consistent messaging across WhatsApp, email, and social — without consistent manual effort.', rating: 5 },
-  ],
-  'Serviso': [
-    { name: 'Lisa Wang', company: 'AutoServe Centers', role: 'Operations Manager', content: 'Billing used to take half a day. Serviso automated it completely — invoices go out the moment a job closes, payments tracked automatically.', rating: 5 },
-  ],
-  'Metrics Billing Platform': [
-    { name: 'Engineering Lead', company: 'SaaS Startup', role: 'Bengaluru', content: 'We needed usage-based billing with Razorpay in two weeks. Metrics Billing Platform got us there — deployed, tested, and running in production on day 8.', rating: 5 },
-    { name: 'Platform Engineer', company: 'Enterprise SaaS', role: 'India', content: 'The D1-as-queue + RDS as source of truth architecture is elegant and cost-effective. Full audit trail and idempotent ingestion out of the box — saved months of build time.', rating: 5 },
-  ],
-  'Undash Studio': [
-    { name: 'Priya Sharma', company: 'Bengaluru D2C', role: 'Founder', content: 'We went from WhatsApp brief to a live storefront in one evening. The visual editor saved us an agency retainer.', rating: 5 },
-    { name: 'Arjun Mehta', company: 'Mumbai Agency', role: 'Agency Lead', content: 'Client landing pages used to take a week. Now we draft with AI, polish in Studio, and ship same-day with INR billing.', rating: 5 },
-    { name: 'Ananya Reddy', company: 'Hyderabad', role: 'Consultant', content: 'Finally an AI builder that feels premium — not a toy template shop. Razorpay credits and deploy just work.', rating: 5 },
-  ],
-};
-
 const FAQ: Record<string, Array<{ question: string; answer: string }>> = {
   'EUP Suite 2.0': [
-    { question: 'How quickly can we get started?', answer: 'Most organizations are up and running within 2–4 weeks, depending on data migration complexity and any customization needed. We provide onboarding support throughout.' },
-    { question: 'Does it integrate with our existing systems?', answer: 'Yes. EUP Suite 2.0 connects via REST APIs with most payroll providers, accounting software, and job boards. SSO and HRMS integrations are also available.' },
-    { question: 'Is our employee data secure?', answer: 'Data is encrypted at rest and in transit. Role-based access control ensures that sensitive information is visible only to authorized personnel.' },
-    { question: 'Can it scale as we grow?', answer: 'Yes. EUP Suite 2.0 is designed to grow with you — from 10 to 1,000+ employees without architecture changes or data migrations.' },
+    { question: 'Who is EUP Suite built for?', answer: 'Small Indian Private Limited teams, typically 2–3 people, who want tasks, leads, GST invoices, and hiring in one workspace.' },
+    { question: 'How much does it cost?', answer: 'Solo is ₹49/month, Team is ₹99/month for up to 3 seats, and Studio is ₹249/month for up to 10 seats, plus 18% GST. Every plan includes the full set of modules.' },
+    { question: 'Can I try it first?', answer: 'Yes. A 14-day self-serve trial gives you access to the live workspace, and a card is only needed when you choose a paid plan.' },
+    { question: 'How is company data protected?', answer: 'Sign-in uses Keycloak, API access is scoped to your organization, and seats are Owner or Member. Privacy controls for consent, export, and deletion live in Settings.' },
   ],
   'RecruitAI': [
-    { question: 'What does "87% automated" actually mean?', answer: 'It means sourcing, initial screening, candidate ranking, and interview scheduling all happen automatically. Your team handles final interviews and offer decisions — that\'s it.' },
-    { question: 'How accurate is the AI matching?', answer: 'The system learns from your hiring data. Matching accuracy improves over time as more decisions feed back into the model. Clients typically see measurable improvement within 3–4 hiring cycles.' },
-    { question: 'Which job boards does it integrate with?', answer: 'RecruitAI connects with major Indian and global job portals, LinkedIn, and internal referral pools. Custom integrations are available.' },
-    { question: 'Is it compliant with Indian data protection requirements?', answer: 'Yes. Candidate data handling follows DPDPA 2023 and GDPR guidelines. Data retention policies are configurable.' },
+    { question: 'What does RecruitAI automate?', answer: 'RecruitAI parses resumes, ranks candidates against your job description, and helps coordinate interviews. Your team reviews the shortlist and makes the hiring decisions.' },
+    { question: 'Which resume formats are supported?', answer: 'PDF, DOCX, and TXT. The Growth plan also supports bulk resume import.' },
+    { question: 'Which job boards and ATS tools does it connect to?', answer: 'Plans include Indian job boards such as Naukri and Indeed. Growth and Enterprise plans add ATS integrations such as Workday, Greenhouse, and Lever.' },
+    { question: 'How much does it cost?', answer: 'Starter is ₹1,999/month for up to 3 team members and Growth is ₹4,999/month for up to 15. Enterprise pricing is custom.' },
   ],
   'Futuro Expenses': [
     { question: 'Is my financial data safe?', answer: 'Yes. 256-bit AES encryption, data stored in India, compliant with RBI guidelines, DPDPA 2023, and the IT Act. We never share your data with third parties for advertising.' },
@@ -263,15 +224,14 @@ function getProductData(name: string) {
     capabilities: CAPABILITIES[name] || [],
     whoItFor: WHO_IT_FOR[name] || [],
     specifications: SPECS[name],
-    testimonials: TESTIMONIALS[name] || [],
     faq: FAQ[name] || [],
   };
 }
 
 function getLongDesc(name: string, shortDesc: string): string {
   const overrides: Record<string, string> = {
-    'EUP Suite 2.0': 'EUP Suite 2.0 is the operating platform for growing businesses that have outgrown spreadsheets but don\'t need the complexity of enterprise ERP. It centralizes your entire HR and finance operation — employee records, payroll, ATS, and financial analytics — into one unified interface. Built for startups and SMBs that need precision without overhead.',
-    'RecruitAI': 'RecruitAI transforms recruitment from a manual, reactive process into an automated, data-driven one. AI handles sourcing, screening, and scheduling — your team focuses on building relationships and making final decisions. Built specifically for consultancies that manage high volumes of roles without proportional headcount growth.',
+    'EUP Suite 2.0': 'EUP Suite is the company OS for Indian micro Private Limited teams. It replaces a stack of separate apps with one workspace for work, sales, money, and hiring, and keeps GST invoicing and company records ready for your accountant. AI assists summarize the day and help with follow-ups.',
+    'RecruitAI': 'RecruitAI helps Indian hiring teams move from job description to interview-ready shortlist. It parses resumes, ranks candidates by skills and fit, and coordinates interviews, so recruiters can focus on meeting people and making decisions.',
     'Serviso': 'Serviso eliminates the billing chaos that plagues service businesses. The moment a job closes, an invoice is generated, payment is tracked, and the customer is notified — automatically. Built for service centers and micro-sales companies that waste hours on manual billing every week.',
     'Futuro Expenses': 'Futuro Expenses is personal finance built for India — not adapted from a Western product. INR-first tracking, GST-ready exports, RBI-compliant data storage, and UPI integration make it the only expense tracker Indian professionals actually need. Trusted by 50,000+ users.',
     'Aurum Signal': 'Aurum Signal gives Indian businesses the communication infrastructure to reach customers in their language — across every channel. AI generates and adapts content in 20+ Indian languages, automated workflows handle routine communication, and analytics track what\'s working. Built for the scale and diversity of the Indian market.',
@@ -340,7 +300,7 @@ const ProductDetail = () => {
       const p = found as {
         name: string; tagline?: string; description: string; photo: string;
         logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
-        features?: string[]; benefits?: string[]; link: string; launchDate?: string;
+        features?: string[]; benefits?: string[]; link?: string; launchDate?: string;
       };
       const enriched = getProductData(p.name);
       setProduct({
@@ -353,8 +313,9 @@ const ProductDetail = () => {
         logoTransparent: p.logoTransparent,
         features: p.features || [],
         benefits: p.benefits || [],
-        pricing: CATEGORY_MAP[p.name] === 'Open Source · FinOps' ? 'Free / Open Source' : 'Contact for pricing',
-        category: CATEGORY_MAP[p.name] || 'Software',
+        pricing: p.name === 'Metrics Billing Platform' ? 'Free / Open Source' : p.name === 'EUP Suite 2.0' ? 'From ₹49/month + GST' : p.name === 'RecruitAI' ? 'From ₹1,999/month' : 'Contact for pricing',
+        launchDate: p.launchDate,
+        category: PRODUCT_CATEGORIES[p.name] || 'Software',
         link: p.link,
         isAIPowered: AI_PRODUCTS.includes(p.name),
         isOpenSource: p.name === 'Metrics Billing Platform',
@@ -465,24 +426,34 @@ const ProductDetail = () => {
 
               {/* CTAs */}
               <div className="flex flex-col sm:flex-row flex-wrap gap-3">
-                <a
-                  href={product.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors"
-                  style={{ background: 'var(--c-blue)', color: '#ffffff' }}
-                  onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
-                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}
-                >
-                  {product.isOpenSource ? 'View on GitHub' : 'Try it free'}
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+                {product.link && (
+                  <a
+                    href={product.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors"
+                    style={{ background: 'var(--c-blue)', color: '#ffffff' }}
+                    onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
+                    onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}
+                  >
+                    {product.isOpenSource ? 'View on GitHub' : 'Try it free'}
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
                 <Link
                   to={`/book-demo?queue=${productId}`}
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors"
-                  style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }}
-                  onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
-                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
+                  style={product.link
+                    ? { border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }
+                    : { background: 'var(--c-blue)', color: '#ffffff' }}
+                  onMouseOver={e => {
+                    if (product.link) e.currentTarget.style.borderColor = 'var(--c-navy)';
+                    else e.currentTarget.style.background = 'var(--c-blue-hover)';
+                  }}
+                  onMouseOut={e => {
+                    if (product.link) e.currentTarget.style.borderColor = 'var(--c-border-2)';
+                    else e.currentTarget.style.background = 'var(--c-blue)';
+                  }}
                 >
                   Book a demo <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -686,55 +657,6 @@ const ProductDetail = () => {
         </section>
       )}
 
-      {/* ── Testimonials ─────────────────────────────────────────── */}
-      {product.testimonials && product.testimonials.length > 0 && (
-        <section
-          className="section-padding"
-          style={{ background: 'var(--c-surface-2)', borderBottom: '1px solid var(--c-border)' }}
-        >
-          <div className="container-custom">
-            <Reveal className="text-center mb-12">
-              <p className="eyebrow">Customer stories</p>
-              <h2
-                className="font-display font-semibold tracking-[-0.02em] leading-[1.2] mt-1"
-                style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
-              >
-                What customers say
-              </h2>
-            </Reveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
-              {product.testimonials.map((t, i) => (
-                <Reveal key={t.name} delay={i * 0.07}>
-                  <div className="p-7 rounded-xl bg-white h-full flex flex-col" style={{ border: '1px solid var(--c-border)' }}>
-                    <div className="flex gap-0.5 mb-4">
-                      {Array.from({ length: t.rating }).map((_, si) => (
-                        <Star key={si} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                      ))}
-                    </div>
-                    <p className="font-body italic leading-relaxed mb-6 flex-grow" style={{ color: 'var(--c-text-2)' }}>
-                      "{t.content}"
-                    </p>
-                    <div className="flex items-center gap-3 pt-4" style={{ borderTop: '1px solid var(--c-border)' }}>
-                      <div
-                        className="w-9 h-9 rounded-full flex items-center justify-center font-display font-semibold text-sm flex-shrink-0"
-                        style={{ background: 'var(--c-navy-light)', color: 'var(--c-navy)' }}
-                      >
-                        {t.name.charAt(0)}
-                      </div>
-                      <div>
-                        <p className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>{t.name}</p>
-                        <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>{t.role} · {t.company}</p>
-                      </div>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* ── Technical Specifications ─────────────────────────────── */}
       {product.specifications && (
         <section className="section-padding bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
@@ -824,24 +746,34 @@ const ProductDetail = () => {
                 : 'Talk to our team about your requirements. We\'ll walk you through a live demo and scope a plan for your business.'}
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
-              <a
-                href={product.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
-                style={{ background: '#ffffff', color: 'var(--c-navy)' }}
-                onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-surface-2)'; }}
-                onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff'; }}
-              >
-                {product.isOpenSource ? 'View on GitHub' : `Try ${product.name}`}
-                <ExternalLink className="w-4 h-4" />
-              </a>
+              {product.link && (
+                <a
+                  href={product.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
+                  style={{ background: '#ffffff', color: 'var(--c-navy)' }}
+                  onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-surface-2)'; }}
+                  onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff'; }}
+                >
+                  {product.isOpenSource ? 'View on GitHub' : `Try ${product.name}`}
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              )}
               <Link
                 to={`/book-demo?queue=${productId}`}
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
-                style={{ border: '1px solid rgba(255,255,255,0.25)', color: '#C8D4E3' }}
-                onMouseOver={e => { (e.currentTarget as HTMLElement).style.color = '#ffffff'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.5)'; }}
-                onMouseOut={e => { (e.currentTarget as HTMLElement).style.color = '#C8D4E3'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.25)'; }}
+                style={product.link
+                  ? { border: '1px solid rgba(255,255,255,0.25)', color: '#C8D4E3' }
+                  : { background: '#ffffff', color: 'var(--c-navy)' }}
+                onMouseOver={e => {
+                  if (product.link) { e.currentTarget.style.color = '#ffffff'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.5)'; }
+                  else e.currentTarget.style.background = 'var(--c-surface-2)';
+                }}
+                onMouseOut={e => {
+                  if (product.link) { e.currentTarget.style.color = '#C8D4E3'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.25)'; }
+                  else e.currentTarget.style.background = '#ffffff';
+                }}
               >
                 Book a demo <ArrowRight className="w-4 h-4" />
               </Link>

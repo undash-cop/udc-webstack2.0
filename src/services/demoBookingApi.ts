@@ -9,15 +9,45 @@ export interface BookingQueue {
   default_duration_minutes: number;
 }
 
-/** Static fallback when API is unavailable (matches eup-suite seed slugs). */
+/** Former booking queue slugs mapped to their current ones. */
+const QUEUE_ALIASES: Record<string, string> = {
+  'eup-dashboard': 'eup-suite-20',
+  'undash-cop-studio': 'undash-studio',
+};
+
+const team = (slug: string, name: string, description: string): BookingQueue => ({
+  slug, name, description, queue_type: 'team', default_duration_minutes: 30,
+});
+const product = (slug: string, name: string, description: string): BookingQueue => ({
+  slug, name, description, queue_type: 'product', product_slug: slug, default_duration_minutes: 30,
+});
+
+/** Static fallback when API is unavailable (matches the live booking queues). */
 export const STATIC_BOOKING_QUEUES: BookingQueue[] = [
-  { slug: 'general', name: 'General demo', queue_type: 'team', default_duration_minutes: 30, description: 'Talk to our team' },
-  { slug: 'sales', name: 'Sales', queue_type: 'team', default_duration_minutes: 30 },
-  { slug: 'engineering', name: 'Engineering', queue_type: 'team', default_duration_minutes: 30 },
-  { slug: 'futuro-expenses', name: 'Futuro Expenses', queue_type: 'product', product_slug: 'futuro-expenses', default_duration_minutes: 30 },
-  { slug: 'recruitai', name: 'RecruitAI', queue_type: 'product', product_slug: 'recruitai', default_duration_minutes: 30 },
-  { slug: 'eup-suite-20', name: 'EUP Suite 2.0', queue_type: 'product', product_slug: 'eup-suite-20', default_duration_minutes: 30 },
+  team('general', 'General demo', 'Talk to our team about products and services'),
+  team('sales', 'Sales', 'Product demos and commercial discussions'),
+  team('engineering', 'Engineering', 'Technical deep-dives and architecture reviews'),
+  team('partnerships', 'Partnerships', 'Alliance and partnership conversations'),
+  product('fotralife', 'Fotralife', 'Travel community platform demo'),
+  product('game-of-coders', 'Game Of Coders', 'AI technical interview assistant demo'),
+  product('aurum-signal', 'Aurum Signal', 'Marketing automation demo'),
+  product('eup-suite-20', 'EUP Suite 2.0', 'Tasks, leads, GST invoicing, and hiring demo'),
+  product('undash-studio', 'Undash Studio', 'Web development studio demo'),
+  product('serviso', 'Serviso', 'Business operations and invoicing demo'),
+  product('futuro-expenses', 'Futuro Expenses', 'Personal finance and expense tracking demo'),
+  product('yrb-services', 'YRB Services', 'Field service management demo'),
+  product('recruitai', 'RecruitAI', 'AI-powered recruitment pipeline demo'),
+  product('my-macros', 'My Macros', 'Health and fitness tracking demo'),
+  product('metrics-billing-platform', 'Metrics Billing Platform', 'Open source finops demo'),
 ];
+
+/** Resolves a queue or product slug to a queue slug that exists in `queues`. */
+export function resolveBookingQueue(requested: string, queues: BookingQueue[]): string | null {
+  if (!requested) return null;
+  const find = (slug: string) => queues.find((q) => q.slug === slug || q.product_slug === slug);
+  const match = find(requested) ?? (QUEUE_ALIASES[requested] ? find(QUEUE_ALIASES[requested]) : undefined);
+  return match?.slug ?? null;
+}
 
 export async function fetchBookingQueues(): Promise<BookingQueue[]> {
   if (!MEETINGS_PUBLIC_BASE) return STATIC_BOOKING_QUEUES;

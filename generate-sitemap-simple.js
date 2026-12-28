@@ -5,20 +5,16 @@ import companyData from './src/data/companyData.js';
 import { blogData } from './src/data/blogData.js';
 import { caseStudiesData } from './src/data/caseStudiesData.js';
 import { resourceData } from './src/data/resourceData.js';
-import jobOpeningsData from './src/data/jobOpeningsData.js';
+import { fetchJobsForBuild } from './scripts/fetch-jobs.mjs';
+import { slugify } from './src/utils/slug.js';
+import { CONTENT_AS_OF } from './src/utils/contentClock.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const baseUrl = 'https://undash-cop.com';
 const infraStatusUrl = 'https://status.undash-cop.com/';
-const currentDate = new Date().toISOString().split('T')[0];
-
-const toSlug = (value) => String(value || '')
-  .toLowerCase()
-  .trim()
-  .replace(/[^a-z0-9\s-]/g, '')
-  .replace(/\s+/g, '-');
+const currentDate = CONTENT_AS_OF.toISOString().split('T')[0];
 
 const makeUrl = (loc, lastmod = currentDate, changefreq = 'monthly', priority = 0.6) => ({
   loc,
@@ -43,7 +39,6 @@ const staticPages = [
   makeUrl(`${baseUrl}/book-demo`, currentDate, 'monthly', 0.72),
   makeUrl(`${baseUrl}/careers`, currentDate, 'weekly', 0.7),
   makeUrl(`${baseUrl}/support`, currentDate, 'monthly', 0.6),
-  makeUrl(infraStatusUrl, currentDate, 'weekly', 0.55),
   makeUrl(`${baseUrl}/ai`, currentDate, 'monthly', 0.75),
   makeUrl(`${baseUrl}/send-resume`, currentDate, 'monthly', 0.55),
   makeUrl(`${baseUrl}/privacy-policy`, currentDate, 'yearly', 0.3),
@@ -53,7 +48,7 @@ const staticPages = [
 ];
 
 const productPages = (companyData.products || []).map((product) =>
-  makeUrl(`${baseUrl}/products/${toSlug(product.name)}`, currentDate, 'weekly', 0.8)
+  makeUrl(`${baseUrl}/products/${slugify(product.name)}`, currentDate, 'weekly', 0.8)
 );
 
 const blogPages = blogData.map((post) =>
@@ -64,19 +59,7 @@ const caseStudyPages = caseStudiesData.map((study) =>
   makeUrl(`${baseUrl}/case-studies/${study.slug}`, study.lastUpdated || study.publishedDate || currentDate, 'monthly', 0.72)
 );
 
-const jobPages = await (async () => {
-  const apiBase = (process.env.VITE_RECRUITMENT_API_BASE || 'https://app.undash-cop.com/api/v1/recruitment/public').replace(/\/$/, '');
-  try {
-    const response = await fetch(`${apiBase}/jobs/`);
-    if (response.ok) {
-      const jobs = await response.json();
-      return (jobs || []).map((job) => makeUrl(`${baseUrl}/job/${job.slug}`, currentDate, 'weekly', 0.62));
-    }
-  } catch {
-    // fall through to static data
-  }
-  return (jobOpeningsData || []).map((job) => makeUrl(`${baseUrl}/job/${job.slug}`, currentDate, 'weekly', 0.62));
-})();
+const jobPages = (await fetchJobsForBuild()).map((job) => makeUrl(`${baseUrl}/job/${job.slug}`, currentDate, 'weekly', 0.62));
 
 const resourcePages = resourceData.map((r) =>
   makeUrl(`${baseUrl}/resources/${r.slug}`, r.publishedDate || currentDate, 'monthly', 0.65)
@@ -197,7 +180,7 @@ const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
     <link>${baseUrl}/blog</link>
     <description>Engineering, security, and reliability insights from Undash-cop Private Limited.</description>
     <language>en</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <lastBuildDate>${CONTENT_AS_OF.toUTCString()}</lastBuildDate>
     <atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="${baseUrl}/atom.xml" rel="alternate" type="application/atom+xml" title="Atom feed" />
     <image>
@@ -213,7 +196,7 @@ const rssPath = path.join(publicDir, 'rss.xml');
 fs.writeFileSync(rssPath, rssXml);
 
 /** Feed rebuild time — signals poll frequency to aggregators alongside entry dates. */
-const feedUpdated = new Date().toISOString();
+const feedUpdated = CONTENT_AS_OF.toISOString();
 const atomEntries = feedBlogPosts.map((post) => {
   const href = `${baseUrl}/blog/${post.slug}`;
   const summary = stripHtml(post.excerpt).slice(0, 500);

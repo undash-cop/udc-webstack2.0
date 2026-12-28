@@ -92,9 +92,6 @@ temp/
 ehthumbs.db
 Thumbs.db
 
-# Cloudflare Workers
-.wrangler/
-
 # Uploads
 uploads/
 public/uploads/

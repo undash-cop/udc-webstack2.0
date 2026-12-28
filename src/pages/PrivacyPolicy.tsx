@@ -7,7 +7,7 @@ const PrivacyPolicy = () => {
   return (
     <LegalPage
       title="Privacy Policy"
-      lastUpdated="May 2, 2026"
+      lastUpdated="December 28, 2026"
       canonicalPath="/privacy-policy"
       seoDescription="How Undash-cop collects, uses, stores, and protects personal data across our website and services (GDPR, CCPA, and DPDPA-aligned)."
     >
@@ -259,10 +259,8 @@ const PrivacyPolicy = () => {
                   <div className="bg-neutral-50 rounded-lg p-4">
                     <h3 className="text-lg font-medium text-neutral-900 mb-2">Cookie Categories</h3>
                     <ul className="list-disc list-inside space-y-1 text-neutral-700">
-                      <li><strong>Essential Cookies:</strong> Required for website functionality</li>
-                      <li><strong>Analytics Cookies:</strong> Help us understand website usage</li>
-                      <li><strong>Marketing Cookies:</strong> Used for targeted advertising (with consent)</li>
-                      <li><strong>Preference Cookies:</strong> Remember your settings and preferences</li>
+                      <li><strong>Essential Storage:</strong> Remembers your cookie choice and keeps the website working</li>
+                      <li><strong>Analytics Cookies:</strong> Help us understand website usage (with consent)</li>
                     </ul>
                   </div>
                 </div>

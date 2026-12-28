@@ -1,33 +1,30 @@
-import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-  ArrowLeft, Heart, Share2, Calendar, Clock, Users, DollarSign,
-  CheckCircle, Building2, ArrowRight, Play
+  ArrowLeft, Share2, Calendar, Users, Layers, Package,
+  CheckCircle, Building2, ArrowRight
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { resolveCaseStudy, type CaseStudy } from '../data/caseStudiesData';
+import { resolveCaseStudy } from '../data/caseStudiesData';
 import { trackContentView } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
 import { formatContentDate } from '../utils/dates';
+import { sharePage } from '../utils/share';
 
 const CaseStudyDetail = () => {
   const { slug } = useParams();
-  const [caseStudy, setCaseStudy] = useState<CaseStudy | null>(null);
-  const [isLiked, setIsLiked] = useState(false);
+  const navigate = useNavigate();
+  const caseStudy = resolveCaseStudy(slug);
 
   useEffect(() => {
-    const study = resolveCaseStudy(slug);
-    setCaseStudy(study || null);
-    if (study) trackContentView('case_study', String(study.id));
-  }, [slug]);
+    if (!caseStudy) return;
+    if (caseStudy.slug !== slug) navigate(`/case-studies/${caseStudy.slug}`, { replace: true });
+    trackContentView('case_study', caseStudy.slug);
+  }, [caseStudy, slug, navigate]);
 
   const handleShare = () => {
-    if (navigator.share) {
-      navigator.share({ title: caseStudy?.title, text: caseStudy?.challenge, url: window.location.href });
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-    }
+    if (caseStudy) void sharePage(caseStudy.title, caseStudy.challenge);
   };
 
   if (!caseStudy) {
@@ -44,9 +41,9 @@ const CaseStudyDetail = () => {
   }
 
   const overviewCards = [
-    { Icon: Clock, label: 'Duration', value: caseStudy.duration },
-    { Icon: Users, label: 'Team Size', value: caseStudy.teamSize },
-    { Icon: DollarSign, label: 'Budget', value: caseStudy.budget },
+    { Icon: Users, label: 'Scenario', value: caseStudy.client },
+    { Icon: Layers, label: 'Industry', value: caseStudy.industry },
+    { Icon: Package, label: 'Solution', value: caseStudy.productName ?? 'Custom engineering' },
   ];
 
   return (
@@ -124,29 +121,15 @@ const CaseStudyDetail = () => {
               </h1>
 
               <p className="font-body font-light leading-relaxed mb-8" style={{ fontSize: '1.0625rem', color: 'var(--c-text-2)' }}>
-                {caseStudy.challenge}
+                An illustrative scenario showing how this challenge can be addressed.
               </p>
 
-              <div className="flex items-center gap-5 mb-8 font-body text-sm" style={{ color: 'var(--c-text-3)' }}>
+              <div className="flex flex-wrap items-center gap-5 mb-8 font-body text-sm" style={{ color: 'var(--c-text-3)' }}>
                 <span className="flex items-center gap-1.5"><Building2 className="w-4 h-4" style={{ color: 'var(--c-cyan)' }} />{caseStudy.client}</span>
                 <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" style={{ color: 'var(--c-cyan)' }} />{formatContentDate(caseStudy.publishedDate, 'long')}</span>
               </div>
 
               <div className="flex items-center gap-3">
-                <motion.button
-                  whileTap={{ scale: 0.97 }}
-                  onClick={() => setIsLiked(!isLiked)}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-body text-sm font-medium transition-all duration-200"
-                  style={{
-                    background: isLiked ? 'rgba(248,113,113,0.12)' : 'var(--c-surface)',
-                    color: isLiked ? '#f87171' : 'var(--c-text-2)',
-                    border: `1px solid ${isLiked ? 'rgba(248,113,113,0.3)' : 'var(--c-border)'}`,
-                  }}
-                >
-                  <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} />
-                  {caseStudy.likes + (isLiked ? 1 : 0)} Likes
-                </motion.button>
-
                 <motion.button
                   whileTap={{ scale: 0.97 }}
                   onClick={handleShare}
@@ -176,22 +159,6 @@ const CaseStudyDetail = () => {
                   loading="lazy"
                   decoding="async"
                 />
-                {caseStudy.videoUrl && (
-                  <button
-                    className="absolute inset-0 flex items-center justify-center transition-colors duration-200"
-                    style={{ background: 'rgba(0,0,0,0.5)' }}
-                    onMouseOver={e => (e.currentTarget.style.background = 'rgba(0,0,0,0.6)')}
-                    onMouseOut={e => (e.currentTarget.style.background = 'rgba(0,0,0,0.5)')}
-                    aria-label="Play video"
-                  >
-                    <div
-                      className="w-16 h-16 rounded-full flex items-center justify-center"
-                      style={{ background: 'rgba(0,194,255,0.2)', border: '2px solid var(--c-cyan)' }}
-                    >
-                      <Play className="w-7 h-7 ml-1" style={{ color: 'var(--c-cyan)' }} />
-                    </div>
-                  </button>
-                )}
               </div>
             </motion.div>
           </div>
@@ -239,11 +206,16 @@ const CaseStudyDetail = () => {
             <Reveal delay={0.1}>
               <span className="badge-cyan mb-4 inline-flex">Our Solution</span>
               <h2 className="font-display font-bold mt-3 mb-5" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', color: 'var(--c-text-1)' }}>
-                How we delivered
+                How we approach it
               </h2>
               <p className="font-body leading-relaxed" style={{ color: 'var(--c-text-2)', fontSize: '1.0625rem' }}>
                 {caseStudy.solution}
               </p>
+              {caseStudy.productSlug && (
+                <Link to={`/products/${caseStudy.productSlug}`} className="inline-flex items-center gap-1.5 mt-5 font-body text-sm font-medium" style={{ color: 'var(--c-cyan)' }}>
+                  Explore {caseStudy.productName} <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
             </Reveal>
           </div>
         </div>
@@ -255,16 +227,16 @@ const CaseStudyDetail = () => {
           <Reveal className="text-center mb-12">
             <span className="badge-cyan mb-4 inline-flex">Outcomes</span>
             <h2 className="font-display font-bold mt-3" style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)', color: 'var(--c-text-1)' }}>
-              Key Results
+              What This Delivers
             </h2>
           </Reveal>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid md:grid-cols-3 gap-4">
             {caseStudy.results.map((result: string, i: number) => (
               <Reveal key={i} delay={i * 0.06}>
                 <motion.div
                   whileHover={{ y: -3, borderColor: 'rgba(52,211,153,0.3)' }}
                   transition={{ duration: 0.2 }}
-                  className="p-6 rounded-2xl text-center"
+                  className="p-6 rounded-2xl text-center h-full"
                   style={{ background: 'var(--c-elevated)', border: '1px solid var(--c-border)' }}
                 >
                   <CheckCircle className="w-7 h-7 mx-auto mb-3" style={{ color: '#34d399' }} />
@@ -300,45 +272,6 @@ const CaseStudyDetail = () => {
           </div>
         </div>
       </section>
-
-      {/* Testimonial */}
-      <Reveal>
-        <section className="section-padding" style={{ borderBottom: '1px solid var(--c-border)' }}>
-          <div className="container-custom">
-            <div
-              className="max-w-3xl mx-auto p-10 rounded-2xl text-center"
-              style={{
-                background: 'var(--c-surface)',
-                border: '1px solid var(--c-border)',
-                borderLeft: '4px solid var(--c-cyan)',
-              }}
-            >
-              <blockquote
-                className="font-body italic leading-relaxed mb-8"
-                style={{ fontSize: '1.25rem', color: 'var(--c-text-2)' }}
-              >
-                "{caseStudy.testimonial.quote}"
-              </blockquote>
-              <div className="flex items-center justify-center gap-4">
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center font-display font-bold text-lg flex-shrink-0"
-                  style={{ background: 'var(--c-cyan)', color: 'var(--c-bg)' }}
-                >
-                  {caseStudy.testimonial.author.charAt(0)}
-                </div>
-                <div className="text-left">
-                  <p className="font-display font-semibold" style={{ color: 'var(--c-text-1)' }}>
-                    {caseStudy.testimonial.author}
-                  </p>
-                  <p className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
-                    {caseStudy.testimonial.role}, {caseStudy.testimonial.company}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </Reveal>
 
       {/* CTA */}
       <section

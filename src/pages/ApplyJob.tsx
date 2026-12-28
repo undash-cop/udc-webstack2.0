@@ -10,6 +10,7 @@ import { fetchJobBySlug, getApplicationsEndpoint, type JobOpening } from '../ser
 import { getJobByParam } from '../data/jobOpeningsData';
 import SEOHead from '../components/SEOHead';
 import { siteCanonical } from '../utils/seo';
+import { formatJobPosted } from '../utils/careersJobPostingSchema';
 
 const applySchema = z.object({
   firstName: z.string().min(2, 'First name must be at least 2 characters').max(50),
@@ -28,7 +29,7 @@ const applySchema = z.object({
 
 type ApplyFormData = z.infer<typeof applySchema>;
 
-interface Job extends JobOpening {}
+type Job = JobOpening;
 
 const inputCls = (hasError: boolean) => ({
   width: '100%',
@@ -311,6 +312,7 @@ const ApplyJob = () => {
         description={`Submit your application for ${job.title} — ${job.department}, ${job.location}. Undash-cop careers.`}
         keywords={`careers, apply, ${job.title}, Undash-cop`}
         canonicalUrl={siteCanonical(job ? `/apply/${job.slug}` : '/careers')}
+        noIndex
       />
       {/* Header bar */}
       <div
@@ -342,7 +344,7 @@ const ApplyJob = () => {
             </div>
             <div className="text-right">
               <p className="font-mono text-xs font-semibold" style={{ color: 'var(--c-cyan)' }}>{compensationLabel}</p>
-              <p className="font-mono text-xs mt-1" style={{ color: 'var(--c-text-3)' }}>Posted {job.posted}</p>
+              <p className="font-mono text-xs mt-1" style={{ color: 'var(--c-text-3)' }}>Posted {formatJobPosted(job.posted)}</p>
             </div>
           </div>
         </div>

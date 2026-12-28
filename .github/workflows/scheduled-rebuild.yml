@@ -1,0 +1,25 @@
+name: Scheduled rebuild
+
+# Blog, case study, and resource content is generated at build time.
+# A daily rebuild keeps the sitemap, feeds, and prerendered pages current.
+on:
+  schedule:
+    - cron: '15 0 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    name: Trigger Netlify rebuild
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Netlify build hook
+        env:
+          BUILD_HOOK_URL: ${{ secrets.NETLIFY_BUILD_HOOK_URL }}
+        run: |
+          if [ -z "$BUILD_HOOK_URL" ]; then
+            echo "::warning::NETLIFY_BUILD_HOOK_URL is not set; skipping scheduled rebuild."
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 3 -X POST -d '{}' "$BUILD_HOOK_URL"

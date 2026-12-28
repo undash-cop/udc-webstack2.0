@@ -8,12 +8,11 @@ export interface Resource {
   author: string;
   authorRole: string;
   publishedDate: string;
-  downloads: number;
+  sections: { heading: string; items: string[] }[];
+  sources: { name: string; url: string }[];
   fileSize: string;
   fileType: string;
-  duration?: string;
   image: string;
-  downloadUrl: string;
   featured: boolean;
   tags: string[];
 }
@@ -31,6 +30,8 @@ export interface ResourceType {
 }
 
 export declare const resourceData: Resource[];
+export declare const legacyResourceSlugs: Record<string, string>;
+export declare function buildResourceDocument(resource: Resource): string;
 export declare function getResourceById(id: string | number): Resource | undefined;
 export declare function resolveResource(param: string | undefined): Resource | undefined;
 export declare function getFeaturedResources(): Resource[];

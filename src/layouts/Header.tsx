@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, Search } from 'lucide-react';
 import SearchModal from '../components/SearchModal';
 import { LocalPicture } from '../components/ui/LocalPicture';
 
@@ -15,7 +15,7 @@ const Header = () => {
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === '/' && e.ctrlKey) { e.preventDefault(); setIsSearchOpen(true); }
+      if ((e.key === '/' || e.key === 'k') && (e.ctrlKey || e.metaKey)) { e.preventDefault(); setIsSearchOpen(true); }
     };
     const handleClick = (e: MouseEvent) => {
       const t = e.target as Element;
@@ -84,7 +84,7 @@ const Header = () => {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navigation.map((item) => (
               <div key={item.name} className="relative">
                 {item.dropdown ? (
@@ -172,10 +172,20 @@ const Header = () => {
 
           {/* Right: CTAs (secondary “Book demo” keeps lg nav unclamped; full wording from xl+) */}
           <div className="hidden lg:flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              className="p-2 rounded-lg transition-colors duration-150"
+              style={{ color: 'var(--c-text-2)' }}
+              onClick={() => setIsSearchOpen(true)}
+              aria-label="Open search"
+              title="Search"
+            >
+              <Search className="w-5 h-5" />
+            </button>
             <Link
               to="/book-demo"
               aria-current={isActive('/book-demo') ? 'page' : undefined}
-              className="btn-ghost whitespace-nowrap px-4 py-2.5 font-semibold"
+              className="btn-ghost whitespace-nowrap px-3 xl:px-4 py-2.5 font-semibold"
               style={{
                 borderColor: isActive('/book-demo') ? 'var(--c-blue)' : undefined,
                 color: isActive('/book-demo') ? 'var(--c-blue)' : undefined,
@@ -187,7 +197,7 @@ const Header = () => {
             <Link
               to="/contact"
               aria-current={isActive('/contact') ? 'page' : undefined}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150 whitespace-nowrap"
               style={{ background: 'var(--c-blue)', color: '#ffffff' }}
               onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
               onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}
@@ -196,15 +206,27 @@ const Header = () => {
             </Link>
           </div>
 
-          {/* Mobile toggle */}
-          <button
-            className="lg:hidden p-2 rounded-lg transition-colors duration-150"
-            style={{ color: 'var(--c-text-2)' }}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-          >
-            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {/* Mobile actions */}
+          <div className="lg:hidden flex items-center gap-1">
+            <button
+              type="button"
+              className="p-2 rounded-lg transition-colors duration-150"
+              style={{ color: 'var(--c-text-2)' }}
+              onClick={() => setIsSearchOpen(true)}
+              aria-label="Open search"
+              title="Search"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+            <button
+              className="p-2 rounded-lg transition-colors duration-150"
+              style={{ color: 'var(--c-text-2)' }}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            >
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 

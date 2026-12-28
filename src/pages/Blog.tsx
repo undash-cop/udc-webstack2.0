@@ -1,13 +1,15 @@
 import { useState, useMemo, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Eye, Heart, MessageCircle, Sparkles, Search, BookOpen } from 'lucide-react';
+import { ArrowRight, Sparkles, Search, BookOpen } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { blogData, getBlogPostsByCategory, getFeaturedBlogPosts, type BlogPost } from '../data/blogData';
 import { Reveal } from '../components/ui/Reveal';
 import { siteCanonical, absolutizeOgImage } from '../utils/seo';
 import { buildBlogListingStructuredData } from '../utils/blogListingSchema';
 import { byPublishedDateDesc, formatContentDate } from '../utils/dates';
+import { useLoadMore } from '../hooks/useLoadMore';
+import LoadMore from '../components/LoadMore';
 
 const selectStyle: React.CSSProperties = {
   background: 'var(--c-surface)',
@@ -24,7 +26,16 @@ const selectStyle: React.CSSProperties = {
 
 const Blog = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchQuery = searchParams.get('search') ?? '';
+  const setSearchQuery = useCallback((value: string) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      if (value) next.set('search', value);
+      else next.delete('search');
+      return next;
+    }, { replace: true, preventScrollReset: true });
+  }, [setSearchParams]);
   const [sortBy, setSortBy] = useState('latest');
 
   const listingStructuredData = useMemo(() => buildBlogListingStructuredData(blogData), []);
@@ -46,25 +57,25 @@ const Blog = () => {
 
     const filtered = getBlogPostsByCategory(selectedCategory)
       .filter((post: BlogPost) => {
-        if (searchQuery === '') return true;
-        const q = searchQuery.toLowerCase();
+        const q = searchQuery.trim().toLowerCase();
+        if (q === '') return true;
         return (
           post.title.toLowerCase().includes(q) ||
           post.excerpt.toLowerCase().includes(q) ||
-          post.author.toLowerCase().includes(q) ||
+          post.category.toLowerCase().includes(q) ||
           post.tags.some((t) => t.toLowerCase().includes(q))
         );
       })
       .sort((a: BlogPost, b: BlogPost) => {
-        if (sortBy === 'popular') return (b.views || 0) - (a.views || 0);
-        if (sortBy === 'trending') return (b.likes || 0) - (a.likes || 0);
-        return byPublishedDateDesc(a, b);
+        return sortBy === 'oldest' ? byPublishedDateDesc(b, a) : byPublishedDateDesc(a, b);
       });
 
     const featured = getFeaturedBlogPosts().slice(0, 3);
 
     return { categories: cats, filteredPosts: filtered, featuredPosts: featured };
   }, [selectedCategory, searchQuery, sortBy]);
+
+  const page = useLoadMore(filteredPosts, 12, `${selectedCategory}|${searchQuery}|${sortBy}`);
 
   const formatDate = useCallback(
     (dateString: string) => formatContentDate(dateString, 'short'),
@@ -74,7 +85,7 @@ const Blog = () => {
   const clearFilters = useCallback(() => {
     setSearchQuery('');
     setSelectedCategory('All');
-  }, []);
+  }, [setSearchQuery]);
 
   return (
     <div>
@@ -132,7 +143,7 @@ const Blog = () => {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 pointer-events-none" style={{ color: 'var(--c-text-3)' }} aria-hidden />
               <input
                 type="search"
-                placeholder="Search articles, topics, or authors…"
+                placeholder="Search articles or topics…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-11 pr-4 py-3 rounded-xl font-body text-sm outline-none transition-all duration-200"
@@ -185,8 +196,7 @@ const Blog = () => {
                 className="w-full sm:w-auto min-w-[10rem]"
               >
                 <option value="latest">Latest</option>
-                <option value="popular">Most popular</option>
-                <option value="trending">Most liked</option>
+                <option value="oldest">Oldest</option>
               </select>
             </div>
           </motion.div>
@@ -252,16 +262,9 @@ const Blog = () => {
                           {post.excerpt}
                         </p>
                         <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-3 font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
-                            <span className="flex items-center gap-1">
-                              <Eye className="w-3 h-3" aria-hidden />
-                              {post.views}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <Heart className="w-3 h-3" aria-hidden />
-                              {post.likes}
-                            </span>
-                          </div>
+                          <span className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
+                            {formatDate(post.publishedDate)}
+                          </span>
                           <span className="flex items-center gap-1 font-body text-xs font-medium" style={{ color: 'var(--c-cyan)' }}>
                             Read <ArrowRight className="w-3 h-3" aria-hidden />
                           </span>
@@ -305,8 +308,8 @@ const Blog = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredPosts.map((post: BlogPost, i: number) => (
-                <Reveal key={post.id} delay={Math.min(i * 0.04, 0.36)}>
+              {page.visible.map((post: BlogPost, i: number) => (
+                <Reveal key={post.id} delay={Math.min((i % 12) * 0.04, 0.36)}>
                   <Link to={`/blog/${post.slug}`} className="block group h-full">
                     <div
                       className="rounded-2xl overflow-hidden h-full flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
@@ -347,20 +350,9 @@ const Blog = () => {
                           <span className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
                             {formatDate(post.publishedDate)}
                           </span>
-                          <div className="flex items-center gap-2 font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
-                            <span className="flex items-center gap-1">
-                              <Eye className="w-3 h-3" aria-hidden />
-                              {post.views}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <Heart className="w-3 h-3" aria-hidden />
-                              {post.likes}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <MessageCircle className="w-3 h-3" aria-hidden />
-                              {post.comments}
-                            </span>
-                          </div>
+                          <span className="flex items-center gap-1 font-body text-xs font-medium" style={{ color: 'var(--c-cyan)' }}>
+                            Read <ArrowRight className="w-3 h-3" aria-hidden />
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -369,6 +361,7 @@ const Blog = () => {
               ))}
             </div>
           )}
+          <LoadMore shown={page.shown} total={page.total} hasMore={page.hasMore} onLoadMore={page.loadMore} label="articles" />
         </div>
       </section>
 

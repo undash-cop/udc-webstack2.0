@@ -29,6 +29,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
         env:
@@ -54,11 +57,7 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Audit main dependencies
-        run: npm audit --audit-level=moderate
-
-      - name: Audit workers dependencies
-        working-directory: ./workers
+      - name: Audit dependencies
         run: npm audit --audit-level=moderate
 
   # ─── Lighthouse CI ──────────────────────────────────────────────────────────

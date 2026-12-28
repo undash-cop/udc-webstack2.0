@@ -31,28 +31,6 @@ export const API_ENDPOINTS = {
   HEALTH: RECRUITMENT_API_BASE ? `${RECRUITMENT_API_BASE}/health/` : '',
 } as const;
 
-// Legacy worker fallback (deprecated after eup-suite cutover)
-const LOCAL_WORKER_API_URL = 'http://localhost:8787/api';
-const DEPLOYED_WORKER_API_URL = 'https://udc-applications-worker.undash-cop2737.workers.dev/api';
-
-const getLegacyWorkerApiUrl = () => {
-  const env = readViteEnv() as ImportMetaEnv & {
-    VITE_API_BASE_URL?: string;
-    VITE_USE_LOCAL_API?: string;
-  };
-  const configuredApiUrl = env.VITE_API_BASE_URL?.trim();
-  if (configuredApiUrl) {
-    return configuredApiUrl.replace(/\/$/, '');
-  }
-  if (env.DEV && env.VITE_USE_LOCAL_API === 'true') {
-    return LOCAL_WORKER_API_URL;
-  }
-  return DEPLOYED_WORKER_API_URL;
-};
-
-export const LEGACY_API_BASE_URL = getLegacyWorkerApiUrl();
-export const LEGACY_APPLICATIONS = `${LEGACY_API_BASE_URL}/applications`;
-
 const LOCAL_MEETINGS_PUBLIC = 'http://localhost:8000/api/v1/meetings/public';
 const DEFAULT_MEETINGS_PUBLIC = 'https://app.undash-cop.com/api/v1/meetings/public';
 const DEFAULT_APP_BOOKING_ORIGIN = 'https://app.undash-cop.com';

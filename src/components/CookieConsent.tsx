@@ -2,10 +2,23 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Settings, Check } from 'lucide-react';
 
-interface CookiePreferences { necessary: boolean; analytics: boolean; marketing: boolean; functional: boolean; }
+interface CookiePreferences { necessary: boolean; analytics: boolean; }
 
-const Toggle = ({ checked, onChange }: { checked: boolean; onChange: () => void }) => (
-  <button onClick={onChange} className="relative inline-flex h-5 w-9 items-center rounded-full transition-colors duration-150 flex-shrink-0" style={{ background: checked ? 'var(--c-blue)' : 'var(--c-border-2)' }}>
+const DEFAULT_PREFERENCES: CookiePreferences = { necessary: true, analytics: false };
+
+const readPreferences = (): CookiePreferences | null => {
+  try {
+    const consent = localStorage.getItem('cookieConsent');
+    if (!consent) return null;
+    const stored = JSON.parse(consent) as Partial<CookiePreferences>;
+    return { necessary: true, analytics: stored.analytics === true };
+  } catch {
+    return null;
+  }
+};
+
+const Toggle = ({ checked, onChange, label }: { checked: boolean; onChange: () => void; label: string }) => (
+  <button type="button" role="switch" aria-checked={checked} aria-label={label} onClick={onChange} className="relative inline-flex h-5 w-9 items-center rounded-full transition-colors duration-150 flex-shrink-0" style={{ background: checked ? 'var(--c-blue)' : 'var(--c-border-2)' }}>
     <span className="inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform duration-150" style={{ transform: `translateX(${checked ? '18px' : '2px'})` }} />
   </button>
 );
@@ -13,31 +26,50 @@ const Toggle = ({ checked, onChange }: { checked: boolean; onChange: () => void 
 const CookieConsent = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
-  const [preferences, setPreferences] = useState<CookiePreferences>({ necessary: true, analytics: false, marketing: false, functional: false });
+  const [preferences, setPreferences] = useState<CookiePreferences>(DEFAULT_PREFERENCES);
 
   useEffect(() => {
-    const consent = localStorage.getItem('cookieConsent');
-    if (!consent) setIsVisible(true);
-    else setPreferences(JSON.parse(consent));
+    const stored = readPreferences();
+    if (!stored) setIsVisible(true);
+    else setPreferences(stored);
+
+    const reopen = () => {
+      setPreferences(readPreferences() ?? DEFAULT_PREFERENCES);
+      setShowPreferences(true);
+      setIsVisible(true);
+    };
+    window.addEventListener('openCookiePreferences', reopen);
+    return () => window.removeEventListener('openCookiePreferences', reopen);
   }, []);
 
   const save = (prefs: CookiePreferences) => {
     setPreferences(prefs);
-    localStorage.setItem('cookieConsent', JSON.stringify(prefs));
+    try {
+      localStorage.setItem('cookieConsent', JSON.stringify(prefs));
+    } catch {
+      /* Storage unavailable: analytics stays off. */
+    }
     setIsVisible(false);
+    setShowPreferences(false);
     // Notify analytics system that consent has changed
     window.dispatchEvent(new Event('cookieConsentUpdated'));
-  };;
-  const handleAcceptAll = () => save({ necessary: true, analytics: true, marketing: true, functional: true });
-  const handleRejectAll = () => save({ necessary: true, analytics: false, marketing: false, functional: false });
+  };
+  const closePreferences = () => {
+    setShowPreferences(false);
+    const stored = readPreferences();
+    if (stored) {
+      setPreferences(stored);
+      setIsVisible(false);
+    }
+  };
+  const handleAcceptAll = () => save({ necessary: true, analytics: true });
+  const handleRejectAll = () => save({ necessary: true, analytics: false });
   const handleSavePreferences = () => save(preferences);
   const handleChange = (key: keyof CookiePreferences) => { if (key === 'necessary') return; setPreferences(p => ({ ...p, [key]: !p[key] })); };
 
   const cookieTypes = [
-    { key: 'necessary' as const, title: 'Necessary', description: 'Essential for the website to function.', locked: true },
+    { key: 'necessary' as const, title: 'Necessary', description: 'Remembers your cookie choice and keeps the website working.', locked: true },
     { key: 'analytics' as const, title: 'Analytics', description: 'Help us understand how visitors interact with our website.', locked: false },
-    { key: 'marketing' as const, title: 'Marketing', description: 'Used to display relevant advertisements.', locked: false },
-    { key: 'functional' as const, title: 'Functional', description: 'Enable personalization and preferences.', locked: false },
   ];
 
   return (
@@ -56,7 +88,7 @@ const CookieConsent = () => {
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex-1">
                   <h3 className="font-display font-semibold text-sm mb-1" style={{ color: 'var(--c-text-1)' }}>We use cookies</h3>
-                  <p className="font-body text-xs" style={{ color: 'var(--c-text-2)' }}>We use cookies to improve your experience and analyze traffic. By clicking "Accept All", you consent to our use of cookies.</p>
+                  <p className="font-body text-xs" style={{ color: 'var(--c-text-2)' }}>We use optional analytics cookies to understand how visitors use this site. By clicking "Accept All", you consent to analytics cookies.</p>
                 </div>
                 <div className="flex flex-wrap gap-2 flex-shrink-0">
                   <button onClick={() => setShowPreferences(true)} className="flex items-center gap-1.5 px-3 py-2 rounded-lg font-body text-xs font-medium transition-colors duration-150" style={{ color: 'var(--c-text-2)' }}
@@ -74,7 +106,7 @@ const CookieConsent = () => {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>Cookie Preferences</h3>
-                  <button onClick={() => setShowPreferences(false)} style={{ color: 'var(--c-text-3)' }}><X className="w-4 h-4" /></button>
+                  <button onClick={closePreferences} aria-label="Close cookie preferences" style={{ color: 'var(--c-text-3)' }}><X className="w-4 h-4" /></button>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
                   {cookieTypes.map(({ key, title, description, locked }) => (
@@ -83,7 +115,7 @@ const CookieConsent = () => {
                         <h4 className="font-body font-semibold text-xs" style={{ color: 'var(--c-text-1)' }}>{title}</h4>
                         <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>{description}</p>
                       </div>
-                      {locked ? <Check className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--c-success)' }} /> : <Toggle checked={preferences[key]} onChange={() => handleChange(key)} />}
+                      {locked ? <Check className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--c-success)' }} /> : <Toggle checked={preferences[key]} onChange={() => handleChange(key)} label={`${title} cookies`} />}
                     </div>
                   ))}
                 </div>

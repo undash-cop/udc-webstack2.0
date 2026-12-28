@@ -9,8 +9,8 @@ const AI_PRODUCTS = [
   {
     name: 'RecruitAI',
     id: 'recruitai',
-    tagline: '87% Automated. 100% Intelligent.',
-    use: 'Sourcing, matching, screening, and scheduling — automated with ML trained on real hiring data.',
+    tagline: 'Hire smarter with AI built for Indian teams.',
+    use: 'Resume parsing, candidate ranking, and interview scheduling for Indian hiring teams.',
     logo: '/logos/recruitai.png',
     link: '//recruitai.undash-cop.com',
   },
@@ -163,7 +163,7 @@ const AICapabilities = () => {
               { val: `${aiProductCount}`, lbl: 'Products with AI in production' },
               { val: '4', lbl: 'AI domains covered' },
               { val: '20+', lbl: 'Languages supported (Aurum Signal)' },
-              { val: '87%', lbl: 'Recruitment automation (RecruitAI)' },
+              { val: '3', lbl: 'Resume formats parsed (RecruitAI)' },
             ].map(({ val, lbl }) => (
               <div key={lbl} className="text-center">
                 <p className="font-display font-bold text-2xl" style={{ color: 'var(--c-navy)' }}>{val}</p>

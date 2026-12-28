@@ -1,6 +1,6 @@
 # Careers API (undash-cop.com)
 
-Public careers pages on undash-cop.com load job listings and submit applications to **eup-suite**, not the legacy Cloudflare Worker.
+Public careers pages on undash-cop.com load job listings and submit applications to **eup-suite**.
 
 ## Canonical integration doc
 

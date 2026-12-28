@@ -50,11 +50,12 @@ function applyBlogArticleHead(html: string, post: BlogPost): string {
 
   const headClose = out.indexOf('</head>');
   const headSlice = headClose >= 0 ? out.slice(0, headClose) : out;
-  if (!/rel=["']canonical["']/i.test(headSlice)) {
-    out = out.replace(
-      /<meta\s+charset="UTF-8"\s*\/?>/i,
-      (m) => `${m}\n    <link rel="canonical" href="${escapeAttr(canonical)}" />`,
-    );
+  const canonicalTag = `<link rel="canonical" href="${escapeAttr(canonical)}" />`;
+  const existingCanonical = /<link\b[^>]*\brel=["']canonical["'][^>]*>/i;
+  if (existingCanonical.test(headSlice)) {
+    out = out.replace(existingCanonical, () => canonicalTag);
+  } else {
+    out = out.replace(/<meta\s+charset="UTF-8"\s*\/?>/i, (m) => `${m}\n    ${canonicalTag}`);
   }
 
   out = out.replace(

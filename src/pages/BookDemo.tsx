@@ -7,6 +7,7 @@ import { Reveal } from '../components/ui/Reveal';
 import {
   fetchBookingQueues,
   redirectToQueueBooking,
+  resolveBookingQueue,
   STATIC_BOOKING_QUEUES,
   type BookingQueue,
 } from '../services/demoBookingApi';
@@ -20,25 +21,24 @@ const BookDemo = () => {
   const [queues, setQueues] = useState<BookingQueue[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [selectedSlug, setSelectedSlug] = useState(preselected);
+  const [selectedSlug, setSelectedSlug] = useState('');
 
   useEffect(() => {
     let active = true;
+    const applyQueues = (list: BookingQueue[]) => {
+      setQueues(list);
+      const resolved = resolveBookingQueue(preselected, list);
+      setSelectedSlug(resolved ?? '');
+      if (resolved) redirectToQueueBooking(resolved);
+    };
     fetchBookingQueues()
       .then((list) => {
-        if (!active) return;
-        setQueues(list);
-        if (preselected && list.some((q) => q.slug === preselected)) {
-          redirectToQueueBooking(preselected);
-        }
+        if (active) applyQueues(list);
       })
       .catch(() => {
         if (!active) return;
-        setQueues(STATIC_BOOKING_QUEUES);
         setError('Using default demo options — live list temporarily unavailable.');
-        if (preselected && STATIC_BOOKING_QUEUES.some((q) => q.slug === preselected)) {
-          redirectToQueueBooking(preselected);
-        }
+        applyQueues(STATIC_BOOKING_QUEUES);
       })
       .finally(() => {
         if (active) setLoading(false);

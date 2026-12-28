@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Clock, Eye, Users, BarChart3, Search } from 'lucide-react';
+import { ArrowRight, Users, BarChart3, Search } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { caseStudiesData, getCaseStudiesByIndustry, type CaseStudy } from '../data/caseStudiesData';
 import { Reveal } from '../components/ui/Reveal';
 import { byPublishedDateDesc, formatContentDate } from '../utils/dates';
+import { useLoadMore } from '../hooks/useLoadMore';
+import LoadMore from '../components/LoadMore';
 
 const CaseStudies = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -22,10 +24,12 @@ const CaseStudies = () => {
       study.industry.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesSearch;
   }).sort((a: CaseStudy, b: CaseStudy) => {
-    if (sortBy === 'popular') return (b.views || 0) - (a.views || 0);
+    if (sortBy === 'oldest') return byPublishedDateDesc(b, a);
     if (sortBy === 'featured') return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || byPublishedDateDesc(a, b);
     return byPublishedDateDesc(a, b);
   });
+
+  const page = useLoadMore(filteredStudies, 9, `${selectedCategory}|${searchQuery}|${sortBy}`);
 
   const featuredStudies = caseStudies
     .filter((s: CaseStudy) => s.featured)
@@ -49,7 +53,7 @@ const CaseStudies = () => {
     <div>
       <SEOHead
         title="Case Studies - Project Showcases"
-        description="Portfolio of projects across industries. See how we've helped startups and businesses with software, cloud, and automation."
+        description="Illustrative scenarios showing how Undash-cop products and engineering services address common challenges across industries."
         keywords="case studies, project portfolio, software, cloud, automation, startups"
         canonicalUrl="https://undash-cop.com/case-studies"
         structuredData={caseStudiesListingSchema}
@@ -76,18 +80,18 @@ const CaseStudies = () => {
               className="font-display font-extrabold tracking-tight mb-5 mt-4"
               style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', lineHeight: '1.0', color: 'var(--c-text-1)' }}
             >
-              Real Results,{' '}
+              Solutions in{' '}
               <span
                 style={{
                   background: 'linear-gradient(135deg, var(--c-cyan) 0%, #60a5fa 100%)',
                   WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
                 }}
               >
-                Measurable Impact
+                Practice
               </span>
             </h1>
             <p className="font-body font-light leading-relaxed mb-8" style={{ color: 'var(--c-text-2)', fontSize: '1.0625rem' }}>
-              How we've helped startups and businesses across industries with software, cloud, and automation.
+              Illustrative scenarios showing how our products and engineering services address common challenges across industries.
             </p>
 
             {/* Controls */}
@@ -97,6 +101,7 @@ const CaseStudies = () => {
                 <input
                   type="text"
                   placeholder="Search case studies..."
+                  aria-label="Search case studies"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   className="w-full pl-10 pr-4 py-3 rounded-xl font-body text-sm outline-none"
@@ -105,9 +110,9 @@ const CaseStudies = () => {
                   onBlurCapture={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border)'; }}
                 />
               </div>
-              <select value={sortBy} onChange={e => setSortBy(e.target.value)} style={selectStyle}>
+              <select aria-label="Sort case studies" value={sortBy} onChange={e => setSortBy(e.target.value)} style={selectStyle}>
                 <option value="recent">Most Recent</option>
-                <option value="popular">Most Popular</option>
+                <option value="oldest">Oldest</option>
                 <option value="featured">Featured</option>
               </select>
             </div>
@@ -139,7 +144,7 @@ const CaseStudies = () => {
           <div className="container-custom">
             <Reveal>
               <h2 className="font-display font-bold mb-8" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', color: 'var(--c-text-1)' }}>
-                Featured Projects
+                Featured Scenarios
               </h2>
             </Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -163,14 +168,12 @@ const CaseStudies = () => {
                           <span className="font-mono text-xs px-2 py-0.5 rounded" style={{ background: 'var(--c-elevated)', color: 'var(--c-text-3)' }}>{study.industry}</span>
                           <span className="flex items-center gap-2 font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
                             <span>{formatContentDate(study.publishedDate, 'short')}</span>
-                            <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{study.duration}</span>
                           </span>
                         </div>
                         <h3 className="font-display font-bold text-lg mb-2" style={{ color: 'var(--c-text-1)' }}>{study.title}</h3>
                         <p className="font-body text-sm leading-relaxed mb-4 line-clamp-2" style={{ color: 'var(--c-text-2)' }}>{study.challenge}</p>
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3 font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>
-                            {study.views && <span className="flex items-center gap-1"><Eye className="w-3 h-3" />{study.views}</span>}
                             {study.client && <span className="flex items-center gap-1"><Users className="w-3 h-3" />{study.client}</span>}
                           </div>
                           <span className="flex items-center gap-1 font-body text-xs font-medium" style={{ color: 'var(--c-cyan)' }}>
@@ -208,8 +211,8 @@ const CaseStudies = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredStudies.map((study: CaseStudy, i: number) => (
-                <Reveal key={study.id} delay={i * 0.04}>
+              {page.visible.map((study: CaseStudy, i: number) => (
+                <Reveal key={study.id} delay={(i % 9) * 0.04}>
                   <Link to={`/case-studies/${study.slug}`} className="block group h-full">
                     <motion.div
                       whileHover={{ y: -3, borderColor: 'rgba(0,194,255,0.3)' }}
@@ -226,7 +229,6 @@ const CaseStudies = () => {
                         <div className="flex items-center gap-2 mb-2 flex-wrap">
                           <span className="font-mono text-xs px-2 py-0.5 rounded" style={{ background: 'var(--c-muted)', color: 'var(--c-text-3)' }}>{study.industry}</span>
                           <span className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>{formatContentDate(study.publishedDate, 'short')}</span>
-                          {study.duration && <span className="font-mono text-xs" style={{ color: 'var(--c-text-3)' }}>{study.duration}</span>}
                         </div>
                         <h3 className="font-display font-semibold mb-2" style={{ color: 'var(--c-text-1)', fontSize: '1rem' }}>{study.title}</h3>
                         <p className="font-body text-xs leading-relaxed mb-3 line-clamp-2 flex-grow" style={{ color: 'var(--c-text-2)' }}>{study.challenge}</p>
@@ -241,6 +243,7 @@ const CaseStudies = () => {
               ))}
             </div>
           )}
+          <LoadMore shown={page.shown} total={page.total} hasMore={page.hasMore} onLoadMore={page.loadMore} label="case studies" />
         </div>
       </section>
 
@@ -251,7 +254,7 @@ const CaseStudies = () => {
               className="font-display font-bold text-white mb-4"
               style={{ fontSize: 'clamp(1.75rem, 4vw, 2.5rem)' }}
             >
-              Ready for results like these?
+              Facing a similar challenge?
             </h2>
             <p className="font-body text-lg mb-8 max-w-xl mx-auto" style={{ color: '#8EA3B8' }}>
               Tell us about your product or platform — we&apos;ll scope delivery and show you how we work.

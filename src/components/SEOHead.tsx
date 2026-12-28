@@ -1,5 +1,6 @@
 import { Title, Meta, Link, OpenGraph, TwitterCard, Schema } from 'react-meta-seo';
-import { absolutizeOgImage, siteCanonical } from '../utils/seo';
+import { DEFAULT_OG_IMAGE, absolutizeOgImage, siteCanonical } from '../utils/seo';
+import { useDropStaticCanonical } from '../hooks/useDropStaticCanonical';
 
 interface SEOHeadProps {
   title?: string;
@@ -18,7 +19,7 @@ const SEOHead = ({
   description = "Software, cloud, and automation for startups and growing businesses. Proven delivery. Engineering-first. AI built into our products for reliability and outcomes.",
   keywords = "software, cloud, automation, AI, startups, founders, engineering, SaaS, production AI",
   canonicalUrl,
-  ogImage = "/logos/undash-cop-studio.png",
+  ogImage = DEFAULT_OG_IMAGE,
   ogType = "website",
   twitterCard = "summary_large_image",
   structuredData,
@@ -49,6 +50,7 @@ const SEOHead = ({
     }
   };
   const canonical = normalizeCanonical(currentUrl);
+  useDropStaticCanonical();
   const absoluteOgImage = absolutizeOgImage(ogImage);
 
   return (

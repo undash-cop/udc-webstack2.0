@@ -7,16 +7,16 @@ const CookiePolicy = () => {
   return (
     <LegalPage
       title="Cookie Policy"
-      lastUpdated="February 14, 2026"
+      lastUpdated="December 28, 2026"
       canonicalPath="/cookies"
-      seoDescription="Cookie and similar technologies used on undash-cop.com, including analytics and preference storage."
+      seoDescription="Cookie and similar technologies used on undash-cop.com, including analytics cookies and essential browser storage."
     >
                   <h1 className="heading-page">Cookie Policy</h1>
             <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
               This policy explains how we use cookies and similar technologies on our website to enhance your experience and provide our services.
             </p>
             <div className="mt-6 text-sm text-neutral-500">
-              Last updated: February 14, 2026
+              Last updated: December 28, 2026
             </div>
                     {/* Introduction */}
               <section className="bg-neutral-50 rounded-lg p-6">
@@ -28,7 +28,7 @@ const CookiePolicy = () => {
                   Cookies are small text files that are stored on your device when you visit our website. They help us provide you with a better experience by remembering your preferences, analyzing how you use our site, and enabling certain functionality.
                 </p>
                 <p className="text-neutral-700 leading-relaxed">
-                  This Cookie Policy explains what cookies we use, why we use them, and how you can control them. By continuing to use our website, you consent to our use of cookies as described in this policy.
+                  This Cookie Policy explains what cookies we use, why we use them, and how you can control them. Analytics cookies are only used after you accept them.
                 </p>
               </section>
 
@@ -48,11 +48,8 @@ const CookiePolicy = () => {
                       These cookies are necessary for the website to function properly and cannot be disabled.
                     </p>
                     <ul className="list-disc list-inside space-y-1 text-neutral-700 text-sm">
-                      <li>Session management and security</li>
-                      <li>Load balancing and performance</li>
-                      <li>Remembering your login status</li>
-                      <li>Shopping cart functionality</li>
-                      <li>Form data preservation</li>
+                      <li>Remembering your cookie preferences</li>
+                      <li>Recovering from a failed page load after a site update</li>
                     </ul>
                     <div className="mt-3 p-3 bg-white rounded border">
                       <p className="text-sm text-neutral-600">
@@ -82,50 +79,6 @@ const CookiePolicy = () => {
                       </p>
                     </div>
                   </div>
-
-                  <div className="bg-purple-50 border-l-4 border-purple-400 p-6">
-                    <h3 className="heading-card mb-3 flex items-center">
-                      <ShieldCheckIcon className="h-5 w-5 text-purple-600 mr-2" />
-                      Functional Cookies
-                    </h3>
-                    <p className="text-neutral-700 mb-3">
-                      These cookies enable enhanced functionality and personalization, such as remembering your preferences.
-                    </p>
-                    <ul className="list-disc list-inside space-y-1 text-neutral-700 text-sm">
-                      <li>Language and region preferences</li>
-                      <li>Theme and display settings</li>
-                      <li>User interface customizations</li>
-                      <li>Remembering form inputs</li>
-                      <li>Accessibility settings</li>
-                    </ul>
-                    <div className="mt-3 p-3 bg-white rounded border">
-                      <p className="text-sm text-neutral-600">
-                        <strong>Legal Basis:</strong> Consent (you can opt-out at any time)
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="bg-orange-50 border-l-4 border-orange-400 p-6">
-                    <h3 className="heading-card mb-3 flex items-center">
-                      <Cog6ToothIcon className="h-5 w-5 text-orange-600 mr-2" />
-                      Marketing Cookies
-                    </h3>
-                    <p className="text-neutral-700 mb-3">
-                      These cookies are used to deliver advertisements more relevant to you and your interests.
-                    </p>
-                    <ul className="list-disc list-inside space-y-1 text-neutral-700 text-sm">
-                      <li>Social media integration</li>
-                      <li>Advertising platform tracking</li>
-                      <li>Remarketing and retargeting</li>
-                      <li>Conversion tracking</li>
-                      <li>Audience building and segmentation</li>
-                    </ul>
-                    <div className="mt-3 p-3 bg-white rounded border">
-                      <p className="text-sm text-neutral-600">
-                        <strong>Legal Basis:</strong> Consent (you can opt-out at any time)
-                      </p>
-                    </div>
-                  </div>
                 </div>
               </section>
 
@@ -147,8 +100,14 @@ const CookiePolicy = () => {
                     </thead>
                     <tbody className="divide-y divide-neutral-200">
                       <tr>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">_session_id</td>
-                        <td className="px-6 py-4 text-sm text-neutral-700">Maintains user session</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">cookieConsent</td>
+                        <td className="px-6 py-4 text-sm text-neutral-700">Remembers your cookie preferences (local storage)</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">Essential</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">Until cleared</td>
+                      </tr>
+                      <tr>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">chunkReloadAt</td>
+                        <td className="px-6 py-4 text-sm text-neutral-700">Prevents repeated reloads after a site update (session storage)</td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">Essential</td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">Session</td>
                       </tr>
@@ -159,28 +118,10 @@ const CookiePolicy = () => {
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">2 years</td>
                       </tr>
                       <tr>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">_gid</td>
-                        <td className="px-6 py-4 text-sm text-neutral-700">Google Analytics - distinguishes users</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">_ga_&lt;container-id&gt;</td>
+                        <td className="px-6 py-4 text-sm text-neutral-700">Google Analytics - keeps session state</td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">Analytics</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">24 hours</td>
-                      </tr>
-                      <tr>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">_gat</td>
-                        <td className="px-6 py-4 text-sm text-neutral-700">Google Analytics - throttles request rate</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">Analytics</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">1 minute</td>
-                      </tr>
-                      <tr>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">cookie_consent</td>
-                        <td className="px-6 py-4 text-sm text-neutral-700">Remembers cookie preferences</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">Functional</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">1 year</td>
-                      </tr>
-                      <tr>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900">language_pref</td>
-                        <td className="px-6 py-4 text-sm text-neutral-700">Stores language preference</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">Functional</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">1 year</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-neutral-700">2 years</td>
                       </tr>
                     </tbody>
                   </table>
@@ -213,15 +154,13 @@ const CookiePolicy = () => {
                     </div>
 
                     <div className="bg-neutral-50 rounded-lg p-4">
-                      <h3 className="text-lg font-medium text-neutral-900 mb-3">Social Media</h3>
+                      <h3 className="text-lg font-medium text-neutral-900 mb-3">Embedded Maps and Forms</h3>
                       <p className="text-neutral-700 text-sm mb-3">
-                        Social media platforms may set cookies when you interact with social features on our site.
+                        Our contact page embeds Google Maps and a contact form hosted on app.undash-cop.com. These embedded services may use their own cookies or browser storage.
                       </p>
                       <ul className="list-disc list-inside space-y-1 text-neutral-700 text-sm">
-                        <li>Facebook, Twitter, LinkedIn, Instagram</li>
-                        <li>Purpose: Social media integration</li>
-                        <li>Data collected: Social interaction data</li>
-                        <li>Control: Manage through social media settings</li>
+                        <li>Purpose: Showing office locations and handling contact requests</li>
+                        <li>Control: Manage through your browser settings</li>
                       </ul>
                     </div>
                   </div>
@@ -297,24 +236,16 @@ const CookiePolicy = () => {
                       If you disable essential cookies, some features of our website may not work properly, including:
                     </p>
                     <ul className="list-disc list-inside space-y-1 text-neutral-700 text-sm mt-2">
-                      <li>User authentication and login</li>
-                      <li>Shopping cart functionality</li>
-                      <li>Form submissions</li>
-                      <li>Security features</li>
+                      <li>Remembering your cookie preferences between visits</li>
+                      <li>Embedded forms and maps</li>
                     </ul>
                   </div>
 
                   <div className="bg-blue-50 border-l-4 border-blue-400 p-4">
                     <h3 className="text-lg font-medium text-neutral-900 mb-2">Non-Essential Cookies</h3>
                     <p className="text-neutral-700 text-sm">
-                      Disabling non-essential cookies may result in:
+                      If you decline analytics cookies, Google Analytics stays off and the website continues to work normally.
                     </p>
-                    <ul className="list-disc list-inside space-y-1 text-neutral-700 text-sm mt-2">
-                      <li>Less personalized experience</li>
-                      <li>Repeated preference settings</li>
-                      <li>Inability to use certain features</li>
-                      <li>Less relevant advertisements</li>
-                    </ul>
                   </div>
                 </div>
               </section>

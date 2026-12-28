@@ -1,5 +1,11 @@
-const RESOURCE_START_DATE = new Date('2020-07-01');
-const RESOURCE_END_DATE = new Date();
+import { CONTENT_AS_OF, addDays, addMonths, toISODate as toISO } from '../utils/contentClock.js';
+import { slugify } from '../utils/slug.js';
+import { EDITORIAL_AUTHOR } from './editorialAuthor.js';
+import { resourceContent } from './resourceContent.js';
+
+const LEGACY_RESOURCE_START_DATE = new Date('2020-07-01');
+const LEGACY_RESOURCE_END_DATE = new Date('2026-12-28');
+const PRODUCT_RESOURCE_ANCHOR_DATE = '2026-12-28';
 
 const resourceThemes = [
   {
@@ -42,7 +48,7 @@ const resourceThemes = [
     description: 'Executive-ready template for quarterly technology risk review tied to real incident trends.',
     tags: ['Governance', 'Risk', 'Leadership'],
     sources: [
-      { name: 'ENISA Threat Landscape', url: 'https://www.enisa.europa.eu/publications/enisa-threat-landscape-2023' },
+      { name: 'ENISA Threat Landscape', url: 'https://www.enisa.europa.eu/publications/enisa-threat-landscape-2026' },
       { name: 'Verizon DBIR', url: 'https://www.verizon.com/business/resources/reports/dbir/' }
     ]
   },
@@ -51,8 +57,8 @@ const resourceThemes = [
     type: 'Playbook',
     category: 'Product',
     description:
-      'Deployment notes for our unified HR, payroll, and ATS platform—data migration, permissions, and finance sign-off checkpoints used on real customer launches.',
-    tags: ['EUP Suite 2.0', 'HR', 'Payroll', 'Undash-cop'],
+      'A setup checklist for moving a small Indian Private Limited team onto EUP Suite: company profile, projects, GST invoicing, and a weekly routine.',
+    tags: ['EUP Suite 2.0', 'GST', 'Startups', 'Undash-cop'],
     sources: [
       { name: 'EUP Suite 2.0 product', url: 'https://undash-cop.com/products/eup-suite-20' },
       { name: 'Live product', url: 'https://eup.undash-cop.com' }
@@ -107,15 +113,16 @@ const resourceThemes = [
     ]
   },
   {
-    title: 'Fotralife community moderation checklist',
+    title: 'Fotralife ride and trek planning checklist',
+    legacyTitle: 'Fotralife community moderation checklist',
     type: 'Template',
     category: 'Product',
     description:
-      'Escalation paths, reputation thresholds, and itinerary QA steps used when Fotralife destination hubs go live.',
-    tags: ['Fotralife', 'Travel', 'UGC', 'Moderation'],
+      'Route, safety, gear, and communication checks for organizing a group bike ride or trek.',
+    tags: ['Fotralife', 'Adventure', 'Safety', 'Events'],
     sources: [
       { name: 'Fotralife product', url: 'https://undash-cop.com/products/fotralife' },
-      { name: 'Undash-cop products', url: 'https://undash-cop.com/products' },
+      { name: 'Fotralife site', url: 'https://fotralife.com' },
     ]
   },
   {
@@ -151,7 +158,7 @@ const resourceThemes = [
     tags: ['YRB Services', 'Field Service', 'Warranty', 'GST'],
     sources: [
       { name: 'YRB Services product', url: 'https://undash-cop.com/products/yrb-services' },
-      { name: 'YRB site', url: 'https://yrb-services.undash-cop.com' }
+      { name: 'Undash-cop products', url: 'https://undash-cop.com/products' },
     ]
   },
   {
@@ -178,13 +185,6 @@ const resourceThemes = [
       { name: 'Undash-cop products', url: 'https://undash-cop.com/products' },
     ]
   }
-];
-
-const resourceAuthors = [
-  { name: 'Alex Thompson', role: 'Security Engineer' },
-  { name: 'Priyanka Rao', role: 'Site Reliability Engineer' },
-  { name: 'Michael Chen', role: 'Lead Architect' },
-  { name: 'Liam Carter', role: 'VP Engineering' }
 ];
 
 const resourceImagePools = {
@@ -218,135 +218,87 @@ const resourceFallbackImages = [
   'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop&auto=format',
   'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop&auto=format'
 ];
-const resourceHeroPins = {
-  'Q4 2025': 'https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=400&h=300&fit=crop&auto=format',
-  'Q1 2026': 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=300&fit=crop&auto=format',
-  'Q2 2026': 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop&auto=format'
-};
-const toISO = (date) => date.toISOString().split('T')[0];
-import { slugify } from '../utils/slug.js';
-
-const resourceTitleFormats = [
+const legacyResourceTitleFormats = [
   (theme, quarterLabel) => `${theme.title}: Quarterly Edition ${quarterLabel}`,
   (theme, quarterLabel) => `${theme.title} for Engineering Leaders (${quarterLabel})`,
   (theme, quarterLabel) => `${theme.title} — Applied Field Version (${quarterLabel})`,
   (theme, quarterLabel) => `Operational Toolkit: ${theme.title} (${quarterLabel})`
 ];
 
-const addMonths = (date, count) => {
-  const d = new Date(date);
-  d.setMonth(d.getMonth() + count);
-  return d;
-};
+/** Markdown document offered as the download for a resource. */
+export function buildResourceDocument(resource) {
+  const lines = [
+    `# ${resource.title}`,
+    '',
+    `${resource.type} · ${resource.category} · ${resource.publishedDate}`,
+    '',
+    resource.description,
+    ''
+  ];
+  for (const section of resource.sections) {
+    lines.push(`## ${section.heading}`, '', ...section.items.map((item) => `- [ ] ${item}`), '');
+  }
+  lines.push('## References', '', ...resource.sources.map((source) => `- [${source.name}](${source.url})`), '');
+  lines.push(`Published by Undash-cop · https://undash-cop.com/resources/${resource.slug}`, '');
+  return lines.join('\n');
+}
 
 const generateResources = () => {
-  const rows = [];
-  let cursor = new Date(RESOURCE_START_DATE);
-  let id = 1;
+  const ordered = [
+    ...resourceThemes.filter((t) => t.category === 'Product'),
+    ...resourceThemes.filter((t) => t.category !== 'Product')
+  ];
   const categoryUsage = {};
-  const slugUsed = new Set();
-
-  while (cursor <= RESOURCE_END_DATE) {
-    const theme = resourceThemes[(id - 1) % resourceThemes.length];
-    const author = resourceAuthors[(id - 1) % resourceAuthors.length];
-    const year = cursor.getFullYear();
-    const quarter = Math.floor(cursor.getMonth() / 3) + 1;
-    const quarterLabel = `Q${quarter} ${year}`;
-    const formatTitle = resourceTitleFormats[(id - 1) % resourceTitleFormats.length];
-    const resourceTitle = formatTitle(theme, quarterLabel);
-    const usageCount = (categoryUsage[theme.category] || 0) + 1;
-    categoryUsage[theme.category] = usageCount;
+  return ordered.map((theme, idx) => {
+    const usage = categoryUsage[theme.category] || 0;
+    categoryUsage[theme.category] = usage + 1;
     const imagePool = resourceImagePools[theme.category] || resourceFallbackImages;
-    const resourceImage = resourceHeroPins[quarterLabel] || imagePool[(usageCount - 1) % imagePool.length];
-
-    const baseSlug = slugify(resourceTitle) || `resource-${id}`;
-    let resSlug = baseSlug;
-    let slugN = 2;
-    while (slugUsed.has(resSlug)) {
-      resSlug = `${baseSlug}-${slugN}`;
-      slugN += 1;
-    }
-    slugUsed.add(resSlug);
-
-    rows.push({
-      id,
-      slug: resSlug,
-      title: resourceTitle,
+    const resource = {
+      id: 1001 + idx,
+      slug: slugify(theme.title),
+      title: theme.title,
       type: theme.type,
       category: theme.category,
-      description: `${theme.description} Includes reference links for verification and industry alignment.`,
-      author: author.name,
-      authorRole: author.role,
-      publishedDate: toISO(cursor),
-      downloads: 600 + id * 37,
-      fileSize: `${(0.7 + (id % 5) * 0.4).toFixed(1)} MB`,
-      fileType: 'PDF',
-      image: resourceImage,
-      downloadUrl: theme.sources[0].url,
-      featured: id % 4 === 0,
+      description: theme.description,
+      sections: resourceContent[theme.title],
+      sources: theme.sources,
+      author: EDITORIAL_AUTHOR.name,
+      authorRole: EDITORIAL_AUTHOR.role,
+      publishedDate: toISO(addDays(PRODUCT_RESOURCE_ANCHOR_DATE, -idx * 14)),
+      fileType: 'MD',
+      image: imagePool[usage % imagePool.length],
+      featured: idx % 4 === 0,
       tags: [...theme.tags, theme.category === 'Product' ? 'Undash-cop Products' : 'Industry Incidents']
-    });
+    };
+    const bytes = new TextEncoder().encode(buildResourceDocument(resource)).length;
+    return { ...resource, fileSize: `${Math.max(1, Math.ceil(bytes / 1024))} KB` };
+  }).filter((resource) => new Date(resource.publishedDate) <= CONTENT_AS_OF);
+};
 
+export const resourceData = generateResources();
+
+/** Former URLs mapped to the resource that replaced them. */
+export const legacyResourceSlugs = (() => {
+  const map = {};
+  for (const theme of resourceThemes) {
+    if (theme.legacyTitle) map[slugify(theme.legacyTitle)] = slugify(theme.title);
+  }
+  let cursor = new Date(LEGACY_RESOURCE_START_DATE);
+  let id = 1;
+  while (cursor <= LEGACY_RESOURCE_END_DATE) {
+    const theme = resourceThemes[(id - 1) % resourceThemes.length];
+    const quarterLabel = `Q${Math.floor(cursor.getUTCMonth() / 3) + 1} ${cursor.getUTCFullYear()}`;
+    const formatTitle = legacyResourceTitleFormats[(id - 1) % legacyResourceTitleFormats.length];
+    const target = slugify(theme.title);
+    const legacySlug = slugify(formatTitle({ title: theme.legacyTitle || theme.title }, quarterLabel));
+    map[legacySlug] = target;
+    if (legacySlug.includes('eup-suite-20')) map[legacySlug.replace('eup-suite-20', 'eup-dashboard')] = target;
+    map[String(id)] = target;
     cursor = addMonths(cursor, 3);
     id += 1;
   }
-
-  return rows.sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
-};
-
-/** Dedicated product resources appended on top of the quarterly catalog (keeps all generated rows). */
-function appendProductResources(rows) {
-  const slugUsed = new Set(rows.map((r) => r.slug));
-  let nextId = rows.reduce((m, r) => Math.max(m, r.id), 0) + 1;
-  const productThemes = resourceThemes.filter((t) => t.category === 'Product');
-  // Most recent → oldest publish dates for product resources
-  const dates = productThemes.map((_, idx) => {
-    const d = new Date();
-    d.setDate(d.getDate() - idx * 14);
-    return toISO(d);
-  });
-
-  productThemes.forEach((theme, idx) => {
-    const resourceTitle = theme.title;
-    const baseSlug = slugify(resourceTitle) || `product-resource-${nextId}`;
-    let resSlug = baseSlug;
-    let slugN = 2;
-    while (slugUsed.has(resSlug)) {
-      resSlug = `${baseSlug}-${slugN}`;
-      slugN += 1;
-    }
-    slugUsed.add(resSlug);
-
-    const author = resourceAuthors[idx % resourceAuthors.length];
-    const imagePool = resourceImagePools.Product || resourceFallbackImages;
-    const publishedDate = dates[idx % dates.length];
-    const primarySource = theme.sources[0]?.url || 'https://undash-cop.com/products';
-
-    rows.push({
-      id: nextId,
-      slug: resSlug,
-      title: resourceTitle,
-      type: theme.type,
-      category: theme.category,
-      description: `${theme.description} Includes reference links for verification and product alignment.`,
-      author: author.name,
-      authorRole: author.role,
-      publishedDate,
-      downloads: 900 + nextId * 41,
-      fileSize: `${(0.9 + (idx % 5) * 0.3).toFixed(1)} MB`,
-      fileType: 'PDF',
-      image: imagePool[idx % imagePool.length],
-      downloadUrl: primarySource,
-      featured: idx % 3 === 0,
-      tags: [...theme.tags, 'Undash-cop Products'],
-    });
-    nextId += 1;
-  });
-
-  return rows.sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
-}
-
-export const resourceData = appendProductResources(generateResources());
+  return map;
+})();
 
 export const getResourceById = (id) => {
   return resourceData.find(resource => resource.id === parseInt(id));
@@ -356,8 +308,9 @@ export const getResourceById = (id) => {
 export const resolveResource = (param) => {
   if (param == null || param === '') return undefined;
   const s = String(param);
-  if (/^\d+$/.test(s)) return resourceData.find((r) => r.id === parseInt(s, 10));
-  return resourceData.find((r) => r.slug === s);
+  if (/^\d+$/.test(s) && !legacyResourceSlugs[s]) return resourceData.find((r) => r.id === parseInt(s, 10));
+  const slug = legacyResourceSlugs[s] || s;
+  return resourceData.find((r) => r.slug === slug);
 };
 
 export const getFeaturedResources = () => {

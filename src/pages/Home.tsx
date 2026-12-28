@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight, CheckCircle, BarChart3, Settings, Shield,
-  Cpu, Star, ChevronRight, Users, Globe, Clock, Zap, Sparkles,
+  Cpu, ChevronRight, Users, Globe, Clock, Zap, Sparkles,
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { siteCanonical } from '../utils/seo';
@@ -12,88 +11,25 @@ import companyData from '../data/companyData.js';
 import { Reveal } from '../components/ui/Reveal';
 import { AnimatedNumber } from '../components/ui/AnimatedNumber';
 import HeroMockup from '../components/sections/HeroMockup';
+import { AI_PRODUCTS } from '../data/productMeta';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
-const toNumber = (v: string | number) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
-
 type AllianceEntryLite = { name: string; url?: string; logo?: string; logoFrame?: 'square' | 'wide' };
 
 function isExternalUrl(url: string) {
   return /^https?:\/\//i.test(url);
 }
 
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat('en-IN', {
-    style: 'currency', currency: 'INR', maximumFractionDigits: 0,
-    notation: 'compact', compactDisplay: 'short',
-  }).format(value);
-
-function computeLocalMetrics() {
-  const baseYear = 2020;
-  const currentYear = new Date().getUTCFullYear();
-  const segmentProfiles: Record<string, { arrPerProduct: number; launchCapex: number; annualCapex: number }> = {
-    travel: { arrPerProduct: 440000, launchCapex: 240000, annualCapex: 60000 },
-    'hr-tech': { arrPerProduct: 920000, launchCapex: 370000, annualCapex: 90000 },
-    'marketing-automation': { arrPerProduct: 860000, launchCapex: 340000, annualCapex: 85000 },
-    'hr-finance': { arrPerProduct: 780000, launchCapex: 320000, annualCapex: 78000 },
-    'web-tools': { arrPerProduct: 360000, launchCapex: 190000, annualCapex: 45000 },
-    'billing-ops': { arrPerProduct: 740000, launchCapex: 300000, annualCapex: 70000 },
-    fintech: { arrPerProduct: 980000, launchCapex: 390000, annualCapex: 95000 },
-    'field-services': { arrPerProduct: 560000, launchCapex: 250000, annualCapex: 62000 },
-    'health-tech': { arrPerProduct: 640000, launchCapex: 285000, annualCapex: 68000 },
-    finops: { arrPerProduct: 1020000, launchCapex: 410000, annualCapex: 98000 },
-    default: { arrPerProduct: 500000, launchCapex: 220000, annualCapex: 50000 },
-  };
-
-  const products = (companyData.products || []).map((p: Record<string, unknown>) => ({
-    launchDate: (p.launchDate as string | undefined) || `${baseYear}-01-01`,
-    industrySegment: (p.industrySegment as string | undefined) || 'default',
-  }));
-
-  let cumulativeInvestment = 0;
-  let currentAnnualRevenue = 0;
-  let previousAnnualRevenue = 0;
-  let currentYearLaunches = 0;
-  let previousYearLaunches = 0;
-
-  for (let year = baseYear; year <= currentYear; year++) {
-    const launchedThisYear = products.filter((p: { launchDate: string }) => new Date(p.launchDate).getUTCFullYear() === year);
-    const activeProducts = products.filter((p: { launchDate: string }) => new Date(p.launchDate).getUTCFullYear() <= year);
-    const yearStart = Date.UTC(year, 0, 1);
-    const marketFactor = 1 + Math.min(0.42, (year - baseYear) * 0.06);
-    const portfolioFactor = 1 + Math.min(0.16, activeProducts.length * 0.012);
-    const momentumFactor = year >= currentYear - 1 ? 1.12 : 1.06;
-
-    let annualRevenue = 0;
-    for (const product of activeProducts) {
-      const profile = segmentProfiles[product.industrySegment] || segmentProfiles.default;
-      const yearsActive = Math.max(0, (yearStart - new Date(product.launchDate).getTime()) / (365 * 24 * 60 * 60 * 1000));
-      const maturity = yearsActive < 0.5 ? 0.22 : yearsActive < 1 ? 0.48 : yearsActive < 2 ? 0.74 : 1;
-      annualRevenue += profile.arrPerProduct * maturity * marketFactor * portfolioFactor * momentumFactor;
-    }
-
-    const launchCapex = launchedThisYear.reduce((s: number, p: { industrySegment: string }) => s + (segmentProfiles[p.industrySegment] || segmentProfiles.default).launchCapex, 0);
-    const runCapex = activeProducts.reduce((s: number, p: { industrySegment: string }) => s + (segmentProfiles[p.industrySegment] || segmentProfiles.default).annualCapex, 0);
-    cumulativeInvestment += (year === baseYear ? 2500000 : 0) + launchCapex + runCapex;
-
-    if (year === currentYear - 1) { previousAnnualRevenue = annualRevenue; previousYearLaunches = launchedThisYear.length; }
-    if (year === currentYear) { currentAnnualRevenue = annualRevenue; currentYearLaunches = launchedThisYear.length; }
-  }
-
-  const baseGrowth = previousAnnualRevenue > 0 ? ((currentAnnualRevenue - previousAnnualRevenue) / previousAnnualRevenue) * 100 : 0;
-  const growth = Math.min(72, Math.max(24, baseGrowth + Math.max(0, currentYearLaunches - previousYearLaunches) * 2.4));
-
-  return {
-    annualRevenue: Math.round(currentAnnualRevenue),
-    totalInvestment: Math.round(cumulativeInvestment),
-    growthYoYPercent: Number(growth.toFixed(1)),
-    productsLaunched: products.length,
-  };
-}
+const metrics = {
+  productsLaunched: companyData.products.length,
+  aiProducts: AI_PRODUCTS.length,
+  yearsInBusiness: yearsSinceCompanyLaunch(),
+  leadershipTeam: companyData.members.length,
+};
 
 // ─── Subcomponents ────────────────────────────────────────────────────────────
 
-function HeroSection({ metrics }: { metrics: ReturnType<typeof computeLocalMetrics> }) {
+function HeroSection() {
   return (
     <section
       className="pt-28 pb-20 md:pb-28 bg-white"
@@ -168,9 +104,9 @@ function HeroSection({ metrics }: { metrics: ReturnType<typeof computeLocalMetri
             {/* Quick stats strip */}
             <div className="flex flex-wrap gap-6">
               {[
-                { value: `${metrics.productsLaunched}+`, label: 'Products shipped' },
-                { value: formatCurrency(metrics.annualRevenue), label: 'Annual revenue' },
-                { value: `${metrics.growthYoYPercent}%`, label: 'YoY growth' },
+                { value: `${metrics.productsLaunched}`, label: 'Products shipped' },
+                { value: `${metrics.aiProducts}`, label: 'AI-powered products' },
+                { value: `${metrics.yearsInBusiness}+`, label: 'Years in business' },
               ].map(({ value, label }) => (
                 <div key={label}>
                   <p className="font-display font-bold text-xl" style={{ color: 'var(--c-navy)' }}>{value}</p>
@@ -494,12 +430,12 @@ function ServicesSection() {
   );
 }
 
-function StatsSection({ metrics }: { metrics: ReturnType<typeof computeLocalMetrics> }) {
+function StatsSection() {
   const stats = [
-    { value: metrics.productsLaunched, suffix: '+', label: 'Products Launched', context: 'Across SaaS and internal tools' },
-    { value: Math.round(metrics.growthYoYPercent), suffix: '%', label: 'Year-over-Year Growth', context: 'Compared with previous year' },
-    { value: yearsSinceCompanyLaunch(), suffix: '+', label: 'Years in Business', context: `${formatCompanyLaunchDisplay()} · Bangalore` },
-    { value: 5, suffix: '', label: 'Leadership Team', context: 'Engineering-first founders' },
+    { value: metrics.productsLaunched, suffix: '', label: 'Products Launched', context: 'Across SaaS and open source' },
+    { value: metrics.aiProducts, suffix: '', label: 'AI-Powered Products', context: 'AI built into the product' },
+    { value: metrics.yearsInBusiness, suffix: '+', label: 'Years in Business', context: `${formatCompanyLaunchDisplay()} · Bangalore` },
+    { value: metrics.leadershipTeam, suffix: '', label: 'Leadership Team', context: 'Engineering-first founders' },
   ];
 
   return (
@@ -516,9 +452,6 @@ function StatsSection({ metrics }: { metrics: ReturnType<typeof computeLocalMetr
           >
             Numbers That Matter
           </h2>
-          <p className="font-body mt-3 text-sm" style={{ color: 'var(--c-text-3)' }}>
-            Reporting period: FY 2025-26 · As reported from internal business records
-          </p>
         </Reveal>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-0">
           {stats.map((stat, i) => (
@@ -640,84 +573,6 @@ function WhyUsSection() {
   );
 }
 
-function TestimonialsSection() {
-  const testimonials = [
-    {
-      name: 'Priya Sharma', role: 'CEO', company: 'TechStart Inc.',
-      content: "Undash-cop's automation solutions saved us significant time and improved how we operate. The team is professional, responsive, and understands what we need.",
-      rating: 5,
-    },
-    {
-      name: 'Arjun Patel', role: 'CTO', company: 'DataFlow Solutions',
-      content: 'The EUP Suite 2.0 fits our HR and finance workflows well. The interface is clear, and the reporting gives us what we need. We recommend their services.',
-      rating: 5,
-    },
-    {
-      name: 'Emily Rodriguez', role: 'Operations Manager', company: 'GrowthCorp',
-      content: 'Strong support and solid products. Serviso streamlined our processes and helped us scale. Results were clear within the first month.',
-      rating: 5,
-    },
-  ];
-
-  return (
-    <section
-      className="section-padding"
-      style={{ background: 'var(--c-surface-2)', borderBottom: '1px solid var(--c-border)' }}
-    >
-      <div className="container-custom">
-        <Reveal className="text-center mb-12">
-          <p className="eyebrow">Testimonials</p>
-          <h2
-            className="font-display font-semibold leading-[1.2] tracking-[-0.02em]"
-            style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
-          >
-            What Our Clients Say
-          </h2>
-        </Reveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {testimonials.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.07}>
-              <div
-                className="rounded-xl p-7 h-full flex flex-col"
-                style={{ background: 'var(--c-surface)', border: '1px solid var(--c-border)' }}
-              >
-                <div className="flex gap-0.5 mb-4">
-                  {Array.from({ length: t.rating }).map((_, si) => (
-                    <Star key={si} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <p className="font-body leading-relaxed italic mb-6 flex-grow" style={{ color: 'var(--c-text-2)' }}>
-                  "{t.content}"
-                </p>
-                <div
-                  className="flex items-center gap-3 pt-4"
-                  style={{ borderTop: '1px solid var(--c-border)' }}
-                >
-                  <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center font-display font-semibold text-sm flex-shrink-0"
-                    style={{ background: 'var(--c-navy-light)', color: 'var(--c-navy)' }}
-                  >
-                    {t.name.charAt(0)}
-                  </div>
-                  <div>
-                    <p className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>
-                      {t.name}
-                    </p>
-                    <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
-                      {t.role}, {t.company}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function CTASection() {
   return (
     <section className="py-16 md:py-20" style={{ background: 'var(--c-navy)' }}>
@@ -761,17 +616,6 @@ function CTASection() {
 
 // ─── Home Page ────────────────────────────────────────────────────────────────
 const Home = () => {
-  const [metrics, setMetrics] = useState({
-    annualRevenue: toNumber(companyData.revenue.yearlyRevenue),
-    totalInvestment: toNumber(companyData.revenue.totalInvest),
-    growthYoYPercent: toNumber(companyData.revenue.growthRatio),
-    productsLaunched: companyData.products.length,
-  });
-
-  useEffect(() => {
-    setMetrics(computeLocalMetrics());
-  }, []);
-
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -790,12 +634,11 @@ const Home = () => {
         canonicalUrl={siteCanonical('/')}
         structuredData={structuredData}
       />
-      <HeroSection metrics={metrics} />
+      <HeroSection />
       <TrustBar />
       <ServicesSection />
-      <StatsSection metrics={metrics} />
+      <StatsSection />
       <WhyUsSection />
-      <TestimonialsSection />
       <CTASection />
       <PartnersClientsStrip />
     </div>

@@ -2,11 +2,6 @@ const settings = {
   /** Company formation year (four digits, e.g. "2020"). */
   companyLaunchDate: "2020",
   currency: "₹",
-  revenue: {
-    totalInvest: "8216278",
-    yearlyRevenue: "4216422",
-    growthRatio: "283",
-  },
   address: {
     headQuarters:
       "Undash-cop Private Limited, No. 2234, 2nd & 3rd Floor, Kamalamma Nanjappa Building, 3rd A cross, behind New bus stop, M V Extenstion, Hoskote, Karnataka 562114",
@@ -116,189 +111,33 @@ const settings = {
       description: "Consistent delivery timelines without compromise.",
     },
   ],
-  pricing: [
-    {
-      title: "Membership",
-      priceMonthly: "30",
-      priceAnnualy: "330",
-      recommended: false,
-      icon: "mai-people",
-      discount: "10",
-    },
-    {
-      title: "Dedicated",
-      priceMonthly: "60",
-      priceAnnualy: "650",
-      recommended: true,
-      icon: "mai-business",
-      discount: "12",
-    },
-    {
-      title: "Private",
-      priceMonthly: "90",
-      priceAnnualy: "1000",
-      recommended: false,
-      icon: "mai-rocket-outline",
-      discount: "15",
-    },
-  ],
-  reviews: [
-    {
-      name: "Sowmya",
-      designation: "CEO",
-      comment:
-        "Employee Welfare is one of the main focuses of the company and all employees are given ample opportunities to grow and showcase their potential.",
-      company: "Letro",
-      photo: "/assets/img/person/customer5.jpg",
-    },
-    {
-      name: "Amith Kumar",
-      designation: "Project Manager",
-      comment:
-        "Despite being such a good company, it provides each of its employees a really good working experience. The employees are made to feel part of the ITC Infotech family the moment they enter the Office.",
-      company: "Slurin Group",
-      photo: "/assets/img/person/customer6.jpg",
-    },
-    {
-      name: "Lilly Margret",
-      designation: "Business Analyst",
-      comment:
-        "Work life balance, Work from home, Brand in the market, Job Security, Work satisfaction",
-      company: "Letro",
-      photo: "/assets/img/person/customer4.jpg",
-    },
-    {
-      name: "Vikshith",
-      designation: "Project Manager",
-      comment:
-        "Overall good experience. Great people and culture. Have gained exposure to various situations. People initiatives yielded good results. In-depth process knowledge helped me to steer the operations effectively and optimally.",
-      company: "fortuny",
-      photo: "/assets/img/person/customer8.jpg",
-    },
-  ],
-  blogs: [
-    {
-      author: "Sam Newman",
-      date: "23 Apr 2020",
-      photo: "/assets/img/person/person_1.jpg",
-      title: "What is Business Management?",
-      description: "",
-      link: "/blog-single",
-    },
-    {
-      author: "Sam Newman",
-      date: "23 Apr 2020",
-      photo: "/assets/img/person/person_1.jpg",
-      title: "What is Business Management?",
-      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.",
-      link: "/blog-single",
-    },
-    {
-      author: "Sam Newman",
-      date: "23 Apr 2020",
-      photo: "/assets/img/person/person_2.jpg",
-      title: "What is Business Management?",
-      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.",
-      link: "/blog-single",
-    },
-    {
-      author: "Sam Newman",
-      date: "23 Apr 2020",
-      photo: "/assets/img/person/person_3.jpg",
-      title: "What is Business Management?",
-      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.",
-      link: "/blog-single",
-    },
-    {
-      author: "Sam Newman",
-      date: "23 Apr 2020",
-      photo: "/assets/img/person/person_1.jpg",
-      title: "What is Business Management?",
-      description: "",
-      link: "/blog-single",
-    },
-    {
-      author: "Sam Newman",
-      date: "23 Apr 2020",
-      photo: "/assets/img/person/person_1.jpg",
-      title: "What is Business Management?",
-      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.",
-      link: "/blog-single",
-    },
-    {
-      author: "Sam Newman",
-      date: "23 Apr 2020",
-      photo: "/assets/img/person/person_2.jpg",
-      title: "What is Business Management?",
-      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.",
-      link: "/blog-single",
-    },
-    {
-      author: "Sam Newman",
-      date: "23 Apr 2020",
-      photo: "/assets/img/person/person_3.jpg",
-      title: "What is Business Management?",
-      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.",
-      link: "/blog-single",
-    },
-    {
-      author: "Sam Newman",
-      date: "23 Apr 2020",
-      photo: "/assets/img/person/person_1.jpg",
-      title: "What is Business Management?",
-      description: "Lorem, ipsum dolor sit amet consectetur adipisicing elit.",
-      link: "/blog-single",
-    },
-  ],
-  clients: [
-    {
-      name: "airbnb",
-      logo: "/assets/img/clients/airbnb.png",
-    },
-    {
-      name: "google",
-      logo: "/assets/img/clients/google.png",
-    },
-    {
-      name: "stripe",
-      logo: "/assets/img/clients/stripe.png",
-    },
-    {
-      name: "paypal",
-      logo: "/assets/img/clients/paypal.png",
-    },
-    {
-      name: "mailchimp",
-      logo: "/assets/img/clients/mailchimp.png",
-    },
-  ],
   products: [
     {
       name: "Fotralife",
-      tagline: "Connect. Share. Discover. Travel Together.",
+      tagline: "India's community for riders, trekkers, and explorers.",
       description:
-        "Fotralife is a travel community platform for enthusiasts to connect, share, and discover. Users upload travel photos, write experience stories, and create trip itineraries. Members explore destination guides, join community forums, and exchange tips. Fotralife offers travel planning tools, destination suggestions, and social media integration. Real-time messaging and event features help users connect and document their travels.",
+        "Fotralife brings together outdoor enthusiasts for bike rides, treks, and events across India, from the Western Ghats to the Himalayas. Events suit every experience level and come with experienced guides, safety equipment, and planned itineraries. Members can browse events, connect through community profiles, read the blog, and shop for adventure gear.",
       photo: "/logos/fotralife.png",
       link: "//fotralife.com",
       launchDate: "2025-03-15",
       industrySegment: "travel",
       features: [
-        "Travel Photo Sharing",
-        "Experience Storytelling",
-        "Destination Discovery",
-        "Travel Planning Tools",
-        "Community Forums",
-        "Travel Recommendations",
-        "Trip Itinerary Sharing",
-        "Social Media Integration"
+        "Bike Rides, Treks & Outdoor Events",
+        "Events for All Experience Levels",
+        "Experienced Guides & Safety Equipment",
+        "Planned Event Itineraries",
+        "Community Member Profiles",
+        "Adventure Gear Shop",
+        "Travel Blog",
+        "Event Newsletter & WhatsApp Chat"
       ],
       benefits: [
-        "Connect with Travel Enthusiasts",
-        "Discover New Destinations",
-        "Share Travel Memories",
-        "Get Travel Inspiration",
-        "Plan Better Trips",
-        "Build Travel Community"
+        "Find Your Next Ride or Trek",
+        "Meet Fellow Adventurers",
+        "Explore Outdoors Safely",
+        "Discover Landscapes Across India",
+        "Gear Up in One Place",
+        "Stay Updated on Upcoming Events"
       ]
     },
     {
@@ -359,9 +198,9 @@ const settings = {
     },
     {
       name: "EUP Suite 2.0",
-      tagline: "Built for startups.",
+      tagline: "The company OS for Indian Pvt Ltd startups.",
       description:
-        "EUP Suite 2.0 is an integrated HR and Financial Operations platform for startups and small businesses. It centralizes employee data, automates payroll, manages recruitment via a built-in ATS, and provides financial tracking in a unified interface. Organizations use it to handle HR processes, monitor financial health, and get actionable insights with real-time analytics and customizable dashboards.",
+        "EUP Suite is a company operating system for small Indian Private Limited teams. It brings tasks, project boards, and timesheets together with leads, a light CRM, GST invoicing, and hiring in one workspace. India-ready defaults include a GSTIN company profile, INR pricing, HSN/SAC tax breakdowns, and WhatsApp-friendly follow-ups, with an AI daily brief on top.",
       photo: "/logos/eup-suite.png",
       logoFrame: "wide",
       logoTransparent: true,
@@ -369,22 +208,22 @@ const settings = {
       launchDate: "2019-09-18",
       industrySegment: "hr-finance",
       features: [
-        "Complete Employee Lifecycle Management",
-        "Automated Payroll Processing",
-        "Advanced Applicant Tracking System (ATS)",
-        "Real-time Financial Analytics",
-        "Customizable Dashboards",
-        "Multi-user Access Control",
-        "Data Export & Reporting",
-        "Mobile-Responsive Design"
+        "Tasks, Project Boards & Timesheets",
+        "Forms, Leads & Light CRM",
+        "GST Invoices with HSN/SAC & Tax Breakup",
+        "Lean Applicant Tracking System (ATS)",
+        "AI Daily Brief & Drafts",
+        "WhatsApp-friendly Follow-ups",
+        "Scheduling Links & Marketing Lists",
+        "CA-ready Exports"
       ],
       benefits: [
-        "Streamlined HR Operations",
-        "Reduced Administrative Overhead",
-        "Improved Data Accuracy",
-        "Enhanced Employee Experience",
-        "Scalable Business Growth",
-        "Cost-Effective Solution"
+        "One Workspace for the Whole Company",
+        "GST-ready Billing from Day One",
+        "Timesheets That Feed Invoices",
+        "Fewer Missed Follow-ups",
+        "Affordable INR Pricing",
+        "Privacy Controls for People Data"
       ]
     },
     {
@@ -475,9 +314,8 @@ const settings = {
       name: "YRB Services",
       tagline: "Complete Service Management. Maximum Efficiency.",
       description:
-        "YRB Services is Undash-cop's IT hardware service-management software for repair shops and service centers — work orders, technician dispatch, parts inventory, and billing in one platform. Not a walk-in laptop shop: a SaaS ops system built for multi-bay hardware service businesses.",
+        "YRB Services is Undash-cop's IT hardware service-management software for repair shops and service centers — work orders, technician dispatch, parts inventory, and billing in one platform. It is built for multi-bay hardware service businesses.",
       photo: "/logos/yrb-services.png",
-      link: "//yrb-services.undash-cop.com",
       launchDate: "2019-05-18",
       industrySegment: "field-services",
       features: [
@@ -501,19 +339,19 @@ const settings = {
     },
     {
       name: "RecruitAI",
-      tagline: "87% Automated. 100% Intelligent.",
+      tagline: "Hire smarter with AI built for Indian teams.",
       description:
-        "RecruitAI uses AI in production for recruitment. It automates sourcing, matching, screening, and scheduling—reducing time-to-hire and improving candidate fit. ML-based matching and ranking run on real hiring data. Built for consultancies that need reliable, scalable hiring without sacrificing quality.",
+        "RecruitAI uses AI to parse resumes, rank candidates against role requirements, and schedule interviews. It is built for Indian hiring teams, with INR pricing, GST invoicing, Hindi support, and integrations with local job boards and applicant tracking systems.",
       photo: "/logos/recruitai.png",
       link: "//recruitai.undash-cop.com",
       launchDate: "2024-02-15",
       industrySegment: "hr-tech",
       features: [
-        "87% Automated Recruitment Process",
-        "Candidate sourcing with AI",
-        "Auto-Sourced Candidates from Job Pools",
+        "AI Resume Parsing (PDF, DOCX, TXT)",
+        "AI Hiring Assistant with Hindi Support",
+        "Indian Job Board Integration",
         "Intelligent Candidate Matching",
-        "Automated Resume Screening",
+        "ATS Integration",
         "Interview Scheduling & Coordination",
         "Candidate Ranking & Scoring",
         "Analytics & Reporting Dashboard"
@@ -625,7 +463,7 @@ const settings = {
     },
     {
       name: "Karthik",
-      title: "Chief Technological Officer",
+      title: "Chief Technology Officer",
       about:
         "Leads technology strategy and engineering. Focused on stable, scalable systems and products where AI is a core capability.",
       photo: "https://drive.google.com/thumbnail?id=1Yc3h-zx7RVFckE-eRgQkZOoet7nv6_zS",
@@ -637,7 +475,7 @@ const settings = {
     },
     {
       name: "Purushottam Gour",
-      title: "Cheif Product Officer",
+      title: "Chief Product Officer",
       about:
         "Product management and roadmap. Ensures our products stay aligned with customer needs and engineering capacity.",
       photo:

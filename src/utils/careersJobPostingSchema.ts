@@ -3,26 +3,50 @@ import { SITE_ORIGIN, siteCanonical } from './seo';
 
 const ORG_NAME = 'Undash-cop Private Limited';
 
-/** Derive a stable ISO date (YYYY-MM-DD) from relative copy like "2 days ago". */
-export function postedToDatePosted(posted: string): string {
-  const lower = posted.toLowerCase().trim();
-  let daysAgo = 7;
-  if (lower.includes('today') || lower === 'just posted' || lower.includes('just now')) daysAgo = 0;
-  else {
-    let m = lower.match(/(\d+)\s*day/);
-    if (m) daysAgo = parseInt(m[1], 10);
-    else {
-      m = lower.match(/(\d+)\s*week/);
-      if (m) daysAgo = parseInt(m[1], 10) * 7;
-      else if (lower.includes('month')) {
-        m = lower.match(/(\d+)\s*month/);
-        daysAgo = m ? parseInt(m[1], 10) * 30 : 30;
-      }
-    }
+const DAY_MS = 86_400_000;
+/** Listings older than this no longer show an "Urgent" badge. */
+export const URGENT_MAX_AGE_DAYS = 30;
+
+/** Age in days from relative copy like "2 days ago" or an ISO date. */
+export function jobAgeInDays(posted: string, now: Date = new Date()): number {
+  const lower = (posted || '').toLowerCase().trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(lower)) {
+    return Math.max(0, Math.floor((now.getTime() - Date.parse(lower.slice(0, 10))) / DAY_MS));
   }
-  const d = new Date();
-  d.setUTCDate(d.getUTCDate() - daysAgo);
-  return d.toISOString().slice(0, 10);
+  if (lower.includes('today') || lower === 'just posted' || lower.includes('just now') || /hour|minute/.test(lower)) return 0;
+  if (lower.includes('yesterday')) return 1;
+  const units: [RegExp, number][] = [[/(\d+)\s*day/, 1], [/(\d+)\s*week/, 7], [/(\d+)\s*month/, 30], [/(\d+)\s*year/, 365]];
+  for (const [pattern, days] of units) {
+    const m = lower.match(pattern);
+    if (m) return parseInt(m[1], 10) * days;
+  }
+  if (lower.includes('week')) return 7;
+  if (lower.includes('month')) return 30;
+  if (lower.includes('year')) return 365;
+  return 7;
+}
+
+/** Derive an ISO date (YYYY-MM-DD) from relative copy like "2 days ago". */
+export function postedToDatePosted(posted: string, now: Date = new Date()): string {
+  return new Date(now.getTime() - jobAgeInDays(posted, now) * DAY_MS).toISOString().slice(0, 10);
+}
+
+/** Human-readable posting date; older listings show the month they were posted. */
+export function formatJobPosted(posted: string, now: Date = new Date()): string {
+  const age = jobAgeInDays(posted, now);
+  if (age > URGENT_MAX_AGE_DAYS) {
+    return new Date(`${postedToDatePosted(posted, now)}T00:00:00Z`).toLocaleDateString('en-IN', {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+  }
+  if (!/^\d{4}-/.test(posted)) return posted;
+  return age === 0 ? 'Today' : `${age} day${age === 1 ? '' : 's'} ago`;
+}
+
+export function normalizeJob<T extends Pick<JobOpening, 'posted' | 'urgent'>>(job: T, now: Date = new Date()): T {
+  return job.urgent && jobAgeInDays(job.posted, now) > URGENT_MAX_AGE_DAYS ? { ...job, urgent: false } : job;
 }
 
 function addDays(isoDate: string, days: number): string {
@@ -89,7 +113,6 @@ function jobPostingObject(job: JobOpening): Record<string, unknown> {
     title: job.title,
     description,
     datePosted,
-    validThrough,
     employmentType: mapEmploymentType(job.type),
     hiringOrganization,
     identifier: {
@@ -100,6 +123,11 @@ function jobPostingObject(job: JobOpening): Record<string, unknown> {
     directApply: true,
     url: jobPageUrl,
   };
+
+  // validThrough is optional; omit it once passed so still-open roles are not marked expired.
+  if (validThrough > new Date().toISOString().slice(0, 10)) {
+    base.validThrough = validThrough;
+  }
 
   const experience = job.experience?.trim();
   if (experience) {

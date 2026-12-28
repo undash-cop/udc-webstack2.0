@@ -7,9 +7,9 @@ import { fetchJobBySlug, type JobOpening } from '../services/recruitmentApi';
 import { Reveal } from '../components/ui/Reveal';
 import SEOHead from '../components/SEOHead';
 import { siteCanonical } from '../utils/seo';
-import { buildJobDetailStructuredData } from '../utils/careersJobPostingSchema';
+import { buildJobDetailStructuredData, formatJobPosted } from '../utils/careersJobPostingSchema';
 
-interface Job extends JobOpening {}
+type Job = JobOpening;
 
 const JobDetails = () => {
   const { slug } = useParams();
@@ -175,7 +175,7 @@ const JobDetails = () => {
                     { label: 'Job Type', value: job.type },
                     { label: 'Experience', value: job.experience },
                     { label: 'Compensation', value: compensationLabel },
-                    { label: 'Posted', value: job.posted },
+                    { label: 'Posted', value: formatJobPosted(job.posted) },
                   ].map(({ label, value }) => (
                     <div key={label}>
                       <p className="font-mono text-xs uppercase tracking-wider mb-1" style={{ color: 'var(--c-text-3)' }}>{label}</p>

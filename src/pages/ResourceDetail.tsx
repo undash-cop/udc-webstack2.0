@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Calendar, Download, Tag as TagIcon, Users } from 'lucide-react';
+import { ArrowLeft, Calendar, CheckCircle, Download, ExternalLink, Tag as TagIcon, Users } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { resolveResource, type Resource } from '../data/resourceData';
-import { trackContentView, trackDownload } from '../hooks/useAnalytics';
+import { resolveResource } from '../data/resourceData';
+import { trackContentView } from '../hooks/useAnalytics';
+import { downloadResource } from '../utils/downloadResource';
 import { Reveal } from '../components/ui/Reveal';
 import { siteCanonical, absolutizeOgImage } from '../utils/seo';
 import { formatContentDate } from '../utils/dates';
@@ -11,29 +12,16 @@ import { formatContentDate } from '../utils/dates';
 const ResourceDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const [resource, setResource] = useState<Resource | null>(null);
+  const resource = resolveResource(slug);
 
   useEffect(() => {
-    const r = resolveResource(slug);
-    if (r) {
-      setResource(r);
-      trackContentView('resource', String(r.id));
-    } else navigate('/resources');
-  }, [slug, navigate]);
-
-  const handleDownload = (r: Resource) => {
-    trackDownload(r.title, r.fileType);
-    const content = `# ${r.title}\n\n${r.description}\n\nAuthor: ${r.author}\nPublished: ${r.publishedDate}\n\nFor the full resource, visit: ${siteCanonical(`/resources/${r.slug}`)}`;
-    const blob = new Blob([content], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${r.title.toLowerCase().replace(/\s+/g, '-')}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  };
+    if (!resource) {
+      navigate('/resources', { replace: true });
+      return;
+    }
+    if (resource.slug !== slug) navigate(`/resources/${resource.slug}`, { replace: true });
+    trackContentView('resource', resource.slug);
+  }, [resource, slug, navigate]);
 
   const formatDate = (d: string) => formatContentDate(d, 'long');
 
@@ -105,12 +93,29 @@ const ResourceDetail = () => {
               style={{ color: 'var(--c-text-2)', fontSize: '1.0625rem' }}
             >
               <p>{resource.description}</p>
-              <p className="mt-4 text-sm" style={{ color: 'var(--c-text-3)' }}>
-                External reference:{' '}
-                <a href={resource.downloadUrl} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: 'var(--c-blue)' }}>
-                  Open primary source
-                </a>
-              </p>
+              {resource.sections.map((section) => (
+                <section key={section.heading} className="mt-8">
+                  <h2 className="font-display font-semibold text-xl mb-3" style={{ color: 'var(--c-text-1)' }}>{section.heading}</h2>
+                  <ul className="space-y-2">
+                    {section.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <CheckCircle className="w-4 h-4 mt-1.5 flex-shrink-0" style={{ color: 'var(--c-blue)' }} aria-hidden />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+              <section className="mt-8 p-6 rounded-xl bg-white" style={{ border: '1px solid var(--c-border)' }}>
+                <h2 className="font-display font-semibold mb-3 text-sm" style={{ color: 'var(--c-text-1)' }}>References</h2>
+                <div className="space-y-2">
+                  {resource.sources.map((source) => (
+                    <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm hover:opacity-70" style={{ color: 'var(--c-blue)' }}>
+                      <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" aria-hidden /> {source.name}
+                    </a>
+                  ))}
+                </div>
+              </section>
             </div>
           </Reveal>
 
@@ -134,23 +139,14 @@ const ResourceDetail = () => {
             <div className="flex flex-col sm:flex-row gap-4">
               <button
                 type="button"
-                onClick={() => handleDownload(resource)}
+                onClick={() => downloadResource(resource)}
                 className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors"
                 style={{ background: 'var(--c-blue)', color: '#ffffff' }}
                 onMouseOver={(e) => ((e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)')}
                 onMouseOut={(e) => ((e.currentTarget as HTMLElement).style.background = 'var(--c-blue)')}
               >
-                <Download className="w-4 h-4" /> Download summary ({resource.fileType})
+                <Download className="w-4 h-4" /> Download Markdown ({resource.fileSize})
               </button>
-              <a
-                href={resource.downloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-8 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors border"
-                style={{ borderColor: 'var(--c-border)', color: 'var(--c-text-1)' }}
-              >
-                View references
-              </a>
             </div>
           </Reveal>
         </div>

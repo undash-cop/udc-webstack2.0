@@ -185,6 +185,20 @@ const Footer = () => {
                     )}
                   </li>
                 ))}
+                {col.title === 'Support' && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event('openCookiePreferences'))}
+                      className="font-body text-xs sm:text-sm transition-colors duration-150 block leading-snug text-left"
+                      style={{ color: '#C8D4E3' }}
+                      onMouseOver={e => (e.currentTarget.style.color = '#ffffff')}
+                      onMouseOut={e => (e.currentTarget.style.color = '#C8D4E3')}
+                    >
+                      Cookie Settings
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
           ))}

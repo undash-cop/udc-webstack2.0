@@ -9,9 +9,6 @@ export interface BlogPost {
   authorImage: string;
   publishedDate: string;
   readTime: string;
-  views: number;
-  likes: number;
-  comments: number;
   tags: string[];
   category: string;
   featured: boolean;
@@ -26,6 +23,7 @@ export interface Category {
 }
 
 export declare const blogData: BlogPost[];
+export declare const legacyBlogSlugs: Record<string, string>;
 export declare function getBlogPostById(id: string | number): BlogPost | undefined;
 export declare function resolveBlogPost(param: string | undefined): BlogPost | undefined;
 export declare function getFeaturedBlogPosts(): BlogPost[];

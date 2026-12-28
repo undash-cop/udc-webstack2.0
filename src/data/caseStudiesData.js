@@ -1,5 +1,9 @@
-const CASE_START_DATE = new Date('2020-07-01');
-const CASE_END_DATE = new Date();
+import { CONTENT_AS_OF, addDays, addMonths, toISODate as toISO } from '../utils/contentClock.js';
+import { slugify } from '../utils/slug.js';
+
+const LEGACY_CASE_START_DATE = new Date('2020-07-01');
+const LEGACY_CASE_END_DATE = new Date('2026-12-28');
+const PRODUCT_CASE_ANCHOR_DATE = '2026-12-28';
 
 const caseThemes = [
   {
@@ -51,14 +55,15 @@ const caseThemes = [
     technologies: ['React', 'Node.js', 'PostgreSQL', 'Payment APIs', 'Caching']
   },
   {
-    title: 'EUP Suite 2.0 for a multi-branch services company',
-    client: 'India-based professional services partner',
+    title: 'EUP Suite for a three-person Indian Pvt Ltd',
+    legacyTitle: 'EUP Suite 2.0 for a multi-branch services company',
+    client: 'Early-stage services startup',
     industry: 'ERP & Operations',
     challenge:
-      'Leadership lacked a trustworthy headcount-to-cash snapshot. HR records, recruiter exports, and finance models diverged every planning cycle.',
+      'Leads, project hours, and GST invoices were spread across spreadsheets and chat threads, so billing lagged and follow-ups were missed.',
     solution:
-      'Consolidated employee lifecycle, recruitment, and financial dashboards on EUP Suite 2.0 with role-based access and reconciled payroll batches.',
-    technologies: ['React', 'TypeScript', 'PostgreSQL', 'EUP Suite 2.0'],
+      'Bring tasks, timesheets, leads, GST invoicing, and hiring into one EUP Suite workspace, with a single company profile and accountant-ready exports.',
+    technologies: ['EUP Suite 2.0', 'React', 'PostgreSQL', 'Keycloak'],
     productStory: true
   },
   {
@@ -106,14 +111,15 @@ const caseThemes = [
     productStory: true
   },
   {
-    title: 'Fotralife community launch for a travel network',
-    client: 'Regional travel community partner',
+    title: 'Fotralife events and community for outdoor enthusiasts',
+    legacyTitle: 'Fotralife community launch for a travel network',
+    client: 'Outdoor adventure community',
     industry: 'Travel & Hospitality',
     challenge:
-      'UGC photos and itineraries outpaced moderation; destination hubs lacked trustworthy discovery and abuse escalation.',
+      'Ride and trek announcements were scattered across chat groups, making it hard for newcomers to find events and know what to expect.',
     solution:
-      'Launched Fotralife with reputation-weighted uploads, searchable itineraries, and moderator tooling shipped alongside growth features.',
-    technologies: ['Fotralife', 'React', 'CDN', 'Moderation APIs'],
+      'Bring events, member profiles, a blog, and a gear shop together on Fotralife, with planned itineraries and guides for each outing.',
+    technologies: ['Fotralife', 'React', 'CDN'],
     productStory: true
   },
   {
@@ -173,14 +179,6 @@ const caseThemes = [
   }
 ];
 
-const caseSources = [
-  { name: 'CISA Cybersecurity Advisories', url: 'https://www.cisa.gov/news-events/cybersecurity-advisories' },
-  { name: 'NIST National Vulnerability Database', url: 'https://nvd.nist.gov/' },
-  { name: 'Cloudflare Postmortems', url: 'https://blog.cloudflare.com/tag/post-mortem/' },
-  { name: 'Google Cloud Status Dashboard', url: 'https://status.cloud.google.com/summary' },
-  { name: 'Microsoft Azure Status History', url: 'https://azure.status.microsoft/status/history/' }
-];
-
 const caseImagePools = {
   Cybersecurity: [
     'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=400&fit=crop&auto=format',
@@ -222,188 +220,87 @@ const caseFallbackImages = [
   'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=400&fit=crop&auto=format',
   'https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800&h=400&fit=crop&auto=format'
 ];
-const caseHeroPins = {
-  '2026-03': 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&h=400&fit=crop&auto=format',
-  '2026-04': 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=400&fit=crop&auto=format',
-  '2026-05': 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=400&fit=crop&auto=format'
-};
-const toISO = (date) => date.toISOString().split('T')[0];
-import { slugify } from '../utils/slug.js';
-
-const caseTitleFormats = [
-  (theme, monthLabel) => `${theme.title} — Implementation Review (${monthLabel})`,
-  (theme, monthLabel) => `How We Delivered ${theme.title} in Production (${monthLabel})`,
-  (theme, monthLabel) => `${theme.title}: Outcomes, Tradeoffs, and Lessons (${monthLabel})`,
-  (theme, monthLabel) => `${theme.title} Playbook: Architecture to Operations (${monthLabel})`
+const legacyCaseTitleFormats = [
+  (title, monthLabel) => `${title} — Implementation Review (${monthLabel})`,
+  (title, monthLabel) => `How We Delivered ${title} in Production (${monthLabel})`,
+  (title, monthLabel) => `${title}: Outcomes, Tradeoffs, and Lessons (${monthLabel})`,
+  (title, monthLabel) => `${title} Playbook: Architecture to Operations (${monthLabel})`
 ];
 
-const addMonths = (date, count) => {
-  const d = new Date(date);
-  d.setMonth(d.getMonth() + count);
-  return d;
+const caseOutcomes = {
+  'Zero-Trust Security Transformation': ['Access decisions based on identity and device posture', 'Centralized visibility into identity events', 'Staged migration with a rollback path'],
+  'Global Service Resilience Program': ['Regional failover for critical customer flows', 'Progressive delivery gates that limit blast radius', 'Incident response tied to service-level objectives'],
+  'Travel Marketplace & Booking Platform': ['One catalog and itinerary flow across partners', 'Supplier integrations that tolerate partner failures', 'Observability for peak-traffic periods'],
+  'Finance Ops & Billing Automation': ['Automated invoice lifecycles across entities', 'Rule-based reconciliation', 'Shared dashboards for finance and leadership'],
+  'ERP-Style HR & Operations Hub': ['A single layer for HR, finance, and approvals', 'Role-based access across locations', 'Audit-friendly exports'],
+  'E-Commerce Catalog & Checkout Modernization': ['A modern catalog and checkout', 'Inventory sync between storefront and admin', 'Hardened payment handling'],
+  'EUP Suite for a three-person Indian Pvt Ltd': ['Timesheets that flow into invoices', 'GST invoices with HSN/SAC and tax breakup', 'Leads and hiring tracked in the same workspace'],
+  'RecruitAI pipeline for a hiring consultancy': ['Pooled, deduplicated candidate sourcing', 'Ranked shortlists with explainable notes', 'Automated scheduling with human sign-off'],
+  'Futuro Expenses adoption for a distributed team': ['Consistent expense capture and categories', 'A shared approval flow', 'GST-ready exports for accountants'],
+  'Serviso invoicing modernization for repair centers': ['Templated invoices and digital receipts', 'Automated payment reminders', 'Reporting across locations'],
+  'Undash Studio AI builder rollout for an agency team': ['AI-generated first drafts from a brief', 'Visual polish without spending credits', 'Same-day deploy or React export'],
+  'Fotralife events and community for outdoor enthusiasts': ['One place to browse rides and treks', 'Guided events with planned itineraries', 'Member profiles and a gear shop'],
+  'Game Of Coders interview assist for a hiring program': ['Dual-audio capture with explicit consent', 'Offline-tolerant assistance', 'Predictable behavior under latency'],
+  'Aurum Signal multilingual outreach for a D2C brand': ['Brand-constrained message templates', 'Locale-safe fallbacks', 'Per-region campaign kill switches'],
+  'YRB Services ops stack for multi-bay repair shops': ['One flow from intake to invoice', 'Parts reservations and service history', 'Receivables aging reports'],
+  'Metrics Billing Platform adoption for a SaaS finops team': ['Idempotent usage ingestion', 'Re-runnable invoice jobs', 'A full billing audit trail'],
+  'My Macros nutrition tracking pilot for a wellness cohort': ['AI-assisted meal guidance', 'Clear macro dashboards', 'Private sync that works offline']
 };
 
 const generateCaseStudies = () => {
-  const items = [];
-  let cursor = new Date(CASE_START_DATE);
-  let id = 1;
+  const ordered = [...caseThemes.filter((t) => t.productStory), ...caseThemes.filter((t) => !t.productStory)];
   const industryUsage = {};
-  const slugUsed = new Set();
-
-  while (cursor <= CASE_END_DATE) {
-    const theme = caseThemes[(id - 1) % caseThemes.length];
-    const sourceA = caseSources[(id - 1) % caseSources.length];
-    const sourceB = caseSources[id % caseSources.length];
-    const monthLabel = toISO(cursor).slice(0, 7);
-    const formatTitle = caseTitleFormats[(id - 1) % caseTitleFormats.length];
-    const usageCount = (industryUsage[theme.industry] || 0) + 1;
-    industryUsage[theme.industry] = usageCount;
+  return ordered.map((theme, idx) => {
+    const usage = industryUsage[theme.industry] || 0;
+    industryUsage[theme.industry] = usage + 1;
     const imagePool = caseImagePools[theme.industry] || caseFallbackImages;
-    const caseImage = caseHeroPins[monthLabel] || imagePool[(usageCount - 1) % imagePool.length];
-
-    const titleStr = formatTitle(theme, monthLabel);
-    const baseSlug = slugify(titleStr) || `case-${id}`;
-    let slug = baseSlug;
-    let slugN = 2;
-    while (slugUsed.has(slug)) {
-      slug = `${baseSlug}-${slugN}`;
-      slugN += 1;
-    }
-    slugUsed.add(slug);
-
-    items.push({
-      id,
-      slug,
-      title: titleStr,
+    const publishedDate = toISO(addDays(PRODUCT_CASE_ANCHOR_DATE, -idx * 12));
+    const productName = theme.productStory
+      ? theme.technologies.find((t) => !['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Mobile', 'CDN'].includes(t))
+      : undefined;
+    return {
+      id: 1001 + idx,
+      slug: slugify(theme.title),
+      title: theme.title,
       client: theme.client,
       industry: theme.industry,
-      duration: `${4 + (id % 5)} months`,
-      teamSize: `${6 + (id % 9)} developers`,
-      budget: `$${(90 + id * 3) * 1000}`,
-      image: caseImage,
+      image: imagePool[usage % imagePool.length],
       challenge: theme.challenge,
-      solution: `${theme.solution}${
-        theme.productStory
-          ? ' Success was measured on adoption, reconciliation accuracy, and hours returned to operators each week.'
-          : ' This case study maps implementation choices to lessons from widely documented real-world incidents.'
-      }`,
-      results: theme.productStory
-        ? [
-            `${22 + (id % 28)}% faster month-end operational reviews`,
-            `${18 + (id % 24)}% reduction in manual data re-entry`,
-            `${35 + (id % 30)}% more consistent reporting across teams`,
-            `${12 + (id % 18)}% improvement in on-time billing or reimbursements`
-          ]
-        : [
-            `${20 + (id % 35)}% faster incident triage`,
-            `${15 + (id % 30)}% lower recovery time`,
-            `${98 + ((id % 20) / 100)}% critical workflow availability`,
-            `${10 + (id % 25)}% reduction in repeat production defects`
-          ],
+      solution: theme.solution,
+      results: caseOutcomes[theme.title],
       technologies: theme.technologies,
-      testimonial: {
-        quote: 'This program improved resilience and gave leadership confidence during high-risk release windows.',
-        author: 'Program Sponsor',
-        role: 'Technology Leader',
-        company: theme.client
-      },
-      featured: id % 6 === 0,
-      views: 700 + id * 17,
-      likes: 40 + (id % 130),
-      shares: 10 + (id % 40),
-      comments: 4 + (id % 22),
-      publishedDate: toISO(cursor),
-      lastUpdated: toISO(addMonths(cursor, 0)),
-      status: 'completed',
-      projectPhase: 'Live & Maintained',
-      documents: [
-        { name: 'Implementation Summary', type: 'PDF', size: '2.0 MB' },
-        { name: 'Risk & Controls Matrix', type: 'PDF', size: '1.3 MB' },
-        { name: `Reference Sources: ${sourceA.name} / ${sourceB.name}`, type: 'LINKS', size: 'N/A' }
-      ]
-    });
+      productSlug: productName ? slugify(productName) : undefined,
+      productName,
+      featured: idx % 4 === 0,
+      publishedDate,
+      lastUpdated: publishedDate
+    };
+  }).filter((study) => new Date(study.publishedDate) <= CONTENT_AS_OF);
+};
 
+export const caseStudiesData = generateCaseStudies();
+
+/** Former URLs mapped to the case study that replaced them. */
+export const legacyCaseStudySlugs = (() => {
+  const map = {};
+  for (const theme of caseThemes) {
+    if (theme.legacyTitle) map[slugify(theme.legacyTitle)] = slugify(theme.title);
+  }
+  let cursor = new Date(LEGACY_CASE_START_DATE);
+  let id = 1;
+  while (cursor <= LEGACY_CASE_END_DATE) {
+    const theme = caseThemes[(id - 1) % caseThemes.length];
+    const formatTitle = legacyCaseTitleFormats[(id - 1) % legacyCaseTitleFormats.length];
+    const target = slugify(theme.title);
+    const legacySlug = slugify(formatTitle(theme.legacyTitle || theme.title, toISO(cursor).slice(0, 7)));
+    map[legacySlug] = target;
+    if (theme.legacyTitle) map[legacySlug.replace('eup-suite-20', 'eup-dashboard')] = target;
+    map[String(id)] = target;
     cursor = addMonths(cursor, 1);
     id += 1;
   }
-
-  return items.sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
-};
-
-/** Dedicated product case studies appended on top of the monthly catalog (keeps all generated rows). */
-function appendProductCaseStudies(items) {
-  const slugUsed = new Set(items.map((i) => i.slug));
-  let nextId = items.reduce((m, r) => Math.max(m, r.id), 0) + 1;
-
-  const spotlights = caseThemes.filter((t) => t.productStory);
-  // Most recent → oldest publish dates for product spotlights
-  const dates = spotlights.map((_, idx) => {
-    const d = new Date();
-    d.setDate(d.getDate() - idx * 12);
-    return toISO(d);
-  });
-
-  spotlights.forEach((theme, idx) => {
-    const titleStr = theme.title;
-    const baseSlug = slugify(titleStr) || `product-case-${nextId}`;
-    let slug = baseSlug;
-    let slugN = 2;
-    while (slugUsed.has(slug)) {
-      slug = `${baseSlug}-${slugN}`;
-      slugN += 1;
-    }
-    slugUsed.add(slug);
-
-    const imagePool = caseImagePools[theme.industry] || caseFallbackImages;
-    const publishedDate = dates[idx % dates.length];
-
-    items.push({
-      id: nextId,
-      slug,
-      title: titleStr,
-      client: theme.client,
-      industry: theme.industry,
-      duration: `${4 + (idx % 5)} months`,
-      teamSize: `${6 + (idx % 9)} developers`,
-      budget: `$${(120 + idx * 8) * 1000}`,
-      image: imagePool[idx % imagePool.length],
-      challenge: theme.challenge,
-      solution: `${theme.solution} Success was measured on adoption, reconciliation accuracy, and hours returned to operators each week.`,
-      results: [
-        `${22 + (idx % 28)}% faster operational reviews`,
-        `${18 + (idx % 24)}% reduction in manual re-entry`,
-        `${35 + (idx % 30)}% more consistent reporting`,
-        `${12 + (idx % 18)}% improvement in on-time outcomes`,
-      ],
-      technologies: theme.technologies,
-      testimonial: {
-        quote: 'This program improved day-to-day operations and gave leadership clearer signals without adding headcount.',
-        author: 'Program Sponsor',
-        role: 'Technology Leader',
-        company: theme.client,
-      },
-      featured: idx % 3 === 0,
-      views: 1200 + nextId * 19,
-      likes: 60 + (nextId % 90),
-      shares: 14 + (nextId % 30),
-      comments: 6 + (nextId % 18),
-      publishedDate,
-      lastUpdated: publishedDate,
-      status: 'completed',
-      projectPhase: 'Live & Maintained',
-      documents: [
-        { name: 'Implementation Summary', type: 'PDF', size: '2.0 MB' },
-        { name: 'Product Outcomes Brief', type: 'PDF', size: '1.1 MB' },
-        { name: `Product: ${theme.technologies.find((t) => !['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Mobile', 'CDN'].includes(t)) || theme.title}`, type: 'LINKS', size: 'N/A' },
-      ],
-    });
-    nextId += 1;
-  });
-
-  return items.sort((a, b) => new Date(b.publishedDate) - new Date(a.publishedDate));
-}
-
-export const caseStudiesData = appendProductCaseStudies(generateCaseStudies());
+  return map;
+})();
 
 export const getCaseStudyById = (id) => {
   return caseStudiesData.find(study => study.id === parseInt(id));
@@ -413,8 +310,9 @@ export const getCaseStudyById = (id) => {
 export const resolveCaseStudy = (param) => {
   if (param == null || param === '') return undefined;
   const s = String(param);
-  if (/^\d+$/.test(s)) return caseStudiesData.find((study) => study.id === parseInt(s, 10));
-  return caseStudiesData.find((study) => study.slug === s);
+  if (/^\d+$/.test(s) && !legacyCaseStudySlugs[s]) return caseStudiesData.find((study) => study.id === parseInt(s, 10));
+  const slug = legacyCaseStudySlugs[s] || s;
+  return caseStudiesData.find((study) => study.slug === slug);
 };
 
 export const getFeaturedCaseStudies = () => {

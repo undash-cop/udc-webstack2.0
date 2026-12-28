@@ -4,6 +4,10 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  define: {
+    // Freeze date-driven content at build time so it matches the sitemap and feeds.
+    __CONTENT_AS_OF__: JSON.stringify(process.env.CONTENT_AS_OF || new Date().toISOString()),
+  },
   publicDir: 'public',
   build: {
     minify: 'terser',
@@ -21,7 +25,7 @@ export default defineConfig({
           motion:  ['framer-motion'],
           icons:   ['lucide-react'],
           forms:   ['react-hook-form', 'zod', '@hookform/resolvers'],
-          utils:   ['react-hot-toast', 'react-meta-seo', 'clsx', 'tailwind-merge'],
+          utils:   ['react-hot-toast', 'react-meta-seo', 'clsx'],
           fonts:   ['@fontsource/plus-jakarta-sans', '@fontsource/inter'],
         }
       }
@@ -40,7 +44,6 @@ export default defineConfig({
       'react-hot-toast',
       'react-meta-seo',
       'clsx',
-      'tailwind-merge',
     ]
   },
   server: {
@@ -49,17 +52,12 @@ export default defineConfig({
     allowedHosts: [
       'localhost',
       '127.0.0.1',
-      '.workers.dev', // Allow Cloudflare Workers domains
-      '.cloudflare.com', // Allow Cloudflare domains
     ],
     cors: {
       origin: [
         'http://localhost:3000',
         'http://localhost:3001',
-        'http://localhost:5173',
-        'http://localhost:8787', // Cloudflare Worker dev server
-        'https://*.workers.dev',
-        'https://*.cloudflare.com'
+        'http://localhost:5173'
       ],
       credentials: true
     }
@@ -70,8 +68,6 @@ export default defineConfig({
     allowedHosts: [
       'localhost',
       '127.0.0.1',
-      '.workers.dev',
-      '.cloudflare.com'
     ]
   }
 })

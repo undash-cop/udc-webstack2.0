@@ -40,18 +40,16 @@ export function buildBlogPostArticleStructuredData(post: BlogPost): Record<strin
   const articleId = `${pageUrl}#article`;
   const imageUrl = absolutizeOgImage(post.image);
   const logoUrl = `${SITE_ORIGIN}/logo.png`;
-  const authorImageUrl = post.authorImage?.trim() ? absolutizeOgImage(post.authorImage) : null;
 
   const articleBody = htmlToPlainText(post.content);
   const description =
     post.excerpt.length > 500 ? `${post.excerpt.slice(0, 497).trimEnd()}…` : post.excerpt;
 
   const author: Record<string, unknown> = {
-    '@type': 'Person',
+    '@type': 'Organization',
     name: post.author,
+    url: SITE_ORIGIN,
   };
-  if (authorImageUrl) author.image = authorImageUrl;
-  if (post.authorRole?.trim()) author.jobTitle = post.authorRole;
 
   const publisher = {
     '@type': 'Organization',

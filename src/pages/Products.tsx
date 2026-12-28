@@ -10,12 +10,13 @@ import { slugify } from '../utils/slug.js';
 import companyData from '../data/companyData.js';
 import { Reveal } from '../components/ui/Reveal';
 import ProductionStatus from '../components/ProductionStatus';
+import { AI_PRODUCTS, PRODUCT_CATEGORIES } from '../data/productMeta';
 
 interface Product {
   id: string; name: string; tagline?: string; description: string;
   logo: string; logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
   features: string[]; benefits: string[];
-  category: string; link: string; isAIPowered?: boolean;
+  category: string; link?: string; isAIPowered?: boolean;
   isOpenSource?: boolean; productionStatus?: 'production' | 'stable' | 'evolving';
   launchYear?: number;
 }
@@ -23,26 +24,11 @@ interface Product {
 interface CompanyProduct {
   name: string; tagline?: string; description: string; photo: string;
   logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
-  link: string; features?: string[]; benefits?: string[];
+  link?: string; features?: string[]; benefits?: string[];
   launchDate?: string; industrySegment?: string;
 }
 
-const AI_PRODUCTS = ['RecruitAI', 'Game Of Coders', 'My Macros', 'Aurum Signal', 'Undash Studio'];
 const BETA_PRODUCTS = ['My Macros'];
-
-const SEGMENT_LABELS: Record<string, string> = {
-  'EUP Suite 2.0': 'HR & Finance',
-  'Undash Studio': 'AI · Website Builder',
-  'Serviso': 'Business Operations',
-  'Futuro Expenses': 'Personal Finance',
-  'YRB Services': 'Field Service Management',
-  'Fotralife': 'Travel & Community',
-  'Aurum Signal': 'Marketing Automation',
-  'RecruitAI': 'Recruitment & ATS',
-  'Game Of Coders': 'Interview Tooling',
-  'My Macros': 'Health & Fitness',
-  'Metrics Billing Platform': 'Open Source · FinOps',
-};
 
 const FILTER_CATEGORIES = [
   { id: 'All', label: 'All Products' },
@@ -62,15 +48,15 @@ function getFilterTag(name: string): string {
 
 // Map each product to 3 concise capability bullets shown on the card
 const CAPABILITY_HIGHLIGHTS: Record<string, string[]> = {
-  'Fotralife': ['Travel photo sharing & storytelling', 'Community forums & discovery', 'Trip itinerary planning'],
+  'Fotralife': ['Bike rides, treks & outdoor events', 'Guides and planned itineraries', 'Community profiles & gear shop'],
   'Game Of Coders': ['Real-time AI interview assistant', 'Stealth overlay — undetectable', 'Mac, Windows & Linux support'],
   'Aurum Signal': ['20+ Indian language support', 'WhatsApp, email & social media', 'AI content generation & automation'],
-  'EUP Suite 2.0': ['Payroll & HR in one platform', 'Built-in ATS for hiring', 'Real-time financial analytics'],
+  'EUP Suite 2.0': ['Tasks, leads & hiring in one place', 'GST invoicing with HSN/SAC', 'AI daily brief & follow-ups'],
   'Undash Studio': ['Chat-to-build AI website builder', 'Visual editor + live sandbox preview', 'One-click deploy or React export'],
   'Serviso': ['Automated invoice generation', 'Multi-currency & tax support', 'Payment tracking & reminders'],
   'Futuro Expenses': ['INR-first, GST-ready exports', 'RBI & DPDPA 2023 compliant', '50K+ active users, data in India'],
   'YRB Services': ['Work order & job management', 'Technician scheduling & dispatch', 'Customer portal & mobile app'],
-  'RecruitAI': ['87% recruitment automated', 'ML-based candidate matching', 'Sourcing, screening & scheduling'],
+  'RecruitAI': ['AI resume parsing', 'Ranked candidate shortlists', 'Interview scheduling'],
   'My Macros': ['AI-driven nutrition tracking', 'Macro & micronutrient goals', 'Offline support & privacy-first'],
   'Metrics Billing Platform': ['Multi-tenant usage-based billing', 'Razorpay + Cloudflare + RDS', 'Open source — clone & deploy'],
 };
@@ -88,7 +74,7 @@ const Products = () => {
     logoTransparent: p.logoTransparent,
     features: p.features || [],
     benefits: p.benefits || [],
-    category: SEGMENT_LABELS[p.name] || 'Software',
+    category: PRODUCT_CATEGORIES[p.name] || 'Software',
     link: p.link,
     isAIPowered: AI_PRODUCTS.includes(p.name),
     isOpenSource: p.name === 'Metrics Billing Platform',
@@ -285,18 +271,31 @@ const Products = () => {
                     >
                       Learn more
                     </Link>
-                    <a
-                      href={product.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
-                      style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)', background: 'white' }}
-                      onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
-                      onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
-                    >
-                      {product.isOpenSource ? 'View on GitHub' : 'Try it free'}
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                    {product.link ? (
+                      <a
+                        href={product.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
+                        style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)', background: 'white' }}
+                        onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
+                        onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
+                      >
+                        {product.isOpenSource ? 'View on GitHub' : 'Try it free'}
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    ) : (
+                      <Link
+                        to={`/book-demo?queue=${product.id}`}
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
+                        style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)', background: 'white' }}
+                        onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
+                        onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
+                      >
+                        Book a demo
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
                   </div>
                 </motion.div>
               </Reveal>

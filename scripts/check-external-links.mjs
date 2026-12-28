@@ -30,9 +30,7 @@ function isPlaceholder(urlStr) {
   /** embed iframes are not reliable with fetch/HEAD in CI. */
   if (urlStr.includes('google.com/maps/embed')) return true;
   try {
-    const { pathname } = new URL(urlStr);
-    /** Worker API base path — probes should use `/api/health`, not `/api`. */
-    if (/\.workers\.dev$/i.test(new URL(urlStr).hostname) && /^\/api\/?$/i.test(pathname)) return true;
+    new URL(urlStr);
   } catch {
     return true;
   }

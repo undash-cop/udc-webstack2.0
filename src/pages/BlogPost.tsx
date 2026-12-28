@@ -1,7 +1,7 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Calendar, Clock, Eye, Heart, Share2, BookOpen, Tag, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Clock, Share2, BookOpen, Tag, ExternalLink } from 'lucide-react';
 import { resolveBlogPost, getRelatedPosts } from '../data/blogData';
 import { useBlogPrerenderOmitBodySEO } from '../contexts/BlogPrerenderOmitBodySEOContext';
 import SEOHead from '../components/SEOHead';
@@ -10,6 +10,7 @@ import { Reveal } from '../components/ui/Reveal';
 import { siteCanonical, absolutizeOgImage } from '../utils/seo';
 import { buildBlogPostArticleStructuredData } from '../utils/blogPostArticleSchema';
 import { formatContentDate } from '../utils/dates';
+import { sharePage } from '../utils/share';
 
 const BlogPost = () => {
   const omitBodySEO = useBlogPrerenderOmitBodySEO();
@@ -20,34 +21,21 @@ const BlogPost = () => {
     () => (post ? getRelatedPosts(post.id, 3) : []),
     [post],
   );
-  const [isLiked, setIsLiked] = useState(false);
-  const [likesAdjustment, setLikesAdjustment] = useState(0);
-
   useEffect(() => {
-    if (!slug || post) return;
-    if (typeof window === 'undefined') return;
-    navigate('/blog');
+    if (!slug || typeof window === 'undefined') return;
+    if (!post) navigate('/blog', { replace: true });
+    else if (post.slug !== slug) navigate(`/blog/${post.slug}`, { replace: true });
   }, [slug, post, navigate]);
 
   useEffect(() => {
-    setLikesAdjustment(0);
-    setIsLiked(false);
     if (post && typeof window !== 'undefined') {
-      trackContentView('blog', String(post.id));
+      trackContentView('blog', post.slug);
     }
   }, [post]);
 
   const disableHeaderMotion = typeof window === 'undefined';
-  const displayLikes = (post?.likes ?? 0) + likesAdjustment;
-
-  const handleLike = () => {
-    if (!post) return;
-    setLikesAdjustment((adj) => (isLiked ? adj - 1 : adj + 1));
-    setIsLiked((v) => !v);
-  };
-  const handleShare = async () => {
-    if (navigator.share) try { await navigator.share({ title: post?.title, text: post?.excerpt, url: window.location.href }); } catch { /* cancelled */ }
-    else await navigator.clipboard.writeText(window.location.href);
+  const handleShare = () => {
+    if (post) void sharePage(post.title, post.excerpt);
   };
   const formatDate = (d: string) => formatContentDate(d, 'long');
 
@@ -101,7 +89,7 @@ const BlogPost = () => {
             <p className="font-body text-lg leading-relaxed mb-8" style={{ color: 'var(--c-text-2)' }}>{post.excerpt}</p>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6" style={{ borderBottom: '1px solid var(--c-border)' }}>
               <div className="flex items-center gap-3">
-                <img src={post.authorImage} alt={post.author} className="w-10 h-10 rounded-full object-cover" style={{ border: '2px solid var(--c-border)' }} loading="lazy" />
+                <img src={post.authorImage} alt="" className="w-10 h-10 rounded-full object-contain p-1.5 bg-white" style={{ border: '2px solid var(--c-border)' }} loading="lazy" />
                 <div>
                   <p className="font-display font-semibold text-sm" style={{ color: 'var(--c-text-1)' }}>{post.author}</p>
                   <p className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>{post.authorRole}</p>
@@ -110,14 +98,9 @@ const BlogPost = () => {
               <div className="flex items-center gap-5 font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
                 <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" />{formatDate(post.publishedDate)}</span>
                 <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" />{post.readTime}</span>
-                <span className="flex items-center gap-1.5"><Eye className="w-3.5 h-3.5" />{post.views}</span>
               </div>
             </div>
             <div className="flex items-center gap-3">
-              <motion.button whileTap={{ scale: 0.97 }} onClick={handleLike} className="flex items-center gap-2 px-4 py-2 rounded-lg font-body text-sm font-medium transition-all"
-                style={{ background: isLiked ? '#FEF2F2' : 'var(--c-surface-2)', color: isLiked ? '#DC2626' : 'var(--c-text-2)', border: `1px solid ${isLiked ? '#FECACA' : 'var(--c-border)'}` }}>
-                <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} /> {displayLikes} Likes
-              </motion.button>
               <motion.button whileTap={{ scale: 0.97 }} onClick={handleShare} className="flex items-center gap-2 px-4 py-2 rounded-lg font-body text-sm font-medium transition-all"
                 style={{ background: 'var(--c-surface-2)', color: 'var(--c-text-2)', border: '1px solid var(--c-border)' }}>
                 <Share2 className="w-4 h-4" /> Share

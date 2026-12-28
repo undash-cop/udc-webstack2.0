@@ -2,11 +2,6 @@ export interface CompanyData {
   /** Launch year `YYYY` (shown on About / stats; optionally used as calendar year for tenure). */
   companyLaunchDate: string;
   currency: string;
-  revenue: {
-    totalInvest: string;
-    yearlyRevenue: string;
-    growthRatio: string;
-  };
   address: {
     headQuarters: string;
     devOffice: string;
@@ -44,33 +39,6 @@ export interface CompanyData {
     title: string;
     description: string;
   }>;
-  pricing: Array<{
-    title: string;
-    priceMonthly: string;
-    priceAnnualy: string;
-    recommended: boolean;
-    icon: string;
-    discount: string;
-  }>;
-  reviews: Array<{
-    name: string;
-    designation: string;
-    comment: string;
-    company: string;
-    photo: string;
-  }>;
-  blogs: Array<{
-    author: string;
-    date: string;
-    photo: string;
-    title: string;
-    description: string;
-    link: string;
-  }>;
-  clients: Array<{
-    name: string;
-    logo: string;
-  }>;
   products: Array<{
     name: string;
     tagline?: string;
@@ -80,7 +48,10 @@ export interface CompanyData {
     logoFrame?: 'square' | 'wide';
     /** PNG/SVG with alpha — skip boxed logo chrome on product pages. */
     logoTransparent?: boolean;
-    link: string;
+    /** External product site. Omit when there is no public site to link to. */
+    link?: string;
+    launchDate?: string;
+    industrySegment?: string;
     features?: string[];
     benefits?: string[];
   }>;

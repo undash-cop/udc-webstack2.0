@@ -3,19 +3,10 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FileText, Video, BookOpen, Download, Calendar, Users, Search, Filter, ArrowRight } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { resourceData, getResourceCategories, getResourceTypes } from '../data/resourceData';
-import { trackContentView, trackDownload } from '../hooks/useAnalytics';
+import { resourceData, getResourceCategories, getResourceTypes, type Resource, type Category, type ResourceType } from '../data/resourceData';
+import { downloadResource } from '../utils/downloadResource';
 import { Reveal } from '../components/ui/Reveal';
 import { byPublishedDateDesc, formatContentDate } from '../utils/dates';
-
-interface Resource {
-  id: number; slug: string; title: string; description: string; type: string; category: string;
-  author: string; authorRole: string; publishedDate: string; downloads: number;
-  fileSize: string; fileType: string; image: string; downloadUrl: string;
-  featured: boolean; tags: string[]; duration?: string;
-}
-interface Category { id: string; name: string; count: number; }
-interface ResourceType { id: string; name: string; count: number; }
 
 const TYPE_ICON: Record<string, React.ReactNode> = {
   'Whitepaper': <FileText className="w-4 h-4" />,
@@ -39,21 +30,6 @@ const ResourceCenter = () => {
   const categories: Category[] = getResourceCategories();
   const resourceTypes: ResourceType[] = getResourceTypes();
 
-  const handleDownload = (resource: Resource) => {
-    trackContentView('resource', String(resource.id));
-    trackDownload(resource.title, resource.fileType);
-    const content = `# ${resource.title}\n\n${resource.description}\n\nAuthor: ${resource.author}\nPublished: ${resource.publishedDate}\n\nFor the full resource, visit: https://undash-cop.com/resources`;
-    const blob = new Blob([content], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${resource.title.toLowerCase().replace(/\s+/g, '-')}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  };
-
   const formatDate = (d: string) => formatContentDate(d, 'short');
 
   const filteredResources = resourceData
@@ -61,7 +37,6 @@ const ResourceCenter = () => {
       const matchesSearch = searchQuery === '' ||
         r.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         r.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        r.author.toLowerCase().includes(searchQuery.toLowerCase()) ||
         r.tags.some((t: string) => t.toLowerCase().includes(searchQuery.toLowerCase()));
       const matchesCategory = selectedCategory === 'All' || r.category === selectedCategory;
       const matchesType = selectedType === 'All' || r.type === selectedType;
@@ -74,7 +49,7 @@ const ResourceCenter = () => {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Undash-cop Resource Center",
-    "description": "Whitepapers, guides, templates, and tools for startups and growing businesses.",
+    "description": "Guides, templates, and playbooks for startups and growing businesses.",
     "url": "https://undash-cop.com/resources",
     "numberOfItems": resourceData.length,
   };
@@ -85,8 +60,8 @@ const ResourceCenter = () => {
     <div style={{ background: 'var(--c-bg)' }}>
       <SEOHead
         title="Resource Center - Guides, Templates & Tools"
-        description="Whitepapers, guides, templates, and tools for startups and growing businesses."
-        keywords="resources, guides, templates, whitepapers, tools, software, automation"
+        description="Guides, templates, and playbooks for startups and growing businesses."
+        keywords="resources, guides, templates, playbooks, tools, software, automation"
         canonicalUrl="https://undash-cop.com/resources"
         structuredData={resourcesListingSchema}
       />
@@ -105,7 +80,7 @@ const ResourceCenter = () => {
                   Resource Center
                 </h1>
                 <p className="font-body text-lg leading-relaxed" style={{ color: 'var(--c-text-2)' }}>
-                  Practical whitepapers, guides, templates, and tools for startups and growing businesses.
+                  Practical guides, templates, and playbooks for startups and growing businesses.
                   Free to download.
                 </p>
               </div>
@@ -128,7 +103,8 @@ const ResourceCenter = () => {
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: 'var(--c-text-3)' }} />
                 <input
                   type="text"
-                  placeholder="Search resources, topics, or authors..."
+                  placeholder="Search resources or topics..."
+                  aria-label="Search resources"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   className="w-full pl-10 pr-4 py-2.5 rounded-lg font-body text-sm outline-none transition-all"
@@ -139,10 +115,12 @@ const ResourceCenter = () => {
               </div>
               <div className="flex gap-2 items-center">
                 <Filter className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--c-text-3)' }} />
-                <select value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)} style={selectStyle}>
+                <select aria-label="Filter by category" value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)} style={selectStyle}>
+                  <option value="All">All categories</option>
                   {categories.map((c: Category) => <option key={c.id} value={c.id}>{c.name} ({c.count})</option>)}
                 </select>
-                <select value={selectedType} onChange={e => setSelectedType(e.target.value)} style={selectStyle}>
+                <select aria-label="Filter by type" value={selectedType} onChange={e => setSelectedType(e.target.value)} style={selectStyle}>
+                  <option value="All">All types</option>
                   {resourceTypes.map((t: ResourceType) => <option key={t.id} value={t.id}>{t.name} ({t.count})</option>)}
                 </select>
               </div>
@@ -213,11 +191,12 @@ const ResourceCenter = () => {
 
                       <div className="flex items-center justify-between pt-4" style={{ borderTop: '1px solid var(--c-border)' }}>
                         <div className="flex items-center gap-1 font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
-                          <Download className="w-3.5 h-3.5" /> {resource.downloads} downloads
+                          <FileText className="w-3.5 h-3.5" /> Markdown · {resource.fileSize}
                         </div>
                         <motion.button
                           whileTap={{ scale: 0.97 }}
-                          onClick={() => handleDownload(resource)}
+                          onClick={() => downloadResource(resource)}
+                          aria-label={`Download ${resource.title}`}
                           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg font-body text-xs font-semibold transition-colors"
                           style={{ background: 'var(--c-blue)', color: '#ffffff' }}
                           onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}

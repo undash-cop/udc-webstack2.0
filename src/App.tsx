@@ -8,6 +8,7 @@ import Layout from './layouts/Layout';
 import ScrollToTop from './components/ScrollToTop';
 import { initializeAnalytics, useAnalytics } from './hooks/useAnalytics';
 import BlogPost from './pages/BlogPost';
+import ErrorBoundary from './components/ErrorBoundary';
 // Lazy load pages for better performance
 const Home = lazy(() => import('./pages/Home'));
 const Products = lazy(() => import('./pages/Products'));
@@ -85,7 +86,7 @@ const PageTransition = ({ children }: { children: React.ReactNode }) => {
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.25, ease: 'easeInOut' }}
       >
-        {children}
+        <ErrorBoundary resetKey={location.pathname}>{children}</ErrorBoundary>
       </motion.div>
     </AnimatePresence>
   );
@@ -145,11 +146,13 @@ function App() {
   }, []);
 
   return (
-    <ToastProvider>
-      <Router>
-        <AppRoutesTree />
-      </Router>
-    </ToastProvider>
+    <ErrorBoundary>
+      <ToastProvider>
+        <Router>
+          <AppRoutesTree />
+        </Router>
+      </ToastProvider>
+    </ErrorBoundary>
   );
 }
 

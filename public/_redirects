@@ -1,12 +1,9 @@
-# Legacy redirects (if migrating from old site)
-/old-page    /new-page    301
+# All redirect rules live here. Netlify reads this file before netlify.toml.
 
-# Force HTTPS
-http://undash-cop.com/*    https://undash-cop.com/:splat    301!
-
-# Handle www redirects (except sitemap)
-https://www.undash-cop.com/sitemap.xml    https://undash-cop.com/sitemap.xml    301!
+# Canonical domain
 https://www.undash-cop.com/*    https://undash-cop.com/:splat    301!
+http://www.undash-cop.com/*     https://undash-cop.com/:splat    301!
+http://undash-cop.com/*         https://undash-cop.com/:splat    301!
 
 # Do not strip trailing slashes here — conflicts with Netlify pretty_urls / SPA rewrites
 # and caused ERR_TOO_MANY_REDIRECTS on paths like /status.
@@ -14,16 +11,21 @@ https://www.undash-cop.com/*    https://undash-cop.com/:splat    301!
 # Live UDC infrastructure status (dedicated subdomain)
 /status    https://status.undash-cop.com/    302!
 
-# EUP Dashboard → EUP Suite 2.0 rebrand (legacy URLs)
-/products/eup-dashboard    /products/eup-suite-20    301!
-/products/eup-suite-2.0    /products/eup-suite-20    301!
-/blog/why-eup-dashboard-pairs-hr-operations-and-finance-signals-in-one-place    /blog/why-eup-suite-20-pairs-hr-operations-and-finance-signals-in-one-place    301!
-/case-studies/eup-dashboard-for-a-multi-branch-services-company-*    /case-studies/eup-suite-20-for-a-multi-branch-services-company-:splat    301!
-/resources/eup-dashboard-rollout-kit-*    /resources/eup-suite-20-rollout-kit-:splat    301!
+# Renamed products
+/products/eup-dashboard        /products/eup-suite-20     301!
+/products/eup-suite-2.0        /products/eup-suite-20     301!
+/products/undash-cop-studio    /products/undash-studio    301!
 
-# Error pages
-/404    /404.html    404
-/500    /500.html    500
+/blog/why-eup-dashboard-pairs-hr-operations-and-finance-signals-in-one-place    /blog/why-eup-suite-brings-work-sales-billing-and-hiring-into-one-workspace    301!
+/blog/undash-cop-studio-template-fleets-launch-slas-and-how-we-ship-professional-in-72-hours    /blog/undash-studio-from-prompt-to-live-site-for-indian-businesses    301!
+/case-studies/eup-dashboard-for-a-multi-branch-services-company    /case-studies/eup-suite-for-a-three-person-indian-pvt-ltd    301!
+/resources/eup-dashboard-rollout-kit    /resources/eup-suite-20-rollout-kit    301!
 
-# SPA fallback — must be last so real files (e.g. /fulllogo.png, /assets/*) are served first
-/*    /index.html    200
+# Legacy content URLs (generated at build)
+
+# Jobs published after the last build still load through the app
+/job/*      /app-shell.html    200
+/apply/*    /app-shell.html    200
+
+# Every known page is prerendered; anything else is a real 404
+/*    /404.html    404
