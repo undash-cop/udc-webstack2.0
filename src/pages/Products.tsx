@@ -6,29 +6,9 @@ import {
   Sparkles, ExternalLink, TrendingUp, Package,
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { slugify } from '../utils/slug.js';
-import companyData from '../data/companyData.js';
+import { aiProducts, hasFreeStart, products, productStatuses } from '../data/products.js';
 import { Reveal } from '../components/ui/Reveal';
 import ProductionStatus from '../components/ProductionStatus';
-import { AI_PRODUCTS, PRODUCT_CATEGORIES } from '../data/productMeta';
-
-interface Product {
-  id: string; name: string; tagline?: string; description: string;
-  logo: string; logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
-  features: string[]; benefits: string[];
-  category: string; link?: string; isAIPowered?: boolean;
-  isOpenSource?: boolean; productionStatus?: 'production' | 'stable' | 'evolving';
-  launchYear?: number;
-}
-
-interface CompanyProduct {
-  name: string; tagline?: string; description: string; photo: string;
-  logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
-  link?: string; features?: string[]; benefits?: string[];
-  launchDate?: string; industrySegment?: string;
-}
-
-const BETA_PRODUCTS = ['My Macros'];
 
 const FILTER_CATEGORIES = [
   { id: 'All', label: 'All Products' },
@@ -38,59 +18,23 @@ const FILTER_CATEGORIES = [
   { id: 'Open Source', label: 'Open Source' },
 ];
 
-function getFilterTag(name: string): string {
-  if (name === 'Metrics Billing Platform') return 'Open Source';
-  if (AI_PRODUCTS.includes(name)) return 'AI';
-  if (['EUP Suite 2.0', 'Serviso', 'YRB Services', 'Undash Studio', 'Fotralife'].includes(name)) return 'Business';
-  if (['Futuro Expenses'].includes(name)) return 'Finance';
-  return 'Business';
-}
-
-// Map each product to 3 concise capability bullets shown on the card
-const CAPABILITY_HIGHLIGHTS: Record<string, string[]> = {
-  'Fotralife': ['Bike rides, treks & outdoor events', 'Guides and planned itineraries', 'Community profiles & gear shop'],
-  'Game Of Coders': ['Real-time AI interview assistant', 'Stealth overlay — undetectable', 'Mac, Windows & Linux support'],
-  'Aurum Signal': ['20+ Indian language support', 'WhatsApp, email & social media', 'AI content generation & automation'],
-  'EUP Suite 2.0': ['Tasks, leads & hiring in one place', 'GST invoicing with HSN/SAC', 'AI daily brief & follow-ups'],
-  'Undash Studio': ['Chat-to-build AI website builder', 'Visual editor + live sandbox preview', 'One-click deploy or React export'],
-  'Serviso': ['Automated invoice generation', 'Multi-currency & tax support', 'Payment tracking & reminders'],
-  'Futuro Expenses': ['INR-first, GST-ready exports', 'RBI & DPDPA 2023 compliant', '50K+ active users, data in India'],
-  'YRB Services': ['Work order & job management', 'Technician scheduling & dispatch', 'Customer portal & mobile app'],
-  'RecruitAI': ['AI resume parsing', 'Ranked candidate shortlists', 'Interview scheduling'],
-  'My Macros': ['AI-driven nutrition tracking', 'Macro & micronutrient goals', 'Offline support & privacy-first'],
-  'Metrics Billing Platform': ['Multi-tenant usage-based billing', 'Razorpay + Cloudflare + RDS', 'Open source — clone & deploy'],
-};
+const firstLaunchYear = Math.min(
+  ...products.flatMap((p) => (p.launchDate ? [Number(p.launchDate.slice(0, 4))] : [])),
+);
+const yearsShipping = Math.max(1, new Date().getFullYear() - firstLaunchYear);
 
 const Products = () => {
   const [activeFilter, setActiveFilter] = useState('All');
 
-  const products: Product[] = companyData.products.map((p: CompanyProduct) => ({
-    id: slugify(p.name),
-    name: p.name,
-    tagline: p.tagline,
-    description: p.description,
-    logo: p.photo,
-    logoFrame: p.logoFrame,
-    logoTransparent: p.logoTransparent,
-    features: p.features || [],
-    benefits: p.benefits || [],
-    category: PRODUCT_CATEGORIES[p.name] || 'Software',
-    link: p.link,
-    isAIPowered: AI_PRODUCTS.includes(p.name),
-    isOpenSource: p.name === 'Metrics Billing Platform',
-    productionStatus: BETA_PRODUCTS.includes(p.name) ? 'evolving' : 'production',
-    launchYear: p.launchDate ? new Date(p.launchDate).getFullYear() : undefined,
-  }));
-
   const filtered = activeFilter === 'All'
     ? products
-    : products.filter(p => getFilterTag(p.name) === activeFilter);
+    : products.filter(p => p.filterTag === activeFilter);
 
   return (
     <div style={{ background: 'var(--c-bg)' }}>
       <SEOHead
         title="Products — Software, AI & Automation Solutions | Undash-cop"
-        description="11 production-ready products across HR, finance, recruitment, marketing automation, field services, and open-source billing. Built by Undash-cop."
+        description={`${products.length} products across company operations, finance, recruitment, marketing automation, field services, and open-source billing. Built by Undash-cop.`}
         canonicalUrl="https://undash-cop.com/products"
         keywords="products, software solutions, automation, AI products, billing platform, undash-cop"
       />
@@ -113,9 +57,8 @@ const Products = () => {
                   Our Products &amp; Solutions
                 </h1>
                 <p className="font-body text-lg leading-relaxed" style={{ color: 'var(--c-text-2)' }}>
-                  {products.length} production-ready systems across HR, finance, recruitment, field services,
-                  marketing automation, and open-source infrastructure. Each built with engineering maturity
-                  and deployed in production.
+                  {products.length} products across company operations, finance, recruitment, field services,
+                  marketing automation, fitness, and open-source infrastructure, from live systems to upcoming launches.
                 </p>
               </div>
 
@@ -123,8 +66,8 @@ const Products = () => {
               <div className="flex gap-8 flex-shrink-0">
                 {[
                   { value: `${products.length}`, label: 'Products' },
-                  { value: `${AI_PRODUCTS.length}`, label: 'AI-powered' },
-                  { value: '7+', label: 'Years shipping' },
+                  { value: `${aiProducts.length}`, label: 'AI-powered' },
+                  { value: `${yearsShipping}+`, label: 'Years shipping' },
                 ].map(({ value, label }) => (
                   <div key={label} className="text-center">
                     <p className="font-display font-bold text-2xl" style={{ color: 'var(--c-navy)' }}>{value}</p>
@@ -152,7 +95,7 @@ const Products = () => {
                     className="ml-1.5 font-semibold"
                     style={{ opacity: 0.65, fontSize: '0.7rem' }}
                   >
-                    ({id === 'All' ? products.length : products.filter(p => getFilterTag(p.name) === id).length})
+                    ({id === 'All' ? products.length : products.filter(p => p.filterTag === id).length})
                   </span>
                 </button>
               ))}
@@ -166,7 +109,7 @@ const Products = () => {
         <div className="container-custom">
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {filtered.map((product, index) => (
-              <Reveal key={product.id} delay={index * 0.04}>
+              <Reveal key={product.slug} delay={index * 0.04}>
                 <motion.div
                   className="bg-white rounded-xl overflow-hidden flex flex-col h-full group transition-all duration-200"
                   style={{ border: '1px solid var(--c-border)' }}
@@ -193,7 +136,7 @@ const Products = () => {
                         }
                       >
                         <img
-                          src={product.logo}
+                          src={product.photo}
                           alt={`${product.name} logo`}
                           className="w-full h-full object-contain"
                           loading="lazy"
@@ -206,7 +149,7 @@ const Products = () => {
                             {product.name}
                           </h3>
                           {/* Status badge */}
-                          <ProductionStatus status={product.productionStatus} showIcon={false} />
+                          <ProductionStatus status={product.productionStatus} label={productStatuses[product.status]} showIcon={false} />
                         </div>
                         {product.tagline && (
                           <p className="font-body text-xs mt-0.5 leading-snug" style={{ color: 'var(--c-text-3)' }}>
@@ -224,14 +167,14 @@ const Products = () => {
                           <Sparkles className="w-2.5 h-2.5" /> AI
                         </span>
                       )}
-                      {product.isOpenSource && (
-                        <span className="tag" style={{ background: '#F0FDF4', color: '#16A34A', border: '1px solid #BBF7D0' }}>
-                          Open Source
+                      {product.launchDate && (
+                        <span className="tag" style={{ background: 'var(--c-surface-2)', color: 'var(--c-text-3)' }}>
+                          Since {product.launchDate.slice(0, 4)}
                         </span>
                       )}
-                      {product.launchYear && (
+                      {product.plannedLaunchYear && (
                         <span className="tag" style={{ background: 'var(--c-surface-2)', color: 'var(--c-text-3)' }}>
-                          Since {product.launchYear}
+                          Coming {product.plannedLaunchYear}
                         </span>
                       )}
                     </div>
@@ -243,7 +186,7 @@ const Products = () => {
                       Key capabilities
                     </p>
                     <ul className="space-y-2">
-                      {(CAPABILITY_HIGHLIGHTS[product.name] || product.features.slice(0, 3)).map((cap, i) => (
+                      {product.highlights.map((cap, i) => (
                         <li key={i} className="flex items-start gap-2.5">
                           <CheckCircle
                             className="w-3.5 h-3.5 flex-shrink-0 mt-0.5"
@@ -263,7 +206,7 @@ const Products = () => {
                     style={{ borderTop: '1px solid var(--c-border)', background: 'var(--c-surface-2)' }}
                   >
                     <Link
-                      to={`/products/${product.id}`}
+                      to={`/products/${product.slug}`}
                       className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
                       style={{ background: 'var(--c-navy)', color: '#ffffff' }}
                       onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-navy-mid)'; }}
@@ -281,12 +224,12 @@ const Products = () => {
                         onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
                         onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
                       >
-                        {product.isOpenSource ? 'View on GitHub' : 'Try it free'}
+                        {product.isOpenSource ? 'View on GitHub' : hasFreeStart(product) ? 'Try it free' : 'Visit site'}
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     ) : (
                       <Link
-                        to={`/book-demo?queue=${product.id}`}
+                        to={`/book-demo?queue=${product.bookingQueue}`}
                         className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
                         style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)', background: 'white' }}
                         onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}

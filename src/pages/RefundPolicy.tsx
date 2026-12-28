@@ -6,7 +6,7 @@ const RefundPolicy = () => {
   return (
     <LegalPage
       title="Refund Policy"
-      lastUpdated="March 28, 2026"
+      lastUpdated="December 28, 2026"
       canonicalPath="/refund-policy"
       seoDescription="Refund and cancellation policy for Undash-cop products and subscriptions."
     >
@@ -15,7 +15,7 @@ const RefundPolicy = () => {
               Our refund policy outlines the terms and conditions for refunds, cancellations, and returns of our services and products.
             </p>
             <div className="mt-6 text-sm text-neutral-500">
-              Last updated: March 28, 2026
+              Last updated: December 28, 2026
             </div>
                     {/* Introduction */}
               <section className="bg-neutral-50 rounded-lg p-6">
@@ -187,6 +187,9 @@ const RefundPolicy = () => {
                       <li>Credit card refunds: 5-10 business days</li>
                       <li>Bank transfer refunds: 7-14 business days</li>
                       <li>PayPal refunds: 3-5 business days</li>
+                      <li>Razorpay refunds: 5-7 business days</li>
+                      <li>PayU Money refunds: 5-7 business days</li>
+                      <li>Google Pay for Business refunds: 3-5 business days</li>
                       <li>Check refunds: 14-21 business days</li>
                     </ul>
                   </div>
@@ -266,6 +269,33 @@ const RefundPolicy = () => {
                         <li>Processing time: 3-5 business days</li>
                         <li>Instant if PayPal balance available</li>
                         <li>May require bank transfer if insufficient balance</li>
+                      </ul>
+                    </div>
+                    <div className="bg-neutral-50 rounded-lg p-4">
+                      <h3 className="text-lg font-medium text-neutral-900 mb-3">Razorpay</h3>
+                      <ul className="list-disc list-inside space-y-1 text-neutral-700 text-sm">
+                        <li>Refunds processed to the original payment method</li>
+                        <li>Processing time: 5-7 business days</li>
+                        <li>Covers cards, UPI, net banking, and wallets</li>
+                        <li>Contact your bank if not received within 10 days</li>
+                      </ul>
+                    </div>
+                    <div className="bg-neutral-50 rounded-lg p-4">
+                      <h3 className="text-lg font-medium text-neutral-900 mb-3">PayU Money</h3>
+                      <ul className="list-disc list-inside space-y-1 text-neutral-700 text-sm">
+                        <li>Refunds processed to the original payment method</li>
+                        <li>Processing time: 5-7 business days</li>
+                        <li>Covers cards, UPI, net banking, and wallets</li>
+                        <li>Contact your bank if not received within 10 days</li>
+                      </ul>
+                    </div>
+                    <div className="bg-neutral-50 rounded-lg p-4">
+                      <h3 className="text-lg font-medium text-neutral-900 mb-3">Google Pay for Business</h3>
+                      <ul className="list-disc list-inside space-y-1 text-neutral-700 text-sm">
+                        <li>UPI refunds sent to the original bank account</li>
+                        <li>Processing time: 3-5 business days</li>
+                        <li>The refund appears in your Google Pay history</li>
+                        <li>Contact your bank if not received within 7 days</li>
                       </ul>
                     </div>
                     <div className="bg-neutral-50 rounded-lg p-4">

@@ -12,14 +12,14 @@ http://undash-cop.com/*         https://undash-cop.com/:splat    301!
 /status    https://status.undash-cop.com/    302!
 
 # Renamed products
-/products/eup-dashboard        /products/eup-suite-20     301!
-/products/eup-suite-2.0        /products/eup-suite-20     301!
+/products/eup-dashboard        /products/eup-suite-30     301!
+/products/eup-suite-2.0        /products/eup-suite-30     301!
 /products/undash-cop-studio    /products/undash-studio    301!
 
 /blog/why-eup-dashboard-pairs-hr-operations-and-finance-signals-in-one-place    /blog/why-eup-suite-brings-work-sales-billing-and-hiring-into-one-workspace    301!
 /blog/undash-cop-studio-template-fleets-launch-slas-and-how-we-ship-professional-in-72-hours    /blog/undash-studio-from-prompt-to-live-site-for-indian-businesses    301!
 /case-studies/eup-dashboard-for-a-multi-branch-services-company    /case-studies/eup-suite-for-a-three-person-indian-pvt-ltd    301!
-/resources/eup-dashboard-rollout-kit    /resources/eup-suite-20-rollout-kit    301!
+/resources/eup-dashboard-rollout-kit    /resources/eup-suite-30-rollout-kit    301!
 
 # Legacy content URLs (generated at build)
 

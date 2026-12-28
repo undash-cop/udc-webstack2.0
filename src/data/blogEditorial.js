@@ -68,8 +68,8 @@ export const editorialPosts = [
     sources: [{ name: 'AWS summary of the DynamoDB service disruption', url: 'https://aws.amazon.com/message/101925/' }],
   }),
   product({
-    name: 'EUP Suite 2.0',
-    slug: 'eup-suite-20',
+    name: 'EUP Suite 3.0',
+    slug: 'eup-suite-30',
     title: 'EUP Suite: designing GST invoices your accountant can use',
     legacyTitle: 'EUP Suite 2.0: designing payroll runs that finance can audit',
     excerpt: 'Why consistent invoice series, clear tax breakdowns, and clean exports matter more to a small startup than another dashboard widget.',
@@ -203,12 +203,12 @@ export const editorialPosts = [
         items: [
           'Use chat generation for the initial structure and any major redesign',
           'Handle copy tweaks, colors, and section edits in the visual editor at no credit cost',
-          'Save specs so a client’s approved direction can be reused',
+          'Budget credits for publishing or exporting once the client approves',
         ],
       },
       {
         heading: 'Handing the site over',
-        body: 'Teams can publish on Undash hosting in one click or export React and Tailwind to GitHub. That choice keeps the client in control of where the site lives after launch.',
+        body: 'Teams can publish on Undash hosting in one click or export static HTML as a ZIP or to GitHub. That choice keeps the client in control of where the site lives after launch.',
       },
     ],
     link: { name: 'Open builder', url: 'https://studio.undash-cop.com' },
@@ -232,7 +232,7 @@ export const editorialPosts = [
     name: 'Futuro Expenses',
     slug: 'futuro-expenses',
     title: 'Futuro Expenses: getting your records ready before tax season',
-    excerpt: 'A year-end routine for budgets, categories, and GST-ready exports in Futuro Expenses.',
+    excerpt: 'A year-end routine for budgets, categories, and tax planning in Futuro Expenses.',
     image: 'photo-1554224155-8d04cb21cd6c',
     intro: 'Tax season is easier when the cleanup happens a little at a time. December is a good moment to tidy a year of spending before filing deadlines arrive.',
     sections: [
@@ -240,13 +240,13 @@ export const editorialPosts = [
         heading: 'A year-end checklist',
         items: [
           'Review AI-suggested categories and correct any that drifted',
-          'Check that UPI and other local payments are all captured',
-          'Generate a trial GST-ready export and share it with your accountant early',
+          'Import any missing bank statements',
+          'Generate a tax report and share it with your accountant early',
         ],
       },
       {
-        heading: 'Privacy stays in place',
-        body: 'Futuro Expenses stores data in India with encryption and does not share it with third parties, so organizing your finances does not mean giving them away.',
+        heading: 'Plan the year ahead',
+        body: 'Use the cleaned-up records to set next year’s budgets and check how your investments fit your tax plan.',
       },
     ],
     link: { name: 'Futuro product site', url: 'https://futuro.undash-cop.com' },
@@ -273,9 +273,9 @@ export const editorialPosts = [
     name: 'RecruitAI',
     slug: 'recruitai',
     title: 'RecruitAI: measuring whether automated screening is actually fair',
-    excerpt: 'The signals recruitment consultancies should track when AI helps source, screen, and rank candidates.',
+    excerpt: 'The signals hiring teams should track when AI helps parse resumes, screen applicants, and rank candidates.',
     image: 'photo-1521737711867-e3b97375f902',
-    intro: 'Automating most of a recruitment pipeline raises the stakes on measurement. RecruitAI gives consultancies the reporting to see how candidates move through each stage.',
+    intro: 'Automating most of a recruitment pipeline raises the stakes on measurement. RecruitAI gives hiring teams the reporting to see how candidates move through each stage.',
     sections: [
       {
         heading: 'Signals worth reviewing every month',
@@ -458,7 +458,7 @@ export const editorialPosts = [
     name: 'Game Of Coders',
     slug: 'game-of-coders',
     title: 'Game Of Coders: keeping real-time transcription responsive on desktop',
-    excerpt: 'The engineering choices behind low-latency audio capture and transcription across Mac, Windows, and Linux.',
+    excerpt: 'The engineering choices behind low-latency audio capture and transcription on Mac, Windows, and Linux.',
     image: 'photo-1504639725590-34d0984388bd',
     intro: 'Real-time assistance only helps if it arrives while the conversation is still happening. Game Of Coders is designed around tight latency budgets on everyday laptops.',
     sections: [
@@ -483,8 +483,8 @@ export const editorialPosts = [
 export const midYearProductPosts = [
   {
     ...product({
-      name: 'EUP Suite 2.0',
-      slug: 'eup-suite-20',
+      name: 'EUP Suite 3.0',
+      slug: 'eup-suite-30',
       title: 'EUP Suite: a lean hiring pipeline for a two or three person team',
       legacyTitle: 'EUP Suite 2.0: from job opening to first day without re-entering data',
       excerpt: 'How EUP Suite’s built-in applicant tracking keeps hiring organized without enterprise overhead.',
@@ -509,7 +509,7 @@ export const midYearProductPosts = [
       name: 'RecruitAI',
       slug: 'recruitai',
       title: 'RecruitAI: cutting the back-and-forth out of interview scheduling',
-      excerpt: 'Why scheduling automation is one of the quickest ways to shorten time-to-hire for busy consultancies.',
+      excerpt: 'Why scheduling automation is one of the quickest ways to shorten time-to-hire for busy hiring teams.',
       image: 'photo-1517048676732-d65bc937f952',
       intro: 'Once a candidate is shortlisted, days can disappear into emails about availability. RecruitAI automates interview scheduling and coordination so momentum is not lost.',
       sections: [
@@ -530,15 +530,16 @@ export const midYearProductPosts = [
     ...product({
       name: 'Undash Studio',
       slug: 'undash-studio',
-      title: 'Why Undash Studio lets you export your React and Tailwind code',
+      title: 'Why Undash Studio lets you export your website code',
+      legacyTitle: 'Why Undash Studio lets you export your React and Tailwind code',
       excerpt: 'Owning the generated code means a site built with AI can keep growing after it leaves the builder.',
       image: 'photo-1461749280684-dccba630e2f6',
-      intro: 'Website builders often make it hard to leave. Undash Studio is built so the site you create can be exported as React and Tailwind and pushed to GitHub at any time.',
+      intro: 'Website builders often make it hard to leave. Undash Studio is built so the site you create can be exported as static HTML in a ZIP or pushed to GitHub.',
       sections: [
         {
           heading: 'What ownership gives you',
           items: [
-            'Developers can extend the site in a familiar stack',
+            'Developers can extend the exported HTML with standard web tools',
             'Clients keep their work if they change hosts',
             'Every generation is responsive by default',
           ],

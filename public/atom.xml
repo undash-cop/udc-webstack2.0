@@ -5,7 +5,7 @@
   <link href="https://undash-cop.com/blog" rel="alternate" type="text/html" />
   <link href="https://undash-cop.com/atom.xml" rel="self" type="application/atom+xml" />
   <id>https://undash-cop.com/blog#feed</id>
-  <updated>2026-12-28T10:33:56.131Z</updated>
+  <updated>2026-12-28T12:14:28.283Z</updated>
   <icon>https://undash-cop.com/logo-64.webp</icon>
 
   <entry>
@@ -14,7 +14,7 @@
     <id>https://undash-cop.com/blog/futuro-expenses-getting-your-records-ready-before-tax-season</id>
     <published>2026-12-11T00:00:00.000Z</published>
     <updated>2026-12-11T00:00:00.000Z</updated>
-    <summary type="text">A year-end routine for budgets, categories, and GST-ready exports in Futuro Expenses.</summary>
+    <summary type="text">A year-end routine for budgets, categories, and tax planning in Futuro Expenses.</summary>
   </entry>
 
   <entry>
@@ -54,9 +54,9 @@
   </entry>
 
   <entry>
-    <title>Why Undash Studio lets you export your React and Tailwind code</title>
-    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/why-undash-studio-lets-you-export-your-react-and-tailwind-code" />
-    <id>https://undash-cop.com/blog/why-undash-studio-lets-you-export-your-react-and-tailwind-code</id>
+    <title>Why Undash Studio lets you export your website code</title>
+    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/why-undash-studio-lets-you-export-your-website-code" />
+    <id>https://undash-cop.com/blog/why-undash-studio-lets-you-export-your-website-code</id>
     <published>2026-07-02T00:00:00.000Z</published>
     <updated>2026-07-02T00:00:00.000Z</updated>
     <summary type="text">Owning the generated code means a site built with AI can keep growing after it leaves the builder.</summary>
@@ -68,7 +68,7 @@
     <id>https://undash-cop.com/blog/recruitai-cutting-the-back-and-forth-out-of-interview-scheduling</id>
     <published>2026-05-14T00:00:00.000Z</published>
     <updated>2026-05-14T00:00:00.000Z</updated>
-    <summary type="text">Why scheduling automation is one of the quickest ways to shorten time-to-hire for busy consultancies.</summary>
+    <summary type="text">Why scheduling automation is one of the quickest ways to shorten time-to-hire for busy hiring teams.</summary>
   </entry>
 
   <entry>
@@ -126,9 +126,9 @@
   </entry>
 
   <entry>
-    <title>RecruitAI: automating sourcing to scheduling while keeping recruiter judgment central</title>
-    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/recruitai-automating-sourcing-to-scheduling-while-keeping-recruiter-judgment-central" />
-    <id>https://undash-cop.com/blog/recruitai-automating-sourcing-to-scheduling-while-keeping-recruiter-judgment-central</id>
+    <title>RecruitAI: from resume parsing to interview scheduling with recruiters in charge</title>
+    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/recruitai-from-resume-parsing-to-interview-scheduling-with-recruiters-in-charge" />
+    <id>https://undash-cop.com/blog/recruitai-from-resume-parsing-to-interview-scheduling-with-recruiters-in-charge</id>
     <published>2024-10-15T00:00:00.000Z</published>
     <updated>2024-10-15T00:00:00.000Z</updated>
     <summary type="text">Where we use ranked matching and workflow automation in production—and where we insist humans stay in the loop for hiring decisions.</summary>
@@ -144,12 +144,12 @@
   </entry>
 
   <entry>
-    <title>Futuro Expenses: INR-first ledger design for India’s compliance reality</title>
-    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/futuro-expenses-inr-first-ledger-design-for-indias-compliance-reality" />
-    <id>https://undash-cop.com/blog/futuro-expenses-inr-first-ledger-design-for-indias-compliance-reality</id>
+    <title>Futuro Expenses: INR-first personal finance for India</title>
+    <link rel="alternate" type="text/html" href="https://undash-cop.com/blog/futuro-expenses-inr-first-personal-finance-for-india" />
+    <id>https://undash-cop.com/blog/futuro-expenses-inr-first-personal-finance-for-india</id>
     <published>2024-05-07T00:00:00.000Z</published>
     <updated>2024-05-07T00:00:00.000Z</updated>
-    <summary type="text">How we scoped GST-ready exports, data residency posture, and day-to-day budgeting flows for tens of thousands of active users.</summary>
+    <summary type="text">How we approached expense tracking, budgeting, and tax planning for people managing their money in rupees.</summary>
   </entry>
 
   <entry>

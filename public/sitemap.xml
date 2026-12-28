@@ -97,37 +97,7 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/products/fotralife</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://undash-cop.com/products/game-of-coders</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://undash-cop.com/products/aurum-signal</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://undash-cop.com/products/eup-suite-20</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://undash-cop.com/products/undash-studio</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://undash-cop.com/products/serviso</loc>
+    <loc>https://undash-cop.com/products/eup-suite-30</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -139,13 +109,61 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/products/yrb-services</loc>
+    <loc>https://undash-cop.com/products/undash-studio</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/products/game-of-coders</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/products/fotralife</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/products/aurum-signal</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://undash-cop.com/products/recruitai</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/products/yrb-services</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/products/serviso</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/products/eup-virtual-office</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/products/tetherfit</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://undash-cop.com/products/advisorflow</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -265,7 +283,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/why-undash-studio-lets-you-export-your-react-and-tailwind-code</loc>
+    <loc>https://undash-cop.com/blog/why-undash-studio-lets-you-export-your-website-code</loc>
     <lastmod>2026-07-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -343,7 +361,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/recruitai-automating-sourcing-to-scheduling-while-keeping-recruiter-judgment-central</loc>
+    <loc>https://undash-cop.com/blog/recruitai-from-resume-parsing-to-interview-scheduling-with-recruiters-in-charge</loc>
     <lastmod>2024-10-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -367,7 +385,7 @@
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/blog/futuro-expenses-inr-first-ledger-design-for-indias-compliance-reality</loc>
+    <loc>https://undash-cop.com/blog/futuro-expenses-inr-first-personal-finance-for-india</loc>
     <lastmod>2024-05-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -445,7 +463,7 @@
     <priority>0.72</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/case-studies/recruitai-pipeline-for-a-hiring-consultancy</loc>
+    <loc>https://undash-cop.com/case-studies/recruitai-pipeline-for-a-growing-indian-hiring-team</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.72</priority>
@@ -601,19 +619,19 @@
     <priority>0.62</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/eup-suite-20-rollout-kit</loc>
+    <loc>https://undash-cop.com/resources/eup-suite-30-rollout-kit</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/futuro-expenses-gst-export-reference</loc>
+    <loc>https://undash-cop.com/resources/futuro-expenses-budgeting-and-tax-reference</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://undash-cop.com/resources/recruitai-workflow-patterns-for-consultancies</loc>
+    <loc>https://undash-cop.com/resources/recruitai-workflow-patterns-for-hiring-teams</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>

@@ -23,8 +23,8 @@ const PrivacyPolicy = () => {
                   or interact with us in any way.
                 </p>
                 <p className="text-neutral-700 leading-relaxed">
-                  This policy complies with the General Data Protection Regulation (GDPR), California Consumer Privacy Act (CCPA), 
-                  and other applicable privacy laws. By using our services, you consent to the data practices described in this policy.
+                  This policy complies with India's Digital Personal Data Protection Act, 2023 (DPDPA) and Information Technology Act, 2000, 
+                  the General Data Protection Regulation (GDPR), the California Consumer Privacy Act (CCPA), and other applicable privacy laws. By using our services, you consent to the data practices described in this policy.
                 </p>
               </section>
 
@@ -39,7 +39,7 @@ const PrivacyPolicy = () => {
                     <h3 className="text-lg font-medium text-neutral-900 mb-3">Personal Information</h3>
                     <p className="text-neutral-700 mb-3">We may collect the following types of personal information:</p>
                     <ul className="list-disc list-inside space-y-2 text-neutral-700 ml-4">
-                      <li><strong>Identity Data:</strong> Name, title, date of birth, gender</li>
+                      <li><strong>Identity Data:</strong> Name and title</li>
                       <li><strong>Contact Data:</strong> Email address, telephone numbers, postal address</li>
                       <li><strong>Professional Data:</strong> Job title, company name, industry, work experience</li>
                       <li><strong>Financial Data:</strong> Payment card details, billing address (processed securely through third-party providers)</li>
@@ -218,7 +218,7 @@ const PrivacyPolicy = () => {
                 </h2>
                 <div className="space-y-4">
                   <p className="text-neutral-700">
-                    We implement comprehensive security measures to protect your personal information:
+                    Your personal information is encrypted in transit and at rest, and protected with reasonable security safeguards in line with Indian law, including the Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000. We implement comprehensive security measures to protect your personal information:
                   </p>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>

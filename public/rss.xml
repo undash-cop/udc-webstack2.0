@@ -5,7 +5,7 @@
     <link>https://undash-cop.com/blog</link>
     <description>Engineering, security, and reliability insights from Undash-cop Private Limited.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 10:33:56 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:14:28 GMT</lastBuildDate>
     <atom:link href="https://undash-cop.com/rss.xml" rel="self" type="application/rss+xml" />
     <atom:link href="https://undash-cop.com/atom.xml" rel="alternate" type="application/atom+xml" title="Atom feed" />
     <image>
@@ -19,7 +19,7 @@
       <link>https://undash-cop.com/blog/futuro-expenses-getting-your-records-ready-before-tax-season</link>
       <guid isPermaLink="true">https://undash-cop.com/blog/futuro-expenses-getting-your-records-ready-before-tax-season</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-      <description>A year-end routine for budgets, categories, and GST-ready exports in Futuro Expenses.</description>
+      <description>A year-end routine for budgets, categories, and tax planning in Futuro Expenses.</description>
     </item>
 
     <item>
@@ -55,9 +55,9 @@
     </item>
 
     <item>
-      <title>Why Undash Studio lets you export your React and Tailwind code</title>
-      <link>https://undash-cop.com/blog/why-undash-studio-lets-you-export-your-react-and-tailwind-code</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/why-undash-studio-lets-you-export-your-react-and-tailwind-code</guid>
+      <title>Why Undash Studio lets you export your website code</title>
+      <link>https://undash-cop.com/blog/why-undash-studio-lets-you-export-your-website-code</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/why-undash-studio-lets-you-export-your-website-code</guid>
       <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
       <description>Owning the generated code means a site built with AI can keep growing after it leaves the builder.</description>
     </item>
@@ -67,7 +67,7 @@
       <link>https://undash-cop.com/blog/recruitai-cutting-the-back-and-forth-out-of-interview-scheduling</link>
       <guid isPermaLink="true">https://undash-cop.com/blog/recruitai-cutting-the-back-and-forth-out-of-interview-scheduling</guid>
       <pubDate>Thu, 14 May 2026 00:00:00 GMT</pubDate>
-      <description>Why scheduling automation is one of the quickest ways to shorten time-to-hire for busy consultancies.</description>
+      <description>Why scheduling automation is one of the quickest ways to shorten time-to-hire for busy hiring teams.</description>
     </item>
 
     <item>
@@ -119,9 +119,9 @@
     </item>
 
     <item>
-      <title>RecruitAI: automating sourcing to scheduling while keeping recruiter judgment central</title>
-      <link>https://undash-cop.com/blog/recruitai-automating-sourcing-to-scheduling-while-keeping-recruiter-judgment-central</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/recruitai-automating-sourcing-to-scheduling-while-keeping-recruiter-judgment-central</guid>
+      <title>RecruitAI: from resume parsing to interview scheduling with recruiters in charge</title>
+      <link>https://undash-cop.com/blog/recruitai-from-resume-parsing-to-interview-scheduling-with-recruiters-in-charge</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/recruitai-from-resume-parsing-to-interview-scheduling-with-recruiters-in-charge</guid>
       <pubDate>Tue, 15 Oct 2024 00:00:00 GMT</pubDate>
       <description>Where we use ranked matching and workflow automation in production—and where we insist humans stay in the loop for hiring decisions.</description>
     </item>
@@ -135,11 +135,11 @@
     </item>
 
     <item>
-      <title>Futuro Expenses: INR-first ledger design for India’s compliance reality</title>
-      <link>https://undash-cop.com/blog/futuro-expenses-inr-first-ledger-design-for-indias-compliance-reality</link>
-      <guid isPermaLink="true">https://undash-cop.com/blog/futuro-expenses-inr-first-ledger-design-for-indias-compliance-reality</guid>
+      <title>Futuro Expenses: INR-first personal finance for India</title>
+      <link>https://undash-cop.com/blog/futuro-expenses-inr-first-personal-finance-for-india</link>
+      <guid isPermaLink="true">https://undash-cop.com/blog/futuro-expenses-inr-first-personal-finance-for-india</guid>
       <pubDate>Tue, 07 May 2024 00:00:00 GMT</pubDate>
-      <description>How we scoped GST-ready exports, data residency posture, and day-to-day budgeting flows for tens of thousands of active users.</description>
+      <description>How we approached expense tracking, budgeting, and tax planning for people managing their money in rupees.</description>
     </item>
 
     <item>

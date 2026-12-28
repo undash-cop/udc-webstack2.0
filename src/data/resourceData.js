@@ -53,35 +53,38 @@ const resourceThemes = [
     ]
   },
   {
-    title: 'EUP Suite 2.0 rollout kit',
+    title: 'EUP Suite 3.0 rollout kit',
+    legacyTitle: 'EUP Suite 2.0 rollout kit',
     type: 'Playbook',
     category: 'Product',
     description:
       'A setup checklist for moving a small Indian Private Limited team onto EUP Suite: company profile, projects, GST invoicing, and a weekly routine.',
-    tags: ['EUP Suite 2.0', 'GST', 'Startups', 'Undash-cop'],
+    tags: ['EUP Suite 3.0', 'GST', 'Startups', 'Undash-cop'],
     sources: [
-      { name: 'EUP Suite 2.0 product', url: 'https://undash-cop.com/products/eup-suite-20' },
+      { name: 'EUP Suite 3.0 product', url: 'https://undash-cop.com/products/eup-suite-30' },
       { name: 'Live product', url: 'https://eup.undash-cop.com' }
     ]
   },
   {
-    title: 'Futuro Expenses GST & export reference',
+    title: 'Futuro Expenses budgeting and tax reference',
+    legacyTitle: 'Futuro Expenses GST & export reference',
     type: 'Technical Guide',
     category: 'Product',
     description:
-      'Field guide to INR ledgers, GST-ready exports, and privacy posture for our India-first personal finance app—aligned with how Futuro ships reports.',
-    tags: ['Futuro Expenses', 'GST', 'India', 'Compliance'],
+      'A routine for tracking spending, setting budgets, and preparing tax reports in Futuro Expenses.',
+    tags: ['Futuro Expenses', 'Budgeting', 'Tax', 'India'],
     sources: [
       { name: 'Futuro Expenses product', url: 'https://undash-cop.com/products/futuro-expenses' },
       { name: 'Futuro site', url: 'https://futuro.undash-cop.com' }
     ]
   },
   {
-    title: 'RecruitAI workflow patterns for consultancies',
+    title: 'RecruitAI workflow patterns for hiring teams',
+    legacyTitle: 'RecruitAI workflow patterns for consultancies',
     type: 'Guide',
     category: 'Product',
     description:
-      'Sourcing, screening, and scheduling patterns we implement in RecruitAI—with emphasis on auditable automation and consultant ownership.',
+      'Resume parsing, candidate ranking, and interview scheduling patterns for RecruitAI, with your hiring team in charge of every decision.',
     tags: ['RecruitAI', 'Hiring', 'Automation', 'ATS'],
     sources: [
       { name: 'RecruitAI product', url: 'https://undash-cop.com/products/recruitai' },

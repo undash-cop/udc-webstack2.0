@@ -1,12 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import companyData from './src/data/companyData.js';
+import { products } from './src/data/products.js';
 import { blogData } from './src/data/blogData.js';
 import { caseStudiesData } from './src/data/caseStudiesData.js';
 import { resourceData } from './src/data/resourceData.js';
 import { fetchJobsForBuild } from './scripts/fetch-jobs.mjs';
-import { slugify } from './src/utils/slug.js';
 import { CONTENT_AS_OF } from './src/utils/contentClock.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -47,8 +46,8 @@ const staticPages = [
   makeUrl(`${baseUrl}/cookies`, currentDate, 'yearly', 0.3)
 ];
 
-const productPages = (companyData.products || []).map((product) =>
-  makeUrl(`${baseUrl}/products/${slugify(product.name)}`, currentDate, 'weekly', 0.8)
+const productPages = products.map((product) =>
+  makeUrl(`${baseUrl}/products/${product.slug}`, currentDate, 'weekly', 0.8)
 );
 
 const blogPages = blogData.map((post) =>

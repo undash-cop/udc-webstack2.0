@@ -238,29 +238,30 @@ function appendProductSpotlightPosts(rows, slugUsed) {
         </ul>
         <h2>How we ship it</h2>
         <p>We prioritize reliable records first: accurate totals, consistent invoice series, and exports an accountant can use. AI assists add a daily brief and help with follow-ups on top of that.</p>
-        <p><a href="/products/eup-suite-20">Explore EUP Suite 2.0 on our products page →</a></p>
+        <p><a href="/products/eup-suite-30">Explore EUP Suite 3.0 on our products page →</a></p>
       `,
       sources: [
-        { name: 'EUP Suite 2.0 — Undash-cop', url: `${SITE}/products/eup-suite-20` },
+        { name: 'EUP Suite 3.0 — Undash-cop', url: `${SITE}/products/eup-suite-30` },
         { name: 'EUP product site', url: 'https://eup.undash-cop.com' }
       ]
     },
     {
-      title: 'Futuro Expenses: INR-first ledger design for India’s compliance reality',
+      title: 'Futuro Expenses: INR-first personal finance for India',
+      legacyTitle: 'Futuro Expenses: INR-first ledger design for India’s compliance reality',
       publishedDate: '2024-05-07',
       excerpt:
-        'How we scoped GST-ready exports, data residency posture, and day-to-day budgeting flows for tens of thousands of active users.',
+        'How we approached expense tracking, budgeting, and tax planning for people managing their money in rupees.',
       image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&h=400&fit=crop&auto=format',
       featured: false,
       html: `
-        <p>Futuro Expenses is deliberately narrow: help people capture spend, reconcile categories, and export what accountants need—without pretending to replace your bank.</p>
-        <h2>Design constraints that matter here</h2>
-        <p>GST wording, INR rounding, UPI quirks, and DPDPA expectations change how CSVs and reports must behave. Export formats are contracts; we treat breaking changes like API migrations.</p>
-        <h2>What shipped first</h2>
+        <p>Futuro Expenses helps people capture spending, follow budgets and investments, and prepare for tax season from one dashboard.</p>
+        <h2>Designed around Indian finances</h2>
+        <p>INR-first tracking and Indian tax reports shape how transactions and exports behave, so the numbers match how users actually manage money.</p>
+        <h2>What we focused on</h2>
         <ul>
-          <li>Fast capture flows with offline-tolerant syncing</li>
-          <li>Category hygiene that survives real-world receipts</li>
-          <li>Reports finance teams could drop into audits without rewriting</li>
+          <li>Quick expense capture on web and mobile</li>
+          <li>Bank statement import with AI-assisted categorization</li>
+          <li>Excel and PDF exports that are easy to share with an accountant</li>
         </ul>
         <p><a href="/products/futuro-expenses">See Futuro Expenses positioning and features →</a></p>
       `,
@@ -270,22 +271,26 @@ function appendProductSpotlightPosts(rows, slugUsed) {
       ]
     },
     {
-      title: 'RecruitAI: automating sourcing to scheduling while keeping recruiter judgment central',
+      title: 'RecruitAI: from resume parsing to interview scheduling with recruiters in charge',
+      legacyTitle: 'RecruitAI: automating sourcing to scheduling while keeping recruiter judgment central',
       publishedDate: '2024-10-15',
       excerpt:
         'Where we use ranked matching and workflow automation in production—and where we insist humans stay in the loop for hiring decisions.',
       image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&h=400&fit=crop&auto=format',
       featured: true,
       html: `
-        <p>RecruitAI targets consultancies drowning in repeatable hiring volume. Automation handles the mechanical steps; recruiters keep ownership of fit calls and escalation paths.</p>
+        <p>RecruitAI helps Indian hiring teams handle a steady flow of applications. AI takes care of the repetitive steps, and recruiters and hiring managers make the hiring decisions.</p>
         <h2>What automation actually covers</h2>
         <ul>
-          <li>Pooling, deduplication, and lightweight screening rationales candidates can inspect</li>
-          <li>Scheduling coordination with calendar-aware fallbacks</li>
-          <li>Dashboards hiring managers glance at weekly instead of living inside email</li>
+          <li>Resume parsing that pulls contact details, skills, and experience from PDF, DOCX, and TXT files</li>
+          <li>Candidate ranking against the requirements in your job description</li>
+          <li>Interview coordination with calendar sync and reminders</li>
+          <li>Analytics and reporting that show how the pipeline is moving</li>
         </ul>
-        <h2>Guardrails we refuse to shortcut</h2>
-        <p>Explainable ranking outputs, immutable audit snippets for disputed decisions, and feature flags tied to staffing—not marketing launches.</p>
+        <h2>Built for hiring in India</h2>
+        <p>RecruitAI connects with Indian job boards such as Naukri and Indeed, offers an AI hiring assistant with Hindi support, and bills in INR with GST invoices.</p>
+        <h2>Keeping people in charge</h2>
+        <p>Rankings give your team a strong starting point. Recruiters review each shortlist, and the final decision stays with them.</p>
         <p><a href="/products/recruitai">Read more about RecruitAI →</a></p>
       `,
       sources: [
@@ -306,7 +311,7 @@ function appendProductSpotlightPosts(rows, slugUsed) {
         <ul>
           <li>Cross-platform capture paths with explicit user consent surfaces</li>
           <li>Latency budgets that assume mid-tier laptops, not lab hardware</li>
-          <li>Offline-first degradation where cloud assist is unavailable</li>
+          <li>Clear fallbacks when the connection to cloud AI drops</li>
         </ul>
         <p><a href="/products/game-of-coders">Game Of Coders product overview →</a></p>
       `,
@@ -369,7 +374,7 @@ function appendProductSpotlightPosts(rows, slugUsed) {
       image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=400&fit=crop&auto=format',
       featured: true,
       html: `
-        <p>Undash Studio is India's AI-first website builder: describe what you want in chat, preview in a live sandbox, refine visually without burning credits, then deploy on Undash hosting or export React + Tailwind.</p>
+        <p>Undash Studio is India's AI-first website builder: describe what you want in chat, preview in a live sandbox, refine visually without burning credits, then deploy on Undash hosting or export static HTML.</p>
         <h2>The workflow we ship</h2>
         <ul>
           <li><strong>Describe</strong> — tell the AI what you are building: portfolio, SaaS landing page, or storefront</li>

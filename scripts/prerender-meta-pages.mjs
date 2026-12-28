@@ -6,12 +6,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import companyData from '../src/data/companyData.js';
+import { legacyProductSlugs, products } from '../src/data/products.js';
 import { blogData, legacyBlogSlugs } from '../src/data/blogData.js';
 import { caseStudiesData, legacyCaseStudySlugs } from '../src/data/caseStudiesData.js';
 import { resourceData, legacyResourceSlugs } from '../src/data/resourceData.js';
 import jobOpeningsData from '../src/data/jobOpeningsData.js';
-import { slugify } from '../src/utils/slug.js';
 import { fetchJobsForBuild } from './fetch-jobs.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -45,19 +44,19 @@ const STATIC_PAGES = [
     path: '/ai',
     title: 'AI Capabilities | Undash-cop',
     description:
-      'Undash-cop uses AI in production across recruitment, interviews, multilingual communication, and health tracking. Real AI, real outcomes.',
+      'Undash-cop builds AI into products for company operations, recruitment, website building, interviews, and multilingual communication.',
   },
   {
     path: '/products',
     title: 'Products | Undash-cop',
     description:
-      '11 production-ready products across HR, finance, recruitment, marketing automation, field services, and open-source billing.',
+      `${products.length} products across company operations, finance, recruitment, marketing automation, field services, and open-source billing.`,
   },
   {
     path: '/about',
     title: 'About Undash-cop',
     description:
-      'Long-term technology partner for software, cloud, and AI. Official partners with NxtGen Partnerships and Anthropic Claude Networks.',
+      'Enterprise software, cloud, and AI partner. Official partner of NxtGen Speedcloud and the Anthropic Claude Partner Network, trusted by growing businesses.',
   },
   {
     path: '/contact',
@@ -112,7 +111,7 @@ const STATIC_PAGES = [
   {
     path: '/cookies',
     title: 'Cookie Policy | Undash-cop',
-    description: 'Cookie and similar technologies used on undash-cop.com, including analytics and preference storage.',
+    description: 'Cookie and similar technologies used on undash-cop.com, including analytics cookies and essential browser storage.',
   },
 ];
 
@@ -247,6 +246,7 @@ function writeRedirects() {
     }
     for (const item of items) rules.push(`${prefix}/${item.id}    ${prefix}/${item.slug}    301`);
   };
+  for (const [from, to] of Object.entries(legacyProductSlugs)) rules.push(`/products/${from}    /products/${to}    301`);
   add('/blog', legacyBlogSlugs, blogData);
   add('/case-studies', legacyCaseStudySlugs, caseStudiesData);
   add('/resources', legacyResourceSlugs, resourceData);
@@ -267,11 +267,9 @@ async function main() {
   const shellHtml = fs.readFileSync(indexPath, 'utf8');
   const pages = [...STATIC_PAGES];
 
-  for (const product of companyData.products || []) {
-    const slug = slugify(product.name);
-    if (!slug) continue;
+  for (const product of products) {
     pages.push({
-      path: `/products/${slug}`,
+      path: `/products/${product.slug}`,
       title: `${product.name} | Undash-cop`,
       description: product.description || product.tagline || `${product.name} by Undash-cop`,
       image: product.photo?.endsWith('.png') ? product.photo : undefined,

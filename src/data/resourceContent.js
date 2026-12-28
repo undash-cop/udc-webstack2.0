@@ -23,21 +23,21 @@ export const resourceContent = {
     { heading: 'Operational signals', items: ['Incidents, availability, and recovery times', 'Open critical vulnerabilities and overdue patches', 'Backup and disaster recovery test results'] },
     { heading: 'External trends', items: ['Relevant industry incidents and threat reports', 'How those trends change your own priorities'] },
   ],
-  'EUP Suite 2.0 rollout kit': [
+  'EUP Suite 3.0 rollout kit': [
     { heading: 'Set up the company', items: ['Enter legal name, GSTIN, CIN, bank or UPI details, and signatory in Settings', 'Invite teammates as Members and keep one accountable Owner', 'Review privacy controls under Settings'] },
     { heading: 'Move daily work in', items: ['Create projects and boards for current work', 'Start logging timesheets for billable tasks', 'Import or add active clients and leads'] },
     { heading: 'Start billing', items: ['Choose an invoice series and confirm HSN/SAC codes', 'Create a first GST invoice and check the tax breakup', 'Share a sample export with your accountant'] },
     { heading: 'Weekly routine', items: ['Review the AI daily brief', 'Follow up on open leads and unpaid invoices', 'Update hiring stages for any open roles'] },
   ],
-  'Futuro Expenses GST & export reference': [
-    { heading: 'Capture consistently', items: ['Log expenses in INR on the day they happen', 'Keep business and personal spending in separate accounts', 'Attach receipts for tax-relevant purchases'] },
-    { heading: 'Prepare exports', items: ['Review uncategorized transactions before month end', 'Check that GST details on business expenses are complete', 'Export the period your accountant requests'] },
-    { heading: 'Protect your data', items: ['Limit account access to people who need it', 'Store exported files in a secure location', 'Review connected devices periodically'] },
+  'Futuro Expenses budgeting and tax reference': [
+    { heading: 'Capture consistently', items: ['Log expenses in INR on the day they happen', 'Import bank statements to fill any gaps', 'Review AI-suggested categories'] },
+    { heading: 'Budget and invest', items: ['Set monthly budgets for your main categories', 'Add investments so they appear alongside spending', 'Record shared bills and lending'] },
+    { heading: 'Prepare for tax season', items: ['Generate tax reports before filing', 'Review your ITR plan', 'Export to Excel or PDF for your accountant'] },
   ],
-  'RecruitAI workflow patterns for consultancies': [
-    { heading: 'Sourcing', items: ['Define must-have criteria before opening a role', 'Deduplicate candidates across job boards and referrals'] },
+  'RecruitAI workflow patterns for hiring teams': [
+    { heading: 'Setup and intake', items: ['Define must-have criteria in the job description before opening a role', 'Connect job boards such as Naukri and Indeed', 'Upload resumes as PDF, DOCX, or TXT for parsing'] },
     { heading: 'Screening', items: ['Use ranked shortlists as input for a recruiter review', 'Keep notes explaining why candidates advance or drop out', 'Review ranking quality after each hiring cycle'] },
-    { heading: 'Scheduling and decisions', items: ['Automate interview coordination and reminders', 'Keep final offers with a named human decision-maker', 'Track time-to-hire by role and client'] },
+    { heading: 'Scheduling and decisions', items: ['Automate interview coordination and reminders', 'Keep final offers with a named human decision-maker', 'Track time-to-hire by role and department'] },
   ],
   'Serviso billing operations quickstart': [
     { heading: 'Initial setup', items: ['Add business details, tax settings, and branding to invoice templates', 'Import existing customers', 'List common services and prices'] },
@@ -47,7 +47,7 @@ export const resourceContent = {
   'Undash Studio prompt-to-publish field guide': [
     { heading: 'Write a strong prompt', items: ['State the business, audience, and main action you want visitors to take', 'List the sections you need', 'Mention tone, colors, and any reference sites'] },
     { heading: 'Refine efficiently', items: ['Use AI generations for structural changes', 'Use the visual editor for copy, color, and section tweaks', 'Check the mobile layout before publishing'] },
-    { heading: 'Publish', items: ['Verify links, contact details, and page titles', 'Deploy to Undash hosting or export React and Tailwind', 'Hand over the exported code or live URL to the client'] },
+    { heading: 'Publish', items: ['Verify links, contact details, and page titles', 'Publish on Undash hosting or export static HTML', 'Hand over the exported code or live URL to the client'] },
   ],
   'Fotralife ride and trek planning checklist': [
     { heading: 'Plan the outing', items: ['Choose a route and state its difficulty and duration', 'Confirm experienced guides and the group size', 'Share a clear itinerary and meeting point'] },

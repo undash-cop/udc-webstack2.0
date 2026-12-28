@@ -11,7 +11,7 @@ import companyData from '../data/companyData.js';
 import { Reveal } from '../components/ui/Reveal';
 import { AnimatedNumber } from '../components/ui/AnimatedNumber';
 import HeroMockup from '../components/sections/HeroMockup';
-import { AI_PRODUCTS } from '../data/productMeta';
+import { aiProducts, launchedProducts } from '../data/products.js';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 type AllianceEntryLite = { name: string; url?: string; logo?: string; logoFrame?: 'square' | 'wide' };
@@ -21,8 +21,8 @@ function isExternalUrl(url: string) {
 }
 
 const metrics = {
-  productsLaunched: companyData.products.length,
-  aiProducts: AI_PRODUCTS.length,
+  productsLaunched: launchedProducts.length,
+  aiProducts: aiProducts.length,
   yearsInBusiness: yearsSinceCompanyLaunch(),
   leadershipTeam: companyData.members.length,
 };
@@ -135,11 +135,11 @@ function HeroSection() {
 
 function TrustBar() {
   const signals = [
-    { Icon: CheckCircle, label: 'Production Systems' },
-    { Icon: Shield, label: 'Enterprise Security' },
+    { Icon: CheckCircle, label: 'Production Proven' },
+    { Icon: Shield, label: 'Security-First' },
     { Icon: Clock, label: 'On-time Delivery' },
-    { Icon: Users, label: 'Long-term Partnerships' },
-    { Icon: Globe, label: 'Global Clients' },
+    { Icon: Users, label: 'Trusted Partnerships' },
+    { Icon: BarChart3, label: 'Proven Track Record' },
   ];
   return (
     <div

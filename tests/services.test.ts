@@ -1,9 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import companyData from '../src/data/companyData.js';
+import { products } from '../src/data/products.js';
 import jobOpeningsData from '../src/data/jobOpeningsData';
 import { blogData } from '../src/data/blogData';
-import { slugify } from '../src/utils/slug.js';
 import { resolveBookingQueue, STATIC_BOOKING_QUEUES } from '../src/services/demoBookingApi';
 import {
   buildJobDetailStructuredData,
@@ -17,8 +16,8 @@ import { searchIndex, searchSite } from '../src/utils/searchIndex';
 
 describe('demo booking', () => {
   it('finds a booking queue for every product', () => {
-    for (const product of companyData.products) {
-      assert.ok(resolveBookingQueue(slugify(product.name), STATIC_BOOKING_QUEUES), product.name);
+    for (const product of products) {
+      assert.equal(resolveBookingQueue(product.bookingQueue, STATIC_BOOKING_QUEUES), product.bookingQueue, product.name);
     }
   });
 
@@ -27,6 +26,10 @@ describe('demo booking', () => {
     assert.equal(resolveBookingQueue('eup-dashboard', STATIC_BOOKING_QUEUES), 'eup-suite-20');
     assert.equal(resolveBookingQueue('undash-cop-studio', STATIC_BOOKING_QUEUES), 'undash-studio');
     assert.equal(resolveBookingQueue('unknown', STATIC_BOOKING_QUEUES), null);
+    const beforeNewQueues = STATIC_BOOKING_QUEUES.filter((q) => q.slug !== 'tetherfit');
+    assert.equal(resolveBookingQueue('tetherfit', beforeNewQueues), 'general');
+    const beforeVirtualOffice = STATIC_BOOKING_QUEUES.filter((q) => q.slug !== 'eup-virtual-office');
+    assert.equal(resolveBookingQueue('eup-virtual-office', beforeVirtualOffice), 'eup-suite-20');
   });
 });
 
@@ -64,7 +67,7 @@ describe('blog structured data', () => {
 
 describe('site search', () => {
   it('indexes every product and blog post', () => {
-    assert.equal(searchIndex.filter((r) => r.type === 'product').length, companyData.products.length);
+    assert.equal(searchIndex.filter((r) => r.type === 'product').length, products.length);
     assert.equal(searchIndex.filter((r) => r.type === 'blog').length, blogData.length);
   });
 

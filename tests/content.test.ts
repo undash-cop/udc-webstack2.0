@@ -1,15 +1,15 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import companyData from '../src/data/companyData.js';
+import { existsSync } from 'node:fs';
+import { legacyProductSlugs, products, productStatuses, resolveProduct } from '../src/data/products.js';
 import { blogData, getRelatedPosts, legacyBlogSlugs, resolveBlogPost } from '../src/data/blogData';
 import { caseStudiesData, legacyCaseStudySlugs, resolveCaseStudy } from '../src/data/caseStudiesData';
 import { buildResourceDocument, legacyResourceSlugs, resolveResource, resourceData } from '../src/data/resourceData';
 import jobOpeningsData, { getJobByParam } from '../src/data/jobOpeningsData';
-import { PRODUCT_CATEGORIES } from '../src/data/productMeta';
 import { slugify } from '../src/utils/slug.js';
 import { CONTENT_AS_OF, addDays, toISODate } from '../src/utils/contentClock.js';
 
-const productSlugs = new Set(companyData.products.map((p) => slugify(p.name)));
+const productSlugs = new Set(products.map((p) => p.slug));
 
 describe('slugify', () => {
   it('matches the canonical product routes', () => {
@@ -25,8 +25,29 @@ describe('content clock', () => {
 });
 
 describe('products', () => {
-  it('has a category for every product', () => {
-    for (const product of companyData.products) assert.ok(PRODUCT_CATEGORIES[product.name], product.name);
+  it('has unique slugs, known statuses, and existing logos', () => {
+    assert.equal(productSlugs.size, products.length);
+    for (const product of products) {
+      assert.ok(product.category, product.name);
+      assert.ok(productStatuses[product.status], product.name);
+      assert.ok(existsSync(new URL(`../public${product.photo}`, import.meta.url)), product.photo);
+    }
+  });
+
+  it('launches products before their blog posts', () => {
+    for (const post of blogData) {
+      for (const product of products) {
+        if (product.launchDate && post.content.includes(`/products/${product.slug}"`)) {
+          assert.ok(product.launchDate <= post.publishedDate, `${product.name} launched after "${post.title}"`);
+        }
+      }
+    }
+  });
+
+  it('resolves legacy product slugs', () => {
+    for (const [from, to] of Object.entries(legacyProductSlugs)) assert.equal(resolveProduct(from)?.slug, to);
+    assert.equal(resolveProduct('eup-suite-20')?.slug, 'eup-suite-30');
+    assert.equal(resolveProduct('constructor'), undefined);
   });
 });
 

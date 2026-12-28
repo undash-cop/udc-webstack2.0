@@ -1,9 +1,7 @@
-import companyData from '../data/companyData.js';
+import { products } from '../data/products.js';
 import { blogData } from '../data/blogData';
 import { caseStudiesData } from '../data/caseStudiesData';
 import { resourceData } from '../data/resourceData';
-import { PRODUCT_CATEGORIES } from '../data/productMeta';
-import { slugify } from './slug.js';
 
 export type SearchResultType = 'page' | 'product' | 'blog' | 'case-study' | 'resource';
 
@@ -41,15 +39,15 @@ const pages: SearchResult[] = [
 
 export const searchIndex: SearchResult[] = [
   ...pages,
-  ...companyData.products.map((p): SearchResult => {
-    const slug = slugify(p.name);
+  ...products.map((p): SearchResult => {
+    const { slug } = p;
     return {
       id: `product:${slug}`,
       title: p.name,
       description: p.tagline || p.description,
       url: `/products/${slug}`,
       type: 'product',
-      keywords: [PRODUCT_CATEGORIES[p.name], p.description, ...(p.features ?? [])].join(' '),
+      keywords: [p.category, p.description, ...p.features].join(' '),
     };
   }),
   ...blogData.map((post): SearchResult => ({

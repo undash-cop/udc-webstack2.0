@@ -14,6 +14,7 @@ import {
   Handshake,
 } from 'lucide-react';
 import companyData from '../data/companyData';
+import { products } from '../data/products.js';
 import { Reveal } from '../components/ui/Reveal';
 import { SectionLabel } from '../components/ui/SectionLabel';
 import SEOHead from '../components/SEOHead';
@@ -28,13 +29,12 @@ const LinkedinIcon = () => (
 );
 
 const About = () => {
-  const products = companyData.products ?? [];
   const members = companyData.members ?? [];
 
   const team = members.map((m: { name: string; title: string; photo: string; about: string; linkedin: string }) => ({
     name: m.name,
     position: m.title,
-    image: m.photo || '/api/placeholder/300/300',
+    image: m.photo,
     bio: m.about,
     linkedin: m.linkedin,
   }));
@@ -47,18 +47,19 @@ const About = () => {
   ];
 
   const milestones = [
+    { year: '2019', title: 'Our first products', description: 'Started building EUP Suite and YRB Services, the products that laid the foundation for Undash-cop.' },
     {
       year: '2020',
       title: 'Company launch',
       description:
-        'Undash-cop launched on July 4, 2020 in Karnataka (Hoskote area), focused on practical software and automation for startups. Early analytics and operations work for initial clients shaped our delivery standards.',
+        'Undash-cop launched on July 4, 2020 in Karnataka (Hoskote area), focused on practical software and automation for startups. We also introduced Undash Studio that year, and early analytics and operations work for initial clients shaped our delivery standards.',
     },
-    { year: '2021', title: 'From projects to products', description: 'Turned recurring client needs into reusable products, with EUP Suite 2.0 and Serviso becoming core offerings.' },
-    { year: '2022', title: 'Domain depth and scale', description: 'Expanded into finance and IT operations with products like Futuro Expenses and YRB Services.' },
-    { year: '2023', title: 'AI added to real workflows', description: 'Brought AI into production use-cases where it improved outcomes, including hiring workflows through RecruitAI.' },
+    { year: '2021', title: 'From projects to products', description: 'Turned recurring client needs into reusable products, with Serviso joining EUP Suite as a core offering.' },
+    { year: '2022', title: 'Domain depth and scale', description: 'Expanded into personal finance with Futuro Expenses and scaled our delivery across industries.' },
+    { year: '2023', title: 'AI added to real workflows', description: 'Brought AI into production use-cases where it improved outcomes, launching RecruitAI for hiring teams and Game Of Coders for technical interviews.' },
     { year: '2024', title: 'Broader portfolio', description: 'Continued expanding the product mix while improving reliability and delivery operations.' },
-    { year: '2025', title: 'Specialized product phase', description: 'Introduced focused products such as Aurum Signal, Game Of Coders, and Metrics Billing Platform.' },
-    { year: '2026', title: 'Mature platform era', description: 'Evolved into a more integrated portfolio across software, AI, analytics, and reliability.' },
+    { year: '2025', title: 'Specialized product phase', description: 'Introduced focused products such as Fotralife and Aurum Signal.' },
+    { year: '2026', title: 'Mature platform era', description: 'Released Metrics Billing Platform as open source and evolved into a more integrated portfolio across software, AI, analytics, and reliability.' },
   ];
 
   const sectionBorder: React.CSSProperties = { borderBottom: '1px solid var(--c-border)' };
@@ -67,7 +68,7 @@ const About = () => {
   const mapUrl = companyData.address.mapLink;
 
   const heroStats = [
-    { value: `${products.length}+`, label: 'Products in portfolio' },
+    { value: `${products.length}`, label: 'Products in portfolio' },
     { value: String(team.length), label: 'Leadership' },
     { value: formatCompanyLaunchDisplay(), label: 'Launched' },
     { value: '2', label: 'Office locations' },
@@ -81,8 +82,8 @@ const About = () => {
     <div style={{ background: 'var(--c-bg)' }}>
       <SEOHead
         title="About Undash-cop"
-        description="Long-term technology partner for software, cloud, and AI. Official partners with NxtGen Partnerships and Anthropic Claude Networks. Serving teams including Fruition V Technologies and Hiring Journey LLC."
-        keywords="Undash-cop, about, NxtGen Partnerships, Anthropic Claude Networks, Fruition V Technologies, Hiring Journey LLC, software company, Bangalore"
+        description="Enterprise software, cloud, and AI partner. Official partner of NxtGen Speedcloud and the Anthropic Claude Partner Network, trusted by growing businesses."
+        keywords="Undash-cop, about, NxtGen Speedcloud, Anthropic Claude Partner Network, enterprise AI, sovereign cloud, Fruition V Technologies, Hiring Journey, software company, Bangalore"
         canonicalUrl={siteCanonical('/about')}
       />
 
@@ -505,27 +506,25 @@ const About = () => {
                   onMouseOut={e => { (e.currentTarget as HTMLElement).style.boxShadow = '0 1px 0 rgba(15, 23, 42, 0.04)'; (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border)'; }}
                 >
                   <div className="relative aspect-square overflow-hidden" style={{ background: 'var(--c-muted)' }}>
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      style={{ filter: 'grayscale(25%)' }}
-                      onMouseOver={e => { (e.currentTarget as HTMLElement).style.filter = 'grayscale(0%)'; }}
-                      onMouseOut={e => { (e.currentTarget as HTMLElement).style.filter = 'grayscale(25%)'; }}
-                      onError={e => {
-                        const target = e.currentTarget;
-                        target.style.display = 'none';
-                        const parent = target.parentElement;
-                        if (parent && !parent.querySelector('.initials-avatar')) {
-                          const div = document.createElement('div');
-                          div.className = 'initials-avatar absolute inset-0 w-full h-full flex items-center justify-center font-display font-bold text-3xl';
-                          div.style.cssText = `background: var(--c-navy-light); color: var(--c-navy);`;
-                          div.textContent = member.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2);
-                          parent.appendChild(div);
-                        }
-                      }}
-                      loading="lazy"
-                    />
+                    <div
+                      className="absolute inset-0 w-full h-full flex items-center justify-center font-display font-bold text-3xl"
+                      style={{ background: 'var(--c-navy-light)', color: 'var(--c-navy)' }}
+                      aria-hidden
+                    >
+                      {member.name.split(' ').map((n: string) => n[0]).join('').slice(0, 2)}
+                    </div>
+                    {member.image && (
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="relative w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        style={{ filter: 'grayscale(25%)' }}
+                        onMouseOver={e => { (e.currentTarget as HTMLElement).style.filter = 'grayscale(0%)'; }}
+                        onMouseOut={e => { (e.currentTarget as HTMLElement).style.filter = 'grayscale(25%)'; }}
+                        onError={e => { e.currentTarget.style.display = 'none'; }}
+                        loading="lazy"
+                      />
+                    )}
                     {member.linkedin && (
                       <a
                         href={member.linkedin}

@@ -290,8 +290,8 @@ const CookiePolicy = () => {
                 </p>
                 <div className="bg-neutral-50 rounded-lg p-4">
                   <p className="text-neutral-700 text-sm">
-                    <strong>Notification:</strong> Significant changes will be communicated through our website or via email 
-                    to registered users. We encourage you to review this policy periodically.
+                    <strong>Notification:</strong> Significant changes will be announced on this website, and we will ask for your 
+                    consent again when a change affects how we use cookies. We encourage you to review this policy periodically.
                   </p>
                 </div>
               </section>

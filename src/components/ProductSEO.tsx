@@ -1,11 +1,12 @@
 import { Title, Meta, Link, OpenGraph, TwitterCard, Schema } from 'react-meta-seo';
 import { useMemo } from 'react';
 import { SITE_ORIGIN, absolutizeOgImage } from '../utils/seo';
+import { sameAsLinks } from '../utils/contactPageSchema';
 import { useDropStaticCanonical } from '../hooks/useDropStaticCanonical';
-import { slugify } from '../utils/slug.js';
 
 interface ProductSEOProps {
   product: {
+    slug: string;
     name: string;
     description: string;
     category: string;
@@ -16,7 +17,7 @@ interface ProductSEOProps {
     launchDate?: string;
     isOpenSource?: boolean;
     /** Product card / detail image URL (absolute or path) — used for Open Graph */
-    logo?: string;
+    photo?: string;
     specifications?: {
       platform: string;
       deployment: string;
@@ -30,17 +31,17 @@ interface ProductSEOProps {
 
 const ProductSEO: React.FC<ProductSEOProps> = ({ product }) => {
   useDropStaticCanonical();
-  const slug = slugify(product.name);
+  const { slug } = product;
   const productUrl = `${SITE_ORIGIN}/products/${slug}`;
   const fallbackImagePath = `/logos/${slug}.png`;
-  const productImage = absolutizeOgImage((product.logo && product.logo.trim()) || fallbackImagePath);
+  const productImage = absolutizeOgImage((product.photo && product.photo.trim()) || fallbackImagePath);
   const pageTitle = `${product.name} - ${product.category} Solution | Undash-cop`;
 
   const structuredData = useMemo(() => {
     const productSite = product.link?.startsWith('//') ? `https:${product.link}` : product.link;
     const offers = product.isOpenSource
       ? { "@type": "Offer", "price": "0", "priceCurrency": "INR", "availability": "https://schema.org/InStock" }
-      : slug === 'eup-suite-20'
+      : slug === 'eup-suite-30'
         ? { "@type": "AggregateOffer", "lowPrice": "49", "highPrice": "249", "priceCurrency": "INR", "availability": "https://schema.org/InStock" }
         : undefined;
     return {
@@ -106,11 +107,7 @@ const ProductSEO: React.FC<ProductSEOProps> = ({ product }) => {
     "logo": `${SITE_ORIGIN}/logo-64.png`,
     "description": "Software, cloud, and automation for startups and growing businesses. Engineering-first. AI-driven products.",
     "foundingDate": "2020",
-    "sameAs": [
-      "https://www.linkedin.com/company/undash-cop",
-      "https://x.com/undashi",
-      "https://www.facebook.com/undashcop7"
-    ]
+    "sameAs": sameAsLinks()
   }), []);
 
   return (
@@ -132,8 +129,6 @@ const ProductSEO: React.FC<ProductSEOProps> = ({ product }) => {
       <Link rel="canonical" href={productUrl} />
       <Link rel="alternate" hrefLang="en" href={productUrl} />
       <Link rel="alternate" hrefLang="x-default" href={productUrl} />
-      <Link rel="preconnect" href="https://fonts.googleapis.com" />
-      <Link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 
       <OpenGraph
         title={pageTitle}

@@ -24,9 +24,6 @@ function isPlaceholder(urlStr) {
     urlStr.includes('GA_TRACKING_ID')
   )
     return true;
-  /** Google Fonts preconnect origins return 404 to automated HEAD probes; browsers still use them. */
-  if (urlStr === 'https://fonts.googleapis.com' || urlStr === 'https://fonts.gstatic.com')
-    return true;
   /** embed iframes are not reliable with fetch/HEAD in CI. */
   if (urlStr.includes('google.com/maps/embed')) return true;
   try {
@@ -45,7 +42,7 @@ function collectFromDir(dir, outSet) {
       collectFromDir(p, outSet);
       continue;
     }
-    if (!/\.(tsx?|jsx?|css)$/i.test(ent.name)) continue;
+    if (!/\.(tsx?|jsx?|css|json)$/i.test(ent.name)) continue;
     const s = fs.readFileSync(p, 'utf8');
     for (const m of s.matchAll(urlRe)) outSet.add(trimTrailingJunk(m[0]));
   }

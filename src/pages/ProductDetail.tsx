@@ -1,245 +1,24 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   CheckCircle, ArrowRight, Shield, Settings, Cloud,
   Globe, Lock, Users, Clock, BarChart3,
   ExternalLink, ChevronRight, ChevronDown, ChevronUp,
   Sparkles, Building2, Briefcase, Zap,
+  type LucideIcon,
 } from 'lucide-react';
 import ProductSEO from '../components/ProductSEO';
 import SEOHead from '../components/SEOHead';
-import companyData from '../data/companyData.js';
-import { slugify } from '../utils/slug.js';
+import { hasFreeStart, productStatuses, resolveProduct } from '../data/products.js';
 import { siteCanonical } from '../utils/seo';
 import ProductionStatus from '../components/ProductionStatus';
 import { trackContentView } from '../hooks/useAnalytics';
 import { Reveal } from '../components/ui/Reveal';
-import { AI_PRODUCTS, PRODUCT_CATEGORIES } from '../data/productMeta';
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-interface ProductSpec {
-  platform: string; deployment: string; users: string;
-  support: string; security: string; integration: string;
-}
-
-interface Product {
-  id: string; name: string; tagline?: string; description: string;
-  logo: string; logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
-  features: string[]; benefits: string[];
-  pricing: string; category: string; link?: string;
-  isAIPowered?: boolean; isOpenSource?: boolean;
-  productionStatus?: 'production' | 'stable' | 'evolving';
-  launchYear?: number;
-  launchDate?: string;
-  longDescription?: string;
-  capabilities?: Array<{ icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; title: string; description: string }>;
-  whoItFor?: Array<{ persona: string; description: string }>;
-  specifications?: ProductSpec;
-  faq?: Array<{ question: string; answer: string }>;
-}
-
-// ─── Static enrichment data (per-product) ────────────────────────────────────
-const CAPABILITIES: Record<string, Array<{ icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; title: string; description: string }>> = {
-  'EUP Suite 2.0': [
-    { icon: Settings, title: 'Work', description: 'Tasks, project boards, and timesheets that feed directly into billing.' },
-    { icon: Users, title: 'Grow', description: 'Forms that become leads, scheduling links, a light CRM, and marketing lists.' },
-    { icon: BarChart3, title: 'Money', description: 'Clients and GST invoices with HSN/SAC codes, tax breakup, and payment status.' },
-    { icon: Briefcase, title: 'People', description: 'A lean applicant tracking system from application to hire, built for small teams.' },
-    { icon: Sparkles, title: 'AI Layer', description: 'A daily brief, drafts, and WhatsApp-friendly follow-ups, including unpaid invoice nudges.' },
-    { icon: Shield, title: 'India-ready', description: 'GSTIN company profile, INR defaults, and DPDP-minded privacy controls.' },
-  ],
-  'RecruitAI': [
-    { icon: Zap, title: 'AI Resume Parsing', description: 'Extract contact details, skills, and experience from PDF, DOCX, and TXT resumes in seconds.' },
-    { icon: BarChart3, title: 'Ranked Candidate Shortlists', description: 'Score candidates consistently against role requirements so your team starts with the strongest matches.' },
-    { icon: Clock, title: 'Interview Scheduling', description: 'Coordinate interviews with calendar sync and reminders for candidates and interviewers.' },
-    { icon: Globe, title: 'Built for India', description: 'INR pricing, GST invoicing, Hindi support, and workflows for local job boards.' },
-  ],
-  'Serviso': [
-    { icon: Zap, title: 'Automated Invoice Generation', description: 'Create professional invoices instantly from job records. No manual data entry — billing happens as part of the workflow.' },
-    { icon: BarChart3, title: 'Payment Tracking & Reminders', description: 'Monitor outstanding balances and trigger automated payment reminders so your cash flow stays healthy.' },
-    { icon: Shield, title: 'Multi-currency & Tax Compliance', description: 'Handle GST, multi-currency billing, and tax calculations correctly — built for Indian service businesses.' },
-    { icon: Users, title: 'Customer Management', description: 'Maintain a complete record of every customer, invoice, and interaction — searchable, exportable, and always accessible.' },
-  ],
-  'Futuro Expenses': [
-    { icon: BarChart3, title: 'INR-first Expense Tracking', description: 'Track every rupee in real time with smart AI categorization built for Indian spending patterns and UPI transactions.' },
-    { icon: Shield, title: 'GST-Ready & Tax Compliant', description: 'Export GST-ready reports and Indian tax documents directly — no reformatting required. Compliant with RBI & DPDPA 2023.' },
-    { icon: Lock, title: 'Privacy-first & India-stored', description: 'Bank-grade 256-bit encryption. Your financial data is stored in India and never shared with third parties.' },
-    { icon: Globe, title: '50K+ Active Users', description: 'Trusted by freelancers, consultants, and small business owners across India. Start free — no credit card required.' },
-  ],
-  'Aurum Signal': [
-    { icon: Globe, title: '20+ Indian Languages', description: 'Reach customers in Hindi, Kannada, Tamil, Telugu, Bengali, and 15+ more languages. AI adapts tone and content per channel.' },
-    { icon: Zap, title: 'WhatsApp & Social Automation', description: 'Automate customer messaging across WhatsApp Business, email, and social platforms with AI-generated, brand-consistent content.' },
-    { icon: BarChart3, title: 'Campaign Analytics', description: 'Track open rates, response rates, and conversion metrics across all channels in one dashboard.' },
-    { icon: Settings, title: 'Workflow Automation', description: 'Build multi-step communication sequences triggered by customer events — no code required.' },
-  ],
-  'Game Of Coders': [
-    { icon: Zap, title: 'Real-time AI Interview Assistant', description: 'Transcribes questions in real time and delivers AI-powered responses — reducing latency and keeping quality consistent under pressure.' },
-    { icon: Shield, title: 'Stealth Overlay — Undetectable', description: 'The transparent overlay is invisible during screen sharing. Works alongside all major video interview platforms.' },
-    { icon: Settings, title: 'Screenshot + AI Analysis', description: 'Capture code or diagrams during the interview. AI analyzes and explains them — improving accuracy and speed.' },
-    { icon: Globe, title: 'Cross-Platform', description: 'Available natively on Mac, Windows, and Linux. Local processing — no cloud, no data stored.' },
-  ],
-  'YRB Services': [
-    { icon: Settings, title: 'Work Order Management', description: 'Track every job from customer intake to completion — with status updates, technician assignments, and full history.' },
-    { icon: Users, title: 'Technician Scheduling & Dispatch', description: 'Assign technicians by skills and availability. Mobile app keeps field teams in sync with the service center.' },
-    { icon: BarChart3, title: 'Parts & Inventory Tracking', description: 'Real-time inventory visibility across locations. Automatic reorder alerts prevent job delays from missing parts.' },
-    { icon: Shield, title: 'Customer Portal & Feedback', description: 'Customers track their service status, access invoices, and leave feedback — improving transparency and satisfaction.' },
-  ],
-  'Fotralife': [
-    { icon: Globe, title: 'Adventure Events', description: 'Join organized treks, bike rides, and outdoor adventures across India, with options for every experience level.' },
-    { icon: Shield, title: 'Safety-first Planning', description: 'Events are organized with experienced guides, safety equipment, and well-planned itineraries.' },
-    { icon: Users, title: 'Adventure Community', description: 'Explore member profiles and connect with other riders, trekkers, and explorers.' },
-    { icon: Briefcase, title: 'Adventure Gear', description: 'Shop for outdoor equipment, trekking gear, and biking accessories selected by the community.' },
-  ],
-  'My Macros': [
-    { icon: Zap, title: 'AI Nutrition Guidance', description: 'Meal suggestions and health answers driven by models trained on nutritional data — improving consistency and outcomes.' },
-    { icon: BarChart3, title: 'Macro & Micronutrient Tracking', description: 'Track macros, vitamins, and minerals with precision. Visual dashboards show progress toward your daily and weekly goals.' },
-    { icon: Shield, title: 'Privacy-first Design', description: 'Your health data stays yours. End-to-end encryption, no ads, no third-party data sharing.' },
-    { icon: Globe, title: 'Offline Support & Sync', description: 'Works without an internet connection. Data syncs automatically when you reconnect.' },
-  ],
-  'Metrics Billing Platform': [
-    { icon: BarChart3, title: 'Usage-Based Billing Engine', description: 'Meter any event in real time. Aggregate, invoice monthly, and reconcile with Razorpay — fully automated.' },
-    { icon: Settings, title: 'Multi-Tenant Architecture', description: 'Designed for SaaS companies with multiple clients. Isolated billing, usage dashboards, and invoices per tenant.' },
-    { icon: Shield, title: 'Enterprise-Grade Security', description: 'API key hashing, RBAC, rate limiting, IP whitelisting, and full audit logging — production-ready from day one.' },
-    { icon: Globe, title: 'Open Source & Self-Hosted', description: 'Clone the repo, run the migrations, deploy to Cloudflare Workers + RDS — customized to your business in hours.' },
-  ],
-  'Undash Studio': [
-    { icon: Sparkles, title: 'Chat to Build', description: 'Natural language in, structured site out. Describe a portfolio, landing page, or storefront — no drag-and-drop from a blank canvas.' },
-    { icon: Settings, title: 'Visual Editor', description: 'Switch to click-to-edit mode after the AI draft. Tweak copy, colors, and sections without spending credits.' },
-    { icon: Globe, title: 'Live Preview', description: 'Watch a full site appear in a live sandbox. Sandboxed iframe updates as you iterate — see changes instantly.' },
-    { icon: Zap, title: 'Fair Credits', description: 'Pay for AI generations only. Visual edits and spec saves are free — INR pricing with Razorpay credits.' },
-    { icon: Cloud, title: 'You Own the Code', description: 'Export React + Tailwind or deploy to a live URL. No lock-in, no proprietary format.' },
-    { icon: Shield, title: 'Mobile Ready', description: 'Every generation is responsive by default. One-click deploy to Undash hosting when you are ready to ship.' },
-  ],
+const CAPABILITY_ICONS: Record<string, LucideIcon> = {
+  BarChart3, Briefcase, Clock, Cloud, Globe, Lock, Settings, Shield, Sparkles, Users, Zap,
 };
-
-const WHO_IT_FOR: Record<string, Array<{ persona: string; description: string }>> = {
-  'EUP Suite 2.0': [
-    { persona: 'Solo Founders', description: 'Run projects, leads, invoicing, and hiring from one workspace without juggling separate tools.' },
-    { persona: 'Micro Pvt Ltd Teams', description: 'Keep a 2–3 person Indian Private Limited company aligned on work, sales, and billing.' },
-    { persona: 'Growing Startups', description: 'Add seats as the team grows and hand your CA clean, GST-ready records.' },
-  ],
-  'RecruitAI': [
-    { persona: 'Startups & Small Teams', description: 'Screen applicants and build shortlists without adding hiring headcount.' },
-    { persona: 'HR & Talent Teams', description: 'Spend less time on manual screening and interview coordination.' },
-    { persona: 'Hiring Managers', description: 'Review ranked candidates with clear insights into their skills and fit.' },
-  ],
-  'Serviso': [
-    { persona: 'Service Center Owners', description: 'Eliminate paper invoices and manual billing. Serviso turns every completed job into a professional invoice automatically.' },
-    { persona: 'Billing Managers', description: 'Track every payment, outstanding balance, and customer account from one dashboard.' },
-    { persona: 'Micro-Sales Companies', description: 'Multi-currency support and tax compliance built for businesses operating across Indian states or internationally.' },
-  ],
-  'Futuro Expenses': [
-    { persona: 'Freelancers & Consultants', description: 'Track billable hours, project expenses, and generate GST-ready invoices for your clients — all in ₹.' },
-    { persona: 'Small Business Owners', description: 'Monitor cash flow, categorize expenses, and stay compliant with Indian tax requirements without an accountant.' },
-    { persona: 'Individuals', description: 'Budget smarter, understand your spending patterns, and hit your savings goals with AI-driven insights.' },
-  ],
-  'Aurum Signal': [
-    { persona: 'Local Businesses', description: 'Communicate with customers in their language — Hindi, Kannada, Tamil, and 17+ more — via WhatsApp and email.' },
-    { persona: 'E-commerce Brands', description: 'Automate order confirmations, delivery updates, and reactivation campaigns across all channels.' },
-    { persona: 'Marketing Teams', description: 'Run multi-language campaigns with AI content generation — 10x output without proportional headcount.' },
-  ],
-  'Game Of Coders': [
-    { persona: 'Software Engineers', description: 'Prepare for FAANG and enterprise technical interviews with real-time AI assistance during mock and live sessions.' },
-    { persona: 'Career Changers', description: 'Bridge the gap between your current skills and interview expectations with contextual, real-time guidance.' },
-    { persona: 'Developers Abroad', description: 'Navigate unfamiliar interview styles and coding environments with instant AI analysis of questions and screenshots.' },
-  ],
-  'YRB Services': [
-    { persona: 'IT Service Centers', description: 'Track every device repair from intake to delivery with full job history, parts used, and customer communication.' },
-    { persona: 'Hardware Repair Shops', description: 'Manage technicians, schedules, and inventory from one place — whether you have 2 or 20 service bays.' },
-    { persona: 'Multi-location Businesses', description: 'Centralize operations across branches with consolidated reporting and real-time technician visibility.' },
-  ],
-  'Fotralife': [
-    { persona: 'Riders', description: 'Find group bike rides, from coastal routes to multi-day trips through mountain passes.' },
-    { persona: 'Trekkers', description: 'Join guided treks in the Western Ghats, the Himalayas, and beyond.' },
-    { persona: 'Explorers', description: 'Meet other outdoor enthusiasts and discover new places across India, whatever your experience level.' },
-  ],
-  'My Macros': [
-    { persona: 'Fitness Beginners', description: 'Start tracking your nutrition without feeling overwhelmed. AI guides you toward sustainable habits, not crash diets.' },
-    { persona: 'Health-Conscious Professionals', description: 'Get the data and insights you need to stay on track with your fitness goals — even on busy, unpredictable days.' },
-    { persona: 'Health Coaches (Beta)', description: 'Track client progress, set personalized goals, and review nutrition data — all with privacy-first architecture.' },
-  ],
-  'Metrics Billing Platform': [
-    { persona: 'SaaS Founders', description: 'Stop building billing from scratch. Clone, configure, and deploy a production-ready usage-based billing engine in hours.' },
-    { persona: 'Platform Engineers', description: 'Cloudflare Workers + D1 + RDS architecture gives you a battle-tested, cost-effective, globally distributed billing stack.' },
-    { persona: 'Indian SaaS Companies', description: 'Razorpay-native integration with webhook reconciliation, GST support, and INR billing — built for the Indian market.' },
-  ],
-  'Undash Studio': [
-    { persona: 'D2C Founders', description: 'Go from WhatsApp brief to a live storefront in one evening — AI draft, visual polish, same-day deploy on Undash hosting.' },
-    { persona: 'Agency Leads', description: 'Draft client landing pages with AI, refine in Studio, and ship same-day with INR billing instead of a week-long retainer.' },
-    { persona: 'Consultants & Freelancers', description: 'Ship premium client sites without a template shop feel — export React + Tailwind or host on Undash when the client is ready.' },
-  ],
-};
-
-const SPECS: Record<string, ProductSpec> = {
-  'EUP Suite 2.0': { platform: 'Web', deployment: 'Cloud SaaS', users: '1–10 seats, custom plans available', support: 'Knowledge base + email', security: 'Keycloak auth, org-scoped API, backups', integration: 'REST API, WhatsApp-friendly workflows, CA exports' },
-  'RecruitAI': { platform: 'Web (responsive)', deployment: 'Cloud SaaS, on-premise option on Enterprise', users: '3 or 15 team members, unlimited on Enterprise', support: 'Email & WhatsApp; priority on Growth; 24/7 and an account manager on Enterprise', security: 'Advanced security & compliance on Enterprise', integration: 'Indian job boards, ATS (Growth+), calendars' },
-  'Serviso': { platform: 'Web + Mobile app', deployment: 'Cloud SaaS', users: 'Scalable 1–1,000+', support: 'Business hours + priority tier', security: 'Data encryption, daily backups', integration: 'Accounting software, ERP, CRM' },
-  'Futuro Expenses': { platform: 'iOS, Android, Web', deployment: 'Cloud, data in India', users: 'Personal & business accounts', support: 'In-app help + support portal', security: '256-bit AES, RBI/DPDPA/IT Act compliant', integration: 'UPI, GST export, bank sync' },
-  'Aurum Signal': { platform: 'Web (responsive)', deployment: 'Cloud SaaS', users: 'Scalable — individual to enterprise', support: 'Email + priority available', security: 'API key auth, encrypted data transit', integration: 'WhatsApp Business API, CRM, social platforms' },
-  'Game Of Coders': { platform: 'Mac, Windows, Linux desktop', deployment: 'Local install — no cloud', users: 'Single user per license', support: 'Email + community forum', security: 'Local processing only — no data collected', integration: 'Screen sharing platforms, custom AI API keys' },
-  'YRB Services': { platform: 'Web + Mobile technician app', deployment: 'Cloud SaaS', users: 'Multi-location enterprise', support: 'Email and phone support', security: 'Role-based access, audit trails', integration: 'Existing IT infrastructure, third-party tools' },
-  'Fotralife': { platform: 'Web', deployment: 'Hosted community platform', users: 'Riders, trekkers, and explorers', support: 'WhatsApp chat and contact form', security: 'Member accounts with password recovery', integration: 'WhatsApp, Instagram, email newsletter' },
-  'My Macros': { platform: 'Web (responsive), Mobile-ready', deployment: 'Cloud SaaS (Beta)', users: 'Personal & family plans', support: 'Community support + beta feedback', security: 'End-to-end encryption, privacy-first', integration: 'Health devices, nutrition databases' },
-  'Metrics Billing Platform': { platform: 'Cloudflare Workers + Admin API', deployment: 'Self-hosted (cloud-native)', users: 'Multi-tenant — unlimited orgs', support: 'Open source community + docs', security: 'API key hashing, RBAC, rate limiting, audit log', integration: 'Razorpay, Cloudflare D1, Amazon RDS (Postgres)' },
-  'Undash Studio': { platform: 'Web builder (chat + visual editor)', deployment: 'Undash hosting or export to GitHub', users: 'Individual builders, agencies, and teams', support: 'Dashboard, docs, and in-app help', security: 'SSL/TLS on hosted sites, secure builder sandbox', integration: 'Razorpay credits, one-click deploy, React + Tailwind export' },
-};
-
-const FAQ: Record<string, Array<{ question: string; answer: string }>> = {
-  'EUP Suite 2.0': [
-    { question: 'Who is EUP Suite built for?', answer: 'Small Indian Private Limited teams, typically 2–3 people, who want tasks, leads, GST invoices, and hiring in one workspace.' },
-    { question: 'How much does it cost?', answer: 'Solo is ₹49/month, Team is ₹99/month for up to 3 seats, and Studio is ₹249/month for up to 10 seats, plus 18% GST. Every plan includes the full set of modules.' },
-    { question: 'Can I try it first?', answer: 'Yes. A 14-day self-serve trial gives you access to the live workspace, and a card is only needed when you choose a paid plan.' },
-    { question: 'How is company data protected?', answer: 'Sign-in uses Keycloak, API access is scoped to your organization, and seats are Owner or Member. Privacy controls for consent, export, and deletion live in Settings.' },
-  ],
-  'RecruitAI': [
-    { question: 'What does RecruitAI automate?', answer: 'RecruitAI parses resumes, ranks candidates against your job description, and helps coordinate interviews. Your team reviews the shortlist and makes the hiring decisions.' },
-    { question: 'Which resume formats are supported?', answer: 'PDF, DOCX, and TXT. The Growth plan also supports bulk resume import.' },
-    { question: 'Which job boards and ATS tools does it connect to?', answer: 'Plans include Indian job boards such as Naukri and Indeed. Growth and Enterprise plans add ATS integrations such as Workday, Greenhouse, and Lever.' },
-    { question: 'How much does it cost?', answer: 'Starter is ₹1,999/month for up to 3 team members and Growth is ₹4,999/month for up to 15. Enterprise pricing is custom.' },
-  ],
-  'Futuro Expenses': [
-    { question: 'Is my financial data safe?', answer: 'Yes. 256-bit AES encryption, data stored in India, compliant with RBI guidelines, DPDPA 2023, and the IT Act. We never share your data with third parties for advertising.' },
-    { question: 'Does it support GST and Indian tax reporting?', answer: 'Yes. GST-ready exports, Indian tax reports, and UPI transaction categorization are built in — not add-ons.' },
-    { question: 'Can I use it for my business expenses?', answer: 'Absolutely. Futuro Expenses supports both personal and business tracking, with separate accounts, team access, and business-specific reporting.' },
-    { question: 'Is there a free plan?', answer: 'Yes — start free with no credit card required. Paid plans are priced in ₹ with no hidden fees. Cancel anytime.' },
-  ],
-  'Metrics Billing Platform': [
-    { question: 'Is it really fully open source?', answer: 'Yes. The complete source code is on GitHub at github.com/undash-cop/metrics-billable-platform. MIT licensed — fork, modify, and deploy commercially.' },
-    { question: 'What does the architecture look like?', answer: 'Clients send events to Cloudflare Workers. Events land in Cloudflare D1 (hot storage). A cron runs every 5 minutes, aggregating to Amazon RDS (Postgres) — your financial source of truth. Invoices and Razorpay webhooks are processed via the Admin API.' },
-    { question: 'How do I get started?', answer: 'Clone the repo, run the D1 and RDS migrations, configure your Razorpay keys and environment variables, then deploy with wrangler deploy. The README has a step-by-step quickstart.' },
-    { question: 'Can I use a different payment provider?', answer: 'The platform is Razorpay-native. Community contributions for Stripe and other providers are welcome — the billing engine is payment-provider-agnostic at the core.' },
-  ],
-  'Undash Studio': [
-    { question: 'How does the chat-to-build workflow work?', answer: 'Describe what you are building in natural language — a portfolio, SaaS landing page, or restaurant site. Undash Studio generates a full preview in under 60 seconds, then you refine with follow-up prompts or the visual editor.' },
-    { question: 'Do visual edits use credits?', answer: 'No. You pay for AI generations only. Visual edits, copy tweaks, and spec saves are free so teams can polish without watching the meter.' },
-    { question: 'Can I export or self-host?', answer: 'Yes. Export clean React + Tailwind files to GitHub anytime, or one-click deploy to a live URL on Undash hosting. There is no proprietary lock-in.' },
-    { question: 'What do I get on signup?', answer: '10 credits on signup with INR pricing via Razorpay — no card required. Open the builder at studio.undash-cop.com to start from a prompt.' },
-  ],
-};
-
-// ─── Helpers ─────────────────────────────────────────────────────────────────
-function getProductData(name: string) {
-  return {
-    capabilities: CAPABILITIES[name] || [],
-    whoItFor: WHO_IT_FOR[name] || [],
-    specifications: SPECS[name],
-    faq: FAQ[name] || [],
-  };
-}
-
-function getLongDesc(name: string, shortDesc: string): string {
-  const overrides: Record<string, string> = {
-    'EUP Suite 2.0': 'EUP Suite is the company OS for Indian micro Private Limited teams. It replaces a stack of separate apps with one workspace for work, sales, money, and hiring, and keeps GST invoicing and company records ready for your accountant. AI assists summarize the day and help with follow-ups.',
-    'RecruitAI': 'RecruitAI helps Indian hiring teams move from job description to interview-ready shortlist. It parses resumes, ranks candidates by skills and fit, and coordinates interviews, so recruiters can focus on meeting people and making decisions.',
-    'Serviso': 'Serviso eliminates the billing chaos that plagues service businesses. The moment a job closes, an invoice is generated, payment is tracked, and the customer is notified — automatically. Built for service centers and micro-sales companies that waste hours on manual billing every week.',
-    'Futuro Expenses': 'Futuro Expenses is personal finance built for India — not adapted from a Western product. INR-first tracking, GST-ready exports, RBI-compliant data storage, and UPI integration make it the only expense tracker Indian professionals actually need. Trusted by 50,000+ users.',
-    'Aurum Signal': 'Aurum Signal gives Indian businesses the communication infrastructure to reach customers in their language — across every channel. AI generates and adapts content in 20+ Indian languages, automated workflows handle routine communication, and analytics track what\'s working. Built for the scale and diversity of the Indian market.',
-    'Metrics Billing Platform': 'Metrics Billing Platform is the open-source billing engine for Indian SaaS companies that need usage-based pricing without building billing infrastructure from scratch. Cloudflare Workers handle ingestion at scale. RDS is the financial source of truth. Razorpay handles payments with full webhook reconciliation. Production-ready from the first deploy.',
-    'Undash Studio': 'Undash Studio is India\'s AI-first website builder — from prompt to live site on Undash hosting. Describe what you want in chat, preview in a live sandbox, refine visually without burning credits, then deploy or export React + Tailwind. Built for Indian agencies, founders, and consultants who need premium output at AI speed.',
-  };
-  return overrides[name] || shortDesc;
-}
 
 // ─── FAQ Accordion ────────────────────────────────────────────────────────────
 function FAQAccordion({ items }: { items: Array<{ question: string; answer: string }> }) {
@@ -289,53 +68,14 @@ function FAQAccordion({ items }: { items: Array<{ question: string; answer: stri
 // ─── Page Component ───────────────────────────────────────────────────────────
 const ProductDetail = () => {
   const { productId } = useParams<{ productId: string }>();
-  const [product, setProduct] = useState<Product | null>(null);
-  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+  const product = resolveProduct(productId);
 
   useEffect(() => {
-    const found = companyData.products.find(
-      (p: { name: string }) => slugify(p.name) === productId
-    );
-    if (found) {
-      const p = found as {
-        name: string; tagline?: string; description: string; photo: string;
-        logoFrame?: 'square' | 'wide'; logoTransparent?: boolean;
-        features?: string[]; benefits?: string[]; link?: string; launchDate?: string;
-      };
-      const enriched = getProductData(p.name);
-      setProduct({
-        id: slugify(p.name),
-        name: p.name,
-        tagline: p.tagline,
-        description: p.description,
-        logo: p.photo,
-        logoFrame: p.logoFrame,
-        logoTransparent: p.logoTransparent,
-        features: p.features || [],
-        benefits: p.benefits || [],
-        pricing: p.name === 'Metrics Billing Platform' ? 'Free / Open Source' : p.name === 'EUP Suite 2.0' ? 'From ₹49/month + GST' : p.name === 'RecruitAI' ? 'From ₹1,999/month' : 'Contact for pricing',
-        launchDate: p.launchDate,
-        category: PRODUCT_CATEGORIES[p.name] || 'Software',
-        link: p.link,
-        isAIPowered: AI_PRODUCTS.includes(p.name),
-        isOpenSource: p.name === 'Metrics Billing Platform',
-        productionStatus: p.name === 'My Macros' ? 'evolving' : 'production',
-        launchYear: p.launchDate ? new Date(p.launchDate).getFullYear() : undefined,
-        longDescription: getLongDesc(p.name, p.description),
-        ...enriched,
-      });
-      trackContentView('product', slugify(p.name));
-    }
-    setLoading(false);
-  }, [productId]);
-
-  if (loading) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center" style={{ background: 'var(--c-bg)' }}>
-        <div className="w-10 h-10 rounded-full loading-spinner" />
-      </div>
-    );
-  }
+    if (!product) return;
+    if (product.slug !== productId) navigate(`/products/${product.slug}`, { replace: true });
+    trackContentView('product', product.slug);
+  }, [product, productId, navigate]);
 
   if (!product) {
     return (
@@ -386,20 +126,20 @@ const ProductDetail = () => {
               {/* Category + status row */}
               <div className="flex flex-wrap items-center gap-2 mb-5">
                 <span className="tag">{product.category}</span>
-                <ProductionStatus status={product.productionStatus} />
+                <ProductionStatus status={product.productionStatus} label={productStatuses[product.status]} />
                 {product.isAIPowered && (
                   <span className="tag flex items-center gap-1" style={{ background: 'var(--c-blue-light)', color: 'var(--c-blue)' }}>
                     <Sparkles className="w-2.5 h-2.5" /> AI-powered
                   </span>
                 )}
-                {product.isOpenSource && (
-                  <span className="tag" style={{ background: '#F0FDF4', color: '#16A34A', border: '1px solid #BBF7D0' }}>
-                    Open Source
+                {product.launchDate && (
+                  <span className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
+                    Since {product.launchDate.slice(0, 4)}
                   </span>
                 )}
-                {product.launchYear && (
+                {product.plannedLaunchYear && (
                   <span className="font-body text-xs" style={{ color: 'var(--c-text-3)' }}>
-                    Since {product.launchYear}
+                    Coming {product.plannedLaunchYear}
                   </span>
                 )}
               </div>
@@ -436,12 +176,12 @@ const ProductDetail = () => {
                     onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
                     onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue)'; }}
                   >
-                    {product.isOpenSource ? 'View on GitHub' : 'Try it free'}
+                    {product.isOpenSource ? 'View on GitHub' : hasFreeStart(product) ? 'Try it free' : 'Visit site'}
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 )}
                 <Link
-                  to={`/book-demo?queue=${productId}`}
+                  to={`/book-demo?queue=${product.bookingQueue}`}
                   className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg font-body text-sm font-semibold transition-colors"
                   style={product.link
                     ? { border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)' }
@@ -501,7 +241,7 @@ const ProductDetail = () => {
                   }
                 >
                   <img
-                    src={product.logo}
+                    src={product.photo}
                     alt={`${product.name}`}
                     className="w-full h-full object-contain"
                     loading="eager"
@@ -539,7 +279,7 @@ const ProductDetail = () => {
       </section>
 
       {/* ── Key Capabilities ─────────────────────────────────────── */}
-      {product.capabilities && product.capabilities.length > 0 && (
+      {product.capabilities.length > 0 && (
         <section className="section-padding" style={{ borderBottom: '1px solid var(--c-border)' }}>
           <div className="container-custom">
             <Reveal className="mb-12">
@@ -553,7 +293,9 @@ const ProductDetail = () => {
             </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {product.capabilities.map(({ icon: Icon, title, description }, i) => (
+              {product.capabilities.map(({ icon, title, description }, i) => {
+                const Icon = CAPABILITY_ICONS[icon] ?? CheckCircle;
+                return (
                 <Reveal key={title} delay={i * 0.06}>
                   <div
                     className="p-6 rounded-xl bg-white flex items-start gap-5"
@@ -571,7 +313,8 @@ const ProductDetail = () => {
                     </div>
                   </div>
                 </Reveal>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
@@ -588,14 +331,14 @@ const ProductDetail = () => {
                   className="font-display font-semibold tracking-[-0.02em] leading-[1.2] mt-1 mb-4"
                   style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
                 >
-                  Everything included
+                  Built to help you do more
                 </h2>
                 <p className="font-body leading-relaxed mb-8" style={{ color: 'var(--c-text-2)' }}>
-                  {product.name} is a complete solution — no extra modules or paid add-ons for core functionality.
-                  Here's what comes included.
+                  {product.name} brings powerful, thoughtfully designed capabilities together in one place,
+                  so you can move faster and get more done every day.
                 </p>
                 <Link
-                  to={`/book-demo?queue=${productId}`}
+                  to={`/book-demo?queue=${product.bookingQueue}`}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-body text-sm font-semibold transition-colors"
                   style={{ background: 'var(--c-blue)', color: '#ffffff' }}
                   onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-blue-hover)'; }}
@@ -621,7 +364,7 @@ const ProductDetail = () => {
       )}
 
       {/* ── Who It's For ─────────────────────────────────────────── */}
-      {product.whoItFor && product.whoItFor.length > 0 && (
+      {product.whoItFor.length > 0 && (
         <section className="section-padding bg-white" style={{ borderBottom: '1px solid var(--c-border)' }}>
           <div className="container-custom">
             <Reveal className="text-center mb-12">
@@ -634,7 +377,7 @@ const ProductDetail = () => {
               </h2>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className={`grid grid-cols-1 gap-5 ${product.whoItFor.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
               {product.whoItFor.map(({ persona, description }, i) => (
                 <Reveal key={persona} delay={i * 0.07}>
                   <div
@@ -699,7 +442,7 @@ const ProductDetail = () => {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
                       <p className="font-body text-sm font-semibold" style={{ color: 'var(--c-text-1)' }}>{label}</p>
-                      <p className="font-body text-sm" style={{ color: 'var(--c-text-2)' }}>{product.specifications![key]}</p>
+                      <p className="font-body text-sm" style={{ color: 'var(--c-text-2)' }}>{product.specifications[key]}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -710,7 +453,7 @@ const ProductDetail = () => {
       )}
 
       {/* ── FAQ ─────────────────────────────────────────────────── */}
-      {product.faq && product.faq.length > 0 && (
+      {product.faq.length > 0 && (
         <section
           className="section-padding"
           style={{ background: 'var(--c-surface-2)', borderBottom: '1px solid var(--c-border)' }}
@@ -756,12 +499,12 @@ const ProductDetail = () => {
                   onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-surface-2)'; }}
                   onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = '#ffffff'; }}
                 >
-                  {product.isOpenSource ? 'View on GitHub' : `Try ${product.name}`}
+                  {product.isOpenSource ? 'View on GitHub' : hasFreeStart(product) ? `Try ${product.name}` : `Visit ${product.name}`}
                   <ExternalLink className="w-4 h-4" />
                 </a>
               )}
               <Link
-                to={`/book-demo?queue=${productId}`}
+                to={`/book-demo?queue=${product.bookingQueue}`}
                 className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-display font-semibold text-base transition-colors"
                 style={product.link
                   ? { border: '1px solid rgba(255,255,255,0.25)', color: '#C8D4E3' }

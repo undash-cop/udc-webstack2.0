@@ -1,0 +1,1396 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-28",
+  "statuses": {
+    "live": "Live",
+    "pre-launch": "Pre-launch",
+    "open-source": "Open source"
+  },
+  "products": [
+    {
+      "slug": "eup-suite-30",
+      "name": "EUP Suite 3.0",
+      "status": "live",
+      "productionStatus": "production",
+      "category": "Company OS",
+      "filterTag": "AI",
+      "isAIPowered": true,
+      "isOpenSource": false,
+      "tagline": "The company OS for Indian Pvt Ltd startups.",
+      "description": "EUP Suite 3.0 is a company operating system for small Indian Private Limited teams. It brings tasks, project boards, and timesheets together with leads, deals, a light CRM, GST estimates and invoices, and hiring in one workspace. India-ready defaults include a GSTIN company profile, INR pricing, HSN/SAC tax breakdowns, and WhatsApp follow-ups, with an AI daily brief on top.",
+      "longDescription": "EUP Suite is the company OS for Indian micro Private Limited teams. It replaces a stack of separate apps with one workspace for work, sales, money, and hiring, and keeps GST invoicing and company records ready for your accountant. AI assists summarize the day and help with follow-ups.",
+      "photo": "/logos/eup-suite.png",
+      "logoFrame": "wide",
+      "logoTransparent": true,
+      "link": "https://eup.undash-cop.com",
+      "launchDate": "2019-09-18",
+      "industrySegment": "hr-finance",
+      "pricing": "From ₹49/month + GST",
+      "bookingQueue": "eup-suite-20",
+      "highlights": [
+        "Tasks, leads & hiring in one place",
+        "GST invoicing with HSN/SAC",
+        "AI daily brief & follow-ups"
+      ],
+      "features": [
+        "Tasks, Project Boards & Timesheets",
+        "Forms, Leads, Deals & Light CRM",
+        "GST Estimates & Invoices with HSN/SAC",
+        "GSTR-1 and GSTR-3B Exports for Your CA",
+        "Lean Applicant Tracking System (ATS)",
+        "AI Daily Brief & Drafts",
+        "WhatsApp Follow-ups & Reminders",
+        "Scheduling Links, Blog & Marketing Lists"
+      ],
+      "benefits": [
+        "One Workspace for the Whole Company",
+        "GST-ready Billing from Day One",
+        "Timesheets That Feed Invoices",
+        "Fewer Missed Follow-ups",
+        "Affordable INR Pricing",
+        "Privacy Controls for People Data"
+      ],
+      "capabilities": [
+        {
+          "icon": "Settings",
+          "title": "Work",
+          "description": "Tasks, project boards, and timesheets that feed directly into billing."
+        },
+        {
+          "icon": "Users",
+          "title": "Grow",
+          "description": "Forms that become leads, scheduling links, a light CRM, and marketing lists."
+        },
+        {
+          "icon": "BarChart3",
+          "title": "Money",
+          "description": "Clients and GST invoices with HSN/SAC codes, tax breakup, and payment status."
+        },
+        {
+          "icon": "Briefcase",
+          "title": "People",
+          "description": "A lean applicant tracking system from application to hire, built for small teams."
+        },
+        {
+          "icon": "Sparkles",
+          "title": "AI Layer",
+          "description": "A daily brief, drafts, and WhatsApp-friendly follow-ups, including unpaid invoice nudges."
+        },
+        {
+          "icon": "Shield",
+          "title": "India-ready",
+          "description": "GSTIN company profile, INR defaults, and DPDP-minded privacy controls."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "Solo Founders",
+          "description": "Run projects, leads, invoicing, and hiring from one workspace without juggling separate tools."
+        },
+        {
+          "persona": "Micro Pvt Ltd Teams",
+          "description": "Keep a 2–3 person Indian Private Limited company aligned on work, sales, and billing."
+        },
+        {
+          "persona": "Growing Startups",
+          "description": "Add seats as the team grows and hand your CA clean, GST-ready records."
+        }
+      ],
+      "specifications": {
+        "platform": "Web",
+        "deployment": "Cloud SaaS",
+        "users": "1–10 seats, custom plans available",
+        "support": "Knowledge base + email",
+        "security": "Keycloak auth, org-scoped API, backups",
+        "integration": "REST API, webhooks, payment gateways, WhatsApp, Undash Studio"
+      },
+      "faq": [
+        {
+          "question": "Who is EUP Suite built for?",
+          "answer": "Small Indian Private Limited teams, typically 2–3 people, who want tasks, leads, GST invoices, and hiring in one workspace."
+        },
+        {
+          "question": "How much does it cost?",
+          "answer": "Solo is ₹49/month, Team is ₹99/month for up to 3 seats, and Studio is ₹249/month for up to 10 seats, plus 18% GST. Every plan includes the full set of modules."
+        },
+        {
+          "question": "Can I try it first?",
+          "answer": "Yes. A 14-day self-serve trial gives you access to the live workspace, and a card is only needed when you choose a paid plan."
+        },
+        {
+          "question": "How is company data protected?",
+          "answer": "Sign-in uses Keycloak, API access is scoped to your organization, and seats are Owner or Member. Privacy controls for consent, export, and deletion live in Settings."
+        }
+      ],
+      "legacySlugs": [
+        "eup-suite-20"
+      ]
+    },
+    {
+      "slug": "futuro-expenses",
+      "name": "Futuro Expenses",
+      "status": "live",
+      "productionStatus": "production",
+      "category": "Personal Finance",
+      "filterTag": "Finance",
+      "isAIPowered": false,
+      "isOpenSource": false,
+      "tagline": "Expense Tracker & Personal Finance App for India",
+      "description": "Futuro Expenses is a personal finance and expense tracking app for India, trusted by 50K+ users. Track spending in INR, set budgets, import bank statements, follow investments, and get GST-ready exports and tax reports from one dashboard. Start free, with no credit card required.",
+      "longDescription": "Futuro Expenses is personal finance built for India, with 50K+ active users, ₹2Cr+ in expenses tracked, and a 4.9★ rating. INR-first tracking, budget planning, investment tracking, GST-ready exports, and Indian tax reports help individuals and small businesses understand where their money goes. Your data is stored in India with 256-bit encryption.",
+      "photo": "/logos/future-expenses.png",
+      "link": "https://futuro.undash-cop.com",
+      "launchDate": "2022-07-11",
+      "industrySegment": "fintech",
+      "pricing": "Free plan, paid from ₹29/month",
+      "bookingQueue": "futuro-expenses",
+      "highlights": [
+        "INR-first expense tracking",
+        "Budgets, GST-ready exports & tax planning",
+        "Free plan, no card required"
+      ],
+      "features": [
+        "Real-time Expense Tracking in INR",
+        "Bank Statement Import & AI Categorization",
+        "Smart Budgets",
+        "Investment Tracking",
+        "Indian Tax & ITR Planning",
+        "GST-Ready Exports",
+        "Bill Splitting & Lending",
+        "Free Financial Calculators",
+        "Web and Mobile Access"
+      ],
+      "benefits": [
+        "Built for India",
+        "See Where Your Money Goes",
+        "Stay on Budget",
+        "GST-Ready Exports and Tax Reports",
+        "Transparent Pricing in ₹",
+        "Free to Start",
+        "Data Stored in India"
+      ],
+      "capabilities": [
+        {
+          "icon": "BarChart3",
+          "title": "INR-first Expense Tracking",
+          "description": "Track spending across accounts with AI-assisted categorization."
+        },
+        {
+          "icon": "Settings",
+          "title": "Budgets & Investments",
+          "description": "Set budgets and follow your investments alongside everyday spending."
+        },
+        {
+          "icon": "Shield",
+          "title": "Indian Tax Planning",
+          "description": "Get GST-ready exports, prepare tax reports, and plan your ITR with your own financial data."
+        },
+        {
+          "icon": "Globe",
+          "title": "Web and Mobile",
+          "description": "Use the same account on the web and on your phone."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "Freelancers & Consultants",
+          "description": "Keep business and personal spending organized in ₹."
+        },
+        {
+          "persona": "Small Business Owners",
+          "description": "Monitor cash flow, categorize expenses, and prepare tax reports."
+        },
+        {
+          "persona": "Individuals",
+          "description": "Budget smarter and understand your spending patterns."
+        }
+      ],
+      "specifications": {
+        "platform": "Web and mobile",
+        "deployment": "Cloud, data stored in India",
+        "users": "Personal & business accounts",
+        "support": "In-app help + support portal",
+        "security": "256-bit encryption; compliant with RBI guidelines, DPDPA 2023, and the IT Act 2000",
+        "integration": "Bank statement import, GST-ready Excel and PDF export"
+      },
+      "faq": [
+        {
+          "question": "Is there a free plan?",
+          "answer": "Yes. Start free with no credit card required. Paid plans start at ₹29/month."
+        },
+        {
+          "question": "Can I import bank statements?",
+          "answer": "Yes. Import a statement and Futuro Expenses helps categorize the transactions."
+        },
+        {
+          "question": "Does it help with Indian taxes?",
+          "answer": "Yes. Paid plans include tax reports and ITR planning tools."
+        },
+        {
+          "question": "Where is my data stored?",
+          "answer": "Your data is stored in India and protected with 256-bit encryption. Futuro Expenses complies with RBI guidelines, DPDPA 2023, and the IT Act 2000."
+        },
+        {
+          "question": "Can I use it on my phone?",
+          "answer": "Yes. Your data syncs between the web app and mobile."
+        }
+      ]
+    },
+    {
+      "slug": "undash-studio",
+      "name": "Undash Studio",
+      "status": "live",
+      "productionStatus": "production",
+      "category": "AI · Website Builder",
+      "filterTag": "AI",
+      "isAIPowered": true,
+      "isOpenSource": false,
+      "tagline": "Ideas to live sites in one conversation",
+      "description": "Premium AI website builder for Indian businesses. Describe in chat, refine visually, go live on Undash hosting — we handle the rest.",
+      "longDescription": "Undash Studio is India's AI-first website builder, from prompt to live site on Undash hosting. Describe what you want, preview it in a live sandbox, refine visually without spending credits, then publish or export the code. Built for Indian agencies, founders, and consultants.",
+      "photo": "/logos/undash-cop-studio.png",
+      "link": "https://studio.undash-cop.com",
+      "launchDate": "2020-01-12",
+      "industrySegment": "web-tools",
+      "pricing": "Free hosting, paid plans from ₹999/month",
+      "bookingQueue": "undash-studio",
+      "highlights": [
+        "Chat-to-build AI website builder",
+        "Visual editor + live sandbox preview",
+        "One-click publish or code export"
+      ],
+      "features": [
+        "Chat to Build — natural language in, structured site out",
+        "Visual Editor — click-to-edit sections, colors, and copy",
+        "Live Preview — sandboxed iframe updates as you iterate",
+        "Free Visual Edits — credits are used for generation, publishing, and export",
+        "You Own the Code — export static HTML or push to GitHub",
+        "Mobile Ready — every generation is responsive by default",
+        "One-Click Publish — go live on Undash hosting",
+        "INR Pricing — 10 credits on signup, no card required"
+      ],
+      "benefits": [
+        "Under 60s preview from your first prompt",
+        "Hybrid workflow — chat first, polish visually, ship when ready",
+        "From prompt to published — built for Indian agencies",
+        "Export clean files to GitHub anytime",
+        "Visual edits do not consume credits",
+        "Premium feel — not a toy template shop"
+      ],
+      "capabilities": [
+        {
+          "icon": "Sparkles",
+          "title": "Chat to Build",
+          "description": "Natural language in, structured site out. Describe a portfolio, landing page, or storefront — no drag-and-drop from a blank canvas."
+        },
+        {
+          "icon": "Settings",
+          "title": "Visual Editor",
+          "description": "Switch to click-to-edit mode after the AI draft. Tweak copy, colors, and sections without spending credits."
+        },
+        {
+          "icon": "Globe",
+          "title": "Live Preview",
+          "description": "Watch a full site appear in a live sandbox. Sandboxed iframe updates as you iterate — see changes instantly."
+        },
+        {
+          "icon": "Zap",
+          "title": "Fair Credits",
+          "description": "Visual edits are free. Credits cover generation, publishing, and export."
+        },
+        {
+          "icon": "Cloud",
+          "title": "You Own the Code",
+          "description": "Export static HTML as a ZIP, push to GitHub, or publish to a live URL."
+        },
+        {
+          "icon": "Shield",
+          "title": "Mobile Ready",
+          "description": "Every generation is responsive by default. One-click deploy to Undash hosting when you are ready to ship."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "D2C Founders",
+          "description": "Go from WhatsApp brief to a live storefront in one evening — AI draft, visual polish, same-day deploy on Undash hosting."
+        },
+        {
+          "persona": "Agency Leads",
+          "description": "Draft client landing pages with AI, refine in Studio, and ship same-day with INR billing instead of a week-long retainer."
+        },
+        {
+          "persona": "Consultants & Freelancers",
+          "description": "Ship premium client sites and export the code or host on Undash when the client is ready."
+        }
+      ],
+      "specifications": {
+        "platform": "Web builder (chat + visual editor)",
+        "deployment": "Undash hosting or export to GitHub",
+        "users": "Individual builders, agencies, and teams",
+        "support": "Dashboard, docs, and in-app help",
+        "security": "SSL/TLS on hosted sites, secure builder sandbox",
+        "integration": "Razorpay credits, GitHub export, EUP Suite connector"
+      },
+      "faq": [
+        {
+          "question": "How does the chat-to-build workflow work?",
+          "answer": "Describe what you are building in natural language — a portfolio, SaaS landing page, or restaurant site. Undash Studio generates a full preview in under 60 seconds, then you refine with follow-up prompts or the visual editor."
+        },
+        {
+          "question": "Do visual edits use credits?",
+          "answer": "No. Visual edits are free. Generation uses 5 credits, publishing uses 1, and export uses 2."
+        },
+        {
+          "question": "Can I export or self-host?",
+          "answer": "Yes. Export static HTML as a ZIP or push it to GitHub, or publish to a live URL on Undash hosting."
+        },
+        {
+          "question": "What do I get on signup?",
+          "answer": "10 credits on signup with INR pricing via Razorpay — no card required. Open the builder at studio.undash-cop.com to start from a prompt."
+        }
+      ]
+    },
+    {
+      "slug": "game-of-coders",
+      "name": "Game Of Coders",
+      "status": "live",
+      "productionStatus": "production",
+      "category": "Interview Tooling",
+      "filterTag": "AI",
+      "isAIPowered": true,
+      "isOpenSource": false,
+      "tagline": "Real-time AI assistance for technical interviews",
+      "description": "Game Of Coders uses AI to assist during technical interviews. Screenshot analysis, real-time transcription, and automatic question detection improve speed and consistency. Dual audio capture and a stealth overlay work during screen sharing. Available for Mac, Windows, and Linux.",
+      "longDescription": "Game Of Coders is a desktop AI assistant for technical interviews. It transcribes questions, analyzes screenshots, and shows answers in an overlay that stays hidden during screen sharing.",
+      "photo": "/logos/game-of-coders.svg",
+      "link": "https://gameofcoders.app/",
+      "launchDate": "2023-09-01",
+      "industrySegment": "hr-tech",
+      "pricing": "Credit packs from ₹799",
+      "bookingQueue": "game-of-coders",
+      "highlights": [
+        "Real-time AI interview assistant",
+        "Stealth overlay — undetectable",
+        "Mac, Windows & Linux support"
+      ],
+      "features": [
+        "Screenshot + AI Analysis",
+        "Real-Time Audio Interview Assistant",
+        "Dual Audio Capture",
+        "Automatic Question Detection",
+        "Auto-Scroll Typing Sync",
+        "Stealth Overlay Mode",
+        "Screen Sharing Compatible",
+        "Cross-Platform Support (Mac, Windows, Linux)"
+      ],
+      "benefits": [
+        "Ace Technical Interviews",
+        "Real-time AI assistance",
+        "Private & Undetectable",
+        "Works During Screen Sharing",
+        "Real-Time Assistance",
+        "Complete Privacy"
+      ],
+      "capabilities": [
+        {
+          "icon": "Zap",
+          "title": "Real-time AI Interview Assistant",
+          "description": "Transcribes questions in real time and delivers AI-powered responses — reducing latency and keeping quality consistent under pressure."
+        },
+        {
+          "icon": "Shield",
+          "title": "Stealth Overlay — Undetectable",
+          "description": "The transparent overlay is invisible during screen sharing. Works alongside all major video interview platforms."
+        },
+        {
+          "icon": "Settings",
+          "title": "Screenshot + AI Analysis",
+          "description": "Capture code or diagrams during the interview. AI analyzes and explains them — improving accuracy and speed."
+        },
+        {
+          "icon": "Globe",
+          "title": "Mac, Windows, and Linux",
+          "description": "Install the desktop app on Mac, Windows, or Linux and sign in with your account."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "Software Engineers",
+          "description": "Prepare for FAANG and enterprise technical interviews with real-time AI assistance during mock and live sessions."
+        },
+        {
+          "persona": "Career Changers",
+          "description": "Bridge the gap between your current skills and interview expectations with contextual, real-time guidance."
+        },
+        {
+          "persona": "Developers Abroad",
+          "description": "Navigate unfamiliar interview styles and coding environments with instant AI analysis of questions and screenshots."
+        }
+      ],
+      "specifications": {
+        "platform": "Mac, Windows, and Linux desktop",
+        "deployment": "Desktop app with cloud AI",
+        "users": "Single user per account",
+        "support": "Email",
+        "security": "Secure account sign-in",
+        "integration": "Screen sharing and video interview platforms"
+      },
+      "faq": [
+        {
+          "question": "Which platforms are supported?",
+          "answer": "Mac, Windows, and Linux."
+        },
+        {
+          "question": "How does pricing work?",
+          "answer": "Buy one-time credit packs starting at ₹799 and use them during sessions."
+        }
+      ]
+    },
+    {
+      "slug": "fotralife",
+      "name": "Fotralife",
+      "status": "live",
+      "productionStatus": "production",
+      "category": "Adventure Community",
+      "filterTag": "Business",
+      "isAIPowered": false,
+      "isOpenSource": false,
+      "tagline": "India's community for riders, trekkers, and explorers.",
+      "description": "Fotralife brings together outdoor enthusiasts for bike rides, treks, and events across India, from the Western Ghats to the Himalayas. Events suit every experience level and come with experienced guides, safety equipment, and planned itineraries. Members can browse events, connect through community profiles, read the blog, and shop for adventure gear.",
+      "longDescription": "Fotralife brings together outdoor enthusiasts for bike rides, treks, and events across India, from the Western Ghats to the Himalayas. Events suit every experience level and come with experienced guides, safety equipment, and planned itineraries. Members can browse events, connect through community profiles, read the blog, and shop for adventure gear.",
+      "photo": "/logos/fotralife.png",
+      "link": "https://fotralife.com",
+      "launchDate": "2025-03-15",
+      "industrySegment": "travel",
+      "pricing": "Free to join, event fees vary",
+      "bookingQueue": "fotralife",
+      "highlights": [
+        "Bike rides, treks & outdoor events",
+        "Guides and planned itineraries",
+        "Community profiles & gear shop"
+      ],
+      "features": [
+        "Bike Rides, Treks & Outdoor Events",
+        "Events for All Experience Levels",
+        "Experienced Guides & Safety Equipment",
+        "Planned Event Itineraries",
+        "Community Member Profiles",
+        "Adventure Gear Shop",
+        "Travel Blog",
+        "Event Newsletter & WhatsApp Chat"
+      ],
+      "benefits": [
+        "Find Your Next Ride or Trek",
+        "Meet Fellow Adventurers",
+        "Explore Outdoors Safely",
+        "Discover Landscapes Across India",
+        "Gear Up in One Place",
+        "Stay Updated on Upcoming Events"
+      ],
+      "capabilities": [
+        {
+          "icon": "Globe",
+          "title": "Adventure Events",
+          "description": "Join organized treks, bike rides, and outdoor adventures across India, with options for every experience level."
+        },
+        {
+          "icon": "Shield",
+          "title": "Safety-first Planning",
+          "description": "Events are organized with experienced guides, safety equipment, and well-planned itineraries."
+        },
+        {
+          "icon": "Users",
+          "title": "Adventure Community",
+          "description": "Explore member profiles and connect with other riders, trekkers, and explorers."
+        },
+        {
+          "icon": "Briefcase",
+          "title": "Adventure Gear",
+          "description": "Shop for outdoor equipment, trekking gear, and biking accessories selected by the community."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "Riders",
+          "description": "Find group bike rides, from coastal routes to multi-day trips through mountain passes."
+        },
+        {
+          "persona": "Trekkers",
+          "description": "Join guided treks in the Western Ghats, the Himalayas, and beyond."
+        },
+        {
+          "persona": "Explorers",
+          "description": "Meet other outdoor enthusiasts and discover new places across India, whatever your experience level."
+        }
+      ],
+      "specifications": {
+        "platform": "Web",
+        "deployment": "Hosted community platform",
+        "users": "Riders, trekkers, and explorers",
+        "support": "WhatsApp chat and contact form",
+        "security": "Member accounts with password recovery",
+        "integration": "WhatsApp, Instagram, email newsletter"
+      },
+      "faq": []
+    },
+    {
+      "slug": "aurum-signal",
+      "name": "Aurum Signal",
+      "status": "live",
+      "productionStatus": "production",
+      "category": "Marketing Automation",
+      "filterTag": "AI",
+      "isAIPowered": true,
+      "isOpenSource": false,
+      "tagline": "The Rising Voice of Intelligent Communication.",
+      "description": "Aurum Signal uses AI in production for content and engagement. Customer communication in 20+ Indian languages via WhatsApp, email, and social media—AI generates and adapts content to improve response quality and consistency. Automated workflows and analytics support reliability and scale.",
+      "longDescription": "Aurum Signal gives Indian businesses the communication infrastructure to reach customers in their language — across every channel. AI generates and adapts content in 20+ Indian languages, automated workflows handle routine communication, and analytics track what's working. Built for the scale and diversity of the Indian market.",
+      "photo": "/logos/aurum-signal.png",
+      "link": "https://aurumsignal.undash-cop.com",
+      "launchDate": "2025-08-01",
+      "industrySegment": "marketing-automation",
+      "pricing": "Free plan, paid from ₹499/month",
+      "bookingQueue": "aurum-signal",
+      "highlights": [
+        "20+ Indian language support",
+        "WhatsApp, email & social media",
+        "AI content generation & automation"
+      ],
+      "features": [
+        "AI Content Generation",
+        "WhatsApp Automation",
+        "Email Automation",
+        "Social Media Management",
+        "Multi-language Support (20+ Indian languages)",
+        "Analytics Dashboard",
+        "Template Library",
+        "API Integration"
+      ],
+      "benefits": [
+        "Reach Wider Audience",
+        "Automated Customer Communication",
+        "Multi-language Support",
+        "Improved Engagement Rates",
+        "Time-Saving Automation",
+        "Scalable Marketing Solutions"
+      ],
+      "capabilities": [
+        {
+          "icon": "Globe",
+          "title": "20+ Indian Languages",
+          "description": "Reach customers in Hindi, Kannada, Tamil, Telugu, Bengali, and 15+ more languages. AI adapts tone and content per channel."
+        },
+        {
+          "icon": "Zap",
+          "title": "WhatsApp & Social Automation",
+          "description": "Automate customer messaging across WhatsApp Business, email, and social platforms with AI-generated, brand-consistent content."
+        },
+        {
+          "icon": "BarChart3",
+          "title": "Campaign Analytics",
+          "description": "Track open rates, response rates, and conversion metrics across all channels in one dashboard."
+        },
+        {
+          "icon": "Settings",
+          "title": "Workflow Automation",
+          "description": "Build multi-step communication sequences triggered by customer events — no code required."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "Local Businesses",
+          "description": "Communicate with customers in their language — Hindi, Kannada, Tamil, and 17+ more — via WhatsApp and email."
+        },
+        {
+          "persona": "E-commerce Brands",
+          "description": "Automate order confirmations, delivery updates, and reactivation campaigns across all channels."
+        },
+        {
+          "persona": "Marketing Teams",
+          "description": "Run multi-language campaigns with AI content generation — 10x output without proportional headcount."
+        }
+      ],
+      "specifications": {
+        "platform": "Web (responsive)",
+        "deployment": "Cloud SaaS",
+        "users": "Scalable — individual to enterprise",
+        "support": "Email + priority available",
+        "security": "API key auth, encrypted data transit",
+        "integration": "WhatsApp Business API, CRM, social platforms"
+      },
+      "faq": []
+    },
+    {
+      "slug": "recruitai",
+      "name": "RecruitAI",
+      "status": "live",
+      "productionStatus": "production",
+      "category": "Recruitment & ATS",
+      "filterTag": "AI",
+      "isAIPowered": true,
+      "isOpenSource": false,
+      "tagline": "Hire smarter with AI built for Indian teams.",
+      "description": "RecruitAI uses AI to parse resumes, rank candidates against role requirements, and schedule interviews. It is built for Indian hiring teams, with INR pricing, GST invoicing, Hindi support, and integrations with local job boards and applicant tracking systems.",
+      "longDescription": "RecruitAI helps Indian hiring teams move from job description to interview-ready shortlist. It parses resumes, ranks candidates by skills and fit, and coordinates interviews, so recruiters can focus on meeting people and making decisions.",
+      "photo": "/logos/recruitai.png",
+      "link": "https://recruitai.undash-cop.com",
+      "launchDate": "2023-02-15",
+      "industrySegment": "hr-tech",
+      "pricing": "From ₹1,999/month",
+      "bookingQueue": "recruitai",
+      "highlights": [
+        "AI resume parsing",
+        "Ranked candidate shortlists",
+        "Interview scheduling"
+      ],
+      "features": [
+        "AI Resume Parsing (PDF, DOCX, TXT)",
+        "AI Hiring Assistant with Hindi Support",
+        "Indian Job Board Integration",
+        "Intelligent Candidate Matching",
+        "ATS Integration",
+        "Interview Scheduling & Coordination",
+        "Candidate Ranking & Scoring",
+        "Analytics & Reporting Dashboard"
+      ],
+      "benefits": [
+        "Dramatically Reduced Time-to-Hire",
+        "Improved Candidate Quality",
+        "Cost-Effective Recruitment",
+        "Scalable Hiring Operations",
+        "Reduced Manual Workload",
+        "Data-Driven Hiring Decisions"
+      ],
+      "capabilities": [
+        {
+          "icon": "Zap",
+          "title": "AI Resume Parsing",
+          "description": "Extract contact details, skills, and experience from PDF, DOCX, and TXT resumes in seconds."
+        },
+        {
+          "icon": "BarChart3",
+          "title": "Ranked Candidate Shortlists",
+          "description": "Score candidates consistently against role requirements so your team starts with the strongest matches."
+        },
+        {
+          "icon": "Clock",
+          "title": "Interview Scheduling",
+          "description": "Coordinate interviews with calendar sync and reminders for candidates and interviewers."
+        },
+        {
+          "icon": "Globe",
+          "title": "Built for India",
+          "description": "INR pricing, GST invoicing, Hindi support, and workflows for local job boards."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "Startups & Small Teams",
+          "description": "Screen applicants and build shortlists without adding hiring headcount."
+        },
+        {
+          "persona": "HR & Talent Teams",
+          "description": "Spend less time on manual screening and interview coordination."
+        },
+        {
+          "persona": "Hiring Managers",
+          "description": "Review ranked candidates with clear insights into their skills and fit."
+        }
+      ],
+      "specifications": {
+        "platform": "Web (responsive)",
+        "deployment": "Cloud SaaS, on-premise option on Enterprise",
+        "users": "3 or 15 team members, unlimited on Enterprise",
+        "support": "Email & WhatsApp; priority on Growth; 24/7 and an account manager on Enterprise",
+        "security": "Advanced security & compliance on Enterprise",
+        "integration": "Indian job boards, ATS (Growth+), calendars"
+      },
+      "faq": [
+        {
+          "question": "What does RecruitAI automate?",
+          "answer": "RecruitAI parses resumes, ranks candidates against your job description, and helps coordinate interviews. Your team reviews the shortlist and makes the hiring decisions."
+        },
+        {
+          "question": "Which resume formats are supported?",
+          "answer": "PDF, DOCX, and TXT. The Growth plan also supports bulk resume import."
+        },
+        {
+          "question": "Which job boards and ATS tools does it connect to?",
+          "answer": "Plans include Indian job boards such as Naukri and Indeed. Growth and Enterprise plans add ATS integrations such as Workday, Greenhouse, and Lever."
+        },
+        {
+          "question": "How much does it cost?",
+          "answer": "Starter is ₹1,999/month for up to 3 team members and Growth is ₹4,999/month for up to 15. Enterprise pricing is custom."
+        }
+      ]
+    },
+    {
+      "slug": "yrb-services",
+      "name": "YRB Services",
+      "status": "live",
+      "productionStatus": "production",
+      "category": "Field Service Management",
+      "filterTag": "Business",
+      "isAIPowered": false,
+      "isOpenSource": false,
+      "tagline": "Complete Service Management. Maximum Efficiency.",
+      "description": "YRB Services is Undash-cop's IT hardware service-management software for repair shops and service centers — work orders, technician dispatch, parts inventory, and billing in one platform. It is built for multi-bay hardware service businesses.",
+      "longDescription": "YRB Services is Undash-cop's IT hardware service-management software for repair shops and service centers — work orders, technician dispatch, parts inventory, and billing in one platform. It is built for multi-bay hardware service businesses.",
+      "photo": "/logos/yrb-services.png",
+      "link": "https://yrb-services.undash-cop.com",
+      "launchDate": "2019-05-18",
+      "industrySegment": "field-services",
+      "pricing": "Contact for pricing",
+      "bookingQueue": "yrb-services",
+      "highlights": [
+        "Work order & job management",
+        "Technician scheduling & dispatch",
+        "Customer portal & mobile app"
+      ],
+      "features": [
+        "Work Order Management System",
+        "Technician Scheduling & Dispatch",
+        "Parts & Inventory Tracking",
+        "Customer Communication Portal",
+        "Service History & Documentation",
+        "Warranty Management",
+        "Performance Analytics",
+        "Mobile Technician App"
+      ],
+      "benefits": [
+        "Improved Service Efficiency",
+        "Enhanced Customer Satisfaction",
+        "Better Resource Utilization",
+        "Reduced Administrative Overhead",
+        "Comprehensive Service Records",
+        "Scalable Business Operations"
+      ],
+      "capabilities": [
+        {
+          "icon": "Settings",
+          "title": "Work Order Management",
+          "description": "Track every job from customer intake to completion — with status updates, technician assignments, and full history."
+        },
+        {
+          "icon": "Users",
+          "title": "Technician Scheduling & Dispatch",
+          "description": "Assign technicians by skills and availability. Mobile app keeps field teams in sync with the service center."
+        },
+        {
+          "icon": "BarChart3",
+          "title": "Parts & Inventory Tracking",
+          "description": "Real-time inventory visibility across locations. Automatic reorder alerts prevent job delays from missing parts."
+        },
+        {
+          "icon": "Shield",
+          "title": "Customer Portal & Feedback",
+          "description": "Customers track their service status, access invoices, and leave feedback — improving transparency and satisfaction."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "IT Service Centers",
+          "description": "Track every device repair from intake to delivery with full job history, parts used, and customer communication."
+        },
+        {
+          "persona": "Hardware Repair Shops",
+          "description": "Manage technicians, schedules, and inventory from one place — whether you have 2 or 20 service bays."
+        },
+        {
+          "persona": "Multi-location Businesses",
+          "description": "Centralize operations across branches with consolidated reporting and real-time technician visibility."
+        }
+      ],
+      "specifications": {
+        "platform": "Web + Mobile technician app",
+        "deployment": "Cloud SaaS",
+        "users": "Multi-location enterprise",
+        "support": "Email and phone support",
+        "security": "Role-based access, audit trails",
+        "integration": "Existing IT infrastructure, third-party tools"
+      },
+      "faq": []
+    },
+    {
+      "slug": "serviso",
+      "name": "Serviso",
+      "status": "live",
+      "productionStatus": "production",
+      "category": "Business Operations",
+      "filterTag": "Business",
+      "isAIPowered": false,
+      "isOpenSource": false,
+      "tagline": "Smart Invoicing. Seamless Billing. Instant Receipts.",
+      "description": "Serviso is a feature-rich invoicing and acknowledgment generation software tailored for service centers and micro-sales companies. It streamlines billing operations with automated invoice creation, real-time payment tracking, and instant digital receipt generation. Serviso offers robust customer management tools, multi-currency and tax support, and customizable invoice templates to match your brand. Its comprehensive reporting suite delivers actionable insights on sales, payments, and outstanding balances, while built-in payment reminders help ensure timely collections. The intuitive, user-friendly interface enables even non-technical users to efficiently manage billing, track customer histories, and maintain professional documentation—all securely stored in the cloud for easy access anytime, anywhere.",
+      "longDescription": "Serviso eliminates the billing chaos that plagues service businesses. The moment a job closes, an invoice is generated, payment is tracked, and the customer is notified — automatically. Built for service centers and micro-sales companies that waste hours on manual billing every week.",
+      "photo": "/logos/serviso.svg",
+      "link": "https://serviso.undash-cop.com",
+      "launchDate": "2021-02-03",
+      "industrySegment": "billing-ops",
+      "pricing": "Contact for pricing",
+      "bookingQueue": "serviso",
+      "highlights": [
+        "Automated invoice generation",
+        "Multi-currency & tax support",
+        "Payment tracking & reminders"
+      ],
+      "features": [
+        "Automated Invoice Generation",
+        "Customer Database Management",
+        "Payment Tracking & Reminders",
+        "Tax Calculation & Compliance",
+        "Multi-Currency Support",
+        "Digital Receipt Generation",
+        "Comprehensive Reporting",
+        "Cloud-Based Storage"
+      ],
+      "benefits": [
+        "Streamlined Billing Process",
+        "Improved Cash Flow Management",
+        "Reduced Manual Errors",
+        "Professional Documentation",
+        "Time-Saving Automation",
+        "Better Customer Relations"
+      ],
+      "capabilities": [
+        {
+          "icon": "Zap",
+          "title": "Automated Invoice Generation",
+          "description": "Create professional invoices instantly from job records. No manual data entry — billing happens as part of the workflow."
+        },
+        {
+          "icon": "BarChart3",
+          "title": "Payment Tracking & Reminders",
+          "description": "Monitor outstanding balances and trigger automated payment reminders so your cash flow stays healthy."
+        },
+        {
+          "icon": "Shield",
+          "title": "Multi-currency & Tax Compliance",
+          "description": "Handle GST, multi-currency billing, and tax calculations correctly — built for Indian service businesses."
+        },
+        {
+          "icon": "Users",
+          "title": "Customer Management",
+          "description": "Maintain a complete record of every customer, invoice, and interaction — searchable, exportable, and always accessible."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "Service Center Owners",
+          "description": "Eliminate paper invoices and manual billing. Serviso turns every completed job into a professional invoice automatically."
+        },
+        {
+          "persona": "Billing Managers",
+          "description": "Track every payment, outstanding balance, and customer account from one dashboard."
+        },
+        {
+          "persona": "Micro-Sales Companies",
+          "description": "Multi-currency support and tax compliance built for businesses operating across Indian states or internationally."
+        }
+      ],
+      "specifications": {
+        "platform": "Web + Mobile app",
+        "deployment": "Cloud SaaS",
+        "users": "Scalable 1–1,000+",
+        "support": "Business hours + priority tier",
+        "security": "Data encryption, daily backups",
+        "integration": "Accounting software, ERP, CRM"
+      },
+      "faq": []
+    },
+    {
+      "slug": "eup-virtual-office",
+      "name": "EUP Virtual Office",
+      "status": "pre-launch",
+      "productionStatus": "evolving",
+      "category": "AI · Office Automation",
+      "filterTag": "AI",
+      "isAIPowered": true,
+      "isOpenSource": false,
+      "tagline": "The office that acts. You stay in control.",
+      "description": "EUP Virtual Office is an AI office suite for growing Indian services companies. AI desks handle intake, follow-ups, customer support, billing, recruiting, and payroll, while people approve the decisions that involve money and hiring. Coming in 2027.",
+      "longDescription": "EUP Virtual Office runs the day-to-day work of a company office. New inquiries become contacts and tasks, follow-ups go out on schedule, and customers get answers from your knowledge base. Every action is recorded, and you decide which steps run automatically and which need approval.",
+      "photo": "/logos/eup-virtual-office.svg",
+      "plannedLaunchYear": 2027,
+      "industrySegment": "business-automation",
+      "pricing": "Coming in 2027",
+      "bookingQueue": "eup-virtual-office",
+      "highlights": [
+        "AI desks for the back office",
+        "Human approval for risky actions",
+        "Full audit trail of every action"
+      ],
+      "features": [
+        "Intake Forms That Create Contacts & Tasks",
+        "AI Support Chat From Your Knowledge Base",
+        "Approval Inbox on Desktop & Mobile",
+        "Scheduled Follow-ups & Recurring Tasks",
+        "GST Invoicing",
+        "Recruiting With Offer Approvals",
+        "Two-Person Payroll Approval",
+        "Shared Inbox & Audit Ledger"
+      ],
+      "benefits": [
+        "Fewer Missed Follow-ups",
+        "Less Manual Data Entry",
+        "Faster Customer Replies",
+        "Control Over Money and Hiring Decisions",
+        "Clear Record of Every Action",
+        "Approve Work From Your Phone"
+      ],
+      "capabilities": [
+        {
+          "icon": "Zap",
+          "title": "Intake & Follow-ups",
+          "description": "Turn form submissions into contacts and tasks, then follow up on schedule."
+        },
+        {
+          "icon": "Users",
+          "title": "Support Chat",
+          "description": "Answer customer questions from your knowledge base or open a ticket."
+        },
+        {
+          "icon": "Shield",
+          "title": "Human Approval Gates",
+          "description": "Choose whether AI suggests, requires approval, or acts automatically."
+        },
+        {
+          "icon": "BarChart3",
+          "title": "Billing & Payroll",
+          "description": "Send GST invoices and prepare payroll with two-person approval."
+        },
+        {
+          "icon": "Briefcase",
+          "title": "Recruiting",
+          "description": "Accept applications on a public careers page and approve offers before they go out."
+        },
+        {
+          "icon": "Lock",
+          "title": "Audit Ledger",
+          "description": "Every agent action is recorded and can be exported."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "Founders",
+          "description": "Get hours back from inbox, invoicing, and follow-up work."
+        },
+        {
+          "persona": "Operations Managers",
+          "description": "Keep follow-ups and tickets moving without chasing people."
+        },
+        {
+          "persona": "Finance & HR Approvers",
+          "description": "Review payments, offers, and payroll from desktop or phone."
+        }
+      ],
+      "specifications": {
+        "platform": "Web, mobile approvals",
+        "deployment": "Cloud SaaS",
+        "users": "Teams of 5–50",
+        "support": "Pilot onboarding",
+        "security": "Role-based access, tenant isolation, audit ledger",
+        "integration": "Website form and chat embeds, email, Razorpay"
+      },
+      "faq": [
+        {
+          "question": "When will EUP Virtual Office launch?",
+          "answer": "It is planned for 2027. Contact us to join the pilot program."
+        },
+        {
+          "question": "Does the AI act without approval?",
+          "answer": "Only where you allow it. Each action can be set to suggest, require approval, run automatically, or be blocked."
+        },
+        {
+          "question": "Who is it for?",
+          "answer": "Indian services companies with about 5–50 people, such as agencies, consultancies, and IT services firms."
+        }
+      ]
+    },
+    {
+      "slug": "tetherfit",
+      "name": "TetherFit",
+      "status": "pre-launch",
+      "productionStatus": "evolving",
+      "category": "Fitness Business Software",
+      "filterTag": "Business",
+      "isAIPowered": false,
+      "isOpenSource": false,
+      "tagline": "The operating system for modern fitness professionals.",
+      "description": "TetherFit helps personal trainers and small fitness studios run their coaching business. Manage clients, sessions, workouts, nutrition, and payments in one place. Currently in beta.",
+      "longDescription": "TetherFit brings the daily work of a fitness coach into one app. Keep client profiles and progress together, schedule sessions, assign workout and nutrition plans, and collect payments without spreadsheets. Currently in beta.",
+      "photo": "/logos/tetherfit.svg",
+      "link": "https://tetherfit.undash-cop.com",
+      "industrySegment": "health-tech",
+      "pricing": "Free beta trial, discounted early access",
+      "bookingQueue": "tetherfit",
+      "highlights": [
+        "Client CRM and progress tracking",
+        "Session scheduling & workouts",
+        "Invoicing and payments"
+      ],
+      "features": [
+        "Client Profiles & Goals",
+        "Calendar & Session Booking",
+        "Workout Plans & Templates",
+        "Nutrition Plans",
+        "Fitness Assessments",
+        "Invoices & Payments",
+        "Client Portal & Chat",
+        "Trainer Marketplace"
+      ],
+      "benefits": [
+        "Run Coaching From One App",
+        "Fewer Scheduling Mix-ups",
+        "Track Client Progress",
+        "Get Paid on Time",
+        "Keep Clients Engaged",
+        "Works on Mobile"
+      ],
+      "capabilities": [
+        {
+          "icon": "Users",
+          "title": "Client CRM",
+          "description": "Profiles, goals, health history, and progress in one place."
+        },
+        {
+          "icon": "Clock",
+          "title": "Calendar & Sessions",
+          "description": "Book, check in, track workouts, and finish with notes."
+        },
+        {
+          "icon": "Zap",
+          "title": "Workouts & Nutrition",
+          "description": "Plans, templates, and tracking that work well on mobile."
+        },
+        {
+          "icon": "BarChart3",
+          "title": "Billing & Payments",
+          "description": "Invoices and collections without spreadsheet chaos."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "Solo Trainers",
+          "description": "Manage clients, sessions, and payments from one app."
+        },
+        {
+          "persona": "Freelance Coaches",
+          "description": "Deliver workout and nutrition plans and stay in touch with clients."
+        },
+        {
+          "persona": "Small Studios",
+          "description": "Share clients and schedules across a team of trainers."
+        }
+      ],
+      "specifications": {
+        "platform": "Web app, installable on mobile",
+        "deployment": "Cloud SaaS (Beta)",
+        "users": "Solo trainers and studios",
+        "support": "Email",
+        "security": "Secure sign-in and role-based access",
+        "integration": "UPI payments, client portal"
+      },
+      "faq": [
+        {
+          "question": "Who is TetherFit for?",
+          "answer": "Personal trainers, freelance coaches, and small fitness studios."
+        },
+        {
+          "question": "Can I try TetherFit?",
+          "answer": "Yes. TetherFit is in beta, and you can start a free trial from the TetherFit site. Early users also get discounted pricing."
+        }
+      ]
+    },
+    {
+      "slug": "advisorflow",
+      "name": "AdvisorFlow",
+      "status": "pre-launch",
+      "productionStatus": "evolving",
+      "category": "Financial Advisory CRM",
+      "filterTag": "Finance",
+      "isAIPowered": true,
+      "isOpenSource": false,
+      "tagline": "One workspace for the advisory firm.",
+      "description": "AdvisorFlow is a CRM and workspace for financial advisory firms. Keep client relationships, follow-ups, deals, content, and campaigns together, with access that matches each person’s role. Currently in beta.",
+      "longDescription": "AdvisorFlow gives an advisory firm a shared client book and follow-up board. Advisors, admins, reviewers, and marketing teams work from the same information, and AI helpers draft suggestions while people make the decisions. Currently in beta.",
+      "photo": "/logos/advisorflow.svg",
+      "link": "https://app.advisorflow.undash-cop.com",
+      "industrySegment": "fintech",
+      "pricing": "Free beta trial, discounted early access",
+      "bookingQueue": "advisorflow",
+      "highlights": [
+        "Client and household CRM",
+        "Follow-ups and deal pipelines",
+        "Content review and AI drafting"
+      ],
+      "features": [
+        "Contacts & Households",
+        "Deal Pipelines",
+        "Calls, Tasks & Follow-ups",
+        "Content Review Workflows",
+        "Email Campaigns",
+        "AI Drafting Assistant",
+        "Role-Based Access",
+        "Firm Admin Console"
+      ],
+      "benefits": [
+        "One Shared Client Record",
+        "Fewer Missed Follow-ups",
+        "Controlled Content Publishing",
+        "Faster Drafting With AI",
+        "Access Matched to Each Role",
+        "Easy for Teams to Learn"
+      ],
+      "capabilities": [
+        {
+          "icon": "Users",
+          "title": "Client Book",
+          "description": "Track people and households and log calls and tasks."
+        },
+        {
+          "icon": "BarChart3",
+          "title": "Pipelines",
+          "description": "Move deals forward and see what needs attention."
+        },
+        {
+          "icon": "Shield",
+          "title": "Review & Compliance",
+          "description": "Review content before it goes out, with a history of changes."
+        },
+        {
+          "icon": "Sparkles",
+          "title": "AI Assistant",
+          "description": "Get drafting suggestions while keeping final decisions with your team."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "Advisors",
+          "description": "Track people, log calls and tasks, and move deals without switching tools."
+        },
+        {
+          "persona": "Firm Admins",
+          "description": "Invite teammates and set who can do what."
+        },
+        {
+          "persona": "Compliance Reviewers",
+          "description": "Review content before it goes out, with a clear history of changes."
+        },
+        {
+          "persona": "Marketing Teams",
+          "description": "Run campaigns from shared client audiences."
+        }
+      ],
+      "specifications": {
+        "platform": "Web",
+        "deployment": "Cloud SaaS (Beta)",
+        "users": "Advisory firms",
+        "support": "Learning guides and email",
+        "security": "Firm-level data isolation and role-based access",
+        "integration": "Email campaigns, REST API"
+      },
+      "faq": [
+        {
+          "question": "Can I try AdvisorFlow?",
+          "answer": "Yes. AdvisorFlow is in beta. Start a free trial for your firm from the AdvisorFlow site, with discounted pricing for early users."
+        }
+      ]
+    },
+    {
+      "slug": "my-macros",
+      "name": "My Macros",
+      "status": "pre-launch",
+      "productionStatus": "evolving",
+      "category": "Health & Fitness",
+      "filterTag": "AI",
+      "isAIPowered": true,
+      "isOpenSource": false,
+      "tagline": "Your Personal Health & Fitness Companion",
+      "description": "My Macros uses AI for nutrition and fitness guidance. Nutrition tracking, personalized goals, and meal suggestions are driven by models trained on health data—improving consistency and outcomes. Macro and micronutrient tracking, real-time sync, offline support, and privacy-first design. Currently in beta.",
+      "longDescription": "My Macros uses AI for nutrition and fitness guidance. Nutrition tracking, personalized goals, and meal suggestions are driven by models trained on health data—improving consistency and outcomes. Macro and micronutrient tracking, real-time sync, offline support, and privacy-first design. Currently in beta.",
+      "photo": "/logos/my-macros.svg",
+      "link": "https://noobstoday.netlify.app/",
+      "industrySegment": "health-tech",
+      "pricing": "Free beta trial, discounted early access",
+      "bookingQueue": "my-macros",
+      "highlights": [
+        "AI-driven nutrition tracking",
+        "Macro & micronutrient goals",
+        "Offline support & privacy-first"
+      ],
+      "features": [
+        "Health guidance with AI",
+        "Smart Diet & Macro Tracking",
+        "Personalized Fitness Goals",
+        "Food recognition with AI",
+        "Macro & Micronutrient Tracking",
+        "Progress & Goal Tracking",
+        "Community & Support",
+        "Real-Time Sync & Offline Support"
+      ],
+      "benefits": [
+        "Improve Your Health Tracking",
+        "Personalized Nutrition Advice",
+        "Achieve Fitness Goals",
+        "Data-Driven Insights",
+        "Privacy-First Design",
+        "Cross-Platform Access"
+      ],
+      "capabilities": [
+        {
+          "icon": "Zap",
+          "title": "AI Nutrition Guidance",
+          "description": "Meal suggestions and health answers driven by models trained on nutritional data — improving consistency and outcomes."
+        },
+        {
+          "icon": "BarChart3",
+          "title": "Macro & Micronutrient Tracking",
+          "description": "Track macros, vitamins, and minerals with precision. Visual dashboards show progress toward your daily and weekly goals."
+        },
+        {
+          "icon": "Shield",
+          "title": "Privacy-first Design",
+          "description": "Your health data stays yours. End-to-end encryption, no ads, no third-party data sharing."
+        },
+        {
+          "icon": "Globe",
+          "title": "Offline Support & Sync",
+          "description": "Works without an internet connection. Data syncs automatically when you reconnect."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "Fitness Beginners",
+          "description": "Start tracking your nutrition without feeling overwhelmed. AI guides you toward sustainable habits, not crash diets."
+        },
+        {
+          "persona": "Health-Conscious Professionals",
+          "description": "Get the data and insights you need to stay on track with your fitness goals — even on busy, unpredictable days."
+        },
+        {
+          "persona": "Health Coaches (Beta)",
+          "description": "Track client progress, set personalized goals, and review nutrition data — all with privacy-first architecture."
+        }
+      ],
+      "specifications": {
+        "platform": "Web (responsive), Mobile-ready",
+        "deployment": "Cloud SaaS (Beta)",
+        "users": "Personal & family plans",
+        "support": "Community support + beta feedback",
+        "security": "End-to-end encryption, privacy-first",
+        "integration": "Health devices, nutrition databases"
+      },
+      "faq": [
+        {
+          "question": "Can I try My Macros?",
+          "answer": "Yes. My Macros is in beta, and you can start a free trial from the My Macros site. Early users also get discounted pricing."
+        }
+      ]
+    },
+    {
+      "slug": "metrics-billing-platform",
+      "name": "Metrics Billing Platform",
+      "status": "open-source",
+      "productionStatus": "production",
+      "category": "Open Source · FinOps",
+      "filterTag": "Open Source",
+      "isAIPowered": false,
+      "isOpenSource": true,
+      "tagline": "Multi-Tenant, Usage-Based Billing (Open Source)",
+      "description": "Metrics Billing Platform is an open-source, production-ready multi-tenant usage-based billing platform with enterprise-grade security and reliability. Designed for India-first payments using Razorpay, it uses Cloudflare Workers for ingestion and APIs, Cloudflare D1 for hot event storage, and Amazon RDS (Postgres) as the financial source of truth. Features include usage-based billing, monthly invoice generation, Razorpay integration with webhook reconciliation, high-throughput idempotent event ingestion, invoice PDF generation, email notifications, refund handling, usage dashboards, multi-currency support, and usage alerts. Fully open source on GitHub—clone, deploy, and customize for your business.",
+      "longDescription": "Metrics Billing Platform is the open-source billing engine for Indian SaaS companies that need usage-based pricing without building billing infrastructure from scratch. Cloudflare Workers handle ingestion at scale. RDS is the financial source of truth. Razorpay handles payments with full webhook reconciliation. Production-ready from the first deploy.",
+      "photo": "/logos/metrics-billing-platform.svg",
+      "link": "https://github.com/undash-cop/metrics-billable-platform",
+      "launchDate": "2026-01-10",
+      "industrySegment": "finops",
+      "pricing": "Free / Open Source",
+      "bookingQueue": "metrics-billing-platform",
+      "highlights": [
+        "Multi-tenant usage-based billing",
+        "Razorpay + Cloudflare + RDS",
+        "Open source — clone & deploy"
+      ],
+      "features": [
+        "Multi-Tenant Architecture",
+        "Usage-Based Billing",
+        "Razorpay Integration (India)",
+        "Monthly Invoice Generation",
+        "Event Ingestion (D1 + RDS)",
+        "Invoice PDF & Email Notifications",
+        "Refund Handling & Usage Dashboards",
+        "Multi-Currency & Usage Alerts"
+      ],
+      "benefits": [
+        "Enterprise-Grade Security",
+        "Production-Ready & Cost-Effective",
+        "Full Audit Trail & Observability",
+        "Open Source on GitHub",
+        "Cloud-Native (Workers, D1, RDS)",
+        "Customizable & Self-Hosted"
+      ],
+      "capabilities": [
+        {
+          "icon": "BarChart3",
+          "title": "Usage-Based Billing Engine",
+          "description": "Meter any event in real time. Aggregate, invoice monthly, and reconcile with Razorpay — fully automated."
+        },
+        {
+          "icon": "Settings",
+          "title": "Multi-Tenant Architecture",
+          "description": "Designed for SaaS companies with multiple clients. Isolated billing, usage dashboards, and invoices per tenant."
+        },
+        {
+          "icon": "Shield",
+          "title": "Enterprise-Grade Security",
+          "description": "API key hashing, RBAC, rate limiting, IP whitelisting, and full audit logging — production-ready from day one."
+        },
+        {
+          "icon": "Globe",
+          "title": "Open Source & Self-Hosted",
+          "description": "Clone the repo, run the migrations, deploy to Cloudflare Workers + RDS — customized to your business in hours."
+        }
+      ],
+      "whoItFor": [
+        {
+          "persona": "SaaS Founders",
+          "description": "Stop building billing from scratch. Clone, configure, and deploy a production-ready usage-based billing engine in hours."
+        },
+        {
+          "persona": "Platform Engineers",
+          "description": "Cloudflare Workers + D1 + RDS architecture gives you a battle-tested, cost-effective, globally distributed billing stack."
+        },
+        {
+          "persona": "Indian SaaS Companies",
+          "description": "Razorpay-native integration with webhook reconciliation, GST support, and INR billing — built for the Indian market."
+        }
+      ],
+      "specifications": {
+        "platform": "Cloudflare Workers + Admin API",
+        "deployment": "Self-hosted (cloud-native)",
+        "users": "Multi-tenant — unlimited orgs",
+        "support": "Open source community + docs",
+        "security": "API key hashing, RBAC, rate limiting, audit log",
+        "integration": "Razorpay, Cloudflare D1, Amazon RDS (Postgres)"
+      },
+      "faq": [
+        {
+          "question": "Is it open source?",
+          "answer": "Yes. The source code is on GitHub at github.com/undash-cop/metrics-billable-platform."
+        },
+        {
+          "question": "What does the architecture look like?",
+          "answer": "Clients send events to Cloudflare Workers. Events land in Cloudflare D1 (hot storage). A cron runs every 5 minutes, aggregating to Amazon RDS (Postgres) — your financial source of truth. Invoices and Razorpay webhooks are processed via the Admin API."
+        },
+        {
+          "question": "How do I get started?",
+          "answer": "Clone the repo, run the D1 and RDS migrations, configure your Razorpay keys and environment variables, then deploy with wrangler deploy. The README has a step-by-step quickstart."
+        },
+        {
+          "question": "Can I use a different payment provider?",
+          "answer": "The platform is Razorpay-native. Community contributions for Stripe and other providers are welcome — the billing engine is payment-provider-agnostic at the core."
+        }
+      ]
+    }
+  ]
+}

@@ -63,17 +63,18 @@ const caseThemes = [
       'Leads, project hours, and GST invoices were spread across spreadsheets and chat threads, so billing lagged and follow-ups were missed.',
     solution:
       'Bring tasks, timesheets, leads, GST invoicing, and hiring into one EUP Suite workspace, with a single company profile and accountant-ready exports.',
-    technologies: ['EUP Suite 2.0', 'React', 'PostgreSQL', 'Keycloak'],
+    technologies: ['EUP Suite 3.0', 'React', 'PostgreSQL', 'Keycloak'],
     productStory: true
   },
   {
-    title: 'RecruitAI pipeline for a hiring consultancy',
-    client: 'Boutique recruitment firm (APAC)',
+    title: 'RecruitAI pipeline for a growing Indian hiring team',
+    legacyTitle: 'RecruitAI pipeline for a hiring consultancy',
+    client: 'Growing Bengaluru technology company',
     industry: 'SaaS',
     challenge:
-      'Consultants spent cycles on duplicate sourcing, manual screening packets, and calendar ping-pong instead of closing roles.',
+      'A small HR team spent hours reading resumes from job boards and coordinating interviews by email, which slowed down hiring.',
     solution:
-      'Deployed RecruitAI for pooled sourcing, ranked shortlists with explainable notes, and automated scheduling handoffs while keeping human sign-off on offers.',
+      'Adopt RecruitAI to parse resumes, rank candidates against each job description, and coordinate interviews, with the hiring team reviewing every shortlist.',
     technologies: ['React', 'Node.js', 'RecruitAI', 'REST APIs'],
     productStory: true
   },
@@ -82,9 +83,9 @@ const caseThemes = [
     client: 'Remote-first product team',
     industry: 'FinTech',
     challenge:
-      'Employees filed expenses in ad-hoc sheets; finance could not produce consistent GST-ready exports at month end.',
+      'Team members tracked expenses in ad-hoc sheets, so month-end reports were inconsistent and late.',
     solution:
-      'Standardized capture on Futuro Expenses with shared categories, approvals, and export packs matched to accountant expectations.',
+      'Move expense tracking to Futuro Expenses with consistent categories, budgets, and Excel and PDF exports.',
     technologies: ['React', 'Futuro Expenses', 'Mobile', 'Exports'],
     productStory: true
   },
@@ -106,8 +107,8 @@ const caseThemes = [
     challenge:
       'Client landing pages took a week of design and handoff; briefs arrived over WhatsApp and stalled in review cycles.',
     solution:
-      'Adopted Undash Studio chat-to-build for first drafts, visual polish without burning credits, and same-day deploy or React export.',
-    technologies: ['Undash Studio', 'React', 'Tailwind', 'Razorpay'],
+      'Adopted Undash Studio chat-to-build for first drafts, visual polish without burning credits, and same-day publishing or code export.',
+    technologies: ['Undash Studio', 'HTML', 'GitHub', 'Razorpay'],
     productStory: true
   },
   {
@@ -129,8 +130,8 @@ const caseThemes = [
     challenge:
       'Candidates struggled with live technical interviews; tools either leaked presence on screen share or failed under latency.',
     solution:
-      'Piloted Game Of Coders with dual-audio capture, stealth overlays, and offline-tolerant assist paths that keep consent explicit.',
-    technologies: ['Game Of Coders', 'Desktop', 'Local AI', 'WebRTC'],
+      'Piloted Game Of Coders with dual-audio capture, stealth overlays, and real-time transcription on Mac, Windows, and Linux.',
+    technologies: ['Game Of Coders', 'Desktop', 'Cloud AI'],
     productStory: true
   },
   {
@@ -235,12 +236,12 @@ const caseOutcomes = {
   'ERP-Style HR & Operations Hub': ['A single layer for HR, finance, and approvals', 'Role-based access across locations', 'Audit-friendly exports'],
   'E-Commerce Catalog & Checkout Modernization': ['A modern catalog and checkout', 'Inventory sync between storefront and admin', 'Hardened payment handling'],
   'EUP Suite for a three-person Indian Pvt Ltd': ['Timesheets that flow into invoices', 'GST invoices with HSN/SAC and tax breakup', 'Leads and hiring tracked in the same workspace'],
-  'RecruitAI pipeline for a hiring consultancy': ['Pooled, deduplicated candidate sourcing', 'Ranked shortlists with explainable notes', 'Automated scheduling with human sign-off'],
-  'Futuro Expenses adoption for a distributed team': ['Consistent expense capture and categories', 'A shared approval flow', 'GST-ready exports for accountants'],
+  'RecruitAI pipeline for a growing Indian hiring team': ['Resumes parsed automatically on arrival', 'Shortlists ranked against role requirements', 'Coordinated interviews with calendar sync and reminders'],
+  'Futuro Expenses adoption for a distributed team': ['Consistent expense capture and categories', 'Budgets tracked alongside spending', 'Excel and PDF exports for accountants'],
   'Serviso invoicing modernization for repair centers': ['Templated invoices and digital receipts', 'Automated payment reminders', 'Reporting across locations'],
-  'Undash Studio AI builder rollout for an agency team': ['AI-generated first drafts from a brief', 'Visual polish without spending credits', 'Same-day deploy or React export'],
+  'Undash Studio AI builder rollout for an agency team': ['AI-generated first drafts from a brief', 'Visual polish without spending credits', 'Same-day publishing or code export'],
   'Fotralife events and community for outdoor enthusiasts': ['One place to browse rides and treks', 'Guided events with planned itineraries', 'Member profiles and a gear shop'],
-  'Game Of Coders interview assist for a hiring program': ['Dual-audio capture with explicit consent', 'Offline-tolerant assistance', 'Predictable behavior under latency'],
+  'Game Of Coders interview assist for a hiring program': ['Dual-audio capture with explicit consent', 'Real-time transcription', 'Predictable behavior under latency'],
   'Aurum Signal multilingual outreach for a D2C brand': ['Brand-constrained message templates', 'Locale-safe fallbacks', 'Per-region campaign kill switches'],
   'YRB Services ops stack for multi-bay repair shops': ['One flow from intake to invoice', 'Parts reservations and service history', 'Receivables aging reports'],
   'Metrics Billing Platform adoption for a SaaS finops team': ['Idempotent usage ingestion', 'Re-runnable invoice jobs', 'A full billing audit trail'],

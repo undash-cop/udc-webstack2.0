@@ -39,22 +39,6 @@ export interface CompanyData {
     title: string;
     description: string;
   }>;
-  products: Array<{
-    name: string;
-    tagline?: string;
-    description: string;
-    photo: string;
-    /** `wide` = landscape wordmark (e.g. EUP Suite); default square icon frame. */
-    logoFrame?: 'square' | 'wide';
-    /** PNG/SVG with alpha — skip boxed logo chrome on product pages. */
-    logoTransparent?: boolean;
-    /** External product site. Omit when there is no public site to link to. */
-    link?: string;
-    launchDate?: string;
-    industrySegment?: string;
-    features?: string[];
-    benefits?: string[];
-  }>;
   members: Array<{
     name: string;
     title: string;

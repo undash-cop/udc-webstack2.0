@@ -3,42 +3,9 @@ import { motion } from 'framer-motion';
 import { Sparkles, ArrowRight, CheckCircle, Zap, BarChart3, Shield, Settings, Users, ExternalLink } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 import { Reveal } from '../components/ui/Reveal';
-import companyData from '../data/companyData.js';
+import { aiProducts, hasFreeStart, products, productStatuses } from '../data/products.js';
 
-const AI_PRODUCTS = [
-  {
-    name: 'RecruitAI',
-    id: 'recruitai',
-    tagline: 'Hire smarter with AI built for Indian teams.',
-    use: 'Resume parsing, candidate ranking, and interview scheduling for Indian hiring teams.',
-    logo: '/logos/recruitai.png',
-    link: '//recruitai.undash-cop.com',
-  },
-  {
-    name: 'Game Of Coders',
-    id: 'game-of-coders',
-    tagline: 'Real-time AI assistance for technical interviews',
-    use: 'Screenshot analysis, real-time transcription, automatic question detection — runs in production during live interviews.',
-    logo: '/logos/game-of-coders.svg',
-    link: 'https://gameofcoders.app/',
-  },
-  {
-    name: 'Aurum Signal',
-    id: 'aurum-signal',
-    tagline: 'The Rising Voice of Intelligent Communication.',
-    use: 'AI generates and adapts content in 20+ Indian languages across WhatsApp, email, and social media.',
-    logo: '/logos/aurum-signal.png',
-    link: '//aurumsignal.undash-cop.com',
-  },
-  {
-    name: 'My Macros',
-    id: 'my-macros',
-    tagline: 'Your Personal Health & Fitness Companion',
-    use: 'Nutrition tracking, personalized goals, and meal suggestions driven by models trained on health data.',
-    logo: '/logos/my-macros.svg',
-    link: 'https://noobstoday.netlify.app/',
-  },
-];
+const liveAiProducts = aiProducts.filter((p) => p.status !== 'pre-launch');
 
 const PILLARS = [
   {
@@ -72,14 +39,14 @@ const PRINCIPLES = [
 ];
 
 const AICapabilities = () => {
-  const aiProductCount = AI_PRODUCTS.length;
-  const totalProducts = companyData.products.length;
+  const aiProductCount = aiProducts.length;
+  const totalProducts = products.length;
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "AI Capabilities — Undash-cop",
-    "description": "How Undash-cop uses AI in production across its product suite — recruitment, communication, health, and interview tooling.",
+    "description": "How Undash-cop uses AI across its product suite — company operations, recruitment, website building, communication, health, and interview tooling.",
     "url": "https://undash-cop.com/ai",
   };
 
@@ -89,7 +56,7 @@ const AICapabilities = () => {
     <div style={{ background: 'var(--c-bg)' }}>
       <SEOHead
         title="AI Capabilities — Production AI Across Our Product Suite | Undash-cop"
-        description="Undash-cop uses AI in production across 4 products — recruitment automation, interview assistance, multilingual communication, and health tracking. Real AI, real outcomes."
+        description={`Undash-cop builds AI into ${aiProductCount} products across company operations, recruitment, website building, interviews, and multilingual communication.`}
         canonicalUrl="https://undash-cop.com/ai"
         keywords="AI products, production AI, AI recruitment, AI communication, AI health, Undash-cop AI"
         structuredData={structuredData}
@@ -117,9 +84,9 @@ const AICapabilities = () => {
                 <span style={{ color: 'var(--c-blue)' }}>production.</span>
               </h1>
               <p className="font-body text-lg leading-relaxed mb-6" style={{ color: 'var(--c-text-2)' }}>
-                {aiProductCount} of our {totalProducts} products use AI as a core capability — not as a marketing claim.
-                Each integration was built to solve a real problem, deployed to real users, and improved based on production
-                outcomes. This page explains how we think about and ship AI.
+                {aiProductCount} of our {totalProducts} products use AI as a core capability, and {liveAiProducts.length} of them are live today.
+                Each integration is built to solve a real problem and improved based on real outcomes.
+                This page explains how we think about and ship AI.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Link
@@ -160,8 +127,8 @@ const AICapabilities = () => {
         <div className="container-custom py-6">
           <div className="flex flex-wrap justify-center gap-10 md:gap-16">
             {[
-              { val: `${aiProductCount}`, lbl: 'Products with AI in production' },
-              { val: '4', lbl: 'AI domains covered' },
+              { val: `${aiProductCount}`, lbl: 'AI-powered products' },
+              { val: `${liveAiProducts.length}`, lbl: 'AI products live today' },
               { val: '20+', lbl: 'Languages supported (Aurum Signal)' },
               { val: '3', lbl: 'Resume formats parsed (RecruitAI)' },
             ].map(({ val, lbl }) => (
@@ -183,7 +150,7 @@ const AICapabilities = () => {
               className="font-display font-semibold tracking-[-0.02em] leading-[1.2] mt-1 max-w-2xl"
               style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: 'var(--c-text-1)' }}
             >
-              AI products in production today
+              Our AI-powered products
             </h2>
             <p className="font-body max-w-2xl mt-3" style={{ color: 'var(--c-text-2)' }}>
               Each of these products uses AI as a core part of its value delivery — not as an optional feature.
@@ -191,17 +158,19 @@ const AICapabilities = () => {
           </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {AI_PRODUCTS.map((p, i) => (
-              <Reveal key={p.id} delay={i * 0.07}>
+            {aiProducts.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.07}>
                 <div
                   className="p-6 rounded-xl bg-white flex gap-5 h-full"
                   style={{ border: '1px solid var(--c-border)' }}
                 >
                   <div
-                    className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-white"
-                    style={{ border: '1px solid var(--c-border)', padding: '10px' }}
+                    className={p.logoFrame === 'wide'
+                      ? 'w-20 h-14 flex items-center justify-center flex-shrink-0'
+                      : 'w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-white'}
+                    style={p.logoFrame === 'wide' ? undefined : { border: '1px solid var(--c-border)', padding: '10px' }}
                   >
-                    <img src={p.logo} alt={p.name} className="w-full h-full object-contain" loading="lazy" />
+                    <img src={p.photo} alt={p.name} className="w-full h-full object-contain" loading="lazy" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-3 mb-1">
@@ -210,31 +179,35 @@ const AICapabilities = () => {
                         className="flex items-center gap-1 font-body text-xs font-semibold flex-shrink-0 px-2 py-0.5 rounded-full"
                         style={{ background: 'var(--c-blue-light)', color: 'var(--c-blue)' }}
                       >
-                        <Sparkles className="w-2.5 h-2.5" /> AI
+                        <Sparkles className="w-2.5 h-2.5" /> {p.status === 'pre-launch' ? productStatuses[p.status] : 'AI'}
                       </span>
                     </div>
                     <p className="font-body italic text-xs mb-2" style={{ color: 'var(--c-blue)' }}>{p.tagline}</p>
-                    <p className="font-body text-sm leading-relaxed mb-4" style={{ color: 'var(--c-text-2)' }}>{p.use}</p>
+                    <p className="font-body text-sm leading-relaxed mb-4" style={{ color: 'var(--c-text-2)' }}>{p.description}</p>
                     <div className="flex gap-2">
                       <Link
-                        to={`/products/${p.id}`}
+                        to={`/products/${p.slug}`}
                         className="font-body text-xs font-semibold transition-colors"
                         style={{ color: 'var(--c-blue)' }}
                       >
                         Learn more →
                       </Link>
-                      <span style={{ color: 'var(--c-border)' }}>·</span>
-                      <a
-                        href={p.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-body text-xs font-semibold transition-colors"
-                        style={{ color: 'var(--c-text-3)' }}
-                        onMouseOver={e => (e.currentTarget.style.color = 'var(--c-navy)')}
-                        onMouseOut={e => (e.currentTarget.style.color = 'var(--c-text-3)')}
-                      >
-                        Try it <ExternalLink className="w-3 h-3" />
-                      </a>
+                      {p.link && (
+                        <>
+                          <span style={{ color: 'var(--c-border)' }}>·</span>
+                          <a
+                            href={p.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-body text-xs font-semibold transition-colors"
+                            style={{ color: 'var(--c-text-3)' }}
+                            onMouseOver={e => (e.currentTarget.style.color = 'var(--c-navy)')}
+                            onMouseOut={e => (e.currentTarget.style.color = 'var(--c-text-3)')}
+                          >
+                            {hasFreeStart(p) ? 'Try it' : 'Visit site'} <ExternalLink className="w-3 h-3" />
+                          </a>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -349,7 +322,7 @@ const AICapabilities = () => {
               {
                 Icon: Users,
                 title: 'Staffing & HR teams',
-                description: 'RecruitAI automates sourcing, screening, and scheduling — reducing time-to-hire and improving candidate quality without growing headcount.',
+                description: 'RecruitAI automates resume parsing, candidate ranking, and interview scheduling — reducing time-to-hire and improving candidate quality without growing headcount.',
               },
               {
                 Icon: Zap,

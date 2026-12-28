@@ -31,7 +31,7 @@ function normalizeSocialUrl(raw: string | undefined): string | null {
 }
 
 /** Deduped, validated https profile URLs for JSON-LD sameAs */
-function sameAsLinks(): string[] {
+export function sameAsLinks(): string[] {
   const { facebook, twitter, linkedin, instagram } = companyData.address;
   const seen = new Set<string>();
   const out: string[] = [];
