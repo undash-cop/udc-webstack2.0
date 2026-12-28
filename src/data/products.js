@@ -3,7 +3,6 @@ import catalog from './products.json' with { type: 'json' };
 export const productStatuses = catalog.statuses;
 export const products = catalog.products;
 export const aiProducts = products.filter((product) => product.isAIPowered);
-export const launchedProducts = products.filter((product) => product.status !== 'pre-launch');
 
 /** Former product URLs mapped to the product that replaced them. */
 export const legacyProductSlugs = Object.fromEntries(

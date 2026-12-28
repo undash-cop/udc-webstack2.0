@@ -11,7 +11,7 @@ import companyData from '../data/companyData.js';
 import { Reveal } from '../components/ui/Reveal';
 import { AnimatedNumber } from '../components/ui/AnimatedNumber';
 import HeroMockup from '../components/sections/HeroMockup';
-import { aiProducts, launchedProducts } from '../data/products.js';
+import { aiProducts, products } from '../data/products.js';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 type AllianceEntryLite = { name: string; url?: string; logo?: string; logoFrame?: 'square' | 'wide' };
@@ -21,7 +21,7 @@ function isExternalUrl(url: string) {
 }
 
 const metrics = {
-  productsLaunched: launchedProducts.length,
+  productsLaunched: products.length,
   aiProducts: aiProducts.length,
   yearsInBusiness: yearsSinceCompanyLaunch(),
   leadershipTeam: companyData.members.length,

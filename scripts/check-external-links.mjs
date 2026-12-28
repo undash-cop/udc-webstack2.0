@@ -64,7 +64,6 @@ function shouldSkip(urlStr) {
 }
 
 async function probe(urlStr) {
-  const signal = AbortSignal.timeout(28000);
   /** Omit custom product tokens — some hosts (e.g. Meta) reject the request outright. */
   const headers = {
     'User-Agent':
@@ -82,21 +81,21 @@ async function probe(urlStr) {
       fetch(urlStr, {
         method: 'GET',
         redirect: 'follow',
-        signal,
+        signal: AbortSignal.timeout(15000),
         headers: { ...headers, Range: 'bytes=0-4095' }
       }),
     () =>
       fetch(urlStr, {
         method: 'HEAD',
         redirect: 'follow',
-        signal,
+        signal: AbortSignal.timeout(15000),
         headers
       }),
     () =>
       fetch(urlStr, {
         method: 'GET',
         redirect: 'follow',
-        signal,
+        signal: AbortSignal.timeout(15000),
         headers
       })
   ];
@@ -106,6 +105,7 @@ async function probe(urlStr) {
     try {
       const res = await run();
       const c = res.status;
+      await res.body?.cancel().catch(() => {});
       lastStatus = c;
       if (ok(c)) return c;
       /** Facebook and others reject ranged GET from fetch() with 400; retry HEAD / plain GET. */
@@ -118,14 +118,39 @@ async function probe(urlStr) {
   return lastStatus;
 }
 
+/** Retry network errors and server errors, which are often transient. */
+async function probeWithRetry(urlStr) {
+  let code = await probe(urlStr);
+  for (let retry = 1; retry <= 2 && (code == null || code >= 500); retry += 1) {
+    await new Promise((resolve) => setTimeout(resolve, retry * 2000));
+    code = await probe(urlStr);
+  }
+  return code;
+}
+
+async function mapWithConcurrency(items, limit, fn) {
+  const results = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await fn(items[i]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
+
 const set = new Set();
 collectFromDir(path.join(projectRoot, 'src'), set);
 const urls = [...set].filter((u) => !shouldSkip(u) && !isPlaceholder(u)).sort();
 
 const failures = [];
 
-for (const u of urls) {
-  const code = await probe(u);
+const codes = await mapWithConcurrency(urls, 6, probeWithRetry);
+
+for (const [i, u] of urls.entries()) {
+  const code = codes[i];
   /**
    * Social networks frequently rate-limit/block bot probes while links still work in browsers:
    * - LinkedIn can return 999 / 429

@@ -5,8 +5,6 @@ import SEOHead from '../components/SEOHead';
 import { Reveal } from '../components/ui/Reveal';
 import { aiProducts, hasFreeStart, products, productStatuses } from '../data/products.js';
 
-const liveAiProducts = aiProducts.filter((p) => p.status !== 'pre-launch');
-
 const PILLARS = [
   {
     Icon: Zap,
@@ -84,7 +82,7 @@ const AICapabilities = () => {
                 <span style={{ color: 'var(--c-blue)' }}>production.</span>
               </h1>
               <p className="font-body text-lg leading-relaxed mb-6" style={{ color: 'var(--c-text-2)' }}>
-                {aiProductCount} of our {totalProducts} products use AI as a core capability, and {liveAiProducts.length} of them are live today.
+                {aiProductCount} of our {totalProducts} products use AI as a core capability.
                 Each integration is built to solve a real problem and improved based on real outcomes.
                 This page explains how we think about and ship AI.
               </p>
@@ -128,7 +126,7 @@ const AICapabilities = () => {
           <div className="flex flex-wrap justify-center gap-10 md:gap-16">
             {[
               { val: `${aiProductCount}`, lbl: 'AI-powered products' },
-              { val: `${liveAiProducts.length}`, lbl: 'AI products live today' },
+              { val: `${totalProducts}`, lbl: 'Products shipped' },
               { val: '20+', lbl: 'Languages supported (Aurum Signal)' },
               { val: '3', lbl: 'Resume formats parsed (RecruitAI)' },
             ].map(({ val, lbl }) => (

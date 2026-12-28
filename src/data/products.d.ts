@@ -47,7 +47,6 @@ export interface Product {
 export const productStatuses: Record<ProductStatus, string>;
 export const products: Product[];
 export const aiProducts: Product[];
-export const launchedProducts: Product[];
 export const legacyProductSlugs: Record<string, string>;
 export function hasFreeStart(product: Product): boolean;
 export function resolveProduct(param: string | undefined): Product | undefined;
