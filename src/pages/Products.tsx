@@ -6,9 +6,87 @@ import {
   Sparkles, ExternalLink, TrendingUp, Package,
 } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
-import { aiProducts, hasFreeStart, products, productStatuses } from '../data/products.js';
+import { aiProducts, hasFreeStart, products, productStatuses, type Product } from '../data/products.js';
 import { Reveal } from '../components/ui/Reveal';
 import ProductionStatus from '../components/ProductionStatus';
+import { ProductArt } from '../components/sections/ProductArt';
+import './Products.css';
+
+const ART_KINDS = ['board', 'chart', 'chat', 'flow'] as const;
+
+const artFor = (product: Product, index: number) =>
+  product.filterTag === 'Finance' ? 'chart' : ART_KINDS[index % ART_KINDS.length];
+
+function ProductCard({ product }: { product: Product }) {
+  const index = products.indexOf(product);
+  const detailPath = `/products/${product.slug}`;
+  const year = product.launchDate
+    ? `Since ${product.launchDate.slice(0, 4)}`
+    : product.plannedLaunchYear ? `Coming ${product.plannedLaunchYear}` : null;
+
+  return (
+    <article className="product-card">
+      <ProductArt kind={artFor(product, index)} />
+      <div className="product-card-content">
+        <div className="product-card-head">
+          <div className="flex items-start gap-3">
+            <div className="product-card-logo">
+              <img src={product.photo} alt={`${product.name} logo`} className="w-full h-full object-contain" loading="lazy" decoding="async" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-display font-bold" style={{ color: 'var(--c-text-1)', fontSize: '1rem', lineHeight: 1.3 }}>
+                <Link to={detailPath}>{product.name}</Link>
+              </h3>
+              <p className="font-body text-xs mt-0.5" style={{ color: 'var(--c-text-3)' }}>{product.category}</p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 mt-3">
+            <ProductionStatus status={product.productionStatus} label={productStatuses[product.status]} showIcon={false} />
+            {product.isAIPowered && (
+              <span className="tag flex items-center gap-1" style={{ background: 'var(--c-blue-light)', color: 'var(--c-blue)' }}>
+                <Sparkles className="w-2.5 h-2.5" /> AI
+              </span>
+            )}
+            {year && (
+              <span className="tag" style={{ background: 'var(--c-surface-2)', color: 'var(--c-text-3)' }}>{year}</span>
+            )}
+          </div>
+        </div>
+
+        <ul className="product-card-highlights">
+          {product.highlights.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </div>
+
+      <div className="product-card-actions">
+        {product.link ? (
+          <a
+            href={product.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-body text-sm font-semibold"
+            style={{ background: 'var(--c-navy)', color: '#ffffff' }}
+          >
+            {product.isOpenSource ? 'View on GitHub' : hasFreeStart(product) ? 'Try it free' : 'Visit site'}
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        ) : (
+          <Link
+            to={`/book-demo?queue=${product.bookingQueue}`}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-body text-sm font-semibold"
+            style={{ background: 'var(--c-navy)', color: '#ffffff' }}
+          >
+            Book a demo <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        )}
+        <Link to={detailPath} className="font-body text-sm font-medium" style={{ color: 'var(--c-text-2)' }}>
+          View Details
+        </Link>
+      </div>
+    </article>
+  );
+}
 
 const FILTER_CATEGORIES = [
   { id: 'All', label: 'All Products' },
@@ -110,137 +188,7 @@ const Products = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {filtered.map((product, index) => (
               <Reveal key={product.slug} delay={index * 0.04}>
-                <motion.div
-                  className="bg-white rounded-xl overflow-hidden flex flex-col h-full group transition-all duration-200"
-                  style={{ border: '1px solid var(--c-border)' }}
-                  whileHover={{ boxShadow: '0 4px 20px rgba(15,42,74,0.08)' }}
-                >
-                  {/* Card header */}
-                  <div className="p-5" style={{ borderBottom: '1px solid var(--c-border)' }}>
-                    <div className="flex items-start gap-4">
-                      {/* Product logo */}
-                      <div
-                        className={
-                          product.logoTransparent
-                            ? product.logoFrame === 'wide'
-                              ? 'h-14 w-[7.5rem] flex items-center justify-center flex-shrink-0'
-                              : 'w-14 h-14 flex items-center justify-center flex-shrink-0'
-                            : product.logoFrame === 'wide'
-                              ? 'h-14 w-[7.5rem] rounded-xl flex items-center justify-center flex-shrink-0 bg-white'
-                              : 'w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 bg-white'
-                        }
-                        style={
-                          product.logoTransparent
-                            ? { padding: product.logoFrame === 'wide' ? '2px 0' : '4px' }
-                            : { border: '1px solid var(--c-border)', padding: product.logoFrame === 'wide' ? '6px 8px' : '10px' }
-                        }
-                      >
-                        <img
-                          src={product.photo}
-                          alt={`${product.name} logo`}
-                          className="w-full h-full object-contain"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-display font-bold" style={{ color: 'var(--c-text-1)', fontSize: '1rem', lineHeight: 1.3 }}>
-                            {product.name}
-                          </h3>
-                          {/* Status badge */}
-                          <ProductionStatus status={product.productionStatus} label={productStatuses[product.status]} showIcon={false} />
-                        </div>
-                        {product.tagline && (
-                          <p className="font-body text-xs mt-0.5 leading-snug" style={{ color: 'var(--c-text-3)' }}>
-                            {product.tagline}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Category tags row */}
-                    <div className="flex flex-wrap gap-1.5 mt-3">
-                      <span className="tag">{product.category}</span>
-                      {product.isAIPowered && (
-                        <span className="tag flex items-center gap-1" style={{ background: 'var(--c-blue-light)', color: 'var(--c-blue)' }}>
-                          <Sparkles className="w-2.5 h-2.5" /> AI
-                        </span>
-                      )}
-                      {product.launchDate && (
-                        <span className="tag" style={{ background: 'var(--c-surface-2)', color: 'var(--c-text-3)' }}>
-                          Since {product.launchDate.slice(0, 4)}
-                        </span>
-                      )}
-                      {product.plannedLaunchYear && (
-                        <span className="tag" style={{ background: 'var(--c-surface-2)', color: 'var(--c-text-3)' }}>
-                          Coming {product.plannedLaunchYear}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Card body — capabilities */}
-                  <div className="p-5 flex-1">
-                    <p className="font-body text-xs font-semibold uppercase tracking-wider mb-3" style={{ color: 'var(--c-text-3)' }}>
-                      Key capabilities
-                    </p>
-                    <ul className="space-y-2">
-                      {product.highlights.map((cap, i) => (
-                        <li key={i} className="flex items-start gap-2.5">
-                          <CheckCircle
-                            className="w-3.5 h-3.5 flex-shrink-0 mt-0.5"
-                            style={{ color: 'var(--c-blue)' }}
-                          />
-                          <span className="font-body text-sm" style={{ color: 'var(--c-text-2)' }}>
-                            {cap}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Card footer — CTAs */}
-                  <div
-                    className="p-5 flex flex-col sm:flex-row gap-3"
-                    style={{ borderTop: '1px solid var(--c-border)', background: 'var(--c-surface-2)' }}
-                  >
-                    <Link
-                      to={`/products/${product.slug}`}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
-                      style={{ background: 'var(--c-navy)', color: '#ffffff' }}
-                      onMouseOver={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-navy-mid)'; }}
-                      onMouseOut={e => { (e.currentTarget as HTMLElement).style.background = 'var(--c-navy)'; }}
-                    >
-                      Learn more
-                    </Link>
-                    {product.link ? (
-                      <a
-                        href={product.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
-                        style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)', background: 'white' }}
-                        onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
-                        onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
-                      >
-                        {product.isOpenSource ? 'View on GitHub' : hasFreeStart(product) ? 'Try it free' : 'Visit site'}
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    ) : (
-                      <Link
-                        to={`/book-demo?queue=${product.bookingQueue}`}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-body text-sm font-semibold transition-colors duration-150"
-                        style={{ border: '1.5px solid var(--c-border-2)', color: 'var(--c-text-1)', background: 'white' }}
-                        onMouseOver={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-navy)'; }}
-                        onMouseOut={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--c-border-2)'; }}
-                      >
-                        Book a demo
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    )}
-                  </div>
-                </motion.div>
+                <ProductCard product={product} />
               </Reveal>
             ))}
           </div>
