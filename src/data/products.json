@@ -899,19 +899,18 @@
     {
       "slug": "eup-virtual-office",
       "name": "EUP Virtual Office",
-      "status": "pre-launch",
-      "productionStatus": "evolving",
+      "status": "live",
+      "productionStatus": "production",
       "category": "AI · Office Automation",
       "filterTag": "AI",
       "isAIPowered": true,
       "isOpenSource": false,
       "tagline": "The office that acts. You stay in control.",
-      "description": "EUP Virtual Office is an AI office suite for growing Indian services companies. AI desks handle intake, follow-ups, customer support, billing, recruiting, and payroll, while people approve the decisions that involve money and hiring. Coming in 2027.",
+      "description": "EUP Virtual Office is an AI office suite for growing Indian services companies. AI desks handle intake, follow-ups, customer support, billing, recruiting, and payroll, while people approve the decisions that involve money and hiring.",
       "longDescription": "EUP Virtual Office runs the day-to-day work of a company office. New inquiries become contacts and tasks, follow-ups go out on schedule, and customers get answers from your knowledge base. Every action is recorded, and you decide which steps run automatically and which need approval.",
       "photo": "/logos/eup-virtual-office.svg",
-      "plannedLaunchYear": 2027,
       "industrySegment": "business-automation",
-      "pricing": "Coming in 2027",
+      "pricing": "Contact for pricing",
       "bookingQueue": "eup-virtual-office",
       "highlights": [
         "AI desks for the back office",
@@ -992,8 +991,8 @@
       },
       "faq": [
         {
-          "question": "When will EUP Virtual Office launch?",
-          "answer": "It is planned for 2027. Contact us to join the pilot program."
+          "question": "Is EUP Virtual Office available now?",
+          "answer": "Yes. Open an office at https://virtual-office.undash-cop.com."
         },
         {
           "question": "Does the AI act without approval?",
@@ -1003,7 +1002,9 @@
           "question": "Who is it for?",
           "answer": "Indian services companies with about 5–50 people, such as agencies, consultancies, and IT services firms."
         }
-      ]
+      ],
+      "link": "https://virtual-office.undash-cop.com",
+      "launchDate": "2026-12-29"
     },
     {
       "slug": "tetherfit",
