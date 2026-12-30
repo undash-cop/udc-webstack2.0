@@ -910,7 +910,7 @@
       "longDescription": "EUP Virtual Office runs the day-to-day work of a company office. New inquiries become contacts and tasks, follow-ups go out on schedule, and customers get answers from your knowledge base. Every action is recorded, and you decide which steps run automatically and which need approval.",
       "photo": "/logos/eup-virtual-office.svg",
       "industrySegment": "business-automation",
-      "pricing": "Contact for pricing",
+      "pricing": "From ₹499/month + GST · Suite upgrade from ₹399",
       "bookingQueue": "eup-virtual-office",
       "highlights": [
         "AI desks for the back office",
@@ -1001,6 +1001,14 @@
         {
           "question": "Who is it for?",
           "answer": "Indian services companies with about 5–50 people, such as agencies, consultancies, and IT services firms."
+        },
+        {
+          "question": "How much does it cost?",
+          "answer": "Desk is ₹499/month, Office is ₹1,499/month, and Autopilot is ₹3,499/month, plus 18% GST. Paid EUP Suite customers get upgrade prices from ₹399. Every office starts with a 14-day Desk trial and free AI models. Office adds chat and billing. Autopilot adds payroll and recruiting."
+        },
+        {
+          "question": "Can I use my own AI key?",
+          "answer": "Yes. Start on free models, switch to paid platform models, or paste your OpenAI or OpenRouter key. The office plan is charged in every mode."
         }
       ],
       "link": "https://virtual-office.undash-cop.com",
